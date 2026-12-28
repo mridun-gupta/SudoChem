@@ -1,0 +1,47 @@
+id,check,reference,reference value,calculated,deviation,criterion,status,note
+V1.1,Solar salt density at 300 degC,CoolProp 8.1 INCOMP::NaK,1899.2,1899.2,0.0,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.2,Solar salt heat capacity at 300 degC,CoolProp 8.1 INCOMP::NaK,1494.6000000000001,1494.6,-1.5213011872289042e-16,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.3,Solar salt viscosity at 300 degC,CoolProp 8.1 INCOMP::NaK,0.003263200000000001,0.0032631999999999948,-1.86060681720974e-15,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.4,Solar salt conductivity at 300 degC,CoolProp 8.1 INCOMP::NaK,0.5,0.5,0.0,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.5,Solar salt density at 420 degC,CoolProp 8.1 INCOMP::NaK,1822.8799999999999,1822.88,1.247332108768718e-16,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.6,Solar salt heat capacity at 420 degC,CoolProp 8.1 INCOMP::NaK,1515.24,1515.24,0.0,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.7,Solar salt viscosity at 420 degC,CoolProp 8.1 INCOMP::NaK,0.0016302688000000044,0.0016302687999999997,-2.9261981575898446e-15,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.8,Solar salt conductivity at 420 degC,CoolProp 8.1 INCOMP::NaK,0.5228,0.5228,0.0,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.9,Solar salt density at 565 degC,CoolProp 8.1 INCOMP::NaK,1730.6599999999999,1730.6599999999999,0.0,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.10,Solar salt heat capacity at 565 degC,CoolProp 8.1 INCOMP::NaK,1540.18,1540.18,0.0,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.11,Solar salt viscosity at 565 degC,CoolProp 8.1 INCOMP::NaK,0.001143845275000003,0.001143845275000004,9.47857368633622e-16,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.12,Solar salt conductivity at 565 degC,CoolProp 8.1 INCOMP::NaK,0.55035,0.55035,0.0,|dev| <= 0.5 %,PASS,"same published data family (Zavoico 2001): checks the transcription, not the data"
+V1.13,"Hitec XL density, kg/m3 at 300 degC","Kearney et al. (2003), Table 2, p. 172",1992.0,1992.02,1.004016064256115e-05,|dev| <= 0.5 %,PASS,Table 2 gives one temperature only; the slope stays ASSUMED
+V1.14,"Hitec XL heat capacity, J/(kg K) at 300 degC","Kearney et al. (2003), Table 2, p. 172",1447.0,1447.029,2.0041465100204813e-05,|dev| <= 0.5 %,PASS,Table 2 gives one temperature only; the slope stays ASSUMED
+V1.15,"Hitec XL viscosity, mPa s at 300 degC","Kearney et al. (2003), Table 2, p. 172",6.37,6.372622762542375,0.00041173666285317133,|dev| <= 2 %,PASS,Table 2 gives one temperature only; the slope stays ASSUMED
+V1.16,Solar-salt correlations: cold-tank temperature vs stated validity (degC),"Zavoico (2001), p. 23: correlations valid 300-600 degC",300.0,290.0,-0.03333333333333333,300-600 degC,COMPARE,cold tank and its 290 degC states are 10 K below the stated range: mild extrapolation (CoolProp NaK covers it)
+V2.1,Air viscosity at 300 K,CoolProp 8.1 Air (Lemmon 2000),1.853734050902612e-05,1.8459162511975804e-05,-0.004217325403946083,|dev| <= 2 %,PASS,Sutherland law vs reference EOS
+V2.2,Air conductivity at 300 K,CoolProp 8.1 Air (Lemmon 2000),0.026384465709828872,0.02623170512058449,-0.005789792786574171,|dev| <= 2 %,PASS,Sutherland law vs reference EOS
+V2.3,Air density at 300 K,CoolProp 8.1 Air (Lemmon 2000),1.1769955883877592,1.1766036934030026,-0.00033296215263930854,|dev| <= 2 %,PASS,Sutherland law vs reference EOS
+V2.4,Air viscosity at 350 K,CoolProp 8.1 Air (Lemmon 2000),2.086714953999417e-05,2.0735008364120164e-05,-0.0063324976715550905,|dev| <= 2 %,PASS,Sutherland law vs reference EOS
+V2.5,Air conductivity at 350 K,CoolProp 8.1 Air (Lemmon 2000),0.030003280154256667,0.030017516312099108,0.0004744867150941021,|dev| <= 2 %,PASS,Sutherland law vs reference EOS
+V2.6,Air density at 350 K,CoolProp 8.1 Air (Lemmon 2000),1.008525501363059,1.008517451488288,-7.981825705059656e-06,|dev| <= 2 %,PASS,Sutherland law vs reference EOS
+V3.1,"Friction factor, all 10 pipe segments: Churchill 1977 vs Colebrook",Churchill (1977),1.0,1.0056640632469334,0.00566406324693336,|dev| <= 1 %,PASS,
+V3.2,"Friction factor, all 10 pipe segments: Haaland 1983 vs Colebrook",Haaland (1983),1.0,1.0120816052348949,0.012081605234894877,|dev| <= 2 %,PASS,
+V3.3,Laminar limit f = 64/Re at Re = 1000,Hagen-Poiseuille,0.064,0.064,0.0,exact,PASS,
+V3.4,Receiver tube friction (first panel) vs Churchill,Churchill (1977),0.023608678932884132,0.02342203382417011,-0.007905783684238606,|dev| <= 1 %,PASS,
+V4.1,Wind convection on the hot-tank cladding: Churchill-Bernstein vs Hilpert (Re 4.76e+06),"Hilpert (1933) top range, extrapolated beyond Re 4e5",5.93451399002965,5.124633490121088,-0.13646955778842404,within +/-25 % (correlation scatter),PASS,
+V4.2,Natural convection on the cladding: Churchill-Chu vs simplified turbulent air 1.31 dT^(1/3),McAdams simplified correlation,3.1139868220991853,3.082496243200155,-0.010112624329541001,within +/-25 %,PASS,
+V5.1,Design-day energy closure (system boundary),first law,0.0,7.704993591152153e-16,7.704993591152153e-16,|e| <= 1e-10,PASS,
+V5.2,Design-day salt mass closure (worst tank),mass conservation,0.0,5.467344206605461e-12,5.467344206605461e-12,|e| <= 1e-10,PASS,
+V5.3,Design-point unit energy balances (worst unit),first law,0.0,2.563942561903099e-16,2.563942561903099e-16,|e| <= 1e-12,PASS,bookkeeping: outlet states are found from the same balance
+V5.4,Exergy balance closure,Ex_in = Ex_prod + dEx + sum E_D,0.0,2.2413729653757516e-15,2.2413729653757516e-15,|e| <= 1e-10,PASS,independent of the energy balance: uses the entropy of every stream
+V5.5,"Second law: smallest unit entropy generation (kW/K, daily mean)",S_gen >= 0,0.0,0.03841206222675154,,>= 0,PASS,
+V5.6,Cyclic steady state: state after 24 h vs state at 0 h,periodicity,0.0,7.936684604039427e-11,7.936684604039427e-11,<= 1e-9,PASS,
+V6.1,Time-step refinement 60 s -> 30 s: steam-generator energy,dt = 30 s run,7560000000000.0,7560000000000.0,0.0,|dev| <= 0.5 %,PASS,
+V6.2,Time-step refinement 60 s -> 30 s: hot-tank loss,dt = 30 s run,18443439555.351532,18443405651.37165,-1.8382677363154354e-06,|dev| <= 0.5 %,PASS,
+V6.3,Time-step refinement 60 s -> 30 s: P-101 shaft work,dt = 30 s run,39414868472.83909,39426595262.33376,0.00029752197455017897,|dev| <= 0.5 %,PASS,
+V6.4,"Tank loss table interpolation (mid-node, 6 m level)",full surface-temperature solve,129968.07841750995,130057.85169500642,0.0006907332830457022,|dev| <= 0.2 %,PASS,
+V7.1,PV-102 drag-valve pressure drop: static head identity,rho g (H - z_nozzle) + P_out - P_atm - friction,2244043.564225418,2244043.564225418,0.0,|dev| <= 1e-9,PASS,
+V7.2,hot tank: hoop stress of the corroded bottom course vs provisional allowable (MPa),S_d = S x E,72.25,72.09539535222439,-0.0021398567166174888,"<= S_d (hydrostatic, design G)",PASS,"PROVISIONAL allowable (ASME II-D Table 1A row not yet checked); one-foot method, design point 0.3 m above the course bottom"
+V7.3,cold tank: hoop stress of the corroded bottom course vs provisional allowable (MPa),S_d = S x E,116.45,115.352632563559,-0.009423507397518287,"<= S_d (hydrostatic, design G)",PASS,"PROVISIONAL allowable (ASME II-D Table 1A row not yet checked); one-foot method, design point 0.3 m above the course bottom"
+V8.1,"Daily tank heat loss, % of stored energy",design target about 1 %/d (Herrmann et al. 2004; Pacheco 2002),1.0,0.8278297613908085,-0.17217023860919145,0.3-1.5 %/d,COMPARE,
+V8.2,"Andasol-1 (1010 MWh_th, 292/386 degC): salt inventory, t",published plant data (about 28 500 t),28500.0,30058.895026515616,0.0546980711058111,+/-15 %,COMPARE,Andasol-1 is indirect two-tank storage behind an oil trough field; heel and margin of the real plant not known
+V8.3,"Andasol-1: tank diameter at 13 m salt height, m",published 36 m (14 m tank),36.0,38.49796263594682,0.06938785099852278,+/-10 %,COMPARE,
+V8.4,"Specific storage CAPEX, USD/kWh_th","Kolb (2011), Table 26, p. 96: 25 USD/kWh_th (range 20-40, 2011 basis)",25.0,39.31185591520495,0.5724742366081981,20-40,COMPARE,"2011 study estimate, not a market quote; ours includes the tower riser/downcomer and pumps"
+V8.5,"P-101 head, m (tower receiver cold pumps)",UNVERIFIED: tower cold-pump class 150-250 m (no plant source found),200.0,189.66562273883315,-0.05167188630583425,150-250 m,COMPARE,indicative only: no traceable plant source reports this head

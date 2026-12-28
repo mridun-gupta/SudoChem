@@ -1,0 +1,792 @@
+{
+ "_about": "ENERGY-025 CSP thermal storage property and cost database. T in degC inside the salt correlations (as published); the engine converts to K everywhere else.",
+ "constants": {
+  "g": {
+   "value": 9.80665,
+   "unit": "m/s2",
+   "source": "standard gravity (CGPM 1901)",
+   "status": "SOURCED",
+   "note": ""
+  },
+  "sigma": {
+   "value": 5.670374419e-08,
+   "unit": "W/(m2 K4)",
+   "source": "CODATA 2018 Stefan-Boltzmann constant",
+   "status": "SOURCED",
+   "note": ""
+  },
+  "R": {
+   "value": 8.314462618,
+   "unit": "J/(mol K)",
+   "source": "CODATA 2018 molar gas constant",
+   "status": "SOURCED",
+   "note": ""
+  },
+  "M_air": {
+   "value": 0.0289647,
+   "unit": "kg/mol",
+   "source": "dry air molar mass (ISO 2533)",
+   "status": "SOURCED",
+   "note": ""
+  },
+  "P_atm": {
+   "value": 101325.0,
+   "unit": "Pa",
+   "source": "standard atmosphere",
+   "status": "SOURCED",
+   "note": ""
+  },
+  "T0": {
+   "value": 298.15,
+   "unit": "K",
+   "source": "dead state for exergy (25 degC, 1 atm)",
+   "status": "CHOSEN",
+   "note": ""
+  }
+ },
+ "salts": {
+  "solar_salt": {
+   "name": "Solar salt 60 wt% NaNO3 / 40 wt% KNO3",
+   "rho": {
+    "value": [
+     2090.0,
+     -0.636
+    ],
+    "unit": "kg/m3, T in degC",
+    "source": "Zavoico 2001, SAND2001-2100, printed p. 23, Sect. 1.6.3 (valid 300-600 degC; checked against the PDF 16 Dec 2026; cross-checked with CoolProp INCOMP::NaK)",
+    "status": "SOURCED",
+    "note": "",
+    "range": [
+     260,
+     600
+    ]
+   },
+   "cp": {
+    "value": [
+     1443.0,
+     0.172
+    ],
+    "unit": "J/(kg K), T in degC",
+    "source": "Zavoico 2001, SAND2001-2100, printed p. 23, Sect. 1.6.3 (valid 300-600 degC; checked against the PDF 16 Dec 2026; cross-checked with CoolProp INCOMP::NaK)",
+    "status": "SOURCED",
+    "note": "",
+    "range": [
+     260,
+     600
+    ]
+   },
+   "mu": {
+    "value": [
+     22.714,
+     -0.12,
+     0.0002281,
+     -1.474e-07
+    ],
+    "unit": "mPa s, T in degC",
+    "source": "Zavoico 2001, SAND2001-2100, printed p. 23, Sect. 1.6.3 (valid 300-600 degC; checked against the PDF 16 Dec 2026; cross-checked with CoolProp INCOMP::NaK)",
+    "status": "SOURCED",
+    "note": "",
+    "range": [
+     260,
+     600
+    ]
+   },
+   "k": {
+    "value": [
+     0.443,
+     0.00019
+    ],
+    "unit": "W/(m K), T in degC",
+    "source": "Zavoico 2001, SAND2001-2100, printed p. 23, Sect. 1.6.3 (valid 300-600 degC; checked against the PDF 16 Dec 2026; cross-checked with CoolProp INCOMP::NaK)",
+    "status": "SOURCED",
+    "note": "",
+    "range": [
+     260,
+     600
+    ]
+   },
+   "T_freeze": {
+    "value": 238.0,
+    "unit": "degC",
+    "source": "Zavoico 2001, printed p. 21, Sect. 1.6.1.2: crystallisation starts at about 238 degC (used as the freeze-protection limit)",
+    "status": "SOURCED",
+    "note": "",
+    "range": [
+     221,
+     240
+    ]
+   },
+   "T_max": {
+    "value": 600.0,
+    "unit": "degC",
+    "source": "Zavoico 2001 / Bradshaw: nitrate stability limit in air",
+    "status": "SOURCED",
+    "note": "",
+    "range": [
+     565,
+     621
+    ]
+   },
+   "h_fus": {
+    "value": 110000.0,
+    "unit": "J/kg",
+    "source": "ASSUMED (from memory, verify against Bauer et al. 2013); used only for first-fill melting energy",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     95000.0,
+     165000.0
+    ]
+   },
+   "cp_solid": {
+    "value": 1350.0,
+    "unit": "J/(kg K)",
+    "source": "ASSUMED (from memory); first-fill melting energy only",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     1100,
+     1500
+    ]
+   },
+   "price": {
+    "value": 0.8,
+    "unit": "USD/kg",
+    "source": "ASSUMED (delivered, mixed; literature range 0.5-1.3 USD/kg)",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     0.5,
+     1.3
+    ]
+   },
+   "T_solid": {
+    "value": 221.0,
+    "unit": "degC",
+    "source": "Zavoico 2001, printed p. 21, Sect. 1.6.1.2: solidifies at about 221 degC (Kearney et al. 2003 give 220 degC)",
+    "status": "SOURCED"
+   }
+  },
+  "hitec_xl": {
+   "name": "Hitec XL 48 wt% Ca(NO3)2 / 7 wt% NaNO3 / 45 wt% KNO3",
+   "rho": {
+    "value": [
+     2240.0,
+     -0.8266
+    ],
+    "unit": "kg/m3, T in degC",
+    "source": "correlation ASSUMED (form from memory); reproduces Kearney et al. 2003, Table 2, p. 172 at 300 degC (1992 kg/m3, 1447 J/kg K, 6.37 cP) - checked in validation V1.13-V1.15",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     150,
+     500
+    ]
+   },
+   "cp": {
+    "value": [
+     1536.0,
+     -0.2624,
+     -0.0001139
+    ],
+    "unit": "J/(kg K), T in degC",
+    "source": "correlation ASSUMED (form from memory); reproduces Kearney et al. 2003, Table 2, p. 172 at 300 degC (1992 kg/m3, 1447 J/kg K, 6.37 cP) - checked in validation V1.13-V1.15",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     150,
+     500
+    ]
+   },
+   "mu_pow": {
+    "value": [
+     1372000.0,
+     -3.364
+    ],
+    "unit": "Pa s = a T^b, T in degC",
+    "source": "correlation ASSUMED (form from memory); reproduces Kearney et al. 2003, Table 2, p. 172 at 300 degC (1992 kg/m3, 1447 J/kg K, 6.37 cP) - checked in validation V1.13-V1.15",
+    "status": "ASSUMED",
+    "note": "unit corrected 16 Dec 2026: the fit gives Pa s (6.37e-3 Pa s at 300 degC); it was read as mPa s before",
+    "range": [
+     150,
+     500
+    ]
+   },
+   "k": {
+    "value": [
+     0.519,
+     0.0
+    ],
+    "unit": "W/(m K)",
+    "source": "ASSUMED (not given in Kearney et al. 2003 Table 2; no traceable source)",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     150,
+     500
+    ]
+   },
+   "T_freeze": {
+    "value": 120.0,
+    "unit": "degC",
+    "source": "Kearney et al. 2003, Table 2, p. 172",
+    "status": "SOURCED",
+    "note": "",
+    "range": [
+     110,
+     133
+    ]
+   },
+   "T_max": {
+    "value": 500.0,
+    "unit": "degC",
+    "source": "Kearney et al. 2003, Table 2, p. 172 (upper temperature)",
+    "status": "SOURCED",
+    "note": "",
+    "range": [
+     480,
+     505
+    ]
+   },
+   "h_fus": {
+    "value": 80000.0,
+    "unit": "J/kg",
+    "source": "ASSUMED (from memory); first-fill melting energy only",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     60000.0,
+     110000.0
+    ]
+   },
+   "cp_solid": {
+    "value": 1300.0,
+    "unit": "J/(kg K)",
+    "source": "ASSUMED",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     1100,
+     1500
+    ]
+   },
+   "price": {
+    "value": 1.2,
+    "unit": "USD/kg",
+    "source": "ASSUMED (Kearney 2003 ratio to solar salt about 1.5-2.4)",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     0.9,
+     1.8
+    ]
+   },
+   "table2_300C": {
+    "rho": 1992.0,
+    "cp": 1447.0,
+    "mu_mPas": 6.37,
+    "source": "Kearney et al. 2003, J. Sol. Energy Eng. 125, Table 2, p. 172"
+   }
+  }
+ },
+ "air": {
+  "mu_sutherland": {
+   "value": [
+    1.716e-05,
+    273.15,
+    110.4
+   ],
+   "unit": "Pa s, K, K",
+   "source": "White, Viscous Fluid Flow, Sutherland law for air",
+   "status": "SOURCED",
+   "note": ""
+  },
+  "k_sutherland": {
+   "value": [
+    0.0241,
+    273.15,
+    194.0
+   ],
+   "unit": "W/(m K), K, K",
+   "source": "White, Viscous Fluid Flow, Sutherland law for air",
+   "status": "SOURCED",
+   "note": ""
+  },
+  "cp": {
+   "value": 1007.0,
+   "unit": "J/(kg K)",
+   "source": "dry air near 300-400 K (Incropera Table A.4: 1007-1014)",
+   "status": "SOURCED",
+   "note": "",
+   "range": [
+    1005,
+    1014
+   ]
+  }
+ },
+ "steels": {
+  "SS347H": {
+   "rho": {
+    "value": 7960.0,
+    "unit": "kg/m3",
+    "source": "ASSUMED (typical austenitic stainless)",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     7900,
+     8000
+    ]
+   },
+   "alpha": {
+    "value": 1.86e-05,
+    "unit": "1/K",
+    "source": "ASSUMED mean 20-565 degC (typical 347H)",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     1.75e-05,
+     1.9e-05
+    ]
+   },
+   "S_design": {
+    "value": 85000000.0,
+    "unit": "Pa",
+    "source": "PROVISIONAL: value from memory; ASME II-D (2023) Table 1A row and notes NOT yet checked (extract reviewed 16 Dec 2026 did not contain the row)",
+    "status": "PROVISIONAL",
+    "note": "",
+    "range": [
+     60000000.0,
+     110000000.0
+    ]
+   },
+   "Y": {
+    "value": 205000000.0,
+    "unit": "Pa",
+    "source": "ASSUMED minimum yield at ambient (ASTM A240 347H)",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     205000000.0,
+     205000000.0
+    ]
+   },
+   "UTS": {
+    "value": 515000000.0,
+    "unit": "Pa",
+    "source": "ASSUMED minimum tensile at ambient (ASTM A240 347H)",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     515000000.0,
+     515000000.0
+    ]
+   },
+   "corrosion": {
+    "value": 1e-05,
+    "unit": "m/y",
+    "source": "ASSUMED corrosion in solar salt at 565 degC (literature 6-20 um/y)",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     5e-06,
+     2.5e-05
+    ]
+   }
+  },
+  "A516_70": {
+   "rho": {
+    "value": 7850.0,
+    "unit": "kg/m3",
+    "source": "carbon steel",
+    "status": "SOURCED",
+    "note": ""
+   },
+   "alpha": {
+    "value": 1.3e-05,
+    "unit": "1/K",
+    "source": "ASSUMED mean 20-290 degC",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     1.2e-05,
+     1.35e-05
+    ]
+   },
+   "S_design": {
+    "value": 137000000.0,
+    "unit": "Pa",
+    "source": "PROVISIONAL: value from memory; ASME II-D (2023) Table 1A row and notes NOT yet checked (extract reviewed 16 Dec 2026 did not contain the row)",
+    "status": "PROVISIONAL",
+    "note": "",
+    "range": [
+     120000000.0,
+     150000000.0
+    ]
+   },
+   "Y": {
+    "value": 260000000.0,
+    "unit": "Pa",
+    "source": "ASTM A516 Gr 70 minimum yield",
+    "status": "SOURCED",
+    "note": ""
+   },
+   "UTS": {
+    "value": 485000000.0,
+    "unit": "Pa",
+    "source": "ASTM A516 Gr 70 minimum tensile",
+    "status": "SOURCED",
+    "note": ""
+   },
+   "corrosion": {
+    "value": 1.5e-05,
+    "unit": "m/y",
+    "source": "ASSUMED corrosion in solar salt at 290 degC",
+    "status": "ASSUMED",
+    "note": "",
+    "range": [
+     5e-06,
+     4e-05
+    ]
+   }
+  }
+ },
+ "insulation": {
+  "mineral_wool_k": {
+   "value": [
+    0.034,
+    9e-05,
+    3e-07
+   ],
+   "unit": "W/(m K) = a + b Tm + c Tm^2, Tm mean degC",
+   "source": "ASSUMED (typical EN 14303 mineral-wool data, from memory)",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    0,
+    650
+   ]
+  },
+  "ifb_k": {
+   "value": 0.25,
+   "unit": "W/(m K)",
+   "source": "ASSUMED insulating firebrick 300-550 degC",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    0.18,
+    0.35
+   ]
+  },
+  "foamglas_k": {
+   "value": 0.065,
+   "unit": "W/(m K)",
+   "source": "ASSUMED cellular glass / perlite concrete at 150-300 degC",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    0.045,
+    0.09
+   ]
+  },
+  "concrete_k": {
+   "value": 1.4,
+   "unit": "W/(m K)",
+   "source": "ASSUMED structural concrete",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    1.0,
+    1.8
+   ]
+  },
+  "eps_clad": {
+   "value": 0.25,
+   "unit": "-",
+   "source": "ASSUMED weathered aluminium cladding emissivity",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    0.1,
+    0.4
+   ]
+  }
+ },
+ "filler": {
+  "rho": {
+   "value": 2640.0,
+   "unit": "kg/m3",
+   "source": "ASSUMED quartzite rock (Pacheco et al. 2002 thermocline test used quartzite + sand)",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    2600,
+    2700
+   ]
+  },
+  "cp": {
+   "value": 1000.0,
+   "unit": "J/(kg K)",
+   "source": "ASSUMED mean 290-565 degC",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    850,
+    1150
+   ]
+  },
+  "k": {
+   "value": 2.5,
+   "unit": "W/(m K)",
+   "source": "ASSUMED",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    1.5,
+    5.0
+   ]
+  },
+  "porosity": {
+   "value": 0.22,
+   "unit": "-",
+   "source": "Pacheco et al. 2002 (quartzite + sand bed), ASSUMED from memory",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    0.2,
+    0.4
+   ]
+  },
+  "d_p": {
+   "value": 0.015,
+   "unit": "m",
+   "source": "ASSUMED rock size",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    0.005,
+    0.05
+   ]
+  },
+  "price": {
+   "value": 0.1,
+   "unit": "USD/kg",
+   "source": "ASSUMED delivered quartzite and sand",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    0.05,
+    0.2
+   ]
+  }
+ },
+ "pipe_schedule": {
+  "_note": "ASME B36.10M / B36.19M outside diameters and STD wall; NPS 12 (323.9 x 9.53 mm) and NPS 20 (508.0 x 9.53 mm) confirmed 16 Dec 2026; other sizes from memory",
+  "NPS_in": [
+   3,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   24,
+   30
+  ],
+  "OD_mm": [
+   88.9,
+   114.3,
+   168.3,
+   219.1,
+   273.1,
+   323.9,
+   355.6,
+   406.4,
+   457.0,
+   508.0,
+   610.0,
+   762.0
+  ],
+  "wall_mm": [
+   5.49,
+   6.02,
+   7.11,
+   8.18,
+   9.27,
+   9.53,
+   9.53,
+   9.53,
+   9.53,
+   9.53,
+   9.53,
+   9.53
+  ],
+  "status": "SOURCED (ASME B36.10M; NPS 12 and 20 confirmed, others UNVERIFIED)"
+ },
+ "fittings_K": {
+  "_note": "Crane TP-410, Appendix A, pp. A-27 to A-29: K = n f_T with f_T the fully turbulent friction factor of the pipe (Colebrook rough limit, clean commercial steel); fixed K where Crane gives one",
+  "elbow90_LR": {
+   "n_fT": 14.0,
+   "source": "Crane A-29, 90 deg butt-welding elbow / pipe bend r/d = 1.5 (CHOSEN long-radius geometry; please confirm on p. A-29)"
+  },
+  "tee_run": {
+   "n_fT": 20.0,
+   "source": "Crane A-29, standard tee, flow through run"
+  },
+  "tee_branch": {
+   "n_fT": 60.0,
+   "source": "Crane A-29, standard tee, flow through branch"
+  },
+  "gate_valve": {
+   "n_fT": 8.0,
+   "source": "Crane A-27, gate valve, full area (beta = 1)"
+  },
+  "check_valve": {
+   "n_fT": 100.0,
+   "source": "Crane A-27, swing check valve (conventional)"
+  },
+  "entrance": {
+   "K": 0.5,
+   "source": "Crane A-29, flush sharp-edged entrance"
+  },
+  "exit": {
+   "K": 1.0,
+   "source": "Crane A-29, pipe exit"
+  },
+  "strainer": {
+   "K": 1.5,
+   "source": "ASSUMED: manufacturer data needed (Crane foot-valve strainers do not apply)"
+  },
+  "header": {
+   "K": 1.5,
+   "source": "ASSUMED"
+  },
+  "status": "SOURCED (Crane TP-410 relationships); strainer and header ASSUMED"
+ },
+ "costs": {
+  "_note": "screening (Class 5) unit rates for India, INR at 2026; all ASSUMED and varied in the sensitivity study",
+  "usd_inr": {
+   "value": 88.0,
+   "unit": "INR/USD",
+   "source": "ASSUMED 2026 average",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    80,
+    95
+   ]
+  },
+  "tank_ss_rate": {
+   "value": 950.0,
+   "unit": "INR/kg",
+   "source": "ASSUMED erected 347H tank steel (plates, fabrication, erection, NDE)",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    700,
+    1300
+   ]
+  },
+  "tank_cs_rate": {
+   "value": 280.0,
+   "unit": "INR/kg",
+   "source": "ASSUMED erected A516 tank steel",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    200,
+    400
+   ]
+  },
+  "insul_rate": {
+   "value": 18000.0,
+   "unit": "INR/m3",
+   "source": "ASSUMED installed mineral wool + cladding",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    12000,
+    28000
+   ]
+  },
+  "foundation_rate": {
+   "value": 95000.0,
+   "unit": "INR/m2",
+   "source": "ASSUMED insulated, air-cooled tank foundation (concrete, foamglas, IFB, cooling ducts)",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    60000,
+    140000
+   ]
+  },
+  "pump_ref": {
+   "value": 110000000.0,
+   "unit": "INR",
+   "source": "ASSUMED vertical long-shaft molten-salt pump of 1000 kW incl. motor and VFD",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    70000000.0,
+    160000000.0
+   ]
+  },
+  "pump_exp": {
+   "value": 0.6,
+   "unit": "-",
+   "source": "six-tenths rule",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    0.5,
+    0.7
+   ]
+  },
+  "pipe_ss_rate": {
+   "value": 30000.0,
+   "unit": "INR/(inch m)",
+   "source": "ASSUMED installed 347H pipe incl. supports, insulation, heat tracing",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    20000,
+    45000
+   ]
+  },
+  "pipe_cs_rate": {
+   "value": 14000.0,
+   "unit": "INR/(inch m)",
+   "source": "ASSUMED installed A106/A335 pipe incl. supports, insulation, heat tracing",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    9000,
+    22000
+   ]
+  },
+  "heater_rate": {
+   "value": 9000.0,
+   "unit": "INR/kW",
+   "source": "ASSUMED immersion heaters incl. thyristor panel",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    6000,
+    15000
+   ]
+  },
+  "hrt_rate": {
+   "value": 60000.0,
+   "unit": "INR/kW",
+   "source": "ASSUMED hydraulic recovery turbine incl. generator (improvement option only)",
+   "status": "ASSUMED",
+   "note": "",
+   "range": [
+    40000,
+    100000
+   ]
+  }
+ }
+}

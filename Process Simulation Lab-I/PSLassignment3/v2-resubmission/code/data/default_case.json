@@ -1,0 +1,838 @@
+{
+ "_about": "ENERGY-025 base case: direct two-tank molten-salt storage of a solar tower in western Rajasthan (illustrative design basis). Engineering units here; the engine converts to SI at input.",
+ "case_name": "Base case: two-tank direct storage, solar salt 290/565 degC, 8 h at 120 MWth",
+ "plant": {
+  "Q_sgs": {
+   "value": 120.0,
+   "unit": "MWth",
+   "status": "CHOSEN",
+   "note": "thermal duty to the steam generator (about 50 MWe at 41.7 % cycle efficiency)",
+   "range": [
+    20,
+    400
+   ]
+  },
+  "t_storage": {
+   "value": 8.0,
+   "unit": "h",
+   "status": "CHOSEN",
+   "note": "full-load storage hours (usable capacity = Q_sgs x t_storage)",
+   "range": [
+    2,
+    16
+   ]
+  },
+  "SM": {
+   "value": 2.5,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "design-day solar multiple: peak receiver absorbed power / Q_sgs (covers 18 h dispatch plus losses)",
+   "range": [
+    1.0,
+    3.5
+   ]
+  },
+  "load": {
+   "value": 1.0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "steam-generator load during the dispatch window (turndown case 0.3)",
+   "range": [
+    0.2,
+    1.1
+   ]
+  },
+  "cycles": {
+   "value": 330.0,
+   "unit": "1/y",
+   "status": "ASSUMED",
+   "note": "equivalent full storage cycles per year (clear and partly clear days)",
+   "range": [
+    200,
+    365
+   ]
+  }
+ },
+ "site": {
+  "T_amb": {
+   "value": 25.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "annual mean dry-bulb, western Rajasthan (Jodhpur/Bikaner about 26-27 degC)",
+   "range": [
+    0,
+    45
+   ]
+  },
+  "wind": {
+   "value": 3.0,
+   "unit": "m/s",
+   "status": "ASSUMED",
+   "note": "mean wind at tank height",
+   "range": [
+    0.5,
+    15
+   ]
+  },
+  "dT_sky": {
+   "value": 10.0,
+   "unit": "K",
+   "status": "ASSUMED",
+   "note": "effective sky temperature below ambient for radiation",
+   "range": [
+    0,
+    25
+   ]
+  },
+  "t_sunrise": {
+   "value": 6.5,
+   "unit": "h",
+   "status": "CHOSEN",
+   "note": "receiver start (clock hour, design day)",
+   "range": [
+    5,
+    9
+   ]
+  },
+  "t_sunset": {
+   "value": 18.5,
+   "unit": "h",
+   "status": "CHOSEN",
+   "note": "receiver stop (clock hour, design day)",
+   "range": [
+    16,
+    20
+   ]
+  },
+  "rec_min": {
+   "value": 0.15,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "minimum receiver load for operation (fraction of peak)",
+   "range": [
+    0.05,
+    0.4
+   ]
+  },
+  "t_on": {
+   "value": 8.0,
+   "unit": "h",
+   "status": "CHOSEN",
+   "note": "steam-generator dispatch start (clock hour)",
+   "range": [
+    0,
+    23
+   ]
+  },
+  "t_run": {
+   "value": 17.5,
+   "unit": "h",
+   "status": "CHOSEN",
+   "note": "steam-generator dispatch duration (8:00 to 1:30)",
+   "range": [
+    4,
+    24
+   ]
+  },
+  "cloudy": {
+   "value": 0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "1 = winter cloudy design day (disturbance case)",
+   "range": [
+    0,
+    1
+   ]
+  }
+ },
+ "salt": {
+  "type": {
+   "value": 0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "0 = solar salt 60/40 NaNO3/KNO3, 1 = Hitec XL (Ca/Na/K nitrate)",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "T_hot": {
+   "value": 565.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "receiver outlet / hot-tank set point (solar salt limit about 600 degC)",
+   "range": [
+    400,
+    600
+   ]
+  },
+  "T_cold": {
+   "value": 290.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "steam-generator salt outlet / cold-tank temperature",
+   "range": [
+    200,
+    330
+   ]
+  },
+  "T_heat_set": {
+   "value": 280.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "immersion-heater set point (cold tank; hot tank 20 K lower than T_hot never reached)",
+   "range": [
+    150,
+    320
+   ]
+  },
+  "makeup": {
+   "value": 0.001,
+   "unit": "1/y",
+   "status": "ASSUMED",
+   "note": "salt replaced per year (nitrite/oxide degradation, spills)",
+   "range": [
+    0.0,
+    0.01
+   ]
+  }
+ },
+ "tanks": {
+  "concept": {
+   "value": 0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "0 = two tanks (hot + cold), 1 = single thermocline tank with quartzite filler",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "H_liq": {
+   "value": 12.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "maximum salt height (Gemasolar / Andasol class tanks: 10-14 m)",
+   "range": [
+    6,
+    16
+   ]
+  },
+  "h_heel": {
+   "value": 1.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "minimum salt height (pump submergence, immersion heaters covered)",
+   "range": [
+    0.5,
+    2.0
+   ]
+  },
+  "freeboard": {
+   "value": 0.8,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "shell height above maximum level (sloshing, roof knuckle)",
+   "range": [
+    0.3,
+    2.0
+   ]
+  },
+  "margin": {
+   "value": 0.1,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "volume margin on the usable salt volume",
+   "range": [
+    0.0,
+    0.3
+   ]
+  },
+  "course": {
+   "value": 2.44,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "shell course height (2.5 m plate width)",
+   "range": [
+    1.8,
+    3.0
+   ]
+  },
+  "E_joint": {
+   "value": 0.85,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "weld joint efficiency (spot radiography)",
+   "range": [
+    0.7,
+    1.0
+   ]
+  },
+  "life": {
+   "value": 30.0,
+   "unit": "y",
+   "status": "CHOSEN",
+   "note": "design life for corrosion allowance",
+   "range": [
+    10,
+    40
+   ]
+  },
+  "t_ins_hot": {
+   "value": 0.45,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "hot-tank wall insulation thickness (mineral wool)",
+   "range": [
+    0.1,
+    0.8
+   ]
+  },
+  "t_ins_cold": {
+   "value": 0.3,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "cold-tank wall insulation thickness",
+   "range": [
+    0.1,
+    0.8
+   ]
+  },
+  "t_roof_hot": {
+   "value": 0.4,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "hot-tank roof insulation",
+   "range": [
+    0.1,
+    0.8
+   ]
+  },
+  "t_roof_cold": {
+   "value": 0.25,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "cold-tank roof insulation",
+   "range": [
+    0.1,
+    0.8
+   ]
+  },
+  "dT_ullage": {
+   "value": 15.0,
+   "unit": "K",
+   "status": "ASSUMED",
+   "note": "roof and dry wall run this much below the salt",
+   "range": [
+    0,
+    60
+   ]
+  },
+  "t_ifb": {
+   "value": 0.25,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "insulating firebrick under the floor",
+   "range": [
+    0.1,
+    0.6
+   ]
+  },
+  "t_foam": {
+   "value": 0.3,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "cellular glass / perlite layer under the firebrick",
+   "range": [
+    0.1,
+    0.6
+   ]
+  },
+  "t_conc": {
+   "value": 0.15,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "concrete between foamglas and cooling ducts",
+   "range": [
+    0.05,
+    0.5
+   ]
+  },
+  "h_duct": {
+   "value": 15.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "foundation cooling-air duct coefficient (forced air)",
+   "range": [
+    5,
+    40
+   ]
+  },
+  "dT_duct": {
+   "value": 15.0,
+   "unit": "K",
+   "status": "ASSUMED",
+   "note": "cooling-air rise above ambient (mean)",
+   "range": [
+    5,
+    30
+   ]
+  },
+  "T_conc_max": {
+   "value": 90.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "concrete temperature limit (long-term strength; ACI 349 order)",
+   "range": [
+    65,
+    150
+   ]
+  },
+  "bearing": {
+   "value": 260.0,
+   "unit": "kPa",
+   "status": "ASSUMED",
+   "note": "allowable soil bearing pressure (dense sand, after improvement)",
+   "range": [
+    150,
+    500
+   ]
+  }
+ },
+ "hydraulics": {
+  "H_tower": {
+   "value": 140.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "receiver inlet header above grade (Gemasolar class tower)",
+   "range": [
+    40,
+    250
+   ]
+  },
+  "L_riser": {
+   "value": 120.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "horizontal run, cold tank to tower base",
+   "range": [
+    20,
+    500
+   ]
+  },
+  "L_down": {
+   "value": 120.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "horizontal run, tower base to hot tank",
+   "range": [
+    20,
+    500
+   ]
+  },
+  "L_hot": {
+   "value": 150.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "hot tank to steam generator",
+   "range": [
+    20,
+    500
+   ]
+  },
+  "L_ret": {
+   "value": 150.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "steam generator to cold tank",
+   "range": [
+    20,
+    500
+   ]
+  },
+  "z_sgs": {
+   "value": 6.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "steam-generator salt inlet above grade",
+   "range": [
+    0,
+    30
+   ]
+  },
+  "v_design": {
+   "value": 2.5,
+   "unit": "m/s",
+   "status": "CHOSEN",
+   "note": "design velocity used to pick the pipe size (economic range 1.5-3)",
+   "range": [
+    1.0,
+    4.0
+   ]
+  },
+  "eps": {
+   "value": 45.0,
+   "unit": "um",
+   "status": "ASSUMED",
+   "note": "absolute pipe roughness (commercial steel)",
+   "range": [
+    5,
+    200
+   ]
+  },
+  "P_rec_out": {
+   "value": 2.5,
+   "unit": "bar(a)",
+   "status": "CHOSEN",
+   "note": "receiver outlet pressure held by the downcomer drag valve PV-102",
+   "range": [
+    1.5,
+    8
+   ]
+  },
+  "dP_cv": {
+   "value": 1.5,
+   "unit": "bar",
+   "status": "CHOSEN",
+   "note": "control-valve pressure drop at design flow",
+   "range": [
+    0.5,
+    4
+   ]
+  },
+  "dP_sgs": {
+   "value": 3.0,
+   "unit": "bar",
+   "status": "ASSUMED",
+   "note": "salt-side pressure drop of the steam generator train",
+   "range": [
+    1,
+    8
+   ]
+  },
+  "n_paths": {
+   "value": 2,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "receiver parallel flow paths",
+   "range": [
+    1,
+    4
+   ]
+  },
+  "n_panels": {
+   "value": 9,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "receiver panels in series per path",
+   "range": [
+    4,
+    14
+   ]
+  },
+  "n_tubes": {
+   "value": 52,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "tubes per panel",
+   "range": [
+    20,
+    120
+   ]
+  },
+  "d_tube": {
+   "value": 42.2,
+   "unit": "mm",
+   "status": "CHOSEN",
+   "note": "receiver tube outside diameter",
+   "range": [
+    20,
+    60
+   ]
+  },
+  "w_tube": {
+   "value": 1.65,
+   "unit": "mm",
+   "status": "CHOSEN",
+   "note": "receiver tube wall",
+   "range": [
+    1.0,
+    3.0
+   ]
+  },
+  "L_panel": {
+   "value": 12.0,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "panel (tube) length",
+   "range": [
+    5,
+    20
+   ]
+  },
+  "t_ins_pipe": {
+   "value": 0.15,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "pipe insulation thickness (mineral wool), all salt lines",
+   "range": [
+    0.05,
+    0.4
+   ]
+  },
+  "dT_abs": {
+   "value": 40.0,
+   "unit": "K",
+   "status": "ASSUMED",
+   "note": "absorber surface above the local salt temperature (receiver exergy only)",
+   "range": [
+    10,
+    120
+   ]
+  }
+ },
+ "pumps": {
+  "eta_p": {
+   "value": 0.8,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "pump hydraulic efficiency at duty",
+   "range": [
+    0.6,
+    0.88
+   ]
+  },
+  "eta_m": {
+   "value": 0.95,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "motor + VFD efficiency",
+   "range": [
+    0.88,
+    0.97
+   ]
+  },
+  "sf": {
+   "value": 1.15,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "motor service factor",
+   "range": [
+    1.0,
+    1.3
+   ]
+  },
+  "n_run": {
+   "value": 2,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "running pumps per service (plus one installed spare)",
+   "range": [
+    1,
+    4
+   ]
+  },
+  "npshr": {
+   "value": 3.0,
+   "unit": "m",
+   "status": "ASSUMED",
+   "note": "required NPSH at duty (vendor value needed)",
+   "range": [
+    1,
+    8
+   ]
+  },
+  "min_flow": {
+   "value": 0.25,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "minimum continuous flow per pump, fraction of duty flow",
+   "range": [
+    0.1,
+    0.4
+   ]
+  }
+ },
+ "economics": {
+  "price_el": {
+   "value": 6.5,
+   "unit": "INR/kWh",
+   "status": "ASSUMED",
+   "note": "industrial electricity tariff (Rajasthan, 2026)",
+   "range": [
+    3,
+    10
+   ]
+  },
+  "price_heat": {
+   "value": 2.2,
+   "unit": "INR/kWh",
+   "status": "ASSUMED",
+   "note": "value of solar heat (replaces heat lost from storage)",
+   "range": [
+    1,
+    5
+   ]
+  },
+  "interest": {
+   "value": 0.1,
+   "unit": "1/y",
+   "status": "ASSUMED",
+   "note": "discount rate (real)",
+   "range": [
+    0.05,
+    0.15
+   ]
+  },
+  "life": {
+   "value": 25.0,
+   "unit": "y",
+   "status": "ASSUMED",
+   "note": "economic life",
+   "range": [
+    15,
+    35
+   ]
+  },
+  "maint": {
+   "value": 0.015,
+   "unit": "1/y",
+   "status": "ASSUMED",
+   "note": "maintenance, fraction of CAPEX per year",
+   "range": [
+    0.005,
+    0.04
+   ]
+  },
+  "insurance": {
+   "value": 0.005,
+   "unit": "1/y",
+   "status": "ASSUMED",
+   "note": "insurance and overheads, fraction of CAPEX",
+   "range": [
+    0.0,
+    0.015
+   ]
+  },
+  "fte": {
+   "value": 4.0,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "storage operators and technicians (full-time equivalent)",
+   "range": [
+    1,
+    12
+   ]
+  },
+  "salary": {
+   "value": 1.2,
+   "unit": "M INR/y",
+   "status": "ASSUMED",
+   "note": "loaded salary",
+   "range": [
+    0.6,
+    2.5
+   ]
+  },
+  "f_install": {
+   "value": 0.4,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "installation factor on pumps and heaters",
+   "range": [
+    0.2,
+    0.8
+   ]
+  },
+  "f_ic": {
+   "value": 0.1,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "instrumentation and control, fraction of direct cost",
+   "range": [
+    0.05,
+    0.2
+   ]
+  },
+  "f_elec": {
+   "value": 0.06,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "electrical, fraction of direct cost",
+   "range": [
+    0.03,
+    0.12
+   ]
+  },
+  "f_civil": {
+   "value": 0.04,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "civil and structural beyond tank foundations",
+   "range": [
+    0.02,
+    0.1
+   ]
+  },
+  "f_eng": {
+   "value": 0.1,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "engineering and commissioning",
+   "range": [
+    0.05,
+    0.2
+   ]
+  },
+  "f_cont": {
+   "value": 0.2,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "contingency (Class 5 screening)",
+   "range": [
+    0.1,
+    0.4
+   ]
+  },
+  "price_fuel": {
+   "value": 1300.0,
+   "unit": "INR/GJ",
+   "status": "ASSUMED",
+   "note": "natural gas / LPG for the one-off salt melting at first fill",
+   "range": [
+    600,
+    2500
+   ]
+  },
+  "grid_co2": {
+   "value": 0.71,
+   "unit": "t/MWh",
+   "status": "ASSUMED",
+   "note": "grid emission factor (CEA CO2 baseline order of magnitude)",
+   "range": [
+    0.5,
+    0.9
+   ]
+  },
+  "P_aux": {
+   "value": 40.0,
+   "unit": "kW",
+   "status": "ASSUMED",
+   "note": "instrument air, DCS/SIS, lighting, HVAC of the storage area",
+   "range": [
+    10,
+    150
+   ]
+  },
+  "waste_price": {
+   "value": 8.0,
+   "unit": "INR/kg",
+   "status": "ASSUMED",
+   "note": "disposal of degraded salt / sludge (authorised recycler)",
+   "range": [
+    0,
+    30
+   ]
+  }
+ }
+}

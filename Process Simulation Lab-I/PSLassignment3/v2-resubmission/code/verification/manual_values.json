@@ -1,0 +1,166 @@
+{
+ "rho_hot": {
+  "value": 1730.66,
+  "unit": "kg/m3"
+ },
+ "rho_cold": {
+  "value": 1905.56,
+  "unit": "kg/m3"
+ },
+ "cp_hot": {
+  "value": 1540.18,
+  "unit": "J/(kg K)"
+ },
+ "dh_storage": {
+  "value": 417046.0,
+  "unit": "J/kg"
+ },
+ "E_use_J": {
+  "value": 3456000000000.0,
+  "unit": "J"
+ },
+ "M_use_kg": {
+  "value": 8286860.0,
+  "unit": "kg"
+ },
+ "m_charge_design": {
+  "value": 719.345,
+  "unit": "kg/s"
+ },
+ "m_discharge_design": {
+  "value": 287.738,
+  "unit": "kg/s"
+ },
+ "ID_riser": {
+  "value": 0.48894,
+  "unit": "m"
+ },
+ "v_riser_design": {
+  "value": 2.01054,
+  "unit": "m/s"
+ },
+ "ID_hot": {
+  "value": 0.30484,
+  "unit": "m"
+ },
+ "A_tank": {
+  "value": 478.827,
+  "unit": "m2"
+ },
+ "D_tank": {
+  "value": 24.6913,
+  "unit": "m"
+ },
+ "t_design_course1_hot": {
+  "value": 40.8873,
+  "unit": "mm"
+ },
+ "hoop_MPa_hot": {
+  "value": 72.0954,
+  "unit": "MPa"
+ },
+ "Re_riser": {
+  "value": 534302.0,
+  "unit": "-"
+ },
+ "f_riser": {
+  "value": 0.0142261,
+  "unit": "-"
+ },
+ "dp_riser_rack": {
+  "value": 21118.2,
+  "unit": "Pa"
+ },
+ "dp_down_vert": {
+  "value": 17403.7,
+  "unit": "Pa"
+ },
+ "v_tube_panel1": {
+  "value": 3.07263,
+  "unit": "m/s"
+ },
+ "dp_receiver": {
+  "value": 703372.0,
+  "unit": "Pa"
+ },
+ "P_rec_in": {
+  "value": 953372.0,
+  "unit": "Pa"
+ },
+ "P_dis_P101": {
+  "value": 3765040.0,
+  "unit": "Pa"
+ },
+ "H_P101": {
+  "value": 189.666,
+  "unit": "m"
+ },
+ "Pshaft_P101": {
+  "value": 1674150.0,
+  "unit": "W"
+ },
+ "Pel_P101": {
+  "value": 1762260.0,
+  "unit": "W"
+ },
+ "P_downcomer_base": {
+  "value": 2608670.0,
+  "unit": "Pa"
+ },
+ "dp_PV102": {
+  "value": 2244040.0,
+  "unit": "Pa"
+ },
+ "W_PV102": {
+  "value": 933671.0,
+  "unit": "W"
+ },
+ "NPSHa_heel_P101": {
+  "value": 6.12166,
+  "unit": "m"
+ },
+ "h_rec_in": {
+  "value": 390079.0,
+  "unit": "J/kg"
+ },
+ "m_rec_check": {
+  "value": 720.069,
+  "unit": "kg/s"
+ },
+ "ex_hot": {
+  "value": 348721.0,
+  "unit": "J/kg"
+ },
+ "ex_cold": {
+  "value": 111288.0,
+  "unit": "J/kg"
+ },
+ "ex_ratio": {
+  "value": 0.569321,
+  "unit": "-"
+ },
+ "R_floor": {
+  "value": 5.78919,
+  "unit": "m2 K/W"
+ },
+ "q_floor_hot_at_Thot": {
+  "value": 90.6863,
+  "unit": "W/m2"
+ },
+ "CRF": {
+  "value": 0.110168,
+  "unit": "1/y"
+ },
+ "E_cycled_kWh": {
+  "value": 316800000.0,
+  "unit": "kWh/y"
+ },
+ "LCOS": {
+  "value": 1.52261,
+  "unit": "INR/kWh"
+ },
+ "salt_cost": {
+  "value": 721758000.0,
+  "unit": "INR"
+ }
+}

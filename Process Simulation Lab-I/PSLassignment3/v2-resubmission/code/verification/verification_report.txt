@@ -1,0 +1,45 @@
+ENERGY-025 hand calculation vs software (tolerance 1e-04 relative)
+
+  1  Salt density at T_hot                                   1730.66          1730.66    1.31e-16  PASS
+  2  Salt density at T_cold                                  1905.56          1905.56    0.00e+00  PASS
+  3  Salt c_p at T_hot                                       1540.18          1540.18    0.00e+00  PASS
+  4  Stored sensible heat per kg                              417046        417045.75    5.99e-07  PASS
+  5  Usable storage energy                                 3.456e+12        3.456e+12    0.00e+00  PASS
+  6  Usable salt mass                                    8.28686e+06       8286860.61    7.41e-08  PASS
+  7  Design charge flow                                      719.345       719.345539    7.50e-07  PASS
+  8  Design discharge flow                                   287.738       287.738216    7.50e-07  PASS
+  9  Riser inside diameter                                   0.48894          0.48894    0.00e+00  PASS
+ 10  Riser velocity at design flow                           2.01054       2.01054552    2.74e-06  PASS
+ 11  Hot-line inside diameter                                0.30484          0.30484    0.00e+00  PASS
+ 12  Tank floor area                                         478.827        478.82661    8.14e-07  PASS
+ 13  Tank diameter                                           24.6913       24.6913138    5.57e-07  PASS
+ 14  Hot tank bottom course t_d (one-foot)                   40.8873       40.8873393    9.62e-07  PASS
+ 15  Hot tank hoop stress, corroded bottom course            72.0954       72.0953954    6.45e-08  PASS
+ 16  Reynolds number, riser rack                              534302       534301.948    9.81e-08  PASS
+ 17  Darcy friction factor, riser rack                     0.0142261     0.0142261112    7.89e-07  PASS
+ 18  Friction loss, riser rack                               21118.2       21118.1611    1.84e-06  PASS
+ 19  Friction loss, downcomer vertical                       17403.7       17403.7329    1.89e-06  PASS
+ 20  Tube velocity, panel 1                                  3.07263       3.07262921    2.58e-07  PASS
+ 21  Receiver pressure drop                                   703372       703370.037    2.79e-06  PASS
+ 22  Receiver inlet pressure                                  953372       953370.037    2.06e-06  PASS
+ 23  P-101 discharge pressure                            3.76504e+06       3765037.07    7.77e-07  PASS
+ 24  P-101 head                                              189.666       189.665623    1.99e-06  PASS
+ 25  P-101 shaft power                                   1.67415e+06       1674149.08    5.51e-07  PASS
+ 26  P-101 electric power                                1.76226e+06       1762262.19    1.24e-06  PASS
+ 27  Pressure at downcomer base                          2.60867e+06       2608673.03    1.16e-06  PASS
+ 28  PV-102 pressure drop                                2.24404e+06       2244043.56    1.59e-06  PASS
+ 29  PV-102 dissipated power                                  933671       933672.023    1.10e-06  PASS
+ 30  P-101 NPSHa at heel level                               6.12166       6.12164889    1.82e-06  PASS
+ 31  Receiver inlet enthalpy                                  390079       390079.442    1.13e-06  PASS
+ 32  Receiver flow                                           720.069       720.070166    1.62e-06  PASS
+ 33  Flow exergy of hot salt                                  348721       348719.362    4.70e-06  PASS
+ 34  Flow exergy of cold salt                                 111288       111287.555    4.00e-06  PASS
+ 35  Exergy / energy of stored heat                         0.569321      0.569318371    4.62e-06  PASS
+ 36  Floor thermal resistance                                5.78919       5.78919414    7.15e-07  PASS
+ 37  Floor heat flux at T_hot                                90.6863        90.686197    1.14e-06  PASS
+ 38  Capital recovery factor                                0.110168      0.110168072    6.55e-07  PASS
+ 39  Heat cycled per year                                  3.168e+08        316800000    0.00e+00  PASS
+ 40  Levelised cost of storage                               1.52261       1.52260768    1.52e-06  PASS
+ 41  Salt inventory cost                                 7.21758e+08        721757832    2.32e-07  PASS
+
+41 of 41 quantities PASS

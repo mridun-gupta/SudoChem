@@ -1,0 +1,544 @@
+[
+ {
+  "title": "STEP 01 - Salt properties and stored sensible heat",
+  "doing": "Evaluate the solar-salt correlations at the two tank temperatures and integrate c_{p} between them.",
+  "data": [
+   [
+    "Hot-tank temperature t_{h}",
+    "565 \u00b0C",
+    "CHOSEN"
+   ],
+   [
+    "Cold-tank temperature t_{c}",
+    "290 \u00b0C",
+    "CHOSEN"
+   ],
+   [
+    "Density \u03c1 = a + b t",
+    "a = 2090 kg/m^{3}, b = -0.636 kg/(m^{3} K)",
+    "Zavoico (2001) p. 23, SOURCED"
+   ],
+   [
+    "Heat capacity c_{p} = A + B t",
+    "A = 1443 J/(kg K), B = 0.172 J/(kg K^{2})",
+    "Zavoico (2001) p. 23, SOURCED"
+   ]
+  ],
+  "eq": [
+   "\\rho = a + b\\,t, \\quad c_p = A + B\\,t",
+   "\\Delta h = \\int_{t_c}^{t_h} c_p\\,dt = A\\,(t_h - t_c) + \\frac{B}{2}\\,(t_h^2 - t_c^2)"
+  ],
+  "lines": [
+   "\\rho_{hot} = 2090 -0.636 \\times 565 = 1730.66\\ \\mathrm{kg/m^3}",
+   "\\rho_{cold} = 2090 -0.636 \\times 290 = 1905.56\\ \\mathrm{kg/m^3}",
+   "c_{p,hot} = 1443 + 0.172 \\times 565 = 1540.18\\ \\mathrm{J/(kg\\,K)}",
+   "\\Delta h = 1443 \\times 275 + \\frac{0.172}{2}\\,(565^2 - 290^2) = 417046\\ \\mathrm{J/kg}"
+  ],
+  "result": "\u0394h = 417.046 kJ/kg; \u03c1_{hot} = 1730.66 kg/m^{3}, \u03c1_{cold} = 1905.56 kg/m^{3}",
+  "meaning": "Each kilogram of salt cycled between the tanks stores 417.046 kJ of sensible heat.",
+  "note": "The linear c_{p} is integrated exactly; no mean-c_{p} approximation is used."
+ },
+ {
+  "title": "STEP 02 - Usable inventory and design flows",
+  "doing": "Size the cycled salt mass and the charge and discharge design flows.",
+  "data": [
+   [
+    "Steam-generator duty Q",
+    "120 MW_{th}",
+    "CHOSEN"
+   ],
+   [
+    "Storage time t_{s}",
+    "8 h",
+    "GIVEN"
+   ],
+   [
+    "Solar multiple SM",
+    "2.5",
+    "CHOSEN"
+   ],
+   [
+    "\u0394h",
+    "417046 J/kg",
+    "Step 01"
+   ]
+  ],
+  "eq": [
+   "E_{use} = Q\\,t_s, \\quad M_{use} = E_{use}/\\Delta h",
+   "\\dot m_{charge} = SM\\,Q/\\Delta h, \\quad \\dot m_{dis} = Q/\\Delta h"
+  ],
+  "lines": [
+   "E_{use} = 1.2e+08 \\times 8 \\times 3600 = 3.456e+12\\ \\mathrm{J}",
+   "M_{use} = 3.456e+12 / 417046 = 8.28686e+06\\ \\mathrm{kg}",
+   "\\dot m_{charge} = 2.5 \\times 1.2e+08 / 417046 = 719.345\\ \\mathrm{kg/s}",
+   "\\dot m_{dis} = 1.2e+08 / 417046 = 287.738\\ \\mathrm{kg/s}"
+  ],
+  "result": "M_{use} = 8286.86 t; \u1e41_{charge} = 719.345 kg/s; \u1e41_{dis} = 287.738 kg/s",
+  "meaning": "8286.86 t of salt is cycled per full charge; the design flows size the pipes.",
+  "note": "Heat losses are added by the design-day simulation, which is why the engine's total inventory is larger than M_{use}."
+ },
+ {
+  "title": "STEP 03 - Pipe selection",
+  "doing": "Pick the smallest standard pipe that keeps the design velocity at or below 2.5 m/s.",
+  "data": [
+   [
+    "Design flows",
+    "719.345 and 287.738 kg/s",
+    "Step 02"
+   ],
+   [
+    "Design velocity",
+    "2.5 m/s",
+    "CHOSEN"
+   ],
+   [
+    "Pipe schedule (NPS, OD, wall)",
+    "property database",
+    "ASME B36.10M STD wall; NPS 12 and 20 confirmed"
+   ]
+  ],
+  "eq": [
+   "v = \\frac{\\dot m}{\\rho\\,\\pi D_i^2/4} \\le v_{design}"
+  ],
+  "lines": [
+   "\\text{Riser: NPS }20,\\ D_i = 0.48894\\ \\mathrm{m},\\quad v = 2.01054\\ \\mathrm{m/s}",
+   "\\text{Downcomer: NPS }20,\\ D_i = 0.48894\\ \\mathrm{m},\\quad v = 2.21373\\ \\mathrm{m/s}",
+   "\\text{Hot line: NPS }12,\\ D_i = 0.30484\\ \\mathrm{m},\\quad v = 2.27799\\ \\mathrm{m/s}",
+   "\\text{Return line: NPS }12,\\ D_i = 0.30484\\ \\mathrm{m},\\quad v = 2.06891\\ \\mathrm{m/s}"
+  ],
+  "result": "Riser and downcomer NPS 20 (D_{i} = 0.48894 m); hot and return lines NPS 12",
+  "meaning": "All four lines stay below the design velocity.",
+  "note": "NPS 12 and NPS 20 STD-wall dimensions were confirmed against ASME B36.10M (16 Dec 2026)."
+ },
+ {
+  "title": "STEP 04 - Tank diameter",
+  "doing": "Both tanks hold the usable salt plus a margin between the heel and the maximum level, at the hot density.",
+  "data": [
+   [
+    "M_{use}",
+    "8.28686e+06 kg",
+    "Step 02"
+   ],
+   [
+    "Maximum salt height H_{liq}",
+    "12 m",
+    "CHOSEN"
+   ],
+   [
+    "Heel h_{heel}",
+    "1 m",
+    "CHOSEN"
+   ],
+   [
+    "Volume margin",
+    "0.1",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "A = \\frac{M_{use}\\,(1 + margin)}{\\rho_{hot}\\,(H_{liq} - h_{heel})}, \\quad D = \\sqrt{4A/\\pi}"
+  ],
+  "lines": [
+   "A = \\frac{8.28686e+06 \\times 1.1}{1730.66 \\times 11} = 478.827\\ \\mathrm{m^2}",
+   "D = \\sqrt{4 \\times 478.827 / \\pi} = 24.6913\\ \\mathrm{m}"
+  ],
+  "result": "D = 24.6913 m (shell height 12.8 m)",
+  "meaning": "Two tanks of 24.6913 m diameter and 12.8 m shell height.",
+  "note": "H/D = 0.49, typical of large molten-salt tanks."
+ },
+ {
+  "title": "STEP 05 - Hot-tank shell: API 650 one-foot method",
+  "doing": "Bottom-course thickness of the hot tank (SS347H) and its hoop stress.",
+  "data": [
+   [
+    "Allowable stress S_{design}",
+    "85 MPa",
+    "PROVISIONAL (ASME II-D Table 1A row not yet checked)"
+   ],
+   [
+    "Joint efficiency E",
+    "0.85",
+    "CHOSEN"
+   ],
+   [
+    "Corrosion allowance CA",
+    "1 mm",
+    "corrosion \u00d7 life + 0.5 mm"
+   ],
+   [
+    "Design liquid specific gravity G",
+    "1.90556",
+    "cold salt (densest)"
+   ],
+   [
+    "Shell height H",
+    "12.8 m",
+    "Step 04"
+   ]
+  ],
+  "eq": [
+   "t_d = \\frac{4.9\\,D\\,(H - 0.3)\\,G}{S_d} + CA \\quad (\\mathrm{mm},\\ \\mathrm{m},\\ \\mathrm{MPa})",
+   "\\sigma = \\frac{\\rho\\,g\\,(H - 0.3)\\,D}{2\\,(t - CA)}"
+  ],
+  "lines": [
+   "S_d = S_{design}\\,E = 72.25\\ \\mathrm{MPa}",
+   "t_d = \\frac{4.9 \\times 24.6913 \\times 12.5 \\times 1.90556}{72.25} + 1 = 40.8873\\ \\mathrm{mm}",
+   "\\text{selected, next 0.5 mm: }t_1 = 41\\ \\mathrm{mm}",
+   "\\sigma = \\frac{1905.56 \\times 9.80665 \\times 12.5 \\times 24.6913}{2 \\times 0.04} = 72.0954\\ \\mathrm{MPa}"
+  ],
+  "result": "t_{1} = 41 mm; \u03c3 = 72.0954 MPa \u2264 S_{d} = 72.25 MPa",
+  "meaning": "The bottom course stays below the 45 mm fabrication limit.",
+  "note": "The allowable stress is ASSUMED; verify it against ASME II-D for SS347H at 565 \u00b0C."
+ },
+ {
+  "title": "STEP 06 - Charge circuit: friction in each pipe segment",
+  "doing": "Darcy\u2013Weisbach with Colebrook friction and fitting losses for the riser and downcomer at the design point.",
+  "data": [
+   [
+    "Cold salt at the design point",
+    "289.711 \u00b0C, level 6.3705 m",
+    "given (design-day simulation)"
+   ],
+   [
+    "Receiver flow \u1e41_{rec}",
+    "720.07 kg/s",
+    "given (Wegstein iterate; checked in Step 11)"
+   ],
+   [
+    "Pipe roughness \u03b5",
+    "45 \u00b5m",
+    "ASSUMED"
+   ],
+   [
+    "Fitting K = n f_{T}",
+    "LR elbow 14, tee run 20, gate 8, swing check 100; exit K = 1.0",
+    "Crane TP-410 App. A, pp. A-27 to A-29 (elbow r/d = 1.5 to confirm)"
+   ]
+  ],
+  "eq": [
+   "\\Delta P_f = \\left(f\\,\\frac{L}{D} + \\Sigma K\\right)\\frac{\\rho v^2}{2}",
+   "\\frac{1}{\\sqrt f} = -2\\,\\log_{10}\\left(\\frac{\\varepsilon}{3.7 D} + \\frac{2.51}{Re\\,\\sqrt f}\\right)",
+   "K = n\\,f_{T},\\quad f_{T} = \\left[-2\\,\\log_{10}\\left(\\frac{\\varepsilon}{3.7 D}\\right)\\right]^{-2}"
+  ],
+  "lines": [
+   "\\text{riser col: }\\rho = 1905.74,\\ v = 2.01238,\\ L = 13.8",
+   "\\quad Re = 534302,\\quad f = 0.0142261,\\quad f_{T} = 0.011793,\\quad \\Sigma K = 1.3444",
+   "\\Delta P_{riser,col} = \\left(0.0142261 \\times \\frac{13.8}{0.48894} + 1.3444\\right) \\frac{1905.74 \\times 2.01238^2}{2} = 6737.19\\ \\mathrm{Pa}",
+   "\\text{riser rack: }\\rho = 1905.74,\\ v = 2.01238,\\ L = 120",
+   "\\quad Re = 534302,\\quad f = 0.0142261,\\quad f_{T} = 0.011793,\\quad \\Sigma K = 1.98122",
+   "\\Delta P_{riser,rack} = \\left(0.0142261 \\times \\frac{120}{0.48894} + 1.98122\\right) \\frac{1905.74 \\times 2.01238^2}{2} = 21118.2\\ \\mathrm{Pa}",
+   "\\text{riser up: }\\rho = 1905.74,\\ v = 2.01238,\\ L = 140",
+   "\\quad Re = 534302,\\quad f = 0.0142261,\\quad f_{T} = 0.011793,\\quad \\Sigma K = 0.424548",
+   "\\Delta P_{riser,up} = \\left(0.0142261 \\times \\frac{140}{0.48894} + 0.424548\\right) \\frac{1905.74 \\times 2.01238^2}{2} = 17356.8\\ \\mathrm{Pa}",
+   "\\text{down vert: }\\rho = 1730.66,\\ v = 2.21596,\\ L = 140",
+   "\\quad Re = 1.63931e+06,\\quad f = 0.0128215,\\quad f_{T} = 0.011793,\\quad \\Sigma K = 0.424548",
+   "\\Delta P_{down,vert} = \\left(0.0128215 \\times \\frac{140}{0.48894} + 0.424548\\right) \\frac{1730.66 \\times 2.21596^2}{2} = 17403.7\\ \\mathrm{Pa}",
+   "\\text{down rack: }\\rho = 1730.66,\\ v = 2.21596,\\ L = 120",
+   "\\quad Re = 1.63931e+06,\\quad f = 0.0128215,\\quad f_{T} = 0.011793,\\quad \\Sigma K = 1.98122",
+   "\\Delta P_{down,rack} = \\left(0.0128215 \\times \\frac{120}{0.48894} + 1.98122\\right) \\frac{1730.66 \\times 2.21596^2}{2} = 21789.8\\ \\mathrm{Pa}",
+   "\\text{hot in: }\\rho = 1730.66,\\ v = 2.21596,\\ L = 14.8",
+   "\\quad Re = 1.63931e+06,\\quad f = 0.0128215,\\quad f_{T} = 0.011793,\\quad \\Sigma K = 1.3302",
+   "\\Delta P_{hot,in} = \\left(0.0128215 \\times \\frac{14.8}{0.48894} + 1.3302\\right) \\frac{1730.66 \\times 2.21596^2}{2} = 7301.38\\ \\mathrm{Pa}"
+  ],
+  "result": "Riser rack \u0394P_{f} = 21118.2 Pa; Re = 534302; f = 0.0142261",
+  "meaning": "Friction is small next to the 140 m static lift of the tower.",
+  "note": "Colebrook is solved by fixed-point iteration here; the engine uses Brent. Both converge to the same f."
+ },
+ {
+  "title": "STEP 07 - Receiver tube pressure drop",
+  "doing": "Nine panels in series per path; each panel is evaluated at its mean salt temperature.",
+  "data": [
+   [
+    "Paths \u00d7 tubes per panel",
+    "2 \u00d7 52",
+    "CHOSEN"
+   ],
+   [
+    "Tube inside diameter",
+    "0.0389 m",
+    "42.2 \u00d7 1.65 mm, CHOSEN"
+   ],
+   [
+    "Panel length",
+    "12 m",
+    "CHOSEN"
+   ],
+   [
+    "Header loss per panel",
+    "K = 1.5",
+    "ASSUMED"
+   ]
+  ],
+  "eq": [
+   "\\dot m_{tube} = \\frac{\\dot m}{n_{paths}\\,n_{tubes}}",
+   "\\Delta P_{rec} = \\sum_{panels}\\left(f\\,\\frac{L_p}{d_i} + 1.5\\right)\\frac{\\rho v^2}{2}"
+  ],
+  "lines": [
+   "\\dot m_{tube} = 720.07 / (2 \\times 52) = 6.92375\\ \\mathrm{kg/s}",
+   "\\text{panel 1: }t = 305.005,\\ \\rho = 1896.02,\\ v = 3.07263,\\ Re = 71925.8",
+   "\\quad f = 0.023422,\\quad \\Delta P = 78093.3\\ \\mathrm{Pa}",
+   "\\text{panel 2: }t = 335.592,\\ \\rho = 1876.56,\\ v = 3.10449,\\ Re = 88488.3",
+   "\\quad f = 0.0229416,\\quad \\Delta P = 77562.8\\ \\mathrm{Pa}",
+   "\\text{panel 3: }t = 366.18,\\ \\rho = 1857.11,\\ v = 3.13701,\\ Re = 106875",
+   "\\quad f = 0.0225611,\\quad \\Delta P = 77302.9\\ \\mathrm{Pa}",
+   "\\text{panel 4: }t = 396.768,\\ \\rho = 1837.66,\\ v = 3.17021,\\ Re = 125644",
+   "\\quad f = 0.0222744,\\quad \\Delta P = 77304.2\\ \\mathrm{Pa}",
+   "\\text{panel 5: }t = 427.355,\\ \\rho = 1818.2,\\ v = 3.20414,\\ Re = 142941",
+   "\\quad f = 0.0220697,\\quad \\Delta P = 77542.2\\ \\mathrm{Pa}",
+   "\\text{panel 6: }t = 457.943,\\ \\rho = 1798.75,\\ v = 3.23879,\\ Re = 157334",
+   "\\quad f = 0.0219302,\\quad \\Delta P = 77974.8\\ \\mathrm{Pa}",
+   "\\text{panel 7: }t = 488.531,\\ \\rho = 1779.29,\\ v = 3.27421,\\ Re = 168713",
+   "\\quad f = 0.0218352,\\quad \\Delta P = 78548\\ \\mathrm{Pa}",
+   "\\text{panel 8: }t = 519.118,\\ \\rho = 1759.84,\\ v = 3.3104,\\ Re = 178627",
+   "\\quad f = 0.0217613,\\quad \\Delta P = 79196.5\\ \\mathrm{Pa}",
+   "\\text{panel 9: }t = 549.706,\\ \\rho = 1740.39,\\ v = 3.34739,\\ Re = 190213",
+   "\\quad f = 0.0216838,\\quad \\Delta P = 79848.1\\ \\mathrm{Pa}",
+   "\\Delta P_{rec} = 703372\\ \\mathrm{Pa}"
+  ],
+  "result": "\u0394P_{receiver} = 703372 Pa (7.03372 bar)",
+  "meaning": "The receiver is the largest friction term of the charge circuit.",
+  "note": "The salt temperature is taken to rise linearly along the path."
+ },
+ {
+  "title": "STEP 08 - P-101 head and power",
+  "doing": "Work back from the receiver outlet pressure to the pump discharge, then find the head and the power.",
+  "data": [
+   [
+    "Receiver outlet pressure",
+    "2.5 bar(a)",
+    "CHOSEN"
+   ],
+   [
+    "Control-valve allowance",
+    "1.5 bar",
+    "CHOSEN"
+   ],
+   [
+    "Pump and motor efficiency",
+    "\u03b7_{p} = 0.8, \u03b7_{m} = 0.95",
+    "ASSUMED"
+   ],
+   [
+    "Segment friction",
+    "Step 06; receiver Step 07",
+    "calculated"
+   ]
+  ],
+  "eq": [
+   "P_{dis} = P_{out} + \\Delta P_{rec} + \\Delta P_{up} + \\rho g H + \\Delta P_{col} + \\Delta P_{rack} + \\Delta P_{cv}",
+   "H_{pump} = \\frac{P_{dis} - P_{atm}}{\\rho g} - L_c, \\quad P_{shaft} = \\frac{\\dot m\\,g\\,H_{pump}}{\\eta_p}"
+  ],
+  "lines": [
+   "P_{rec,in} = 250000 + 703372 = 953372\\ \\mathrm{Pa}",
+   "P_{base} = 953372 + 17356.8 + 1905.74 \\times 9.80665 \\times 140 = 3.58718e+06\\ \\mathrm{Pa}",
+   "P_{dis} = 3.58718e+06 + 6737.19 + 21118.2 + 150000 = 3.76504e+06\\ \\mathrm{Pa}",
+   "H_{pump} = \\frac{3.76504e+06 - 101325}{1905.74 \\times 9.80665} - 6.3705 = 189.666\\ \\mathrm{m}",
+   "P_{shaft} = \\frac{720.07 \\times 9.80665 \\times 189.666}{0.8} = 1.67415e+06\\ \\mathrm{W}",
+   "P_{el} = 1.67415e+06 / 0.95 = 1.76226e+06\\ \\mathrm{W}"
+  ],
+  "result": "H = 189.666 m; P_{el} = 1762.26 kW",
+  "meaning": "The tower lift dominates the pump duty.",
+  "note": "Two pumps run in parallel at design (plus one spare); the power here is the total."
+ },
+ {
+  "title": "STEP 09 - PV-102 drag valve",
+  "doing": "The downcomer must run full: the valve takes up the hydrostatic head the falling salt gains.",
+  "data": [
+   [
+    "Downcomer friction",
+    "Step 06",
+    "calculated"
+   ],
+   [
+    "T-201 roof nozzle elevation",
+    "H_{shell} + 1 = 13.8 m",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "P_{base} = P_{out} + \\rho g H - \\Delta P_{down}",
+   "\\Delta P_{PV} = P_{base} - \\left[P_{atm} + \\rho g z_{nozzle} + \\Delta P_{rack} + \\Delta P_{in}\\right]",
+   "\\dot W_{diss} = \\dot m\\,\\Delta P_{PV}/\\rho"
+  ],
+  "lines": [
+   "P_{base} = 250000 + 1730.66 \\times 9.80665 \\times 140 - 17403.7 = 2.60867e+06\\ \\mathrm{Pa}",
+   "P_{after} = 101325 + 1730.66 \\times 9.80665 \\times 13.8 + 21789.8 + 7301.38 = 364629\\ \\mathrm{Pa}",
+   "\\Delta P_{PV} = 2.60867e+06 - 364629 = 2.24404e+06\\ \\mathrm{Pa}",
+   "\\dot W_{diss} = 720.07 \\times 2.24404e+06 / 1730.66 = 933671\\ \\mathrm{W}"
+  ],
+  "result": "\u0394P_{PV} = 22.4404 bar; 933.671 kW dissipated",
+  "meaning": "About 1 MW of pumping work is throttled away in the valve: the case for a hydraulic recovery turbine.",
+  "note": "The drag valve trim must be rated for this pressure drop without cavitation (salt vapour pressure is negligible)."
+ },
+ {
+  "title": "STEP 10 - NPSH available at heel level",
+  "doing": "Nitrate salt has a negligible vapour pressure and the tank is at atmospheric pressure.",
+  "data": [
+   [
+    "Heel level",
+    "1 m",
+    "CHOSEN"
+   ],
+   [
+    "Pump eye above the floor",
+    "0.3 m",
+    "ASSUMED (long-shaft pump)"
+   ],
+   [
+    "Cold salt density",
+    "1905.74 kg/m^{3}",
+    "Step 01 correlation at the design-point temperature"
+   ]
+  ],
+  "eq": [
+   "NPSH_a = \\frac{P_{atm} + \\rho g\\,(h_{heel} - z_{eye})}{\\rho g}"
+  ],
+  "lines": [
+   "NPSH_a = \\frac{101325 + 1905.74 \\times 9.80665 \\times 0.7}{1905.74 \\times 9.80665} = 6.12166\\ \\mathrm{m}"
+  ],
+  "result": "NPSH_{a} = 6.12166 m against NPSH_{r} = 3 m",
+  "meaning": "A margin above 1 m holds even at the lowest level.",
+  "note": "Vendor NPSH_{r} curves are needed for the final pump selection."
+ },
+ {
+  "title": "STEP 11 - Receiver flow from the receiver energy balance",
+  "doing": "Check the converged receiver flow from Q_{rec} = \u1e41 (h_{out} \u2212 h_{in}), including pump heating and flow work.",
+  "data": [
+   [
+    "Riser heat loss q_{r}",
+    "55567.7 W",
+    "given (line-loss model)"
+   ],
+   [
+    "Pump work per kg",
+    "w = g H/\u03b7_{p}",
+    "Step 08"
+   ],
+   [
+    "Receiver duty",
+    "SM \u00d7 Q = 3e+08 W",
+    "Step 02"
+   ]
+  ],
+  "eq": [
+   "h_{in} = h_T(t_c) + g L_c + w - g H - q_r/\\dot m",
+   "\\dot m = \\frac{SM\\,Q}{h(t_h, P_{out}) - h_{in}}, \\quad h = h_T + \\frac{P - P_{atm}}{\\rho}"
+  ],
+  "lines": [
+   "w = 9.80665 \\times 189.666 / 0.8 = 2324.99\\ \\mathrm{J/kg}",
+   "h_{in} = 389142 + 9.80665 \\times 6.3705 + 2324.99 - 9.80665 \\times 140 - 55567.7/720.07 = 390079\\ \\mathrm{J/kg}",
+   "h_{out} = 806620 + 148675/1730.66 = 806706\\ \\mathrm{J/kg}",
+   "\\dot m = 3e+08 / (806706 - 390079) = 720.069\\ \\mathrm{kg/s}"
+  ],
+  "result": "\u1e41_{rec} = 720.069 kg/s",
+  "meaning": "This equals the engine's converged Wegstein result, so the flow iterate is consistent.",
+  "note": "Flow work (P \u2212 P_{atm})/\u03c1 is included in the enthalpy of the incompressible liquid."
+ },
+ {
+  "title": "STEP 12 - Exergy of the stored heat",
+  "doing": "Flow exergy of hot and cold salt at atmospheric pressure and the exergy-to-energy ratio of the stored heat.",
+  "data": [
+   [
+    "Dead state",
+    "T_{0} = 298.15 K, P_{0} = 1 atm",
+    "CHOSEN"
+   ],
+   [
+    "c_{p} = A' + B T (T in K)",
+    "A' = A \u2212 273.15 B",
+    "Step 01"
+   ]
+  ],
+  "eq": [
+   "ex = h_T - T_0\\,s, \\quad s = A'\\,\\ln\\frac{T}{T_0} + B\\,(T - T_0)"
+  ],
+  "lines": [
+   "ex_{hot} = 806620 - 298.15 \\times 1535.8 = 348721\\ \\mathrm{J/kg}",
+   "ex_{cold} = 389574 - 298.15 \\times 933.377 = 111288\\ \\mathrm{J/kg}",
+   "\\Delta ex/\\Delta h = 237433 / 417046 = 0.569321"
+  ],
+  "result": "\u0394ex/\u0394h = 0.569321",
+  "meaning": "About half of the stored heat is exergy, the upper bound on the steam-cycle work it can produce.",
+  "note": ""
+ },
+ {
+  "title": "STEP 13 - Hot-tank floor heat flux",
+  "doing": "Series resistances of firebrick, cellular glass, concrete and the cooled air ducts.",
+  "data": [
+   [
+    "Firebrick",
+    "0.25 m, k = 0.25 W/(m K)",
+    "ASSUMED"
+   ],
+   [
+    "Cellular glass",
+    "0.3 m, k = 0.065 W/(m K)",
+    "ASSUMED"
+   ],
+   [
+    "Concrete",
+    "0.15 m, k = 1.4 W/(m K)",
+    "ASSUMED"
+   ],
+   [
+    "Duct air",
+    "h = 15 W/(m^{2} K), T = 40 \u00b0C",
+    "ASSUMED"
+   ]
+  ],
+  "eq": [
+   "R = \\sum \\frac{t}{k} + \\frac{1}{h_{duct}}, \\quad q = \\frac{T_{salt} - T_{cool}}{R}"
+  ],
+  "lines": [
+   "R = \\frac{0.25}{0.25} + \\frac{0.3}{0.065} + \\frac{0.15}{1.4} + \\frac{1}{15} = 5.78919\\ \\mathrm{m^2\\,K/W}",
+   "q = \\frac{565 - 40}{5.78919} = 90.6863\\ \\mathrm{W/m^2}"
+  ],
+  "result": "q = 90.6863 W/m^{2}",
+  "meaning": "The cooled foundation keeps the concrete below its temperature limit.",
+  "note": "Layer properties ASSUMED; check with the foundation designer."
+ },
+ {
+  "title": "STEP 14 - Capital recovery and levelised cost of storage",
+  "doing": "Annualise the CAPEX and divide the annual cost by the heat cycled per year.",
+  "data": [
+   [
+    "CAPEX",
+    "3.32107e+09 INR",
+    "given (cost model)"
+   ],
+   [
+    "OPEX",
+    "1.16487e+08 INR/y",
+    "given (cost model)"
+   ],
+   [
+    "Discount rate, life",
+    "i = 0.1, n = 25 y",
+    "ASSUMED"
+   ],
+   [
+    "Cycles per year",
+    "330",
+    "ASSUMED"
+   ],
+   [
+    "Salt price, exchange rate",
+    "0.8 USD/kg, 88 INR/USD",
+    "ASSUMED"
+   ]
+  ],
+  "eq": [
+   "CRF = \\frac{i\\,(1+i)^n}{(1+i)^n - 1}, \\quad LCOS = \\frac{CRF \\cdot CAPEX + OPEX}{E_{cycled}}",
+   "C_{salt} = M_{tot}\\,p_{salt}\\,FX"
+  ],
+  "lines": [
+   "CRF = \\frac{0.1 \\times 1.1^{25}}{1.1^{25} - 1} = 0.110168\\ \\mathrm{y^{-1}}",
+   "E_{cycled} = 3.456e+12 / 3.6 \\times 10^{6} \\times 330 = 3.168e+08\\ \\mathrm{kWh/y}",
+   "LCOS = \\frac{0.110168 \\times 3.32107e+09 + 1.16487e+08}{3.168e+08} = 1.52261\\ \\mathrm{INR/kWh}",
+   "C_{salt} = 1.02522e+07 \\times 0.8 \\times 88 = 7.21758e+08\\ \\mathrm{INR}"
+  ],
+  "result": "LCOS = 1.52261 INR/kWh_{th}; salt inventory 721.758 M INR",
+  "meaning": "Salt and tanks dominate the capital.",
+  "note": "Prices ASSUMED; Class 5 accuracy (\u221230 %/+50 %)."
+ }
+]

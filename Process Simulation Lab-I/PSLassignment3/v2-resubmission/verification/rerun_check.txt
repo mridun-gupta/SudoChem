@@ -1,0 +1,4 @@
+ENERGY-025 full rerun check (python main.py --all in a fresh copy, 16 Dec 2026, v1.0.1)
+numbers compared (runtime and timestamps excluded): 77586
+numbers that differ: 0  largest relative difference: 0.0
+missing in rerun: 0

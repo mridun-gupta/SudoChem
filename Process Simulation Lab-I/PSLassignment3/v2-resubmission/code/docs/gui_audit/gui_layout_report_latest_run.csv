@@ -1,0 +1,779 @@
+screen,logical window,display scale,run,page,tab,findings,details,screenshot
+960x600,960x600,100 %,@100%,1,,0,,960x600@100%_p01.png
+960x600,960x600,100 %,@100%,2,,0,,960x600@100%_p02.png
+960x600,960x600,100 %,@100%,3,Inputs,0,,960x600@100%_p03_tInputs.png
+960x600,960x600,100 %,@100%,3,Design day,0,,960x600@100%_p03_tDesignday.png
+960x600,960x600,100 %,@100%,3,Base vs alternatives,0,,960x600@100%_p03_tBasevsalternatives.png
+960x600,960x600,100 %,@100%,3,Alt A thermocline,0,,960x600@100%_p03_tAltAthermocline.png
+960x600,960x600,100 %,@100%,3,Convergence,0,,960x600@100%_p03_tConvergence.png
+960x600,960x600,100 %,@100%,4,Process flow diagram,0,,960x600@100%_p04_tProcessflowdiagram.png
+960x600,960x600,100 %,@100%,4,Stream conditions,0,,960x600@100%_p04_tStreamconditions.png
+960x600,960x600,100 %,@100%,4,Stream properties,0,,960x600@100%_p04_tStreamproperties.png
+960x600,960x600,100 %,@100%,5,Mass and energy (daily),0,,960x600@100%_p05_tMassandenergydaily.png
+960x600,960x600,100 %,@100%,5,Energy by unit (design point),0,,960x600@100%_p05_tEnergybyunitdesign.png
+960x600,960x600,100 %,@100%,5,Entropy and exergy,0,,960x600@100%_p05_tEntropyandexergy.png
+960x600,960x600,100 %,@100%,5,Constraints,0,,960x600@100%_p05_tConstraints.png
+960x600,960x600,100 %,@100%,6,Tanks,0,,960x600@100%_p06_tTanks.png
+960x600,960x600,100 %,@100%,6,Pressure drop,0,,960x600@100%_p06_tPressuredrop.png
+960x600,960x600,100 %,@100%,6,Pumps and valve,0,,960x600@100%_p06_tPumpsandvalve.png
+960x600,960x600,100 %,@100%,6,Datasheets,0,,960x600@100%_p06_tDatasheets.png
+960x600,960x600,100 %,@100%,7,,0,,960x600@100%_p07.png
+960x600,960x600,100 %,@100%,8,CAPEX,0,,960x600@100%_p08_tCAPEX.png
+960x600,960x600,100 %,@100%,8,OPEX and LCOS,0,,960x600@100%_p08_tOPEXandLCOS.png
+960x600,960x600,100 %,@100%,8,Price inputs,0,,960x600@100%_p08_tPriceinputs.png
+960x600,960x600,100 %,@100%,9,P&&ID sketch,0,,960x600@100%_p09_tPIDsketch.png
+960x600,960x600,100 %,@100%,9,State sequence,0,,960x600@100%_p09_tStatesequence.png
+960x600,960x600,100 %,@100%,9,Loop register,0,,960x600@100%_p09_tLoopregister.png
+960x600,960x600,100 %,@100%,9,Alarm register,0,,960x600@100%_p09_tAlarmregister.png
+960x600,960x600,100 %,@100%,9,Cause and effect,0,,960x600@100%_p09_tCauseandeffect.png
+960x600,960x600,100 %,@100%,9,Dynamic simulation,0,,960x600@100%_p09_tDynamicsimulation.png
+960x600,960x600,100 %,@100%,10,,0,,960x600@100%_p10.png
+960x600,960x600,100 %,@100%,11,Hand vs software,0,,960x600@100%_p11_tHandvssoftware.png
+960x600,960x600,100 %,@100%,11,Validation,0,,960x600@100%_p11_tValidation.png
+960x600,960x600,100 %,@100%,11,Unit tests,0,,960x600@100%_p11_tUnittests.png
+960x600,960x600,100 %,@100%,12,Property database,0,,960x600@100%_p12_tPropertydatabase.png
+960x600,960x600,100 %,@100%,12,Design basis (inputs),0,,960x600@100%_p12_tDesignbasisinputs.png
+960x600,960x600,100 %,@100%,13,,0,,960x600@100%_p13.png
+1280x720,1280x720,100 %,@100%,1   Dashboard,,0,,1280x720@100%_p01.png
+1280x720,1280x720,100 %,@100%,2   Design basis,,0,,1280x720@100%_p02.png
+1280x720,1280x720,100 %,@100%,3   Operating conditions,Inputs,0,,1280x720@100%_p03_tInputs.png
+1280x720,1280x720,100 %,@100%,3   Operating conditions,Design day,0,,1280x720@100%_p03_tDesignday.png
+1280x720,1280x720,100 %,@100%,3   Operating conditions,Base vs alternatives,0,,1280x720@100%_p03_tBasevsalternatives.png
+1280x720,1280x720,100 %,@100%,3   Operating conditions,Alt A thermocline,0,,1280x720@100%_p03_tAltAthermocline.png
+1280x720,1280x720,100 %,@100%,3   Operating conditions,Convergence,0,,1280x720@100%_p03_tConvergence.png
+1280x720,1280x720,100 %,@100%,4   Streams,Process flow diagram,0,,1280x720@100%_p04_tProcessflowdiagram.png
+1280x720,1280x720,100 %,@100%,4   Streams,Stream conditions,0,,1280x720@100%_p04_tStreamconditions.png
+1280x720,1280x720,100 %,@100%,4   Streams,Stream properties,0,,1280x720@100%_p04_tStreamproperties.png
+1280x720,1280x720,100 %,@100%,5   Balances,Mass and energy (daily),0,,1280x720@100%_p05_tMassandenergydaily.png
+1280x720,1280x720,100 %,@100%,5   Balances,Energy by unit (design point),0,,1280x720@100%_p05_tEnergybyunitdesign.png
+1280x720,1280x720,100 %,@100%,5   Balances,Entropy and exergy,0,,1280x720@100%_p05_tEntropyandexergy.png
+1280x720,1280x720,100 %,@100%,5   Balances,Constraints,0,,1280x720@100%_p05_tConstraints.png
+1280x720,1280x720,100 %,@100%,6   Equipment,Tanks,0,,1280x720@100%_p06_tTanks.png
+1280x720,1280x720,100 %,@100%,6   Equipment,Pressure drop,0,,1280x720@100%_p06_tPressuredrop.png
+1280x720,1280x720,100 %,@100%,6   Equipment,Pumps and valve,0,,1280x720@100%_p06_tPumpsandvalve.png
+1280x720,1280x720,100 %,@100%,6   Equipment,Datasheets,0,,1280x720@100%_p06_tDatasheets.png
+1280x720,1280x720,100 %,@100%,7   Utilities,,0,,1280x720@100%_p07.png
+1280x720,1280x720,100 %,@100%,8   Economics,CAPEX,0,,1280x720@100%_p08_tCAPEX.png
+1280x720,1280x720,100 %,@100%,8   Economics,OPEX and LCOS,0,,1280x720@100%_p08_tOPEXandLCOS.png
+1280x720,1280x720,100 %,@100%,8   Economics,Price inputs,0,,1280x720@100%_p08_tPriceinputs.png
+1280x720,1280x720,100 %,@100%,9   Automation,P&&ID sketch,0,,1280x720@100%_p09_tPIDsketch.png
+1280x720,1280x720,100 %,@100%,9   Automation,State sequence,0,,1280x720@100%_p09_tStatesequence.png
+1280x720,1280x720,100 %,@100%,9   Automation,Loop register,0,,1280x720@100%_p09_tLoopregister.png
+1280x720,1280x720,100 %,@100%,9   Automation,Alarm register,0,,1280x720@100%_p09_tAlarmregister.png
+1280x720,1280x720,100 %,@100%,9   Automation,Cause and effect,0,,1280x720@100%_p09_tCauseandeffect.png
+1280x720,1280x720,100 %,@100%,9   Automation,Dynamic simulation,0,,1280x720@100%_p09_tDynamicsimulation.png
+1280x720,1280x720,100 %,@100%,10   Sensitivity,,0,,1280x720@100%_p10.png
+1280x720,1280x720,100 %,@100%,11   Verification,Hand vs software,0,,1280x720@100%_p11_tHandvssoftware.png
+1280x720,1280x720,100 %,@100%,11   Verification,Validation,0,,1280x720@100%_p11_tValidation.png
+1280x720,1280x720,100 %,@100%,11   Verification,Unit tests,0,,1280x720@100%_p11_tUnittests.png
+1280x720,1280x720,100 %,@100%,12   Data and sources,Property database,0,,1280x720@100%_p12_tPropertydatabase.png
+1280x720,1280x720,100 %,@100%,12   Data and sources,Design basis (inputs),0,,1280x720@100%_p12_tDesignbasisinputs.png
+1280x720,1280x720,100 %,@100%,13   Reports and log,,0,,1280x720@100%_p13.png
+1366x768,1366x768,100 %,@100%,1   Dashboard,,0,,1366x768@100%_p01.png
+1366x768,1366x768,100 %,@100%,2   Design basis,,0,,1366x768@100%_p02.png
+1366x768,1366x768,100 %,@100%,3   Operating conditions,Inputs,0,,1366x768@100%_p03_tInputs.png
+1366x768,1366x768,100 %,@100%,3   Operating conditions,Design day,0,,1366x768@100%_p03_tDesignday.png
+1366x768,1366x768,100 %,@100%,3   Operating conditions,Base vs alternatives,0,,1366x768@100%_p03_tBasevsalternatives.png
+1366x768,1366x768,100 %,@100%,3   Operating conditions,Alt A thermocline,0,,1366x768@100%_p03_tAltAthermocline.png
+1366x768,1366x768,100 %,@100%,3   Operating conditions,Convergence,0,,1366x768@100%_p03_tConvergence.png
+1366x768,1366x768,100 %,@100%,4   Streams,Process flow diagram,0,,1366x768@100%_p04_tProcessflowdiagram.png
+1366x768,1366x768,100 %,@100%,4   Streams,Stream conditions,0,,1366x768@100%_p04_tStreamconditions.png
+1366x768,1366x768,100 %,@100%,4   Streams,Stream properties,0,,1366x768@100%_p04_tStreamproperties.png
+1366x768,1366x768,100 %,@100%,5   Balances,Mass and energy (daily),0,,1366x768@100%_p05_tMassandenergydaily.png
+1366x768,1366x768,100 %,@100%,5   Balances,Energy by unit (design point),0,,1366x768@100%_p05_tEnergybyunitdesign.png
+1366x768,1366x768,100 %,@100%,5   Balances,Entropy and exergy,0,,1366x768@100%_p05_tEntropyandexergy.png
+1366x768,1366x768,100 %,@100%,5   Balances,Constraints,0,,1366x768@100%_p05_tConstraints.png
+1366x768,1366x768,100 %,@100%,6   Equipment,Tanks,0,,1366x768@100%_p06_tTanks.png
+1366x768,1366x768,100 %,@100%,6   Equipment,Pressure drop,0,,1366x768@100%_p06_tPressuredrop.png
+1366x768,1366x768,100 %,@100%,6   Equipment,Pumps and valve,0,,1366x768@100%_p06_tPumpsandvalve.png
+1366x768,1366x768,100 %,@100%,6   Equipment,Datasheets,0,,1366x768@100%_p06_tDatasheets.png
+1366x768,1366x768,100 %,@100%,7   Utilities,,0,,1366x768@100%_p07.png
+1366x768,1366x768,100 %,@100%,8   Economics,CAPEX,0,,1366x768@100%_p08_tCAPEX.png
+1366x768,1366x768,100 %,@100%,8   Economics,OPEX and LCOS,0,,1366x768@100%_p08_tOPEXandLCOS.png
+1366x768,1366x768,100 %,@100%,8   Economics,Price inputs,0,,1366x768@100%_p08_tPriceinputs.png
+1366x768,1366x768,100 %,@100%,9   Automation,P&&ID sketch,0,,1366x768@100%_p09_tPIDsketch.png
+1366x768,1366x768,100 %,@100%,9   Automation,State sequence,0,,1366x768@100%_p09_tStatesequence.png
+1366x768,1366x768,100 %,@100%,9   Automation,Loop register,0,,1366x768@100%_p09_tLoopregister.png
+1366x768,1366x768,100 %,@100%,9   Automation,Alarm register,0,,1366x768@100%_p09_tAlarmregister.png
+1366x768,1366x768,100 %,@100%,9   Automation,Cause and effect,0,,1366x768@100%_p09_tCauseandeffect.png
+1366x768,1366x768,100 %,@100%,9   Automation,Dynamic simulation,0,,1366x768@100%_p09_tDynamicsimulation.png
+1366x768,1366x768,100 %,@100%,10   Sensitivity,,0,,1366x768@100%_p10.png
+1366x768,1366x768,100 %,@100%,11   Verification,Hand vs software,0,,1366x768@100%_p11_tHandvssoftware.png
+1366x768,1366x768,100 %,@100%,11   Verification,Validation,0,,1366x768@100%_p11_tValidation.png
+1366x768,1366x768,100 %,@100%,11   Verification,Unit tests,0,,1366x768@100%_p11_tUnittests.png
+1366x768,1366x768,100 %,@100%,12   Data and sources,Property database,0,,1366x768@100%_p12_tPropertydatabase.png
+1366x768,1366x768,100 %,@100%,12   Data and sources,Design basis (inputs),0,,1366x768@100%_p12_tDesignbasisinputs.png
+1366x768,1366x768,100 %,@100%,13   Reports and log,,0,,1366x768@100%_p13.png
+1920x1080,1920x1080,100 %,@100%,1   Dashboard,,0,,1920x1080@100%_p01.png
+1920x1080,1920x1080,100 %,@100%,2   Design basis,,0,,1920x1080@100%_p02.png
+1920x1080,1920x1080,100 %,@100%,3   Operating conditions,Inputs,0,,1920x1080@100%_p03_tInputs.png
+1920x1080,1920x1080,100 %,@100%,3   Operating conditions,Design day,0,,1920x1080@100%_p03_tDesignday.png
+1920x1080,1920x1080,100 %,@100%,3   Operating conditions,Base vs alternatives,0,,1920x1080@100%_p03_tBasevsalternatives.png
+1920x1080,1920x1080,100 %,@100%,3   Operating conditions,Alt A thermocline,0,,1920x1080@100%_p03_tAltAthermocline.png
+1920x1080,1920x1080,100 %,@100%,3   Operating conditions,Convergence,0,,1920x1080@100%_p03_tConvergence.png
+1920x1080,1920x1080,100 %,@100%,4   Streams,Process flow diagram,0,,1920x1080@100%_p04_tProcessflowdiagram.png
+1920x1080,1920x1080,100 %,@100%,4   Streams,Stream conditions,0,,1920x1080@100%_p04_tStreamconditions.png
+1920x1080,1920x1080,100 %,@100%,4   Streams,Stream properties,0,,1920x1080@100%_p04_tStreamproperties.png
+1920x1080,1920x1080,100 %,@100%,5   Balances,Mass and energy (daily),0,,1920x1080@100%_p05_tMassandenergydaily.png
+1920x1080,1920x1080,100 %,@100%,5   Balances,Energy by unit (design point),0,,1920x1080@100%_p05_tEnergybyunitdesign.png
+1920x1080,1920x1080,100 %,@100%,5   Balances,Entropy and exergy,0,,1920x1080@100%_p05_tEntropyandexergy.png
+1920x1080,1920x1080,100 %,@100%,5   Balances,Constraints,0,,1920x1080@100%_p05_tConstraints.png
+1920x1080,1920x1080,100 %,@100%,6   Equipment,Tanks,0,,1920x1080@100%_p06_tTanks.png
+1920x1080,1920x1080,100 %,@100%,6   Equipment,Pressure drop,0,,1920x1080@100%_p06_tPressuredrop.png
+1920x1080,1920x1080,100 %,@100%,6   Equipment,Pumps and valve,0,,1920x1080@100%_p06_tPumpsandvalve.png
+1920x1080,1920x1080,100 %,@100%,6   Equipment,Datasheets,0,,1920x1080@100%_p06_tDatasheets.png
+1920x1080,1920x1080,100 %,@100%,7   Utilities,,0,,1920x1080@100%_p07.png
+1920x1080,1920x1080,100 %,@100%,8   Economics,CAPEX,0,,1920x1080@100%_p08_tCAPEX.png
+1920x1080,1920x1080,100 %,@100%,8   Economics,OPEX and LCOS,0,,1920x1080@100%_p08_tOPEXandLCOS.png
+1920x1080,1920x1080,100 %,@100%,8   Economics,Price inputs,0,,1920x1080@100%_p08_tPriceinputs.png
+1920x1080,1920x1080,100 %,@100%,9   Automation,P&&ID sketch,0,,1920x1080@100%_p09_tPIDsketch.png
+1920x1080,1920x1080,100 %,@100%,9   Automation,State sequence,0,,1920x1080@100%_p09_tStatesequence.png
+1920x1080,1920x1080,100 %,@100%,9   Automation,Loop register,0,,1920x1080@100%_p09_tLoopregister.png
+1920x1080,1920x1080,100 %,@100%,9   Automation,Alarm register,0,,1920x1080@100%_p09_tAlarmregister.png
+1920x1080,1920x1080,100 %,@100%,9   Automation,Cause and effect,0,,1920x1080@100%_p09_tCauseandeffect.png
+1920x1080,1920x1080,100 %,@100%,9   Automation,Dynamic simulation,0,,1920x1080@100%_p09_tDynamicsimulation.png
+1920x1080,1920x1080,100 %,@100%,10   Sensitivity,,0,,1920x1080@100%_p10.png
+1920x1080,1920x1080,100 %,@100%,11   Verification,Hand vs software,0,,1920x1080@100%_p11_tHandvssoftware.png
+1920x1080,1920x1080,100 %,@100%,11   Verification,Validation,0,,1920x1080@100%_p11_tValidation.png
+1920x1080,1920x1080,100 %,@100%,11   Verification,Unit tests,0,,1920x1080@100%_p11_tUnittests.png
+1920x1080,1920x1080,100 %,@100%,12   Data and sources,Property database,0,,1920x1080@100%_p12_tPropertydatabase.png
+1920x1080,1920x1080,100 %,@100%,12   Data and sources,Design basis (inputs),0,,1920x1080@100%_p12_tDesignbasisinputs.png
+1920x1080,1920x1080,100 %,@100%,13   Reports and log,,0,,1920x1080@100%_p13.png
+2560x1440,2560x1440,100 %,@100%,1   Dashboard,,0,,2560x1440@100%_p01.png
+2560x1440,2560x1440,100 %,@100%,2   Design basis,,0,,2560x1440@100%_p02.png
+2560x1440,2560x1440,100 %,@100%,3   Operating conditions,Inputs,0,,2560x1440@100%_p03_tInputs.png
+2560x1440,2560x1440,100 %,@100%,3   Operating conditions,Design day,0,,2560x1440@100%_p03_tDesignday.png
+2560x1440,2560x1440,100 %,@100%,3   Operating conditions,Base vs alternatives,0,,2560x1440@100%_p03_tBasevsalternatives.png
+2560x1440,2560x1440,100 %,@100%,3   Operating conditions,Alt A thermocline,0,,2560x1440@100%_p03_tAltAthermocline.png
+2560x1440,2560x1440,100 %,@100%,3   Operating conditions,Convergence,0,,2560x1440@100%_p03_tConvergence.png
+2560x1440,2560x1440,100 %,@100%,4   Streams,Process flow diagram,0,,2560x1440@100%_p04_tProcessflowdiagram.png
+2560x1440,2560x1440,100 %,@100%,4   Streams,Stream conditions,0,,2560x1440@100%_p04_tStreamconditions.png
+2560x1440,2560x1440,100 %,@100%,4   Streams,Stream properties,0,,2560x1440@100%_p04_tStreamproperties.png
+2560x1440,2560x1440,100 %,@100%,5   Balances,Mass and energy (daily),0,,2560x1440@100%_p05_tMassandenergydaily.png
+2560x1440,2560x1440,100 %,@100%,5   Balances,Energy by unit (design point),0,,2560x1440@100%_p05_tEnergybyunitdesign.png
+2560x1440,2560x1440,100 %,@100%,5   Balances,Entropy and exergy,0,,2560x1440@100%_p05_tEntropyandexergy.png
+2560x1440,2560x1440,100 %,@100%,5   Balances,Constraints,0,,2560x1440@100%_p05_tConstraints.png
+2560x1440,2560x1440,100 %,@100%,6   Equipment,Tanks,0,,2560x1440@100%_p06_tTanks.png
+2560x1440,2560x1440,100 %,@100%,6   Equipment,Pressure drop,0,,2560x1440@100%_p06_tPressuredrop.png
+2560x1440,2560x1440,100 %,@100%,6   Equipment,Pumps and valve,0,,2560x1440@100%_p06_tPumpsandvalve.png
+2560x1440,2560x1440,100 %,@100%,6   Equipment,Datasheets,0,,2560x1440@100%_p06_tDatasheets.png
+2560x1440,2560x1440,100 %,@100%,7   Utilities,,0,,2560x1440@100%_p07.png
+2560x1440,2560x1440,100 %,@100%,8   Economics,CAPEX,0,,2560x1440@100%_p08_tCAPEX.png
+2560x1440,2560x1440,100 %,@100%,8   Economics,OPEX and LCOS,0,,2560x1440@100%_p08_tOPEXandLCOS.png
+2560x1440,2560x1440,100 %,@100%,8   Economics,Price inputs,0,,2560x1440@100%_p08_tPriceinputs.png
+2560x1440,2560x1440,100 %,@100%,9   Automation,P&&ID sketch,0,,2560x1440@100%_p09_tPIDsketch.png
+2560x1440,2560x1440,100 %,@100%,9   Automation,State sequence,0,,2560x1440@100%_p09_tStatesequence.png
+2560x1440,2560x1440,100 %,@100%,9   Automation,Loop register,0,,2560x1440@100%_p09_tLoopregister.png
+2560x1440,2560x1440,100 %,@100%,9   Automation,Alarm register,0,,2560x1440@100%_p09_tAlarmregister.png
+2560x1440,2560x1440,100 %,@100%,9   Automation,Cause and effect,0,,2560x1440@100%_p09_tCauseandeffect.png
+2560x1440,2560x1440,100 %,@100%,9   Automation,Dynamic simulation,0,,2560x1440@100%_p09_tDynamicsimulation.png
+2560x1440,2560x1440,100 %,@100%,10   Sensitivity,,0,,2560x1440@100%_p10.png
+2560x1440,2560x1440,100 %,@100%,11   Verification,Hand vs software,0,,2560x1440@100%_p11_tHandvssoftware.png
+2560x1440,2560x1440,100 %,@100%,11   Verification,Validation,0,,2560x1440@100%_p11_tValidation.png
+2560x1440,2560x1440,100 %,@100%,11   Verification,Unit tests,0,,2560x1440@100%_p11_tUnittests.png
+2560x1440,2560x1440,100 %,@100%,12   Data and sources,Property database,0,,2560x1440@100%_p12_tPropertydatabase.png
+2560x1440,2560x1440,100 %,@100%,12   Data and sources,Design basis (inputs),0,,2560x1440@100%_p12_tDesignbasisinputs.png
+2560x1440,2560x1440,100 %,@100%,13   Reports and log,,0,,2560x1440@100%_p13.png
+dialog,,100 %,@100%,About dialog,,0,,about@100%.png
+2560x1440,2560x1440,100 %,@100%_shrinking,1   Dashboard,,0,,2560x1440@100%_shrinking_p01.png
+2560x1440,2560x1440,100 %,@100%_shrinking,2   Design basis,,0,,2560x1440@100%_shrinking_p02.png
+2560x1440,2560x1440,100 %,@100%_shrinking,3   Operating conditions,Inputs,0,,2560x1440@100%_shrinking_p03_tInputs.png
+2560x1440,2560x1440,100 %,@100%_shrinking,3   Operating conditions,Design day,0,,2560x1440@100%_shrinking_p03_tDesignday.png
+2560x1440,2560x1440,100 %,@100%_shrinking,3   Operating conditions,Base vs alternatives,0,,2560x1440@100%_shrinking_p03_tBasevsalternatives.png
+2560x1440,2560x1440,100 %,@100%_shrinking,3   Operating conditions,Alt A thermocline,0,,2560x1440@100%_shrinking_p03_tAltAthermocline.png
+2560x1440,2560x1440,100 %,@100%_shrinking,3   Operating conditions,Convergence,0,,2560x1440@100%_shrinking_p03_tConvergence.png
+2560x1440,2560x1440,100 %,@100%_shrinking,4   Streams,Process flow diagram,0,,2560x1440@100%_shrinking_p04_tProcessflowdiagram.png
+2560x1440,2560x1440,100 %,@100%_shrinking,4   Streams,Stream conditions,0,,2560x1440@100%_shrinking_p04_tStreamconditions.png
+2560x1440,2560x1440,100 %,@100%_shrinking,4   Streams,Stream properties,0,,2560x1440@100%_shrinking_p04_tStreamproperties.png
+2560x1440,2560x1440,100 %,@100%_shrinking,5   Balances,Mass and energy (daily),0,,2560x1440@100%_shrinking_p05_tMassandenergydaily.png
+2560x1440,2560x1440,100 %,@100%_shrinking,5   Balances,Energy by unit (design point),0,,2560x1440@100%_shrinking_p05_tEnergybyunitdesign.png
+2560x1440,2560x1440,100 %,@100%_shrinking,5   Balances,Entropy and exergy,0,,2560x1440@100%_shrinking_p05_tEntropyandexergy.png
+2560x1440,2560x1440,100 %,@100%_shrinking,5   Balances,Constraints,0,,2560x1440@100%_shrinking_p05_tConstraints.png
+2560x1440,2560x1440,100 %,@100%_shrinking,6   Equipment,Tanks,0,,2560x1440@100%_shrinking_p06_tTanks.png
+2560x1440,2560x1440,100 %,@100%_shrinking,6   Equipment,Pressure drop,0,,2560x1440@100%_shrinking_p06_tPressuredrop.png
+2560x1440,2560x1440,100 %,@100%_shrinking,6   Equipment,Pumps and valve,0,,2560x1440@100%_shrinking_p06_tPumpsandvalve.png
+2560x1440,2560x1440,100 %,@100%_shrinking,6   Equipment,Datasheets,0,,2560x1440@100%_shrinking_p06_tDatasheets.png
+2560x1440,2560x1440,100 %,@100%_shrinking,7   Utilities,,0,,2560x1440@100%_shrinking_p07.png
+2560x1440,2560x1440,100 %,@100%_shrinking,8   Economics,CAPEX,0,,2560x1440@100%_shrinking_p08_tCAPEX.png
+2560x1440,2560x1440,100 %,@100%_shrinking,8   Economics,OPEX and LCOS,0,,2560x1440@100%_shrinking_p08_tOPEXandLCOS.png
+2560x1440,2560x1440,100 %,@100%_shrinking,8   Economics,Price inputs,0,,2560x1440@100%_shrinking_p08_tPriceinputs.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Automation,P&&ID sketch,0,,2560x1440@100%_shrinking_p09_tPIDsketch.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Automation,State sequence,0,,2560x1440@100%_shrinking_p09_tStatesequence.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Automation,Loop register,0,,2560x1440@100%_shrinking_p09_tLoopregister.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Automation,Alarm register,0,,2560x1440@100%_shrinking_p09_tAlarmregister.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Automation,Cause and effect,0,,2560x1440@100%_shrinking_p09_tCauseandeffect.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Automation,Dynamic simulation,0,,2560x1440@100%_shrinking_p09_tDynamicsimulation.png
+2560x1440,2560x1440,100 %,@100%_shrinking,10   Sensitivity,,0,,2560x1440@100%_shrinking_p10.png
+2560x1440,2560x1440,100 %,@100%_shrinking,11   Verification,Hand vs software,0,,2560x1440@100%_shrinking_p11_tHandvssoftware.png
+2560x1440,2560x1440,100 %,@100%_shrinking,11   Verification,Validation,0,,2560x1440@100%_shrinking_p11_tValidation.png
+2560x1440,2560x1440,100 %,@100%_shrinking,11   Verification,Unit tests,0,,2560x1440@100%_shrinking_p11_tUnittests.png
+2560x1440,2560x1440,100 %,@100%_shrinking,12   Data and sources,Property database,0,,2560x1440@100%_shrinking_p12_tPropertydatabase.png
+2560x1440,2560x1440,100 %,@100%_shrinking,12   Data and sources,Design basis (inputs),0,,2560x1440@100%_shrinking_p12_tDesignbasisinputs.png
+2560x1440,2560x1440,100 %,@100%_shrinking,13   Reports and log,,0,,2560x1440@100%_shrinking_p13.png
+1920x1080,1920x1080,100 %,@100%_shrinking,1   Dashboard,,0,,1920x1080@100%_shrinking_p01.png
+1920x1080,1920x1080,100 %,@100%_shrinking,2   Design basis,,0,,1920x1080@100%_shrinking_p02.png
+1920x1080,1920x1080,100 %,@100%_shrinking,3   Operating conditions,Inputs,0,,1920x1080@100%_shrinking_p03_tInputs.png
+1920x1080,1920x1080,100 %,@100%_shrinking,3   Operating conditions,Design day,0,,1920x1080@100%_shrinking_p03_tDesignday.png
+1920x1080,1920x1080,100 %,@100%_shrinking,3   Operating conditions,Base vs alternatives,0,,1920x1080@100%_shrinking_p03_tBasevsalternatives.png
+1920x1080,1920x1080,100 %,@100%_shrinking,3   Operating conditions,Alt A thermocline,0,,1920x1080@100%_shrinking_p03_tAltAthermocline.png
+1920x1080,1920x1080,100 %,@100%_shrinking,3   Operating conditions,Convergence,0,,1920x1080@100%_shrinking_p03_tConvergence.png
+1920x1080,1920x1080,100 %,@100%_shrinking,4   Streams,Process flow diagram,0,,1920x1080@100%_shrinking_p04_tProcessflowdiagram.png
+1920x1080,1920x1080,100 %,@100%_shrinking,4   Streams,Stream conditions,0,,1920x1080@100%_shrinking_p04_tStreamconditions.png
+1920x1080,1920x1080,100 %,@100%_shrinking,4   Streams,Stream properties,0,,1920x1080@100%_shrinking_p04_tStreamproperties.png
+1920x1080,1920x1080,100 %,@100%_shrinking,5   Balances,Mass and energy (daily),0,,1920x1080@100%_shrinking_p05_tMassandenergydaily.png
+1920x1080,1920x1080,100 %,@100%_shrinking,5   Balances,Energy by unit (design point),0,,1920x1080@100%_shrinking_p05_tEnergybyunitdesign.png
+1920x1080,1920x1080,100 %,@100%_shrinking,5   Balances,Entropy and exergy,0,,1920x1080@100%_shrinking_p05_tEntropyandexergy.png
+1920x1080,1920x1080,100 %,@100%_shrinking,5   Balances,Constraints,0,,1920x1080@100%_shrinking_p05_tConstraints.png
+1920x1080,1920x1080,100 %,@100%_shrinking,6   Equipment,Tanks,0,,1920x1080@100%_shrinking_p06_tTanks.png
+1920x1080,1920x1080,100 %,@100%_shrinking,6   Equipment,Pressure drop,0,,1920x1080@100%_shrinking_p06_tPressuredrop.png
+1920x1080,1920x1080,100 %,@100%_shrinking,6   Equipment,Pumps and valve,0,,1920x1080@100%_shrinking_p06_tPumpsandvalve.png
+1920x1080,1920x1080,100 %,@100%_shrinking,6   Equipment,Datasheets,0,,1920x1080@100%_shrinking_p06_tDatasheets.png
+1920x1080,1920x1080,100 %,@100%_shrinking,7   Utilities,,0,,1920x1080@100%_shrinking_p07.png
+1920x1080,1920x1080,100 %,@100%_shrinking,8   Economics,CAPEX,0,,1920x1080@100%_shrinking_p08_tCAPEX.png
+1920x1080,1920x1080,100 %,@100%_shrinking,8   Economics,OPEX and LCOS,0,,1920x1080@100%_shrinking_p08_tOPEXandLCOS.png
+1920x1080,1920x1080,100 %,@100%_shrinking,8   Economics,Price inputs,0,,1920x1080@100%_shrinking_p08_tPriceinputs.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Automation,P&&ID sketch,0,,1920x1080@100%_shrinking_p09_tPIDsketch.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Automation,State sequence,0,,1920x1080@100%_shrinking_p09_tStatesequence.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Automation,Loop register,0,,1920x1080@100%_shrinking_p09_tLoopregister.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Automation,Alarm register,0,,1920x1080@100%_shrinking_p09_tAlarmregister.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Automation,Cause and effect,0,,1920x1080@100%_shrinking_p09_tCauseandeffect.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Automation,Dynamic simulation,0,,1920x1080@100%_shrinking_p09_tDynamicsimulation.png
+1920x1080,1920x1080,100 %,@100%_shrinking,10   Sensitivity,,0,,1920x1080@100%_shrinking_p10.png
+1920x1080,1920x1080,100 %,@100%_shrinking,11   Verification,Hand vs software,0,,1920x1080@100%_shrinking_p11_tHandvssoftware.png
+1920x1080,1920x1080,100 %,@100%_shrinking,11   Verification,Validation,0,,1920x1080@100%_shrinking_p11_tValidation.png
+1920x1080,1920x1080,100 %,@100%_shrinking,11   Verification,Unit tests,0,,1920x1080@100%_shrinking_p11_tUnittests.png
+1920x1080,1920x1080,100 %,@100%_shrinking,12   Data and sources,Property database,0,,1920x1080@100%_shrinking_p12_tPropertydatabase.png
+1920x1080,1920x1080,100 %,@100%_shrinking,12   Data and sources,Design basis (inputs),0,,1920x1080@100%_shrinking_p12_tDesignbasisinputs.png
+1920x1080,1920x1080,100 %,@100%_shrinking,13   Reports and log,,0,,1920x1080@100%_shrinking_p13.png
+1366x768,1366x768,100 %,@100%_shrinking,1   Dashboard,,0,,1366x768@100%_shrinking_p01.png
+1366x768,1366x768,100 %,@100%_shrinking,2   Design basis,,0,,1366x768@100%_shrinking_p02.png
+1366x768,1366x768,100 %,@100%_shrinking,3   Operating conditions,Inputs,0,,1366x768@100%_shrinking_p03_tInputs.png
+1366x768,1366x768,100 %,@100%_shrinking,3   Operating conditions,Design day,0,,1366x768@100%_shrinking_p03_tDesignday.png
+1366x768,1366x768,100 %,@100%_shrinking,3   Operating conditions,Base vs alternatives,0,,1366x768@100%_shrinking_p03_tBasevsalternatives.png
+1366x768,1366x768,100 %,@100%_shrinking,3   Operating conditions,Alt A thermocline,0,,1366x768@100%_shrinking_p03_tAltAthermocline.png
+1366x768,1366x768,100 %,@100%_shrinking,3   Operating conditions,Convergence,0,,1366x768@100%_shrinking_p03_tConvergence.png
+1366x768,1366x768,100 %,@100%_shrinking,4   Streams,Process flow diagram,0,,1366x768@100%_shrinking_p04_tProcessflowdiagram.png
+1366x768,1366x768,100 %,@100%_shrinking,4   Streams,Stream conditions,0,,1366x768@100%_shrinking_p04_tStreamconditions.png
+1366x768,1366x768,100 %,@100%_shrinking,4   Streams,Stream properties,0,,1366x768@100%_shrinking_p04_tStreamproperties.png
+1366x768,1366x768,100 %,@100%_shrinking,5   Balances,Mass and energy (daily),0,,1366x768@100%_shrinking_p05_tMassandenergydaily.png
+1366x768,1366x768,100 %,@100%_shrinking,5   Balances,Energy by unit (design point),0,,1366x768@100%_shrinking_p05_tEnergybyunitdesign.png
+1366x768,1366x768,100 %,@100%_shrinking,5   Balances,Entropy and exergy,0,,1366x768@100%_shrinking_p05_tEntropyandexergy.png
+1366x768,1366x768,100 %,@100%_shrinking,5   Balances,Constraints,0,,1366x768@100%_shrinking_p05_tConstraints.png
+1366x768,1366x768,100 %,@100%_shrinking,6   Equipment,Tanks,0,,1366x768@100%_shrinking_p06_tTanks.png
+1366x768,1366x768,100 %,@100%_shrinking,6   Equipment,Pressure drop,0,,1366x768@100%_shrinking_p06_tPressuredrop.png
+1366x768,1366x768,100 %,@100%_shrinking,6   Equipment,Pumps and valve,0,,1366x768@100%_shrinking_p06_tPumpsandvalve.png
+1366x768,1366x768,100 %,@100%_shrinking,6   Equipment,Datasheets,0,,1366x768@100%_shrinking_p06_tDatasheets.png
+1366x768,1366x768,100 %,@100%_shrinking,7   Utilities,,0,,1366x768@100%_shrinking_p07.png
+1366x768,1366x768,100 %,@100%_shrinking,8   Economics,CAPEX,0,,1366x768@100%_shrinking_p08_tCAPEX.png
+1366x768,1366x768,100 %,@100%_shrinking,8   Economics,OPEX and LCOS,0,,1366x768@100%_shrinking_p08_tOPEXandLCOS.png
+1366x768,1366x768,100 %,@100%_shrinking,8   Economics,Price inputs,0,,1366x768@100%_shrinking_p08_tPriceinputs.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Automation,P&&ID sketch,0,,1366x768@100%_shrinking_p09_tPIDsketch.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Automation,State sequence,0,,1366x768@100%_shrinking_p09_tStatesequence.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Automation,Loop register,0,,1366x768@100%_shrinking_p09_tLoopregister.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Automation,Alarm register,0,,1366x768@100%_shrinking_p09_tAlarmregister.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Automation,Cause and effect,0,,1366x768@100%_shrinking_p09_tCauseandeffect.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Automation,Dynamic simulation,0,,1366x768@100%_shrinking_p09_tDynamicsimulation.png
+1366x768,1366x768,100 %,@100%_shrinking,10   Sensitivity,,0,,1366x768@100%_shrinking_p10.png
+1366x768,1366x768,100 %,@100%_shrinking,11   Verification,Hand vs software,0,,1366x768@100%_shrinking_p11_tHandvssoftware.png
+1366x768,1366x768,100 %,@100%_shrinking,11   Verification,Validation,0,,1366x768@100%_shrinking_p11_tValidation.png
+1366x768,1366x768,100 %,@100%_shrinking,11   Verification,Unit tests,0,,1366x768@100%_shrinking_p11_tUnittests.png
+1366x768,1366x768,100 %,@100%_shrinking,12   Data and sources,Property database,0,,1366x768@100%_shrinking_p12_tPropertydatabase.png
+1366x768,1366x768,100 %,@100%_shrinking,12   Data and sources,Design basis (inputs),0,,1366x768@100%_shrinking_p12_tDesignbasisinputs.png
+1366x768,1366x768,100 %,@100%_shrinking,13   Reports and log,,0,,1366x768@100%_shrinking_p13.png
+960x600,960x600,100 %,@100%_shrinking,1,,0,,960x600@100%_shrinking_p01.png
+960x600,960x600,100 %,@100%_shrinking,2,,0,,960x600@100%_shrinking_p02.png
+960x600,960x600,100 %,@100%_shrinking,3,Inputs,0,,960x600@100%_shrinking_p03_tInputs.png
+960x600,960x600,100 %,@100%_shrinking,3,Design day,0,,960x600@100%_shrinking_p03_tDesignday.png
+960x600,960x600,100 %,@100%_shrinking,3,Base vs alternatives,0,,960x600@100%_shrinking_p03_tBasevsalternatives.png
+960x600,960x600,100 %,@100%_shrinking,3,Alt A thermocline,0,,960x600@100%_shrinking_p03_tAltAthermocline.png
+960x600,960x600,100 %,@100%_shrinking,3,Convergence,0,,960x600@100%_shrinking_p03_tConvergence.png
+960x600,960x600,100 %,@100%_shrinking,4,Process flow diagram,0,,960x600@100%_shrinking_p04_tProcessflowdiagram.png
+960x600,960x600,100 %,@100%_shrinking,4,Stream conditions,0,,960x600@100%_shrinking_p04_tStreamconditions.png
+960x600,960x600,100 %,@100%_shrinking,4,Stream properties,0,,960x600@100%_shrinking_p04_tStreamproperties.png
+960x600,960x600,100 %,@100%_shrinking,5,Mass and energy (daily),0,,960x600@100%_shrinking_p05_tMassandenergydaily.png
+960x600,960x600,100 %,@100%_shrinking,5,Energy by unit (design point),0,,960x600@100%_shrinking_p05_tEnergybyunitdesign.png
+960x600,960x600,100 %,@100%_shrinking,5,Entropy and exergy,0,,960x600@100%_shrinking_p05_tEntropyandexergy.png
+960x600,960x600,100 %,@100%_shrinking,5,Constraints,0,,960x600@100%_shrinking_p05_tConstraints.png
+960x600,960x600,100 %,@100%_shrinking,6,Tanks,0,,960x600@100%_shrinking_p06_tTanks.png
+960x600,960x600,100 %,@100%_shrinking,6,Pressure drop,0,,960x600@100%_shrinking_p06_tPressuredrop.png
+960x600,960x600,100 %,@100%_shrinking,6,Pumps and valve,0,,960x600@100%_shrinking_p06_tPumpsandvalve.png
+960x600,960x600,100 %,@100%_shrinking,6,Datasheets,0,,960x600@100%_shrinking_p06_tDatasheets.png
+960x600,960x600,100 %,@100%_shrinking,7,,0,,960x600@100%_shrinking_p07.png
+960x600,960x600,100 %,@100%_shrinking,8,CAPEX,0,,960x600@100%_shrinking_p08_tCAPEX.png
+960x600,960x600,100 %,@100%_shrinking,8,OPEX and LCOS,0,,960x600@100%_shrinking_p08_tOPEXandLCOS.png
+960x600,960x600,100 %,@100%_shrinking,8,Price inputs,0,,960x600@100%_shrinking_p08_tPriceinputs.png
+960x600,960x600,100 %,@100%_shrinking,9,P&&ID sketch,0,,960x600@100%_shrinking_p09_tPIDsketch.png
+960x600,960x600,100 %,@100%_shrinking,9,State sequence,0,,960x600@100%_shrinking_p09_tStatesequence.png
+960x600,960x600,100 %,@100%_shrinking,9,Loop register,0,,960x600@100%_shrinking_p09_tLoopregister.png
+960x600,960x600,100 %,@100%_shrinking,9,Alarm register,0,,960x600@100%_shrinking_p09_tAlarmregister.png
+960x600,960x600,100 %,@100%_shrinking,9,Cause and effect,0,,960x600@100%_shrinking_p09_tCauseandeffect.png
+960x600,960x600,100 %,@100%_shrinking,9,Dynamic simulation,0,,960x600@100%_shrinking_p09_tDynamicsimulation.png
+960x600,960x600,100 %,@100%_shrinking,10,,0,,960x600@100%_shrinking_p10.png
+960x600,960x600,100 %,@100%_shrinking,11,Hand vs software,0,,960x600@100%_shrinking_p11_tHandvssoftware.png
+960x600,960x600,100 %,@100%_shrinking,11,Validation,0,,960x600@100%_shrinking_p11_tValidation.png
+960x600,960x600,100 %,@100%_shrinking,11,Unit tests,0,,960x600@100%_shrinking_p11_tUnittests.png
+960x600,960x600,100 %,@100%_shrinking,12,Property database,0,,960x600@100%_shrinking_p12_tPropertydatabase.png
+960x600,960x600,100 %,@100%_shrinking,12,Design basis (inputs),0,,960x600@100%_shrinking_p12_tDesignbasisinputs.png
+960x600,960x600,100 %,@100%_shrinking,13,,0,,960x600@100%_shrinking_p13.png
+dialog,,100 %,@100%_shrinking,About dialog,,0,,about@100%_shrinking.png
+1366x768,1366x768,100 %,@100%_text125%,1   Dashboard,,0,,1366x768@100%_text125%_p01.png
+1366x768,1366x768,100 %,@100%_text125%,2   Design basis,,0,,1366x768@100%_text125%_p02.png
+1366x768,1366x768,100 %,@100%_text125%,3   Operating conditions,Inputs,0,,1366x768@100%_text125%_p03_tInputs.png
+1366x768,1366x768,100 %,@100%_text125%,3   Operating conditions,Design day,0,,1366x768@100%_text125%_p03_tDesignday.png
+1366x768,1366x768,100 %,@100%_text125%,3   Operating conditions,Base vs alternatives,0,,1366x768@100%_text125%_p03_tBasevsalternatives.png
+1366x768,1366x768,100 %,@100%_text125%,3   Operating conditions,Alt A thermocline,0,,1366x768@100%_text125%_p03_tAltAthermocline.png
+1366x768,1366x768,100 %,@100%_text125%,3   Operating conditions,Convergence,0,,1366x768@100%_text125%_p03_tConvergence.png
+1366x768,1366x768,100 %,@100%_text125%,4   Streams,Process flow diagram,0,,1366x768@100%_text125%_p04_tProcessflowdiagram.png
+1366x768,1366x768,100 %,@100%_text125%,4   Streams,Stream conditions,0,,1366x768@100%_text125%_p04_tStreamconditions.png
+1366x768,1366x768,100 %,@100%_text125%,4   Streams,Stream properties,0,,1366x768@100%_text125%_p04_tStreamproperties.png
+1366x768,1366x768,100 %,@100%_text125%,5   Balances,Mass and energy (daily),0,,1366x768@100%_text125%_p05_tMassandenergydaily.png
+1366x768,1366x768,100 %,@100%_text125%,5   Balances,Energy by unit (design point),0,,1366x768@100%_text125%_p05_tEnergybyunitdesign.png
+1366x768,1366x768,100 %,@100%_text125%,5   Balances,Entropy and exergy,0,,1366x768@100%_text125%_p05_tEntropyandexergy.png
+1366x768,1366x768,100 %,@100%_text125%,5   Balances,Constraints,0,,1366x768@100%_text125%_p05_tConstraints.png
+1366x768,1366x768,100 %,@100%_text125%,6   Equipment,Tanks,0,,1366x768@100%_text125%_p06_tTanks.png
+1366x768,1366x768,100 %,@100%_text125%,6   Equipment,Pressure drop,0,,1366x768@100%_text125%_p06_tPressuredrop.png
+1366x768,1366x768,100 %,@100%_text125%,6   Equipment,Pumps and valve,0,,1366x768@100%_text125%_p06_tPumpsandvalve.png
+1366x768,1366x768,100 %,@100%_text125%,6   Equipment,Datasheets,0,,1366x768@100%_text125%_p06_tDatasheets.png
+1366x768,1366x768,100 %,@100%_text125%,7   Utilities,,0,,1366x768@100%_text125%_p07.png
+1366x768,1366x768,100 %,@100%_text125%,8   Economics,CAPEX,0,,1366x768@100%_text125%_p08_tCAPEX.png
+1366x768,1366x768,100 %,@100%_text125%,8   Economics,OPEX and LCOS,0,,1366x768@100%_text125%_p08_tOPEXandLCOS.png
+1366x768,1366x768,100 %,@100%_text125%,8   Economics,Price inputs,0,,1366x768@100%_text125%_p08_tPriceinputs.png
+1366x768,1366x768,100 %,@100%_text125%,9   Automation,P&&ID sketch,0,,1366x768@100%_text125%_p09_tPIDsketch.png
+1366x768,1366x768,100 %,@100%_text125%,9   Automation,State sequence,0,,1366x768@100%_text125%_p09_tStatesequence.png
+1366x768,1366x768,100 %,@100%_text125%,9   Automation,Loop register,0,,1366x768@100%_text125%_p09_tLoopregister.png
+1366x768,1366x768,100 %,@100%_text125%,9   Automation,Alarm register,0,,1366x768@100%_text125%_p09_tAlarmregister.png
+1366x768,1366x768,100 %,@100%_text125%,9   Automation,Cause and effect,0,,1366x768@100%_text125%_p09_tCauseandeffect.png
+1366x768,1366x768,100 %,@100%_text125%,9   Automation,Dynamic simulation,0,,1366x768@100%_text125%_p09_tDynamicsimulation.png
+1366x768,1366x768,100 %,@100%_text125%,10   Sensitivity,,0,,1366x768@100%_text125%_p10.png
+1366x768,1366x768,100 %,@100%_text125%,11   Verification,Hand vs software,0,,1366x768@100%_text125%_p11_tHandvssoftware.png
+1366x768,1366x768,100 %,@100%_text125%,11   Verification,Validation,0,,1366x768@100%_text125%_p11_tValidation.png
+1366x768,1366x768,100 %,@100%_text125%,11   Verification,Unit tests,0,,1366x768@100%_text125%_p11_tUnittests.png
+1366x768,1366x768,100 %,@100%_text125%,12   Data and sources,Property database,0,,1366x768@100%_text125%_p12_tPropertydatabase.png
+1366x768,1366x768,100 %,@100%_text125%,12   Data and sources,Design basis (inputs),0,,1366x768@100%_text125%_p12_tDesignbasisinputs.png
+1366x768,1366x768,100 %,@100%_text125%,13   Reports and log,,0,,1366x768@100%_text125%_p13.png
+1920x1080,1920x1080,100 %,@100%_text125%,1   Dashboard,,0,,1920x1080@100%_text125%_p01.png
+1920x1080,1920x1080,100 %,@100%_text125%,2   Design basis,,0,,1920x1080@100%_text125%_p02.png
+1920x1080,1920x1080,100 %,@100%_text125%,3   Operating conditions,Inputs,0,,1920x1080@100%_text125%_p03_tInputs.png
+1920x1080,1920x1080,100 %,@100%_text125%,3   Operating conditions,Design day,0,,1920x1080@100%_text125%_p03_tDesignday.png
+1920x1080,1920x1080,100 %,@100%_text125%,3   Operating conditions,Base vs alternatives,0,,1920x1080@100%_text125%_p03_tBasevsalternatives.png
+1920x1080,1920x1080,100 %,@100%_text125%,3   Operating conditions,Alt A thermocline,0,,1920x1080@100%_text125%_p03_tAltAthermocline.png
+1920x1080,1920x1080,100 %,@100%_text125%,3   Operating conditions,Convergence,0,,1920x1080@100%_text125%_p03_tConvergence.png
+1920x1080,1920x1080,100 %,@100%_text125%,4   Streams,Process flow diagram,0,,1920x1080@100%_text125%_p04_tProcessflowdiagram.png
+1920x1080,1920x1080,100 %,@100%_text125%,4   Streams,Stream conditions,0,,1920x1080@100%_text125%_p04_tStreamconditions.png
+1920x1080,1920x1080,100 %,@100%_text125%,4   Streams,Stream properties,0,,1920x1080@100%_text125%_p04_tStreamproperties.png
+1920x1080,1920x1080,100 %,@100%_text125%,5   Balances,Mass and energy (daily),0,,1920x1080@100%_text125%_p05_tMassandenergydaily.png
+1920x1080,1920x1080,100 %,@100%_text125%,5   Balances,Energy by unit (design point),0,,1920x1080@100%_text125%_p05_tEnergybyunitdesign.png
+1920x1080,1920x1080,100 %,@100%_text125%,5   Balances,Entropy and exergy,0,,1920x1080@100%_text125%_p05_tEntropyandexergy.png
+1920x1080,1920x1080,100 %,@100%_text125%,5   Balances,Constraints,0,,1920x1080@100%_text125%_p05_tConstraints.png
+1920x1080,1920x1080,100 %,@100%_text125%,6   Equipment,Tanks,0,,1920x1080@100%_text125%_p06_tTanks.png
+1920x1080,1920x1080,100 %,@100%_text125%,6   Equipment,Pressure drop,0,,1920x1080@100%_text125%_p06_tPressuredrop.png
+1920x1080,1920x1080,100 %,@100%_text125%,6   Equipment,Pumps and valve,0,,1920x1080@100%_text125%_p06_tPumpsandvalve.png
+1920x1080,1920x1080,100 %,@100%_text125%,6   Equipment,Datasheets,0,,1920x1080@100%_text125%_p06_tDatasheets.png
+1920x1080,1920x1080,100 %,@100%_text125%,7   Utilities,,0,,1920x1080@100%_text125%_p07.png
+1920x1080,1920x1080,100 %,@100%_text125%,8   Economics,CAPEX,0,,1920x1080@100%_text125%_p08_tCAPEX.png
+1920x1080,1920x1080,100 %,@100%_text125%,8   Economics,OPEX and LCOS,0,,1920x1080@100%_text125%_p08_tOPEXandLCOS.png
+1920x1080,1920x1080,100 %,@100%_text125%,8   Economics,Price inputs,0,,1920x1080@100%_text125%_p08_tPriceinputs.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Automation,P&&ID sketch,0,,1920x1080@100%_text125%_p09_tPIDsketch.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Automation,State sequence,0,,1920x1080@100%_text125%_p09_tStatesequence.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Automation,Loop register,0,,1920x1080@100%_text125%_p09_tLoopregister.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Automation,Alarm register,0,,1920x1080@100%_text125%_p09_tAlarmregister.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Automation,Cause and effect,0,,1920x1080@100%_text125%_p09_tCauseandeffect.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Automation,Dynamic simulation,0,,1920x1080@100%_text125%_p09_tDynamicsimulation.png
+1920x1080,1920x1080,100 %,@100%_text125%,10   Sensitivity,,0,,1920x1080@100%_text125%_p10.png
+1920x1080,1920x1080,100 %,@100%_text125%,11   Verification,Hand vs software,0,,1920x1080@100%_text125%_p11_tHandvssoftware.png
+1920x1080,1920x1080,100 %,@100%_text125%,11   Verification,Validation,0,,1920x1080@100%_text125%_p11_tValidation.png
+1920x1080,1920x1080,100 %,@100%_text125%,11   Verification,Unit tests,0,,1920x1080@100%_text125%_p11_tUnittests.png
+1920x1080,1920x1080,100 %,@100%_text125%,12   Data and sources,Property database,0,,1920x1080@100%_text125%_p12_tPropertydatabase.png
+1920x1080,1920x1080,100 %,@100%_text125%,12   Data and sources,Design basis (inputs),0,,1920x1080@100%_text125%_p12_tDesignbasisinputs.png
+1920x1080,1920x1080,100 %,@100%_text125%,13   Reports and log,,0,,1920x1080@100%_text125%_p13.png
+dialog,,100 %,@100%_text125%,About dialog,,0,,about@100%_text125%.png
+1366x768,1366x768,100 %,@100%_text150%,1   Dashboard,,0,,1366x768@100%_text150%_p01.png
+1366x768,1366x768,100 %,@100%_text150%,2   Design basis,,0,,1366x768@100%_text150%_p02.png
+1366x768,1366x768,100 %,@100%_text150%,3   Operating conditions,Inputs,0,,1366x768@100%_text150%_p03_tInputs.png
+1366x768,1366x768,100 %,@100%_text150%,3   Operating conditions,Design day,0,,1366x768@100%_text150%_p03_tDesignday.png
+1366x768,1366x768,100 %,@100%_text150%,3   Operating conditions,Base vs alternatives,0,,1366x768@100%_text150%_p03_tBasevsalternatives.png
+1366x768,1366x768,100 %,@100%_text150%,3   Operating conditions,Alt A thermocline,0,,1366x768@100%_text150%_p03_tAltAthermocline.png
+1366x768,1366x768,100 %,@100%_text150%,3   Operating conditions,Convergence,0,,1366x768@100%_text150%_p03_tConvergence.png
+1366x768,1366x768,100 %,@100%_text150%,4   Streams,Process flow diagram,0,,1366x768@100%_text150%_p04_tProcessflowdiagram.png
+1366x768,1366x768,100 %,@100%_text150%,4   Streams,Stream conditions,0,,1366x768@100%_text150%_p04_tStreamconditions.png
+1366x768,1366x768,100 %,@100%_text150%,4   Streams,Stream properties,0,,1366x768@100%_text150%_p04_tStreamproperties.png
+1366x768,1366x768,100 %,@100%_text150%,5   Balances,Mass and energy (daily),0,,1366x768@100%_text150%_p05_tMassandenergydaily.png
+1366x768,1366x768,100 %,@100%_text150%,5   Balances,Energy by unit (design point),0,,1366x768@100%_text150%_p05_tEnergybyunitdesign.png
+1366x768,1366x768,100 %,@100%_text150%,5   Balances,Entropy and exergy,0,,1366x768@100%_text150%_p05_tEntropyandexergy.png
+1366x768,1366x768,100 %,@100%_text150%,5   Balances,Constraints,0,,1366x768@100%_text150%_p05_tConstraints.png
+1366x768,1366x768,100 %,@100%_text150%,6   Equipment,Tanks,0,,1366x768@100%_text150%_p06_tTanks.png
+1366x768,1366x768,100 %,@100%_text150%,6   Equipment,Pressure drop,0,,1366x768@100%_text150%_p06_tPressuredrop.png
+1366x768,1366x768,100 %,@100%_text150%,6   Equipment,Pumps and valve,0,,1366x768@100%_text150%_p06_tPumpsandvalve.png
+1366x768,1366x768,100 %,@100%_text150%,6   Equipment,Datasheets,0,,1366x768@100%_text150%_p06_tDatasheets.png
+1366x768,1366x768,100 %,@100%_text150%,7   Utilities,,0,,1366x768@100%_text150%_p07.png
+1366x768,1366x768,100 %,@100%_text150%,8   Economics,CAPEX,0,,1366x768@100%_text150%_p08_tCAPEX.png
+1366x768,1366x768,100 %,@100%_text150%,8   Economics,OPEX and LCOS,0,,1366x768@100%_text150%_p08_tOPEXandLCOS.png
+1366x768,1366x768,100 %,@100%_text150%,8   Economics,Price inputs,0,,1366x768@100%_text150%_p08_tPriceinputs.png
+1366x768,1366x768,100 %,@100%_text150%,9   Automation,P&&ID sketch,0,,1366x768@100%_text150%_p09_tPIDsketch.png
+1366x768,1366x768,100 %,@100%_text150%,9   Automation,State sequence,0,,1366x768@100%_text150%_p09_tStatesequence.png
+1366x768,1366x768,100 %,@100%_text150%,9   Automation,Loop register,0,,1366x768@100%_text150%_p09_tLoopregister.png
+1366x768,1366x768,100 %,@100%_text150%,9   Automation,Alarm register,0,,1366x768@100%_text150%_p09_tAlarmregister.png
+1366x768,1366x768,100 %,@100%_text150%,9   Automation,Cause and effect,0,,1366x768@100%_text150%_p09_tCauseandeffect.png
+1366x768,1366x768,100 %,@100%_text150%,9   Automation,Dynamic simulation,0,,1366x768@100%_text150%_p09_tDynamicsimulation.png
+1366x768,1366x768,100 %,@100%_text150%,10   Sensitivity,,0,,1366x768@100%_text150%_p10.png
+1366x768,1366x768,100 %,@100%_text150%,11   Verification,Hand vs software,0,,1366x768@100%_text150%_p11_tHandvssoftware.png
+1366x768,1366x768,100 %,@100%_text150%,11   Verification,Validation,0,,1366x768@100%_text150%_p11_tValidation.png
+1366x768,1366x768,100 %,@100%_text150%,11   Verification,Unit tests,0,,1366x768@100%_text150%_p11_tUnittests.png
+1366x768,1366x768,100 %,@100%_text150%,12   Data and sources,Property database,0,,1366x768@100%_text150%_p12_tPropertydatabase.png
+1366x768,1366x768,100 %,@100%_text150%,12   Data and sources,Design basis (inputs),0,,1366x768@100%_text150%_p12_tDesignbasisinputs.png
+1366x768,1366x768,100 %,@100%_text150%,13   Reports and log,,0,,1366x768@100%_text150%_p13.png
+1920x1080,1920x1080,100 %,@100%_text150%,1   Dashboard,,0,,1920x1080@100%_text150%_p01.png
+1920x1080,1920x1080,100 %,@100%_text150%,2   Design basis,,0,,1920x1080@100%_text150%_p02.png
+1920x1080,1920x1080,100 %,@100%_text150%,3   Operating conditions,Inputs,0,,1920x1080@100%_text150%_p03_tInputs.png
+1920x1080,1920x1080,100 %,@100%_text150%,3   Operating conditions,Design day,0,,1920x1080@100%_text150%_p03_tDesignday.png
+1920x1080,1920x1080,100 %,@100%_text150%,3   Operating conditions,Base vs alternatives,0,,1920x1080@100%_text150%_p03_tBasevsalternatives.png
+1920x1080,1920x1080,100 %,@100%_text150%,3   Operating conditions,Alt A thermocline,0,,1920x1080@100%_text150%_p03_tAltAthermocline.png
+1920x1080,1920x1080,100 %,@100%_text150%,3   Operating conditions,Convergence,0,,1920x1080@100%_text150%_p03_tConvergence.png
+1920x1080,1920x1080,100 %,@100%_text150%,4   Streams,Process flow diagram,0,,1920x1080@100%_text150%_p04_tProcessflowdiagram.png
+1920x1080,1920x1080,100 %,@100%_text150%,4   Streams,Stream conditions,0,,1920x1080@100%_text150%_p04_tStreamconditions.png
+1920x1080,1920x1080,100 %,@100%_text150%,4   Streams,Stream properties,0,,1920x1080@100%_text150%_p04_tStreamproperties.png
+1920x1080,1920x1080,100 %,@100%_text150%,5   Balances,Mass and energy (daily),0,,1920x1080@100%_text150%_p05_tMassandenergydaily.png
+1920x1080,1920x1080,100 %,@100%_text150%,5   Balances,Energy by unit (design point),0,,1920x1080@100%_text150%_p05_tEnergybyunitdesign.png
+1920x1080,1920x1080,100 %,@100%_text150%,5   Balances,Entropy and exergy,0,,1920x1080@100%_text150%_p05_tEntropyandexergy.png
+1920x1080,1920x1080,100 %,@100%_text150%,5   Balances,Constraints,0,,1920x1080@100%_text150%_p05_tConstraints.png
+1920x1080,1920x1080,100 %,@100%_text150%,6   Equipment,Tanks,0,,1920x1080@100%_text150%_p06_tTanks.png
+1920x1080,1920x1080,100 %,@100%_text150%,6   Equipment,Pressure drop,0,,1920x1080@100%_text150%_p06_tPressuredrop.png
+1920x1080,1920x1080,100 %,@100%_text150%,6   Equipment,Pumps and valve,0,,1920x1080@100%_text150%_p06_tPumpsandvalve.png
+1920x1080,1920x1080,100 %,@100%_text150%,6   Equipment,Datasheets,0,,1920x1080@100%_text150%_p06_tDatasheets.png
+1920x1080,1920x1080,100 %,@100%_text150%,7   Utilities,,0,,1920x1080@100%_text150%_p07.png
+1920x1080,1920x1080,100 %,@100%_text150%,8   Economics,CAPEX,0,,1920x1080@100%_text150%_p08_tCAPEX.png
+1920x1080,1920x1080,100 %,@100%_text150%,8   Economics,OPEX and LCOS,0,,1920x1080@100%_text150%_p08_tOPEXandLCOS.png
+1920x1080,1920x1080,100 %,@100%_text150%,8   Economics,Price inputs,0,,1920x1080@100%_text150%_p08_tPriceinputs.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Automation,P&&ID sketch,0,,1920x1080@100%_text150%_p09_tPIDsketch.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Automation,State sequence,0,,1920x1080@100%_text150%_p09_tStatesequence.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Automation,Loop register,0,,1920x1080@100%_text150%_p09_tLoopregister.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Automation,Alarm register,0,,1920x1080@100%_text150%_p09_tAlarmregister.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Automation,Cause and effect,0,,1920x1080@100%_text150%_p09_tCauseandeffect.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Automation,Dynamic simulation,0,,1920x1080@100%_text150%_p09_tDynamicsimulation.png
+1920x1080,1920x1080,100 %,@100%_text150%,10   Sensitivity,,0,,1920x1080@100%_text150%_p10.png
+1920x1080,1920x1080,100 %,@100%_text150%,11   Verification,Hand vs software,0,,1920x1080@100%_text150%_p11_tHandvssoftware.png
+1920x1080,1920x1080,100 %,@100%_text150%,11   Verification,Validation,0,,1920x1080@100%_text150%_p11_tValidation.png
+1920x1080,1920x1080,100 %,@100%_text150%,11   Verification,Unit tests,0,,1920x1080@100%_text150%_p11_tUnittests.png
+1920x1080,1920x1080,100 %,@100%_text150%,12   Data and sources,Property database,0,,1920x1080@100%_text150%_p12_tPropertydatabase.png
+1920x1080,1920x1080,100 %,@100%_text150%,12   Data and sources,Design basis (inputs),0,,1920x1080@100%_text150%_p12_tDesignbasisinputs.png
+1920x1080,1920x1080,100 %,@100%_text150%,13   Reports and log,,0,,1920x1080@100%_text150%_p13.png
+dialog,,100 %,@100%_text150%,About dialog,,0,,about@100%_text150%.png
+1366x768,1093x614,125 %,@125%,1,,0,,1366x768@125%_p01.png
+1366x768,1093x614,125 %,@125%,2,,0,,1366x768@125%_p02.png
+1366x768,1093x614,125 %,@125%,3,Inputs,0,,1366x768@125%_p03_tInputs.png
+1366x768,1093x614,125 %,@125%,3,Design day,0,,1366x768@125%_p03_tDesignday.png
+1366x768,1093x614,125 %,@125%,3,Base vs alternatives,0,,1366x768@125%_p03_tBasevsalternatives.png
+1366x768,1093x614,125 %,@125%,3,Alt A thermocline,0,,1366x768@125%_p03_tAltAthermocline.png
+1366x768,1093x614,125 %,@125%,3,Convergence,0,,1366x768@125%_p03_tConvergence.png
+1366x768,1093x614,125 %,@125%,4,Process flow diagram,0,,1366x768@125%_p04_tProcessflowdiagram.png
+1366x768,1093x614,125 %,@125%,4,Stream conditions,0,,1366x768@125%_p04_tStreamconditions.png
+1366x768,1093x614,125 %,@125%,4,Stream properties,0,,1366x768@125%_p04_tStreamproperties.png
+1366x768,1093x614,125 %,@125%,5,Mass and energy (daily),0,,1366x768@125%_p05_tMassandenergydaily.png
+1366x768,1093x614,125 %,@125%,5,Energy by unit (design point),0,,1366x768@125%_p05_tEnergybyunitdesign.png
+1366x768,1093x614,125 %,@125%,5,Entropy and exergy,0,,1366x768@125%_p05_tEntropyandexergy.png
+1366x768,1093x614,125 %,@125%,5,Constraints,0,,1366x768@125%_p05_tConstraints.png
+1366x768,1093x614,125 %,@125%,6,Tanks,0,,1366x768@125%_p06_tTanks.png
+1366x768,1093x614,125 %,@125%,6,Pressure drop,0,,1366x768@125%_p06_tPressuredrop.png
+1366x768,1093x614,125 %,@125%,6,Pumps and valve,0,,1366x768@125%_p06_tPumpsandvalve.png
+1366x768,1093x614,125 %,@125%,6,Datasheets,0,,1366x768@125%_p06_tDatasheets.png
+1366x768,1093x614,125 %,@125%,7,,0,,1366x768@125%_p07.png
+1366x768,1093x614,125 %,@125%,8,CAPEX,0,,1366x768@125%_p08_tCAPEX.png
+1366x768,1093x614,125 %,@125%,8,OPEX and LCOS,0,,1366x768@125%_p08_tOPEXandLCOS.png
+1366x768,1093x614,125 %,@125%,8,Price inputs,0,,1366x768@125%_p08_tPriceinputs.png
+1366x768,1093x614,125 %,@125%,9,P&&ID sketch,0,,1366x768@125%_p09_tPIDsketch.png
+1366x768,1093x614,125 %,@125%,9,State sequence,0,,1366x768@125%_p09_tStatesequence.png
+1366x768,1093x614,125 %,@125%,9,Loop register,0,,1366x768@125%_p09_tLoopregister.png
+1366x768,1093x614,125 %,@125%,9,Alarm register,0,,1366x768@125%_p09_tAlarmregister.png
+1366x768,1093x614,125 %,@125%,9,Cause and effect,0,,1366x768@125%_p09_tCauseandeffect.png
+1366x768,1093x614,125 %,@125%,9,Dynamic simulation,0,,1366x768@125%_p09_tDynamicsimulation.png
+1366x768,1093x614,125 %,@125%,10,,0,,1366x768@125%_p10.png
+1366x768,1093x614,125 %,@125%,11,Hand vs software,0,,1366x768@125%_p11_tHandvssoftware.png
+1366x768,1093x614,125 %,@125%,11,Validation,0,,1366x768@125%_p11_tValidation.png
+1366x768,1093x614,125 %,@125%,11,Unit tests,0,,1366x768@125%_p11_tUnittests.png
+1366x768,1093x614,125 %,@125%,12,Property database,0,,1366x768@125%_p12_tPropertydatabase.png
+1366x768,1093x614,125 %,@125%,12,Design basis (inputs),0,,1366x768@125%_p12_tDesignbasisinputs.png
+1366x768,1093x614,125 %,@125%,13,,0,,1366x768@125%_p13.png
+1920x1080,1536x864,125 %,@125%,1   Dashboard,,0,,1920x1080@125%_p01.png
+1920x1080,1536x864,125 %,@125%,2   Design basis,,0,,1920x1080@125%_p02.png
+1920x1080,1536x864,125 %,@125%,3   Operating conditions,Inputs,0,,1920x1080@125%_p03_tInputs.png
+1920x1080,1536x864,125 %,@125%,3   Operating conditions,Design day,0,,1920x1080@125%_p03_tDesignday.png
+1920x1080,1536x864,125 %,@125%,3   Operating conditions,Base vs alternatives,0,,1920x1080@125%_p03_tBasevsalternatives.png
+1920x1080,1536x864,125 %,@125%,3   Operating conditions,Alt A thermocline,0,,1920x1080@125%_p03_tAltAthermocline.png
+1920x1080,1536x864,125 %,@125%,3   Operating conditions,Convergence,0,,1920x1080@125%_p03_tConvergence.png
+1920x1080,1536x864,125 %,@125%,4   Streams,Process flow diagram,0,,1920x1080@125%_p04_tProcessflowdiagram.png
+1920x1080,1536x864,125 %,@125%,4   Streams,Stream conditions,0,,1920x1080@125%_p04_tStreamconditions.png
+1920x1080,1536x864,125 %,@125%,4   Streams,Stream properties,0,,1920x1080@125%_p04_tStreamproperties.png
+1920x1080,1536x864,125 %,@125%,5   Balances,Mass and energy (daily),0,,1920x1080@125%_p05_tMassandenergydaily.png
+1920x1080,1536x864,125 %,@125%,5   Balances,Energy by unit (design point),0,,1920x1080@125%_p05_tEnergybyunitdesign.png
+1920x1080,1536x864,125 %,@125%,5   Balances,Entropy and exergy,0,,1920x1080@125%_p05_tEntropyandexergy.png
+1920x1080,1536x864,125 %,@125%,5   Balances,Constraints,0,,1920x1080@125%_p05_tConstraints.png
+1920x1080,1536x864,125 %,@125%,6   Equipment,Tanks,0,,1920x1080@125%_p06_tTanks.png
+1920x1080,1536x864,125 %,@125%,6   Equipment,Pressure drop,0,,1920x1080@125%_p06_tPressuredrop.png
+1920x1080,1536x864,125 %,@125%,6   Equipment,Pumps and valve,0,,1920x1080@125%_p06_tPumpsandvalve.png
+1920x1080,1536x864,125 %,@125%,6   Equipment,Datasheets,0,,1920x1080@125%_p06_tDatasheets.png
+1920x1080,1536x864,125 %,@125%,7   Utilities,,0,,1920x1080@125%_p07.png
+1920x1080,1536x864,125 %,@125%,8   Economics,CAPEX,0,,1920x1080@125%_p08_tCAPEX.png
+1920x1080,1536x864,125 %,@125%,8   Economics,OPEX and LCOS,0,,1920x1080@125%_p08_tOPEXandLCOS.png
+1920x1080,1536x864,125 %,@125%,8   Economics,Price inputs,0,,1920x1080@125%_p08_tPriceinputs.png
+1920x1080,1536x864,125 %,@125%,9   Automation,P&&ID sketch,0,,1920x1080@125%_p09_tPIDsketch.png
+1920x1080,1536x864,125 %,@125%,9   Automation,State sequence,0,,1920x1080@125%_p09_tStatesequence.png
+1920x1080,1536x864,125 %,@125%,9   Automation,Loop register,0,,1920x1080@125%_p09_tLoopregister.png
+1920x1080,1536x864,125 %,@125%,9   Automation,Alarm register,0,,1920x1080@125%_p09_tAlarmregister.png
+1920x1080,1536x864,125 %,@125%,9   Automation,Cause and effect,0,,1920x1080@125%_p09_tCauseandeffect.png
+1920x1080,1536x864,125 %,@125%,9   Automation,Dynamic simulation,0,,1920x1080@125%_p09_tDynamicsimulation.png
+1920x1080,1536x864,125 %,@125%,10   Sensitivity,,0,,1920x1080@125%_p10.png
+1920x1080,1536x864,125 %,@125%,11   Verification,Hand vs software,0,,1920x1080@125%_p11_tHandvssoftware.png
+1920x1080,1536x864,125 %,@125%,11   Verification,Validation,0,,1920x1080@125%_p11_tValidation.png
+1920x1080,1536x864,125 %,@125%,11   Verification,Unit tests,0,,1920x1080@125%_p11_tUnittests.png
+1920x1080,1536x864,125 %,@125%,12   Data and sources,Property database,0,,1920x1080@125%_p12_tPropertydatabase.png
+1920x1080,1536x864,125 %,@125%,12   Data and sources,Design basis (inputs),0,,1920x1080@125%_p12_tDesignbasisinputs.png
+1920x1080,1536x864,125 %,@125%,13   Reports and log,,0,,1920x1080@125%_p13.png
+2560x1440,2048x1152,125 %,@125%,1   Dashboard,,0,,2560x1440@125%_p01.png
+2560x1440,2048x1152,125 %,@125%,2   Design basis,,0,,2560x1440@125%_p02.png
+2560x1440,2048x1152,125 %,@125%,3   Operating conditions,Inputs,0,,2560x1440@125%_p03_tInputs.png
+2560x1440,2048x1152,125 %,@125%,3   Operating conditions,Design day,0,,2560x1440@125%_p03_tDesignday.png
+2560x1440,2048x1152,125 %,@125%,3   Operating conditions,Base vs alternatives,0,,2560x1440@125%_p03_tBasevsalternatives.png
+2560x1440,2048x1152,125 %,@125%,3   Operating conditions,Alt A thermocline,0,,2560x1440@125%_p03_tAltAthermocline.png
+2560x1440,2048x1152,125 %,@125%,3   Operating conditions,Convergence,0,,2560x1440@125%_p03_tConvergence.png
+2560x1440,2048x1152,125 %,@125%,4   Streams,Process flow diagram,0,,2560x1440@125%_p04_tProcessflowdiagram.png
+2560x1440,2048x1152,125 %,@125%,4   Streams,Stream conditions,0,,2560x1440@125%_p04_tStreamconditions.png
+2560x1440,2048x1152,125 %,@125%,4   Streams,Stream properties,0,,2560x1440@125%_p04_tStreamproperties.png
+2560x1440,2048x1152,125 %,@125%,5   Balances,Mass and energy (daily),0,,2560x1440@125%_p05_tMassandenergydaily.png
+2560x1440,2048x1152,125 %,@125%,5   Balances,Energy by unit (design point),0,,2560x1440@125%_p05_tEnergybyunitdesign.png
+2560x1440,2048x1152,125 %,@125%,5   Balances,Entropy and exergy,0,,2560x1440@125%_p05_tEntropyandexergy.png
+2560x1440,2048x1152,125 %,@125%,5   Balances,Constraints,0,,2560x1440@125%_p05_tConstraints.png
+2560x1440,2048x1152,125 %,@125%,6   Equipment,Tanks,0,,2560x1440@125%_p06_tTanks.png
+2560x1440,2048x1152,125 %,@125%,6   Equipment,Pressure drop,0,,2560x1440@125%_p06_tPressuredrop.png
+2560x1440,2048x1152,125 %,@125%,6   Equipment,Pumps and valve,0,,2560x1440@125%_p06_tPumpsandvalve.png
+2560x1440,2048x1152,125 %,@125%,6   Equipment,Datasheets,0,,2560x1440@125%_p06_tDatasheets.png
+2560x1440,2048x1152,125 %,@125%,7   Utilities,,0,,2560x1440@125%_p07.png
+2560x1440,2048x1152,125 %,@125%,8   Economics,CAPEX,0,,2560x1440@125%_p08_tCAPEX.png
+2560x1440,2048x1152,125 %,@125%,8   Economics,OPEX and LCOS,0,,2560x1440@125%_p08_tOPEXandLCOS.png
+2560x1440,2048x1152,125 %,@125%,8   Economics,Price inputs,0,,2560x1440@125%_p08_tPriceinputs.png
+2560x1440,2048x1152,125 %,@125%,9   Automation,P&&ID sketch,0,,2560x1440@125%_p09_tPIDsketch.png
+2560x1440,2048x1152,125 %,@125%,9   Automation,State sequence,0,,2560x1440@125%_p09_tStatesequence.png
+2560x1440,2048x1152,125 %,@125%,9   Automation,Loop register,0,,2560x1440@125%_p09_tLoopregister.png
+2560x1440,2048x1152,125 %,@125%,9   Automation,Alarm register,0,,2560x1440@125%_p09_tAlarmregister.png
+2560x1440,2048x1152,125 %,@125%,9   Automation,Cause and effect,0,,2560x1440@125%_p09_tCauseandeffect.png
+2560x1440,2048x1152,125 %,@125%,9   Automation,Dynamic simulation,0,,2560x1440@125%_p09_tDynamicsimulation.png
+2560x1440,2048x1152,125 %,@125%,10   Sensitivity,,0,,2560x1440@125%_p10.png
+2560x1440,2048x1152,125 %,@125%,11   Verification,Hand vs software,0,,2560x1440@125%_p11_tHandvssoftware.png
+2560x1440,2048x1152,125 %,@125%,11   Verification,Validation,0,,2560x1440@125%_p11_tValidation.png
+2560x1440,2048x1152,125 %,@125%,11   Verification,Unit tests,0,,2560x1440@125%_p11_tUnittests.png
+2560x1440,2048x1152,125 %,@125%,12   Data and sources,Property database,0,,2560x1440@125%_p12_tPropertydatabase.png
+2560x1440,2048x1152,125 %,@125%,12   Data and sources,Design basis (inputs),0,,2560x1440@125%_p12_tDesignbasisinputs.png
+2560x1440,2048x1152,125 %,@125%,13   Reports and log,,0,,2560x1440@125%_p13.png
+dialog,,125 %,@125%,About dialog,,0,,about@125%.png
+1920x1080,1280x720,150 %,@150%,1   Dashboard,,0,,1920x1080@150%_p01.png
+1920x1080,1280x720,150 %,@150%,2   Design basis,,0,,1920x1080@150%_p02.png
+1920x1080,1280x720,150 %,@150%,3   Operating conditions,Inputs,0,,1920x1080@150%_p03_tInputs.png
+1920x1080,1280x720,150 %,@150%,3   Operating conditions,Design day,0,,1920x1080@150%_p03_tDesignday.png
+1920x1080,1280x720,150 %,@150%,3   Operating conditions,Base vs alternatives,0,,1920x1080@150%_p03_tBasevsalternatives.png
+1920x1080,1280x720,150 %,@150%,3   Operating conditions,Alt A thermocline,0,,1920x1080@150%_p03_tAltAthermocline.png
+1920x1080,1280x720,150 %,@150%,3   Operating conditions,Convergence,0,,1920x1080@150%_p03_tConvergence.png
+1920x1080,1280x720,150 %,@150%,4   Streams,Process flow diagram,0,,1920x1080@150%_p04_tProcessflowdiagram.png
+1920x1080,1280x720,150 %,@150%,4   Streams,Stream conditions,0,,1920x1080@150%_p04_tStreamconditions.png
+1920x1080,1280x720,150 %,@150%,4   Streams,Stream properties,0,,1920x1080@150%_p04_tStreamproperties.png
+1920x1080,1280x720,150 %,@150%,5   Balances,Mass and energy (daily),0,,1920x1080@150%_p05_tMassandenergydaily.png
+1920x1080,1280x720,150 %,@150%,5   Balances,Energy by unit (design point),0,,1920x1080@150%_p05_tEnergybyunitdesign.png
+1920x1080,1280x720,150 %,@150%,5   Balances,Entropy and exergy,0,,1920x1080@150%_p05_tEntropyandexergy.png
+1920x1080,1280x720,150 %,@150%,5   Balances,Constraints,0,,1920x1080@150%_p05_tConstraints.png
+1920x1080,1280x720,150 %,@150%,6   Equipment,Tanks,0,,1920x1080@150%_p06_tTanks.png
+1920x1080,1280x720,150 %,@150%,6   Equipment,Pressure drop,0,,1920x1080@150%_p06_tPressuredrop.png
+1920x1080,1280x720,150 %,@150%,6   Equipment,Pumps and valve,0,,1920x1080@150%_p06_tPumpsandvalve.png
+1920x1080,1280x720,150 %,@150%,6   Equipment,Datasheets,0,,1920x1080@150%_p06_tDatasheets.png
+1920x1080,1280x720,150 %,@150%,7   Utilities,,0,,1920x1080@150%_p07.png
+1920x1080,1280x720,150 %,@150%,8   Economics,CAPEX,0,,1920x1080@150%_p08_tCAPEX.png
+1920x1080,1280x720,150 %,@150%,8   Economics,OPEX and LCOS,0,,1920x1080@150%_p08_tOPEXandLCOS.png
+1920x1080,1280x720,150 %,@150%,8   Economics,Price inputs,0,,1920x1080@150%_p08_tPriceinputs.png
+1920x1080,1280x720,150 %,@150%,9   Automation,P&&ID sketch,0,,1920x1080@150%_p09_tPIDsketch.png
+1920x1080,1280x720,150 %,@150%,9   Automation,State sequence,0,,1920x1080@150%_p09_tStatesequence.png
+1920x1080,1280x720,150 %,@150%,9   Automation,Loop register,0,,1920x1080@150%_p09_tLoopregister.png
+1920x1080,1280x720,150 %,@150%,9   Automation,Alarm register,0,,1920x1080@150%_p09_tAlarmregister.png
+1920x1080,1280x720,150 %,@150%,9   Automation,Cause and effect,0,,1920x1080@150%_p09_tCauseandeffect.png
+1920x1080,1280x720,150 %,@150%,9   Automation,Dynamic simulation,0,,1920x1080@150%_p09_tDynamicsimulation.png
+1920x1080,1280x720,150 %,@150%,10   Sensitivity,,0,,1920x1080@150%_p10.png
+1920x1080,1280x720,150 %,@150%,11   Verification,Hand vs software,0,,1920x1080@150%_p11_tHandvssoftware.png
+1920x1080,1280x720,150 %,@150%,11   Verification,Validation,0,,1920x1080@150%_p11_tValidation.png
+1920x1080,1280x720,150 %,@150%,11   Verification,Unit tests,0,,1920x1080@150%_p11_tUnittests.png
+1920x1080,1280x720,150 %,@150%,12   Data and sources,Property database,0,,1920x1080@150%_p12_tPropertydatabase.png
+1920x1080,1280x720,150 %,@150%,12   Data and sources,Design basis (inputs),0,,1920x1080@150%_p12_tDesignbasisinputs.png
+1920x1080,1280x720,150 %,@150%,13   Reports and log,,0,,1920x1080@150%_p13.png
+2560x1440,1707x960,150 %,@150%,1   Dashboard,,0,,2560x1440@150%_p01.png
+2560x1440,1707x960,150 %,@150%,2   Design basis,,0,,2560x1440@150%_p02.png
+2560x1440,1707x960,150 %,@150%,3   Operating conditions,Inputs,0,,2560x1440@150%_p03_tInputs.png
+2560x1440,1707x960,150 %,@150%,3   Operating conditions,Design day,0,,2560x1440@150%_p03_tDesignday.png
+2560x1440,1707x960,150 %,@150%,3   Operating conditions,Base vs alternatives,0,,2560x1440@150%_p03_tBasevsalternatives.png
+2560x1440,1707x960,150 %,@150%,3   Operating conditions,Alt A thermocline,0,,2560x1440@150%_p03_tAltAthermocline.png
+2560x1440,1707x960,150 %,@150%,3   Operating conditions,Convergence,0,,2560x1440@150%_p03_tConvergence.png
+2560x1440,1707x960,150 %,@150%,4   Streams,Process flow diagram,0,,2560x1440@150%_p04_tProcessflowdiagram.png
+2560x1440,1707x960,150 %,@150%,4   Streams,Stream conditions,0,,2560x1440@150%_p04_tStreamconditions.png
+2560x1440,1707x960,150 %,@150%,4   Streams,Stream properties,0,,2560x1440@150%_p04_tStreamproperties.png
+2560x1440,1707x960,150 %,@150%,5   Balances,Mass and energy (daily),0,,2560x1440@150%_p05_tMassandenergydaily.png
+2560x1440,1707x960,150 %,@150%,5   Balances,Energy by unit (design point),0,,2560x1440@150%_p05_tEnergybyunitdesign.png
+2560x1440,1707x960,150 %,@150%,5   Balances,Entropy and exergy,0,,2560x1440@150%_p05_tEntropyandexergy.png
+2560x1440,1707x960,150 %,@150%,5   Balances,Constraints,0,,2560x1440@150%_p05_tConstraints.png
+2560x1440,1707x960,150 %,@150%,6   Equipment,Tanks,0,,2560x1440@150%_p06_tTanks.png
+2560x1440,1707x960,150 %,@150%,6   Equipment,Pressure drop,0,,2560x1440@150%_p06_tPressuredrop.png
+2560x1440,1707x960,150 %,@150%,6   Equipment,Pumps and valve,0,,2560x1440@150%_p06_tPumpsandvalve.png
+2560x1440,1707x960,150 %,@150%,6   Equipment,Datasheets,0,,2560x1440@150%_p06_tDatasheets.png
+2560x1440,1707x960,150 %,@150%,7   Utilities,,0,,2560x1440@150%_p07.png
+2560x1440,1707x960,150 %,@150%,8   Economics,CAPEX,0,,2560x1440@150%_p08_tCAPEX.png
+2560x1440,1707x960,150 %,@150%,8   Economics,OPEX and LCOS,0,,2560x1440@150%_p08_tOPEXandLCOS.png
+2560x1440,1707x960,150 %,@150%,8   Economics,Price inputs,0,,2560x1440@150%_p08_tPriceinputs.png
+2560x1440,1707x960,150 %,@150%,9   Automation,P&&ID sketch,0,,2560x1440@150%_p09_tPIDsketch.png
+2560x1440,1707x960,150 %,@150%,9   Automation,State sequence,0,,2560x1440@150%_p09_tStatesequence.png
+2560x1440,1707x960,150 %,@150%,9   Automation,Loop register,0,,2560x1440@150%_p09_tLoopregister.png
+2560x1440,1707x960,150 %,@150%,9   Automation,Alarm register,0,,2560x1440@150%_p09_tAlarmregister.png
+2560x1440,1707x960,150 %,@150%,9   Automation,Cause and effect,0,,2560x1440@150%_p09_tCauseandeffect.png
+2560x1440,1707x960,150 %,@150%,9   Automation,Dynamic simulation,0,,2560x1440@150%_p09_tDynamicsimulation.png
+2560x1440,1707x960,150 %,@150%,10   Sensitivity,,0,,2560x1440@150%_p10.png
+2560x1440,1707x960,150 %,@150%,11   Verification,Hand vs software,0,,2560x1440@150%_p11_tHandvssoftware.png
+2560x1440,1707x960,150 %,@150%,11   Verification,Validation,0,,2560x1440@150%_p11_tValidation.png
+2560x1440,1707x960,150 %,@150%,11   Verification,Unit tests,0,,2560x1440@150%_p11_tUnittests.png
+2560x1440,1707x960,150 %,@150%,12   Data and sources,Property database,0,,2560x1440@150%_p12_tPropertydatabase.png
+2560x1440,1707x960,150 %,@150%,12   Data and sources,Design basis (inputs),0,,2560x1440@150%_p12_tDesignbasisinputs.png
+2560x1440,1707x960,150 %,@150%,13   Reports and log,,0,,2560x1440@150%_p13.png
+3840x2160,2560x1440,150 %,@150%,1   Dashboard,,0,,3840x2160@150%_p01.png
+3840x2160,2560x1440,150 %,@150%,2   Design basis,,0,,3840x2160@150%_p02.png
+3840x2160,2560x1440,150 %,@150%,3   Operating conditions,Inputs,0,,3840x2160@150%_p03_tInputs.png
+3840x2160,2560x1440,150 %,@150%,3   Operating conditions,Design day,0,,3840x2160@150%_p03_tDesignday.png
+3840x2160,2560x1440,150 %,@150%,3   Operating conditions,Base vs alternatives,0,,3840x2160@150%_p03_tBasevsalternatives.png
+3840x2160,2560x1440,150 %,@150%,3   Operating conditions,Alt A thermocline,0,,3840x2160@150%_p03_tAltAthermocline.png
+3840x2160,2560x1440,150 %,@150%,3   Operating conditions,Convergence,0,,3840x2160@150%_p03_tConvergence.png
+3840x2160,2560x1440,150 %,@150%,4   Streams,Process flow diagram,0,,3840x2160@150%_p04_tProcessflowdiagram.png
+3840x2160,2560x1440,150 %,@150%,4   Streams,Stream conditions,0,,3840x2160@150%_p04_tStreamconditions.png
+3840x2160,2560x1440,150 %,@150%,4   Streams,Stream properties,0,,3840x2160@150%_p04_tStreamproperties.png
+3840x2160,2560x1440,150 %,@150%,5   Balances,Mass and energy (daily),0,,3840x2160@150%_p05_tMassandenergydaily.png
+3840x2160,2560x1440,150 %,@150%,5   Balances,Energy by unit (design point),0,,3840x2160@150%_p05_tEnergybyunitdesign.png
+3840x2160,2560x1440,150 %,@150%,5   Balances,Entropy and exergy,0,,3840x2160@150%_p05_tEntropyandexergy.png
+3840x2160,2560x1440,150 %,@150%,5   Balances,Constraints,0,,3840x2160@150%_p05_tConstraints.png
+3840x2160,2560x1440,150 %,@150%,6   Equipment,Tanks,0,,3840x2160@150%_p06_tTanks.png
+3840x2160,2560x1440,150 %,@150%,6   Equipment,Pressure drop,0,,3840x2160@150%_p06_tPressuredrop.png
+3840x2160,2560x1440,150 %,@150%,6   Equipment,Pumps and valve,0,,3840x2160@150%_p06_tPumpsandvalve.png
+3840x2160,2560x1440,150 %,@150%,6   Equipment,Datasheets,0,,3840x2160@150%_p06_tDatasheets.png
+3840x2160,2560x1440,150 %,@150%,7   Utilities,,0,,3840x2160@150%_p07.png
+3840x2160,2560x1440,150 %,@150%,8   Economics,CAPEX,0,,3840x2160@150%_p08_tCAPEX.png
+3840x2160,2560x1440,150 %,@150%,8   Economics,OPEX and LCOS,0,,3840x2160@150%_p08_tOPEXandLCOS.png
+3840x2160,2560x1440,150 %,@150%,8   Economics,Price inputs,0,,3840x2160@150%_p08_tPriceinputs.png
+3840x2160,2560x1440,150 %,@150%,9   Automation,P&&ID sketch,0,,3840x2160@150%_p09_tPIDsketch.png
+3840x2160,2560x1440,150 %,@150%,9   Automation,State sequence,0,,3840x2160@150%_p09_tStatesequence.png
+3840x2160,2560x1440,150 %,@150%,9   Automation,Loop register,0,,3840x2160@150%_p09_tLoopregister.png
+3840x2160,2560x1440,150 %,@150%,9   Automation,Alarm register,0,,3840x2160@150%_p09_tAlarmregister.png
+3840x2160,2560x1440,150 %,@150%,9   Automation,Cause and effect,0,,3840x2160@150%_p09_tCauseandeffect.png
+3840x2160,2560x1440,150 %,@150%,9   Automation,Dynamic simulation,0,,3840x2160@150%_p09_tDynamicsimulation.png
+3840x2160,2560x1440,150 %,@150%,10   Sensitivity,,0,,3840x2160@150%_p10.png
+3840x2160,2560x1440,150 %,@150%,11   Verification,Hand vs software,0,,3840x2160@150%_p11_tHandvssoftware.png
+3840x2160,2560x1440,150 %,@150%,11   Verification,Validation,0,,3840x2160@150%_p11_tValidation.png
+3840x2160,2560x1440,150 %,@150%,11   Verification,Unit tests,0,,3840x2160@150%_p11_tUnittests.png
+3840x2160,2560x1440,150 %,@150%,12   Data and sources,Property database,0,,3840x2160@150%_p12_tPropertydatabase.png
+3840x2160,2560x1440,150 %,@150%,12   Data and sources,Design basis (inputs),0,,3840x2160@150%_p12_tDesignbasisinputs.png
+3840x2160,2560x1440,150 %,@150%,13   Reports and log,,0,,3840x2160@150%_p13.png
+dialog,,150 %,@150%,About dialog,,0,,about@150%.png
+1920x1080,1097x617,175 %,@175%,1,,0,,1920x1080@175%_p01.png
+1920x1080,1097x617,175 %,@175%,2,,0,,1920x1080@175%_p02.png
+1920x1080,1097x617,175 %,@175%,3,Inputs,0,,1920x1080@175%_p03_tInputs.png
+1920x1080,1097x617,175 %,@175%,3,Design day,0,,1920x1080@175%_p03_tDesignday.png
+1920x1080,1097x617,175 %,@175%,3,Base vs alternatives,0,,1920x1080@175%_p03_tBasevsalternatives.png
+1920x1080,1097x617,175 %,@175%,3,Alt A thermocline,0,,1920x1080@175%_p03_tAltAthermocline.png
+1920x1080,1097x617,175 %,@175%,3,Convergence,0,,1920x1080@175%_p03_tConvergence.png
+1920x1080,1097x617,175 %,@175%,4,Process flow diagram,0,,1920x1080@175%_p04_tProcessflowdiagram.png
+1920x1080,1097x617,175 %,@175%,4,Stream conditions,0,,1920x1080@175%_p04_tStreamconditions.png
+1920x1080,1097x617,175 %,@175%,4,Stream properties,0,,1920x1080@175%_p04_tStreamproperties.png
+1920x1080,1097x617,175 %,@175%,5,Mass and energy (daily),0,,1920x1080@175%_p05_tMassandenergydaily.png
+1920x1080,1097x617,175 %,@175%,5,Energy by unit (design point),0,,1920x1080@175%_p05_tEnergybyunitdesign.png
+1920x1080,1097x617,175 %,@175%,5,Entropy and exergy,0,,1920x1080@175%_p05_tEntropyandexergy.png
+1920x1080,1097x617,175 %,@175%,5,Constraints,0,,1920x1080@175%_p05_tConstraints.png
+1920x1080,1097x617,175 %,@175%,6,Tanks,0,,1920x1080@175%_p06_tTanks.png
+1920x1080,1097x617,175 %,@175%,6,Pressure drop,0,,1920x1080@175%_p06_tPressuredrop.png
+1920x1080,1097x617,175 %,@175%,6,Pumps and valve,0,,1920x1080@175%_p06_tPumpsandvalve.png
+1920x1080,1097x617,175 %,@175%,6,Datasheets,0,,1920x1080@175%_p06_tDatasheets.png
+1920x1080,1097x617,175 %,@175%,7,,0,,1920x1080@175%_p07.png
+1920x1080,1097x617,175 %,@175%,8,CAPEX,0,,1920x1080@175%_p08_tCAPEX.png
+1920x1080,1097x617,175 %,@175%,8,OPEX and LCOS,0,,1920x1080@175%_p08_tOPEXandLCOS.png
+1920x1080,1097x617,175 %,@175%,8,Price inputs,0,,1920x1080@175%_p08_tPriceinputs.png
+1920x1080,1097x617,175 %,@175%,9,P&&ID sketch,0,,1920x1080@175%_p09_tPIDsketch.png
+1920x1080,1097x617,175 %,@175%,9,State sequence,0,,1920x1080@175%_p09_tStatesequence.png
+1920x1080,1097x617,175 %,@175%,9,Loop register,0,,1920x1080@175%_p09_tLoopregister.png
+1920x1080,1097x617,175 %,@175%,9,Alarm register,0,,1920x1080@175%_p09_tAlarmregister.png
+1920x1080,1097x617,175 %,@175%,9,Cause and effect,0,,1920x1080@175%_p09_tCauseandeffect.png
+1920x1080,1097x617,175 %,@175%,9,Dynamic simulation,0,,1920x1080@175%_p09_tDynamicsimulation.png
+1920x1080,1097x617,175 %,@175%,10,,0,,1920x1080@175%_p10.png
+1920x1080,1097x617,175 %,@175%,11,Hand vs software,0,,1920x1080@175%_p11_tHandvssoftware.png
+1920x1080,1097x617,175 %,@175%,11,Validation,0,,1920x1080@175%_p11_tValidation.png
+1920x1080,1097x617,175 %,@175%,11,Unit tests,0,,1920x1080@175%_p11_tUnittests.png
+1920x1080,1097x617,175 %,@175%,12,Property database,0,,1920x1080@175%_p12_tPropertydatabase.png
+1920x1080,1097x617,175 %,@175%,12,Design basis (inputs),0,,1920x1080@175%_p12_tDesignbasisinputs.png
+1920x1080,1097x617,175 %,@175%,13,,0,,1920x1080@175%_p13.png
+2560x1440,1463x823,175 %,@175%,1   Dashboard,,0,,2560x1440@175%_p01.png
+2560x1440,1463x823,175 %,@175%,2   Design basis,,0,,2560x1440@175%_p02.png
+2560x1440,1463x823,175 %,@175%,3   Operating conditions,Inputs,0,,2560x1440@175%_p03_tInputs.png
+2560x1440,1463x823,175 %,@175%,3   Operating conditions,Design day,0,,2560x1440@175%_p03_tDesignday.png
+2560x1440,1463x823,175 %,@175%,3   Operating conditions,Base vs alternatives,0,,2560x1440@175%_p03_tBasevsalternatives.png
+2560x1440,1463x823,175 %,@175%,3   Operating conditions,Alt A thermocline,0,,2560x1440@175%_p03_tAltAthermocline.png
+2560x1440,1463x823,175 %,@175%,3   Operating conditions,Convergence,0,,2560x1440@175%_p03_tConvergence.png
+2560x1440,1463x823,175 %,@175%,4   Streams,Process flow diagram,0,,2560x1440@175%_p04_tProcessflowdiagram.png
+2560x1440,1463x823,175 %,@175%,4   Streams,Stream conditions,0,,2560x1440@175%_p04_tStreamconditions.png
+2560x1440,1463x823,175 %,@175%,4   Streams,Stream properties,0,,2560x1440@175%_p04_tStreamproperties.png
+2560x1440,1463x823,175 %,@175%,5   Balances,Mass and energy (daily),0,,2560x1440@175%_p05_tMassandenergydaily.png
+2560x1440,1463x823,175 %,@175%,5   Balances,Energy by unit (design point),0,,2560x1440@175%_p05_tEnergybyunitdesign.png
+2560x1440,1463x823,175 %,@175%,5   Balances,Entropy and exergy,0,,2560x1440@175%_p05_tEntropyandexergy.png
+2560x1440,1463x823,175 %,@175%,5   Balances,Constraints,0,,2560x1440@175%_p05_tConstraints.png
+2560x1440,1463x823,175 %,@175%,6   Equipment,Tanks,0,,2560x1440@175%_p06_tTanks.png
+2560x1440,1463x823,175 %,@175%,6   Equipment,Pressure drop,0,,2560x1440@175%_p06_tPressuredrop.png
+2560x1440,1463x823,175 %,@175%,6   Equipment,Pumps and valve,0,,2560x1440@175%_p06_tPumpsandvalve.png
+2560x1440,1463x823,175 %,@175%,6   Equipment,Datasheets,0,,2560x1440@175%_p06_tDatasheets.png
+2560x1440,1463x823,175 %,@175%,7   Utilities,,0,,2560x1440@175%_p07.png
+2560x1440,1463x823,175 %,@175%,8   Economics,CAPEX,0,,2560x1440@175%_p08_tCAPEX.png
+2560x1440,1463x823,175 %,@175%,8   Economics,OPEX and LCOS,0,,2560x1440@175%_p08_tOPEXandLCOS.png
+2560x1440,1463x823,175 %,@175%,8   Economics,Price inputs,0,,2560x1440@175%_p08_tPriceinputs.png
+2560x1440,1463x823,175 %,@175%,9   Automation,P&&ID sketch,0,,2560x1440@175%_p09_tPIDsketch.png
+2560x1440,1463x823,175 %,@175%,9   Automation,State sequence,0,,2560x1440@175%_p09_tStatesequence.png
+2560x1440,1463x823,175 %,@175%,9   Automation,Loop register,0,,2560x1440@175%_p09_tLoopregister.png
+2560x1440,1463x823,175 %,@175%,9   Automation,Alarm register,0,,2560x1440@175%_p09_tAlarmregister.png
+2560x1440,1463x823,175 %,@175%,9   Automation,Cause and effect,0,,2560x1440@175%_p09_tCauseandeffect.png
+2560x1440,1463x823,175 %,@175%,9   Automation,Dynamic simulation,0,,2560x1440@175%_p09_tDynamicsimulation.png
+2560x1440,1463x823,175 %,@175%,10   Sensitivity,,0,,2560x1440@175%_p10.png
+2560x1440,1463x823,175 %,@175%,11   Verification,Hand vs software,0,,2560x1440@175%_p11_tHandvssoftware.png
+2560x1440,1463x823,175 %,@175%,11   Verification,Validation,0,,2560x1440@175%_p11_tValidation.png
+2560x1440,1463x823,175 %,@175%,11   Verification,Unit tests,0,,2560x1440@175%_p11_tUnittests.png
+2560x1440,1463x823,175 %,@175%,12   Data and sources,Property database,0,,2560x1440@175%_p12_tPropertydatabase.png
+2560x1440,1463x823,175 %,@175%,12   Data and sources,Design basis (inputs),0,,2560x1440@175%_p12_tDesignbasisinputs.png
+2560x1440,1463x823,175 %,@175%,13   Reports and log,,0,,2560x1440@175%_p13.png
+dialog,,175 %,@175%,About dialog,,0,,about@175%.png
+3840x2160,1920x1080,200 %,@200%,1   Dashboard,,0,,3840x2160@200%_p01.png
+3840x2160,1920x1080,200 %,@200%,2   Design basis,,0,,3840x2160@200%_p02.png
+3840x2160,1920x1080,200 %,@200%,3   Operating conditions,Inputs,0,,3840x2160@200%_p03_tInputs.png
+3840x2160,1920x1080,200 %,@200%,3   Operating conditions,Design day,0,,3840x2160@200%_p03_tDesignday.png
+3840x2160,1920x1080,200 %,@200%,3   Operating conditions,Base vs alternatives,0,,3840x2160@200%_p03_tBasevsalternatives.png
+3840x2160,1920x1080,200 %,@200%,3   Operating conditions,Alt A thermocline,0,,3840x2160@200%_p03_tAltAthermocline.png
+3840x2160,1920x1080,200 %,@200%,3   Operating conditions,Convergence,0,,3840x2160@200%_p03_tConvergence.png
+3840x2160,1920x1080,200 %,@200%,4   Streams,Process flow diagram,0,,3840x2160@200%_p04_tProcessflowdiagram.png
+3840x2160,1920x1080,200 %,@200%,4   Streams,Stream conditions,0,,3840x2160@200%_p04_tStreamconditions.png
+3840x2160,1920x1080,200 %,@200%,4   Streams,Stream properties,0,,3840x2160@200%_p04_tStreamproperties.png
+3840x2160,1920x1080,200 %,@200%,5   Balances,Mass and energy (daily),0,,3840x2160@200%_p05_tMassandenergydaily.png
+3840x2160,1920x1080,200 %,@200%,5   Balances,Energy by unit (design point),0,,3840x2160@200%_p05_tEnergybyunitdesign.png
+3840x2160,1920x1080,200 %,@200%,5   Balances,Entropy and exergy,0,,3840x2160@200%_p05_tEntropyandexergy.png
+3840x2160,1920x1080,200 %,@200%,5   Balances,Constraints,0,,3840x2160@200%_p05_tConstraints.png
+3840x2160,1920x1080,200 %,@200%,6   Equipment,Tanks,0,,3840x2160@200%_p06_tTanks.png
+3840x2160,1920x1080,200 %,@200%,6   Equipment,Pressure drop,0,,3840x2160@200%_p06_tPressuredrop.png
+3840x2160,1920x1080,200 %,@200%,6   Equipment,Pumps and valve,0,,3840x2160@200%_p06_tPumpsandvalve.png
+3840x2160,1920x1080,200 %,@200%,6   Equipment,Datasheets,0,,3840x2160@200%_p06_tDatasheets.png
+3840x2160,1920x1080,200 %,@200%,7   Utilities,,0,,3840x2160@200%_p07.png
+3840x2160,1920x1080,200 %,@200%,8   Economics,CAPEX,0,,3840x2160@200%_p08_tCAPEX.png
+3840x2160,1920x1080,200 %,@200%,8   Economics,OPEX and LCOS,0,,3840x2160@200%_p08_tOPEXandLCOS.png
+3840x2160,1920x1080,200 %,@200%,8   Economics,Price inputs,0,,3840x2160@200%_p08_tPriceinputs.png
+3840x2160,1920x1080,200 %,@200%,9   Automation,P&&ID sketch,0,,3840x2160@200%_p09_tPIDsketch.png
+3840x2160,1920x1080,200 %,@200%,9   Automation,State sequence,0,,3840x2160@200%_p09_tStatesequence.png
+3840x2160,1920x1080,200 %,@200%,9   Automation,Loop register,0,,3840x2160@200%_p09_tLoopregister.png
+3840x2160,1920x1080,200 %,@200%,9   Automation,Alarm register,0,,3840x2160@200%_p09_tAlarmregister.png
+3840x2160,1920x1080,200 %,@200%,9   Automation,Cause and effect,0,,3840x2160@200%_p09_tCauseandeffect.png
+3840x2160,1920x1080,200 %,@200%,9   Automation,Dynamic simulation,0,,3840x2160@200%_p09_tDynamicsimulation.png
+3840x2160,1920x1080,200 %,@200%,10   Sensitivity,,0,,3840x2160@200%_p10.png
+3840x2160,1920x1080,200 %,@200%,11   Verification,Hand vs software,0,,3840x2160@200%_p11_tHandvssoftware.png
+3840x2160,1920x1080,200 %,@200%,11   Verification,Validation,0,,3840x2160@200%_p11_tValidation.png
+3840x2160,1920x1080,200 %,@200%,11   Verification,Unit tests,0,,3840x2160@200%_p11_tUnittests.png
+3840x2160,1920x1080,200 %,@200%,12   Data and sources,Property database,0,,3840x2160@200%_p12_tPropertydatabase.png
+3840x2160,1920x1080,200 %,@200%,12   Data and sources,Design basis (inputs),0,,3840x2160@200%_p12_tDesignbasisinputs.png
+3840x2160,1920x1080,200 %,@200%,13   Reports and log,,0,,3840x2160@200%_p13.png
+dialog,,200 %,@200%,About dialog,,0,,about@200%.png

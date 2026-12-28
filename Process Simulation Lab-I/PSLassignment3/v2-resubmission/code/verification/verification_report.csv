@@ -1,0 +1,42 @@
+No.,Quantity,Unit,Hand (6 s.f.),Software,Relative deviation,Status
+1,Salt density at T_hot,kg/m3,1730.66,1730.66,1.314e-16,PASS
+2,Salt density at T_cold,kg/m3,1905.56,1905.56,0.000e+00,PASS
+3,Salt c_p at T_hot,J/(kg K),1540.18,1540.18,0.000e+00,PASS
+4,Stored sensible heat per kg,J/kg,417046,417045.75,5.995e-07,PASS
+5,Usable storage energy,J,3.456e+12,3.456e+12,0.000e+00,PASS
+6,Usable salt mass,kg,8.28686e+06,8286860.61,7.412e-08,PASS
+7,Design charge flow,kg/s,719.345,719.345539,7.499e-07,PASS
+8,Design discharge flow,kg/s,287.738,287.738216,7.499e-07,PASS
+9,Riser inside diameter,m,0.48894,0.48894,0.000e+00,PASS
+10,Riser velocity at design flow,m/s,2.01054,2.01054552,2.743e-06,PASS
+11,Hot-line inside diameter,m,0.30484,0.30484,0.000e+00,PASS
+12,Tank floor area,m2,478.827,478.82661,8.138e-07,PASS
+13,Tank diameter,m,24.6913,24.6913138,5.574e-07,PASS
+14,Hot tank bottom course t_d (one-foot),mm,40.8873,40.8873393,9.617e-07,PASS
+15,"Hot tank hoop stress, corroded bottom course",MPa,72.0954,72.0953954,6.447e-08,PASS
+16,"Reynolds number, riser rack",-,534302,534301.948,9.814e-08,PASS
+17,"Darcy friction factor, riser rack",-,0.0142261,0.0142261112,7.891e-07,PASS
+18,"Friction loss, riser rack",Pa,21118.2,21118.1611,1.844e-06,PASS
+19,"Friction loss, downcomer vertical",Pa,17403.7,17403.7329,1.890e-06,PASS
+20,"Tube velocity, panel 1",m/s,3.07263,3.07262921,2.581e-07,PASS
+21,Receiver pressure drop,Pa,703372,703370.037,2.791e-06,PASS
+22,Receiver inlet pressure,Pa,953372,953370.037,2.059e-06,PASS
+23,P-101 discharge pressure,Pa,3.76504e+06,3765037.07,7.769e-07,PASS
+24,P-101 head,m,189.666,189.665623,1.989e-06,PASS
+25,P-101 shaft power,W,1.67415e+06,1674149.08,5.513e-07,PASS
+26,P-101 electric power,W,1.76226e+06,1762262.19,1.241e-06,PASS
+27,Pressure at downcomer base,Pa,2.60867e+06,2608673.03,1.162e-06,PASS
+28,PV-102 pressure drop,Pa,2.24404e+06,2244043.56,1.588e-06,PASS
+29,PV-102 dissipated power,W,933671,933672.023,1.095e-06,PASS
+30,P-101 NPSHa at heel level,m,6.12166,6.12164889,1.815e-06,PASS
+31,Receiver inlet enthalpy,J/kg,390079,390079.442,1.132e-06,PASS
+32,Receiver flow,kg/s,720.069,720.070166,1.620e-06,PASS
+33,Flow exergy of hot salt,J/kg,348721,348719.362,4.697e-06,PASS
+34,Flow exergy of cold salt,J/kg,111288,111287.555,3.998e-06,PASS
+35,Exergy / energy of stored heat,-,0.569321,0.569318371,4.618e-06,PASS
+36,Floor thermal resistance,m2 K/W,5.78919,5.78919414,7.150e-07,PASS
+37,Floor heat flux at T_hot,W/m2,90.6863,90.686197,1.136e-06,PASS
+38,Capital recovery factor,1/y,0.110168,0.110168072,6.553e-07,PASS
+39,Heat cycled per year,kWh/y,3.168e+08,316800000,0.000e+00,PASS
+40,Levelised cost of storage,INR/kWh,1.52261,1.52260768,1.522e-06,PASS
+41,Salt inventory cost,INR,7.21758e+08,721757832,2.324e-07,PASS
