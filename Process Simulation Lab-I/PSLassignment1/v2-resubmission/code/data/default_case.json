@@ -1,0 +1,256 @@
+{
+ "_about": "CPS-22 default test case: high-pressure (10 bar) flash pre-concentration of a hydrous-ethanol stream. Each input: value, unit, status (GIVEN / SOURCED / CHOSEN / ASSUMED) and note.",
+ "case_name": "Base case: 500 kmol/h aqueous ethanol, 10 bar flash, 80 % ethanol to vapour",
+ "feed": {
+  "F": {
+   "value": 500.0,
+   "unit": "kmol/h",
+   "status": "CHOSEN",
+   "note": "about 13 t/h of a 50 wt% ethanol stream (beer-column side draw of a ~50 kt/y ethanol plant)"
+  },
+  "z": {
+   "value": [
+    0.005,
+    0.28,
+    0.715
+   ],
+   "unit": "mol/mol (methanol, ethanol, water)",
+   "status": "CHOSEN",
+   "note": "0.28 mol/mol ethanol = 49.7 wt%; 0.5 mol% methanol as a typical congener"
+  },
+  "T": {
+   "value": 35.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "feed tank temperature"
+  },
+  "P": {
+   "value": 1.8,
+   "unit": "bar(a)",
+   "status": "CHOSEN",
+   "note": "pump suction pressure (tank + static head)"
+  }
+ },
+ "flash": {
+  "P": {
+   "value": 10.0,
+   "unit": "bar(a)",
+   "status": "CHOSEN",
+   "note": "high-pressure separator; the vapour can feed a pressure-cascaded (double-effect) rectifier"
+  },
+  "spec": {
+   "value": "recovery",
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "'recovery' = find T so that the given fraction of the ethanol leaves in the vapour; 'T' = fixed temperature"
+  },
+  "recovery": {
+   "value": 0.8,
+   "unit": "mol/mol",
+   "status": "CHOSEN",
+   "note": "fraction of feed ethanol sent overhead"
+  },
+  "T": {
+   "value": 162.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "used only when spec = 'T'"
+  },
+  "model": {
+   "value": "GPHI_FULL",
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "M4 NRTL-SRK full gamma-phi; M1-M3, M5 for benchmarking"
+  }
+ },
+ "pump": {
+  "dP_heater": {
+   "value": 0.5,
+   "unit": "bar",
+   "status": "ASSUMED",
+   "note": "E-101 tube-side pressure drop, range 0.3-1.0 bar"
+  },
+  "eta": {
+   "value": 0.65,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "centrifugal pump efficiency, range 0.55-0.75"
+  },
+  "eta_motor": {
+   "value": 0.93,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "motor efficiency, range 0.90-0.95"
+  }
+ },
+ "heater": {
+  "P_steam": {
+   "value": 15.0,
+   "unit": "bar(a)",
+   "status": "CHOSEN",
+   "note": "saturated medium-pressure steam, condensate leaves saturated"
+  },
+  "U_preheat": {
+   "value": 750.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "condensing steam / liquid, range 600-1000"
+  },
+  "U_boil": {
+   "value": 1100.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "condensing steam / boiling aqueous organic, range 800-1500"
+  },
+  "dT_min": {
+   "value": 10.0,
+   "unit": "K",
+   "status": "CHOSEN",
+   "note": "minimum steam-to-process approach temperature"
+  }
+ },
+ "condenser": {
+  "dP": {
+   "value": 0.2,
+   "unit": "bar",
+   "status": "ASSUMED",
+   "note": "E-102 shell-side pressure drop, range 0.1-0.3 bar"
+  },
+  "T_cw_in": {
+   "value": 30.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "cooling-water supply, range 28-33 C (Indian site)"
+  },
+  "T_cw_out": {
+   "value": 40.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "cooling-water return, range 38-45 C"
+  },
+  "U": {
+   "value": 900.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "condensing organic vapour / water, range 600-1200"
+  },
+  "cp_cw": {
+   "value": 4180.0,
+   "unit": "J/(kg K)",
+   "status": "SOURCED",
+   "note": "liquid water at 35 C, IAPWS-95: 4178 J/(kg K)"
+  }
+ },
+ "separator": {
+  "K_SB": {
+   "value": 0.07,
+   "unit": "m/s",
+   "status": "ASSUMED",
+   "note": "Souders-Brown factor for a vertical drum with mesh pad at 10 bar, range 0.05-0.11 (GPSA Fig. 7-9 type values, from memory)"
+  },
+  "flood_frac": {
+   "value": 0.8,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "design vapour velocity = 80 % of the Souders-Brown maximum"
+  },
+  "t_hold": {
+   "value": 5.0,
+   "unit": "min",
+   "status": "ASSUMED",
+   "note": "liquid hold-up time (normal to low level), range 3-10 min"
+  },
+  "t_surge": {
+   "value": 2.0,
+   "unit": "min",
+   "status": "ASSUMED",
+   "note": "surge time (normal to high level), range 1-5 min"
+  },
+  "S_allow": {
+   "value": 138.0,
+   "unit": "MPa",
+   "status": "ASSUMED",
+   "note": "SA-516 Gr.70 allowable stress near 200 C (ASME II-D, from memory)"
+  },
+  "E_weld": {
+   "value": 0.85,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "spot-radiographed joint efficiency"
+  },
+  "CA": {
+   "value": 3.0,
+   "unit": "mm",
+   "status": "ASSUMED",
+   "note": "corrosion allowance"
+  },
+  "LD_min": {
+   "value": 3.0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "minimum height/diameter ratio (range 2.5-5)"
+  }
+ },
+ "economics": {
+  "CEPCI_2001": {
+   "value": 397.0,
+   "unit": "-",
+   "status": "SOURCED",
+   "note": "Turton et al. 2018 cost base (CEPCI 397, Sept. 2001)"
+  },
+  "CEPCI_now": {
+   "value": 800.0,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "CEPCI 2024 annual average about 800 (from memory, verify in Chemical Engineering magazine)"
+  },
+  "USD_INR": {
+   "value": 84.0,
+   "unit": "INR/USD",
+   "status": "ASSUMED",
+   "note": "2024 average about 83-84"
+  },
+  "steam_price": {
+   "value": 2200.0,
+   "unit": "INR/t",
+   "status": "ASSUMED",
+   "note": "MP steam from a coal/biomass boiler, range 1500-3000 INR/t"
+  },
+  "cw_price": {
+   "value": 5.0,
+   "unit": "INR/m3",
+   "status": "ASSUMED",
+   "note": "circulating cooling water incl. pumping and make-up, range 3-10 INR/m3"
+  },
+  "elec_price": {
+   "value": 8.0,
+   "unit": "INR/kWh",
+   "status": "ASSUMED",
+   "note": "industrial tariff, range 6-10 INR/kWh"
+  },
+  "hours": {
+   "value": 8000.0,
+   "unit": "h/y",
+   "status": "ASSUMED",
+   "note": "operating hours, range 7500-8400"
+  },
+  "rate": {
+   "value": 0.1,
+   "unit": "1/y",
+   "status": "ASSUMED",
+   "note": "discount rate for annualising CAPEX"
+  },
+  "life": {
+   "value": 10.0,
+   "unit": "y",
+   "status": "ASSUMED",
+   "note": "plant life for annualising CAPEX"
+  },
+  "contingency": {
+   "value": 0.18,
+   "unit": "-",
+   "status": "SOURCED",
+   "note": "Turton total-module factor: contingency 15 % + fee 3 % of bare-module cost"
+  }
+ }
+}

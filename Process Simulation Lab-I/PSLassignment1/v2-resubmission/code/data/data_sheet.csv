@@ -1,0 +1,58 @@
+group,quantity,symbol,value,unit,source,status,note
+feed,F,F,500.0,kmol/h,default_case.json,CHOSEN,about 13 t/h of a 50 wt% ethanol stream (beer-column side draw of a ~50 kt/y ethanol plant)
+feed,z,z_{i},"[0.005, 0.28, 0.715]","mol/mol (methanol, ethanol, water)",default_case.json,CHOSEN,0.28 mol/mol ethanol = 49.7 wt%; 0.5 mol% methanol as a typical congener
+feed,T,T,35.0,degC,default_case.json,CHOSEN,feed tank temperature
+feed,P,P,1.8,bar(a),default_case.json,CHOSEN,pump suction pressure (tank + static head)
+flash,P,P,10.0,bar(a),default_case.json,CHOSEN,high-pressure separator; the vapour can feed a pressure-cascaded (double-effect) rectifier
+flash,spec,-,recovery,-,default_case.json,CHOSEN,'recovery' = find T so that the given fraction of the ethanol leaves in the vapour; 'T' = fixed temperature
+flash,recovery,R_{EtOH},0.8,mol/mol,default_case.json,CHOSEN,fraction of feed ethanol sent overhead
+flash,T,T,162.0,degC,default_case.json,CHOSEN,used only when spec = 'T'
+flash,model,-,GPHI_FULL,-,default_case.json,CHOSEN,"M4 NRTL-SRK full gamma-phi; M1-M3, M5 for benchmarking"
+pump,dP_heater,dP_heater,0.5,bar,default_case.json,ASSUMED,"E-101 tube-side pressure drop, range 0.3-1.0 bar"
+pump,eta,η_{p},0.65,-,default_case.json,ASSUMED,"centrifugal pump efficiency, range 0.55-0.75"
+pump,eta_motor,η_{m},0.93,-,default_case.json,ASSUMED,"motor efficiency, range 0.90-0.95"
+heater,P_steam,P_{st},15.0,bar(a),default_case.json,CHOSEN,"saturated medium-pressure steam, condensate leaves saturated"
+heater,U_preheat,U_{pre},750.0,W/(m2 K),default_case.json,ASSUMED,"condensing steam / liquid, range 600-1000"
+heater,U_boil,U_{boil},1100.0,W/(m2 K),default_case.json,ASSUMED,"condensing steam / boiling aqueous organic, range 800-1500"
+heater,dT_min,dT_min,10.0,K,default_case.json,CHOSEN,minimum steam-to-process approach temperature
+condenser,dP,Δp,0.2,bar,default_case.json,ASSUMED,"E-102 shell-side pressure drop, range 0.1-0.3 bar"
+condenser,T_cw_in,"T_{cw,in}",30.0,degC,default_case.json,ASSUMED,"cooling-water supply, range 28-33 C (Indian site)"
+condenser,T_cw_out,"T_{cw,out}",40.0,degC,default_case.json,ASSUMED,"cooling-water return, range 38-45 C"
+condenser,U,U,900.0,W/(m2 K),default_case.json,ASSUMED,"condensing organic vapour / water, range 600-1200"
+condenser,cp_cw,cp_cw,4180.0,J/(kg K),default_case.json,SOURCED,"liquid water at 35 C, IAPWS-95: 4178 J/(kg K)"
+separator,K_SB,K_{SB},0.07,m/s,default_case.json,ASSUMED,"Souders-Brown factor for a vertical drum with mesh pad at 10 bar, range 0.05-0.11 (GPSA Fig. 7-9 type values, from memory)"
+separator,flood_frac,flood_frac,0.8,-,default_case.json,CHOSEN,design vapour velocity = 80 % of the Souders-Brown maximum
+separator,t_hold,t_{hold},5.0,min,default_case.json,ASSUMED,"liquid hold-up time (normal to low level), range 3-10 min"
+separator,t_surge,t_{surge},2.0,min,default_case.json,ASSUMED,"surge time (normal to high level), range 1-5 min"
+separator,S_allow,S_allow,138.0,MPa,default_case.json,ASSUMED,"SA-516 Gr.70 allowable stress near 200 C (ASME II-D, from memory)"
+separator,E_weld,E_weld,0.85,-,default_case.json,ASSUMED,spot-radiographed joint efficiency
+separator,CA,CA,3.0,mm,default_case.json,ASSUMED,corrosion allowance
+separator,LD_min,LD_min,3.0,-,default_case.json,CHOSEN,minimum height/diameter ratio (range 2.5-5)
+economics,CEPCI_2001,CEPCI_2001,397.0,-,default_case.json,SOURCED,"Turton et al. 2018 cost base (CEPCI 397, Sept. 2001)"
+economics,CEPCI_now,I_{now},800.0,-,default_case.json,ASSUMED,"CEPCI 2024 annual average about 800 (from memory, verify in Chemical Engineering magazine)"
+economics,USD_INR,e,84.0,INR/USD,default_case.json,ASSUMED,2024 average about 83-84
+economics,steam_price,c_{st},2200.0,INR/t,default_case.json,ASSUMED,"MP steam from a coal/biomass boiler, range 1500-3000 INR/t"
+economics,cw_price,c_{cw},5.0,INR/m3,default_case.json,ASSUMED,"circulating cooling water incl. pumping and make-up, range 3-10 INR/m3"
+economics,elec_price,c_{el},8.0,INR/kWh,default_case.json,ASSUMED,"industrial tariff, range 6-10 INR/kWh"
+economics,hours,t_{op},8000.0,h/y,default_case.json,ASSUMED,"operating hours, range 7500-8400"
+economics,rate,i,0.1,1/y,default_case.json,ASSUMED,discount rate for annualising CAPEX
+economics,life,n,10.0,y,default_case.json,ASSUMED,plant life for annualising CAPEX
+economics,contingency,f_{c},0.18,-,default_case.json,SOURCED,Turton total-module factor: contingency 15 % + fee 3 % of bare-module cost
+property,MW methanol,MW,32.04186,g/mol,"IUPAC standard atomic weights, as tabulated in chemicals 1.5.2",SOURCED,
+property,MW ethanol,MW,46.06844,g/mol,"IUPAC standard atomic weights, as tabulated in chemicals 1.5.2",SOURCED,
+property,MW water,MW,18.01528,g/mol,"IUPAC standard atomic weights, as tabulated in chemicals 1.5.2",SOURCED,
+property,Tc methanol,Tc,513.38,K,Critical points of the reference EOS: de Reuck & Craven (1993) methanol; Schroeder et al. (2014) ethanol; IAPWS-95 water (Wagner & Pruss 2002); as listed in CoolProp 8.1 and chemicals 1.5.2 (HEOS),SOURCED,
+property,Tc ethanol,Tc,514.71,K,Critical points of the reference EOS: de Reuck & Craven (1993) methanol; Schroeder et al. (2014) ethanol; IAPWS-95 water (Wagner & Pruss 2002); as listed in CoolProp 8.1 and chemicals 1.5.2 (HEOS),SOURCED,
+property,Tc water,Tc,647.096,K,Critical points of the reference EOS: de Reuck & Craven (1993) methanol; Schroeder et al. (2014) ethanol; IAPWS-95 water (Wagner & Pruss 2002); as listed in CoolProp 8.1 and chemicals 1.5.2 (HEOS),SOURCED,
+property,Pc methanol,Pc,8215850.0,Pa,as Tc,SOURCED,
+property,Pc ethanol,Pc,6268000.0,Pa,as Tc,SOURCED,
+property,Pc water,Pc,22064000.0,Pa,as Tc,SOURCED,
+property,omega methanol,omega,0.5625,-,Acentric factors of the same reference EOS (CoolProp 8.1 / chemicals 1.5.2),SOURCED,
+property,omega ethanol,omega,0.646,-,Acentric factors of the same reference EOS (CoolProp 8.1 / chemicals 1.5.2),SOURCED,
+property,omega water,omega,0.3443,-,Acentric factors of the same reference EOS (CoolProp 8.1 / chemicals 1.5.2),SOURCED,
+property,psat correlation,psat,ln(Psat/Pa) = C1 + C2/T + C3 ln(T/K) + C4 T^C5,,"Perry's Chemical Engineers' Handbook, 8th ed. (2008), Table 2-8, DIPPR eq. 101; transcribed in chemicals 1.5.2 (Psat_data_Perrys2_8)",SOURCED,
+property,hvap correlation,hvap,"Hvap/(J/mol) = C1 (1-Tr)^(C2 + C3 Tr + C4 Tr^2), Tr = T/Tc_corr",,"Perry's Handbook, 8th ed., Table 2-150, DIPPR eq. 106; chemicals 1.5.2 (phase_change_data_Perrys2_150)",SOURCED,
+property,cp_ig correlation,cp_ig,Cp_ig/R = a0 + a1 T + a2 T^2 + a3 T^3 + a4 T^4,,"Poling, Prausnitz & O'Connell, The Properties of Gases and Liquids, 5th ed. (2001), Appendix A, Section C; chemicals 1.5.2 (Cp_data_Poling)",SOURCED,
+property,rho_liq correlation,rho_liq,"methanol, ethanol: DIPPR 105 rho/(mol/m3) = C1 / C2^(1 + (1 - T/C3)^C4); water: IAPWS-95 auxiliary saturated-liquid density rho/rho_c = 1 + sum b_k tau^e_k, tau = 1 - T/Tc",,"Perry's Handbook 8th ed., Table 2-32 (DIPPR 105), via chemicals 1.5.2 rho_data_Perry_8E_105_l; Wagner & Pruss, J. Phys. Chem. Ref. Data 31 (2002) 387, eq. 2.6 (water)",SOURCED,
+property,nrtl correlation,nrtl,tau_ij = b_ij / T ;  G_ij = exp(-alpha_ij tau_ij),b in K,"ChemSep v8 binary interaction parameter database (Kooijman & Taylor), NRTL Bij converted from cal/mol to K by thermo 0.6.1 (IPDB 'ChemSep NRTL')",SOURCED,"fitted to low-pressure VLE (about 300-380 K); used here up to 460 K = EXTRAPOLATED, checked against Cristino et al. 2013 data to 424 K"
+property,srk correlation,srk,"Soave (1972): a = 0.42748 R^2 Tc^2/Pc alpha(T), b = 0.08664 R Tc/Pc, m = 0.480 + 1.574 w - 0.176 w^2",,"Soave, Chem. Eng. Sci. 27 (1972) 1197. kij = 0 (CHOSEN: vapour phase only in the gamma-phi model; no SRK kij for these pairs in ChemSep)",SOURCED / CHOSEN,

@@ -1,0 +1,71 @@
+CPS-22 hand calculation vs software
+============================================================
+Tolerance: relative deviation <= 1e-04
+Result: 65 of 65 quantities PASS
+Largest deviation: H_liq = 6.666e-05
+
+  1  F_mol_s                       138.889      138.8888889  8.00e-07  PASS
+  2  MW_feed                     0.0259403     0.0259402977  8.87e-08  PASS
+  3  m_feed_kg_s                   3.60282      3.602819125  2.43e-07  PASS
+  4  T_flash_K                     435.342      435.3418925  2.47e-07  PASS
+  5  Psat_methanol             1.83988e+06      1839875.678  2.35e-06  PASS
+  6  Psat_ethanol              1.31905e+06      1319048.987  7.68e-07  PASS
+  7  Psat_water                     651977      651975.3086  2.59e-06  PASS
+  8  gamma_methanol                1.42887      1.428862199  5.46e-06  PASS
+  9  gamma_ethanol                 2.45844      2.458412893  1.10e-05  PASS
+ 10  gamma_water                   1.03191       1.03191556  5.39e-06  PASS
+ 11  srk_a_methanol                1.15469      1.154693049  2.64e-06  PASS
+ 12  srk_b_methanol            4.50131e-05  4.501311549e-05  3.44e-07  PASS
+ 13  srk_a_ethanol                   1.551      1.550993454  4.22e-06  PASS
+ 14  srk_b_ethanol             5.91543e-05   5.91542901e-05  1.67e-07  PASS
+ 15  srk_a_water                  0.780872     0.7808715591  5.65e-07  PASS
+ 16  srk_b_water                2.1127e-05  2.112696414e-05  1.70e-06  PASS
+ 17  srk_A                       0.0807587    0.08075885079  1.87e-06  PASS
+ 18  srk_B                       0.0100541    0.01005415469  5.44e-06  PASS
+ 19  Z_vapour                     0.924588      0.924587539  4.99e-07  PASS
+ 20  phiV_methanol                0.924975     0.9249742532  8.07e-07  PASS
+ 21  phiV_ethanol                 0.902678     0.9026777837  2.40e-07  PASS
+ 22  phiV_water                   0.948126     0.9481263736  3.94e-07  PASS
+ 23  phisat_methanol              0.862011     0.8620107022  3.46e-07  PASS
+ 24  poynting_methanol             0.98816     0.9881597627  2.40e-07  PASS
+ 25  vL_methanol               5.13327e-05  5.133267535e-05  4.80e-07  PASS
+ 26  phisat_ethanol               0.866567     0.8665676942  8.01e-07  PASS
+ 27  poynting_ethanol             0.993579     0.9935793254  3.27e-07  PASS
+ 28  vL_ethanol                7.30779e-05  7.307787547e-05  3.36e-07  PASS
+ 29  phisat_water                 0.965016     0.9650160429  4.45e-08  PASS
+ 30  poynting_water                1.00192      1.001915185  4.81e-06  PASS
+ 31  vL_water                  1.98999e-05  1.989984544e-05  2.74e-06  PASS
+ 32  K_methanol                    2.42099      2.420967751  9.19e-06  PASS
+ 33  K_ethanol                     3.09309      3.093057803  1.04e-05  PASS
+ 34  K_water                      0.686081     0.6860797077  1.88e-06  PASS
+ 35  beta                         0.563958     0.5639316796  4.67e-05  PASS
+ 36  x_methanol                 0.00277567    0.00277572878  2.12e-05  PASS
+ 37  y_methanol                  0.0067198   0.006719949863  2.23e-05  PASS
+ 38  x_ethanol                    0.128417     0.1284202437  2.53e-05  PASS
+ 39  y_ethanol                    0.397203      0.397211237  2.07e-05  PASS
+ 40  x_water                      0.868807     0.8688040275  3.42e-06  PASS
+ 41  y_water                      0.596078     0.5960688132  1.54e-05  PASS
+ 42  recovery_EtOH                0.800021              0.8  2.63e-05  PASS
+ 43  V_mol_s                       78.3276      78.32384438  4.79e-05  PASS
+ 44  L_mol_s                       60.5614      60.56504451  6.02e-05  PASS
+ 45  h_vapour                      6076.46      6076.509208  8.10e-06  PASS
+ 46  h_liquid                     -31321.1      -31321.1175  5.59e-07  PASS
+ 47  hE_liquid                     476.813      476.8216273  1.81e-05  PASS
+ 48  v_feed                    2.97686e-05  2.976856854e-05  1.06e-06  PASS
+ 49  W_pump_shaft                  5533.91      5533.900562  1.71e-06  PASS
+ 50  W_pump_elec                   5950.44      5950.430712  1.56e-06  PASS
+ 51  Q_pump_m3_h                   14.8843      14.88428427  1.06e-06  PASS
+ 52  h_feed                       -42019.3     -42019.29294  1.68e-07  PASS
+ 53  Q_E101                     4.4096e+06      4409449.694  3.41e-05  PASS
+ 54  T_steam                       471.539       471.538617  8.12e-07  PASS
+ 55  m_steam                       2.26419      2.264109446  3.56e-05  PASS
+ 56  T_condensate                  426.013      426.0125912  9.60e-07  PASS
+ 57  Q_E102                      2.769e+06      2768863.989  4.91e-05  PASS
+ 58  m_cw                           66.244      66.24076529  4.88e-05  PASS
+ 59  rho_V                         8.74072      8.740802757  9.47e-06  PASS
+ 60  rho_L                         807.601      807.6007555  3.03e-07  PASS
+ 61  u_max                        0.669206     0.6692027317  4.88e-06  PASS
+ 62  Qv_m3_s                      0.262137     0.2621239343  4.98e-05  PASS
+ 63  D_req                        0.789577     0.7895589342  2.29e-05  PASS
+ 64  H_liq                         1.35697      1.357060464  6.67e-05  PASS
+ 65  t_shell_mm                    3.66428      3.664275805  1.14e-06  PASS

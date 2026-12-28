@@ -1,0 +1,427 @@
+[
+ {
+  "title": "STEP 01 \u2014 Feed basis",
+  "doing": "Convert the feed to SI and find its molar mass and mass flow.",
+  "data": [
+   [
+    "F",
+    "500 kmol/h",
+    "CHOSEN"
+   ],
+   [
+    "z (MeOH, EtOH, H2O)",
+    "0.005, 0.28, 0.715",
+    "CHOSEN"
+   ],
+   [
+    "M_i",
+    "32.0419, 46.0684, 18.0153 g/mol",
+    "SOURCED"
+   ]
+  ],
+  "eq": [
+   "F = \\dot n_{feed}/3.6,\\quad \\bar M = \\sum_i z_i M_i"
+  ],
+  "lines": [
+   "F = 500/3.6 = 138.889\\ \\mathrm{mol/s}",
+   "\\bar M = 0.005(0.0320419)+0.28(0.0460684)+0.715(0.0180153) = 0.0259403\\ \\mathrm{kg/mol}",
+   "\\dot m = F\\bar M = 3.60282\\ \\mathrm{kg/s}"
+  ],
+  "result": "F = 138.889 mol/s, M = 25.9403 g/mol, m = 3.60282 kg/s (12.9702 t/h)",
+  "meaning": "About 13 t/h of 50 wt% aqueous ethanol: a mid-size bioethanol plant stream.",
+  "note": "Every later number is per this basis; the design scales linearly with F except the vessel diameter (square root)."
+ },
+ {
+  "title": "STEP 02 \u2014 Vapour pressures at the flash temperature",
+  "doing": "Evaluate DIPPR-101 vapour pressures at the converged flash temperature T = 435.342 K (162.192 \u00b0C). T itself comes from step 09.",
+  "data": [
+   [
+    "C1..C5",
+    "Perry Table 2-8",
+    "SOURCED"
+   ],
+   [
+    "T",
+    "435.342 K",
+    "from step 09"
+   ]
+  ],
+  "eq": [
+   "\\ln P^{sat}_i = C_1 + C_2/T + C_3\\ln T + C_4T^{C_5}"
+  ],
+  "lines": [
+   "P^{sat}_{meth} = 1.83988e+06\\ \\mathrm{Pa}",
+   "P^{sat}_{etha} = 1.31905e+06\\ \\mathrm{Pa}",
+   "P^{sat}_{wate} = 651977\\ \\mathrm{Pa}"
+  ],
+  "result": "Psat = 1839.88, 1319.05, 651.977 kPa",
+  "meaning": "Ethanol is the most volatile at this T; water's Psat is less than half of the 10 bar drum pressure.",
+  "note": "DIPPR-101 is within 0.6 % of the reference EOS here (Chapter 13, V2)."
+ },
+ {
+  "title": "STEP 03 \u2014 NRTL activity coefficients of the liquid",
+  "doing": "Find tau, G, then ln gamma for the converged liquid x.",
+  "data": [
+   [
+    "b_ij",
+    "ChemSep NRTL (K)",
+    "SOURCED"
+   ],
+   [
+    "alpha_ij",
+    "0.2937-0.3009",
+    "SOURCED"
+   ],
+   [
+    "x",
+    "0.00277567, 0.128417, 0.868807",
+    "step 08"
+   ]
+  ],
+  "eq": [
+   "\\tau_{ij}=b_{ij}/T,\\quad G_{ij}=\\exp(-\\alpha_{ij}\\tau_{ij})",
+   "\\ln\\gamma_i=\\frac{C_i}{S_i}+\\sum_j\\frac{x_jG_{ij}}{S_j}\\left(\\tau_{ij}-\\frac{C_j}{S_j}\\right)"
+  ],
+  "lines": [
+   "\\tau_{EtOH,W}=-29.1667/435.342=-0.0669971,\\ \\tau_{W,EtOH}=1.43535",
+   "G_{EtOH,W}=1.01987,\\ G_{W,EtOH}=0.656021",
+   "S = (0.794413, 0.701084, 1.00274),\\ C = (0.594136, 0.818297, -0.00942215)",
+   "\\gamma = (1.42887,\\ 2.45844,\\ 1.03191)"
+  ],
+  "result": "gamma(MeOH, EtOH, H2O) = 1.42887, 2.45844, 1.03191",
+  "meaning": "Ethanol in a water-rich liquid is about 146 % more 'volatile' than Raoult's law predicts.",
+  "note": "b_ij were fitted near 1 atm; at 162 \u00b0C they are extrapolated (validated to 424 K in Chapter 13)."
+ },
+ {
+  "title": "STEP 04 \u2014 SRK pure-component parameters",
+  "doing": "Soave a_i(T) and b_i for the three components at T.",
+  "data": [
+   [
+    "Tc, Pc, omega",
+    "reference EOS",
+    "SOURCED"
+   ],
+   [
+    "Omega_a, Omega_b",
+    "0.42748, 0.08664",
+    "SOURCED"
+   ]
+  ],
+  "eq": [
+   "m_i=0.480+1.574\\omega_i-0.176\\omega_i^2",
+   "a_i=0.42748\\frac{R^2T_{c,i}^2}{P_{c,i}}\\left[1+m_i\\left(1-\\sqrt{T/T_{c,i}}\\right)\\right]^2",
+   "b_i=0.08664\\,R\\,T_{c,i}/P_{c,i}"
+  ],
+  "lines": [
+   "m=(1.30969,\\ 1.42336,\\ 1.00106)",
+   "a=(1.15469,\\ 1.551,\\ 0.780872)\\ \\mathrm{Pa\\,m^6/mol^2}",
+   "b=(4.50131,\\ 5.91543,\\ 2.1127)\\times10^{-5}\\ \\mathrm{m^3/mol}"
+  ],
+  "result": "a = 1.15469, 1.551, 0.780872 Pa m6/mol2; b = 4.50131e-05, 5.91543e-05, 2.1127e-05 m3/mol",
+  "meaning": "Ethanol has the largest attraction parameter; water the smallest co-volume.",
+  "note": "k_ij = 0 in the vapour (CHOSEN): at about 9 bar the vapour is dilute enough that cross terms matter little."
+ },
+ {
+  "title": "STEP 05 \u2014 SRK vapour compressibility and fugacity coefficients",
+  "doing": "Mix the parameters for the vapour y, solve the cubic for the largest root and find phi_i^V.",
+  "data": [
+   [
+    "y",
+    "0.0067198, 0.397203, 0.596078",
+    "step 08"
+   ],
+   [
+    "P",
+    "1e+06 Pa",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "A=a_mP/(RT)^2,\\quad B=b_mP/(RT)",
+   "Z^3-Z^2+(A-B-B^2)Z-AB=0",
+   "\\ln\\phi_i=\\frac{b_i}{b_m}(Z-1)-\\ln(Z-B)-\\frac{A}{B}\\left(\\frac{2\\sum_jy_ja_{ij}}{a_m}-\\frac{b_i}{b_m}\\right)\\ln\\left(1+\\frac{B}{Z}\\right)"
+  ],
+  "lines": [
+   "a_m=1.05808,\\ b_m=3.63921e-05",
+   "A=0.0807587,\\ B=0.0100541",
+   "Z=0.924588",
+   "\\phi^V=(0.924975,\\ 0.902678,\\ 0.948126)"
+  ],
+  "result": "Z = 0.924588; phi_V = 0.924975, 0.902678, 0.948126",
+  "meaning": "The vapour is about 8 % denser than an ideal gas; every fugacity is below its partial pressure.",
+  "note": "Used alone (model M3) these factors overstate K; step 06 shows the compensating liquid-side terms."
+ },
+ {
+  "title": "STEP 06 \u2014 Saturated fugacity coefficients and Poynting factors",
+  "doing": "Pure saturated vapour phi_i^sat (SRK at T, Psat_i) and the Poynting correction with the saturated liquid volume.",
+  "data": [
+   [
+    "v_L",
+    "DIPPR 105 / IAPWS-95 auxiliary",
+    "SOURCED"
+   ]
+  ],
+  "eq": [
+   "\\mathrm{Poy}_i=\\exp\\left[\\frac{v^L_i(P-P^{sat}_i)}{RT}\\right]"
+  ],
+  "lines": [
+   "\\phi^{sat}=(0.862011,\\ 0.866567,\\ 0.965016)",
+   "v^L=(5.13327,\\ 7.30779,\\ 1.98999)\\times10^{-5}\\ \\mathrm{m^3/mol}",
+   "\\mathrm{Poy}=(0.98816,\\ 0.993579,\\ 1.00192)"
+  ],
+  "result": "phi_sat = 0.862011, 0.866567, 0.965016; Poynting = 0.98816, 0.993579, 1.00192",
+  "meaning": "phi_sat largely cancels phi_V: this is why M4 and M2 nearly agree while M3 does not.",
+  "note": "Poynting adds 1-2 %: small but not negligible at 10 bar."
+ },
+ {
+  "title": "STEP 07 \u2014 Equilibrium ratios",
+  "doing": "Combine every factor into K_i (gamma-phi, eq. 5-1).",
+  "data": [
+   [
+    "steps 02-06",
+    "",
+    ""
+   ]
+  ],
+  "eq": [
+   "K_i=\\frac{\\gamma_iP^{sat}_i\\phi^{sat}_i\\,\\mathrm{Poy}_i}{\\phi^V_iP}"
+  ],
+  "lines": [
+   "K_{meth}=\\frac{1.42887\\times1.83988e+06\\times0.862011\\times0.98816}{0.924975\\times1e+06}=2.42099",
+   "K_{etha}=\\frac{2.45844\\times1.31905e+06\\times0.866567\\times0.993579}{0.902678\\times1e+06}=3.09309",
+   "K_{wate}=\\frac{1.03191\\times651977\\times0.965016\\times1.00192}{0.948126\\times1e+06}=0.686081"
+  ],
+  "result": "K = 2.42099, 3.09309, 0.686081",
+  "meaning": "Methanol and ethanol go to the vapour (K > 1), water to the liquid.",
+  "note": "K changes with x and y, so steps 03-08 are repeated until K stops changing (successive substitution)."
+ },
+ {
+  "title": "STEP 08 \u2014 Rachford-Rice vapour fraction and phase compositions",
+  "doing": "Solve for beta with the converged K, then x and y.",
+  "data": [
+   [
+    "z",
+    "0.005, 0.28, 0.715",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "\\sum_i\\frac{z_i(K_i-1)}{1+\\beta(K_i-1)}=0",
+   "x_i=\\frac{z_i}{1+\\beta(K_i-1)},\\quad y_i=K_ix_i"
+  ],
+  "lines": [
+   "\\beta=0.563958",
+   "x=(0.00277567,\\ 0.128417,\\ 0.868807)",
+   "y=(0.0067198,\\ 0.397203,\\ 0.596078)"
+  ],
+  "result": "beta = 0.563958; x(EtOH) = 0.128417; y(EtOH) = 0.397203 (400 substitution passes)",
+  "meaning": "Just over half of the feed leaves as vapour.",
+  "note": "Bisection-safe Newton; beta must lie in (0, 1) for a two-phase answer."
+ },
+ {
+  "title": "STEP 09 \u2014 Flash temperature for 80 % ethanol recovery",
+  "doing": "Secant iterations on T until beta y_EtOH / z_EtOH = 0.80 (each pass = steps 02-08).",
+  "data": [
+   [
+    "target",
+    "0.80",
+    "CHOSEN"
+   ],
+   [
+    "start",
+    "435 K and 436 K",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "f(T)=\\beta(T)\\,y_{EtOH}(T)/z_{EtOH}-0.80=0",
+   "T_{k+1}=T_k-f_k\\frac{T_k-T_{k-1}}{f_k-f_{k-1}}"
+  ],
+  "lines": [
+   "T=435.342\\ \\mathrm{K}\\ (162.192\\ ^\\circ\\mathrm{C})",
+   "\\beta y_{EtOH}/z_{EtOH}=0.563958\\times0.397203/0.28=0.800021"
+  ],
+  "result": "T = 435.342 K = 162.192 \u00b0C",
+  "meaning": "The drum must run about 6 K above the feed bubble point.",
+  "note": "T is kept to 6 s.f. (0.001 K), so the hand recovery matches 0.80 to about 5e-5."
+ },
+ {
+  "title": "STEP 10 \u2014 Product flows and component balance",
+  "doing": "Vapour and liquid molar flows and the component closure F z_i - V y_i - L x_i.",
+  "data": [
+   [
+    "F",
+    "138.889 mol/s",
+    "step 01"
+   ]
+  ],
+  "eq": [
+   "V=\\beta F,\\quad L=F-V",
+   "\\epsilon_i=Fz_i-Vy_i-Lx_i"
+  ],
+  "lines": [
+   "V=0.563958\\times138.889=78.3276\\ \\mathrm{mol/s}",
+   "L=60.5614\\ \\mathrm{mol/s}",
+   "\\epsilon=(7.32382e-07,\\ -0.000151007,\\ 0.000107597)\\ \\mathrm{mol/s}"
+  ],
+  "result": "V = 78.3276 mol/s (281.979 kmol/h), L = 60.5614 mol/s",
+  "meaning": "Closure is at the 6-s.f. rounding level (about 1e-5 of each flow).",
+  "note": "The engine closes to machine precision (Table 8-2)."
+ },
+ {
+  "title": "STEP 11 \u2014 Phase enthalpies at the drum (reference: ideal gas at 298.15 K)",
+  "doing": "Vapour: ideal-gas enthalpy plus SRK residual. Liquid: ideal gas + residual of saturated vapour - Hvap + v(P - Psat) + hE.",
+  "data": [
+   [
+    "Cp_ig",
+    "Poling Appendix A",
+    "SOURCED"
+   ],
+   [
+    "Hvap",
+    "DIPPR 106",
+    "SOURCED"
+   ]
+  ],
+  "eq": [
+   "h^V=\\sum_iy_ih^{ig}_i+h^R(T,P,y)",
+   "h^L=\\sum_ix_i\\left[h^{ig}_i+h^{R,sat}_i-\\Delta h^{vap}_i+v^L_i(P-P^{sat}_i)\\right]+h^E"
+  ],
+  "lines": [
+   "h^{ig}=(6742.24,\\ 10387.7,\\ 4671.62)\\ \\mathrm{J/mol}",
+   "\\Delta h^{vap}=(26706.8,\\ 31033.7,\\ 37480.3)",
+   "h^E=476.813,\\quad h^V=6076.46,\\quad h^L=-31321.1\\ \\mathrm{J/mol}"
+  ],
+  "result": "h_V = 6076.46 J/mol, h_L = -31321.1 J/mol, hE = 476.813 J/mol",
+  "meaning": "The latent heat (about 37.3976 kJ/mol) dominates the drum enthalpy difference.",
+  "note": "hE is endothermic and about 1-2 % of the latent heat: kept for consistency with gamma."
+ },
+ {
+  "title": "STEP 12 \u2014 Feed pump P-101",
+  "doing": "Ideal liquid work v dP, then shaft and electric power.",
+  "data": [
+   [
+    "eta, eta_motor",
+    "0.65, 0.93",
+    "ASSUMED"
+   ],
+   [
+    "dP heater",
+    "0.5 bar",
+    "ASSUMED"
+   ]
+  ],
+  "eq": [
+   "W_{ideal}=F\\,v\\,(P_1-P_0),\\quad W_{shaft}=W_{ideal}/\\eta_p,\\quad W_{el}=W_{shaft}/\\eta_m"
+  ],
+  "lines": [
+   "v=2.97686e-05\\ \\mathrm{m^3/mol}",
+   "W_{ideal}=138.889\\times2.97686e-05\\times(1.05e+06-180000)=3597.04\\ \\mathrm{W}",
+   "W_{shaft}=5533.91\\ \\mathrm{W},\\ W_{el}=5950.44\\ \\mathrm{W}"
+  ],
+  "result": "W_shaft = 5.53391 kW, W_el = 5.95044 kW",
+  "meaning": "The pump is a minor energy user (0.1 % of the heater duty).",
+  "note": "Ideal mixing of pure saturated-liquid volumes (no excess volume): about 3 % low for the mixture density."
+ },
+ {
+  "title": "STEP 13 \u2014 Heater E-101 duty",
+  "doing": "Energy balance from the pump outlet to the drum inlet (the drum is adiabatic).",
+  "data": [
+   [
+    "h_1",
+    "liquid at 35 \u00b0C, 1.8 bar",
+    "step 11 method"
+   ]
+  ],
+  "eq": [
+   "h_2=h_1+W_{shaft}/F,\\quad h_3=\\beta h^V+(1-\\beta)h^L",
+   "Q_{E101}=F(h_3-h_2)"
+  ],
+  "lines": [
+   "h_1=-42019.3,\\ h_2=-41979.5,\\ h_3=-10230.4\\ \\mathrm{J/mol}",
+   "Q_{E101}=138.889\\times(-10230.4--41979.5)=4.4096e+06\\ \\mathrm{W}"
+  ],
+  "result": "Q_E101 = 4409.6 kW",
+  "meaning": "About 36 % of the duty preheats the liquid; the rest vaporises 56 % of the feed.",
+  "note": "Duty depends on the reference state only through differences; same reference for every stream."
+ },
+ {
+  "title": "STEP 14 \u2014 MP steam for E-101",
+  "doing": "Saturation temperature of 15 bar steam and the condensing mass flow.",
+  "data": [
+   [
+    "P_steam",
+    "15 bar(a)",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "\\dot m_s=Q_{E101}M_w/\\Delta h^{vap}_w(T_s)"
+  ],
+  "lines": [
+   "T_s=471.539\\ \\mathrm{K},\\ \\Delta h^{vap}_w=35085.5\\ \\mathrm{J/mol}",
+   "\\dot m_s=4.4096e+06\\times0.0180153/35085.5=2.26419\\ \\mathrm{kg/s}"
+  ],
+  "result": "m_steam = 2.26419 kg/s = 8.15108 t/h at 198.39 \u00b0C",
+  "meaning": "Steam is the main operating cost (Chapter 11).",
+  "note": "Approach to the drum T is 36.2 K, above the 10 K minimum."
+ },
+ {
+  "title": "STEP 15 \u2014 Condenser E-102 and cooling water",
+  "doing": "Bubble point of the vapour at 9.8 bar, condenser duty and cooling-water flow.",
+  "data": [
+   [
+    "CW",
+    "30 -> 40 \u00b0C, cp 4180 J/(kg K)",
+    "ASSUMED"
+   ]
+  ],
+  "eq": [
+   "\\sum_iK_i(T_6)\\,y_i=1",
+   "Q_{E102}=V(h^V-h_6),\\quad \\dot m_{cw}=Q_{E102}/(c_p\\Delta T_{cw})"
+  ],
+  "lines": [
+   "T_6=426.013\\ \\mathrm{K}",
+   "h_6=-29275\\ \\mathrm{J/mol}",
+   "Q_{E102}=78.3276\\times(6076.46--29275)=2.769e+06\\ \\mathrm{W}",
+   "\\dot m_{cw}=66.244\\ \\mathrm{kg/s}"
+  ],
+  "result": "T_6 = 152.863 \u00b0C, Q_E102 = 2769 kW, CW = 66.244 kg/s",
+  "meaning": "This heat at about 150-160 \u00b0C could reboil a low-pressure column instead of going to cooling water.",
+  "note": "Condensing range only about 9 K: nearly isothermal, so a simple LMTD would also work here."
+ },
+ {
+  "title": "STEP 16 \u2014 Separator V-101 diameter, liquid height and wall",
+  "doing": "Souders-Brown vapour load, hold-up height and ASME UG-27 shell thickness.",
+  "data": [
+   [
+    "K_SB",
+    "0.07 m/s",
+    "ASSUMED"
+   ],
+   [
+    "hold-up + surge",
+    "5 + 2 min",
+    "ASSUMED"
+   ],
+   [
+    "S, E",
+    "138 MPa, 0.85",
+    "ASSUMED"
+   ]
+  ],
+  "eq": [
+   "u_{max}=K_{SB}\\sqrt{(\\rho_L-\\rho_V)/\\rho_V},\\quad D=\\sqrt{4Q_V/(\\pi\\,0.8u_{max})}",
+   "t=\\frac{P_dR}{SE-0.6P_d}"
+  ],
+  "lines": [
+   "\\rho_V=8.74072,\\ \\rho_L=807.601\\ \\mathrm{kg/m^3}",
+   "u_{max}=0.669206\\ \\mathrm{m/s},\\ Q_V=0.262137\\ \\mathrm{m^3/s}",
+   "D_{req}=0.789577\\ \\mathrm{m}\\rightarrow D=0.8\\ \\mathrm{m}",
+   "H_{liq}=1.35697\\ \\mathrm{m},\\ t_{shell}=3.66428\\ \\mathrm{mm}"
+  ],
+  "result": "D = 0.8 m (required 0.789577 m); liquid height 1.35697 m; shell 3.66428 mm + 3 mm CA",
+  "meaning": "A small vertical drum: the vapour load, not the liquid, sets the diameter.",
+  "note": "K_SB is the most uncertain sizing input (range 0.05-0.11 m/s)."
+ }
+]

@@ -1,0 +1,50 @@
+2026-12-15 02:07:07  ========================================================================
+2026-12-15 02:07:07  CPS-22 NRTL-SRK High-Pressure Separator - pre-run check (15 Dec 2026 02:07)
+2026-12-15 02:07:07  Project folder: /tmp/fresh/CPS22
+2026-12-15 02:07:07  ------------------------------------------------------------------------
+2026-12-15 02:07:07  [1/7] Python and pip
+2026-12-15 02:07:07    Python 3.13.18 on Linux 6.18.44-fc-v1782 (x86_64)
+2026-12-15 02:07:07 OK Python version OK
+2026-12-15 02:07:07    $ /usr/local/bin/python3 -m pip --version
+2026-12-15 02:07:07 OK pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.13)
+2026-12-15 02:07:07  ------------------------------------------------------------------------
+2026-12-15 02:07:07  [2/7] Project folder structure
+2026-12-15 02:07:07 OK 24 required files present
+2026-12-15 02:07:07  ------------------------------------------------------------------------
+2026-12-15 02:07:07  [3/7] Python environment
+2026-12-15 02:07:07 .. Creating private environment in .venv (one time, about 10 s) ...
+2026-12-15 02:07:08 OK Created /tmp/fresh/CPS22/.venv
+2026-12-15 02:07:08  ------------------------------------------------------------------------
+2026-12-15 02:07:08  [4/7] Required packages
+2026-12-15 02:07:08 !! numpy                required >= 1.24   installed: none       MISSING
+2026-12-15 02:07:08 !! scipy                required >= 1.10   installed: none       MISSING
+2026-12-15 02:07:08 !! matplotlib           required >= 3.7    installed: none       MISSING
+2026-12-15 02:07:08 !! openpyxl             required >= 3.1    installed: none       MISSING
+2026-12-15 02:07:08 !! PySide6              required >= 6.5    installed: none       MISSING
+2026-12-15 02:07:08 !! pytest               required >= 7      installed: none       MISSING
+2026-12-15 02:07:08 .. CoolProp   (optional) required >= 6.4    installed: none       MISSING
+2026-12-15 02:07:08 .. thermo     (optional) required >= 0.2.27 installed: none       MISSING
+2026-12-15 02:07:08 .. Installing required: numpy>=1.24, scipy>=1.10, matplotlib>=3.7, openpyxl>=3.1, PySide6>=6.5, pytest>=7 (needs internet; PySide6 is about 100 MB, first time only) ...
+2026-12-15 02:07:08    $ /tmp/fresh/CPS22/.venv/bin/python -m pip install --upgrade pip
+2026-12-15 02:07:09    $ /tmp/fresh/CPS22/.venv/bin/python -m pip install numpy>=1.24 scipy>=1.10 matplotlib>=3.7 openpyxl>=3.1 PySide6>=6.5 pytest>=7
+2026-12-15 02:07:15 .. Installing optional package: CoolProp>=6.4 ...
+2026-12-15 02:07:15    $ /tmp/fresh/CPS22/.venv/bin/python -m pip install CoolProp>=6.4
+2026-12-15 02:07:15 OK CoolProp>=6.4 installed
+2026-12-15 02:07:15 .. Installing optional package: thermo>=0.2.27 ...
+2026-12-15 02:07:15    $ /tmp/fresh/CPS22/.venv/bin/python -m pip install thermo>=0.2.27
+2026-12-15 02:07:16 OK thermo>=0.2.27 installed
+2026-12-15 02:07:16 OK All required packages installed
+2026-12-15 02:07:16  ------------------------------------------------------------------------
+2026-12-15 02:07:16  [5/7] Graphical toolkit (Qt)
+2026-12-15 02:07:16    Skipped (--cli)
+2026-12-15 02:07:16  ------------------------------------------------------------------------
+2026-12-15 02:07:16  [6/7] Self-tests
+2026-12-15 02:07:16    $ /tmp/fresh/CPS22/.venv/bin/python -m pytest -q -p no:cacheprovider tests
+2026-12-15 02:07:21 OK Unit tests: 17 passed in 4.13s
+2026-12-15 02:07:21    $ /tmp/fresh/CPS22/.venv/bin/python verification/manual_calculation.py
+2026-12-15 02:07:21    $ /tmp/fresh/CPS22/.venv/bin/python verification/manual_vs_software.py
+2026-12-15 02:07:21 OK Hand calculation vs software: Result: 65 of 65 quantities PASS
+2026-12-15 02:07:21  ------------------------------------------------------------------------
+2026-12-15 02:07:21  [7/7] Start
+2026-12-15 02:07:21 OK Checks finished in 14.6 s
+2026-12-15 02:07:21 >> Starting: /tmp/fresh/CPS22/.venv/bin/python /tmp/fresh/CPS22/main.py --headless

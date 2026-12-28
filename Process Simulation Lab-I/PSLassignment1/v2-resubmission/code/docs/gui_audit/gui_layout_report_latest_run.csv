@@ -1,0 +1,449 @@
+screen,logical window,display scale,run,page,tab,findings,details,screenshot
+960x600,960x600,100 %,@100%,1,,0,,960x600@100%_p01.png
+960x600,960x600,100 %,@100%,2,,0,,960x600@100%_p02.png
+960x600,960x600,100 %,@100%,3,T–x–y diagram,0,,960x600@100%_p03_tTxydiagram.png
+960x600,960x600,100 %,@100%,3,K-value factors,0,,960x600@100%_p03_tKvaluefactors.png
+960x600,960x600,100 %,@100%,3,Convergence,0,,960x600@100%_p03_tConvergence.png
+960x600,960x600,100 %,@100%,4,,0,,960x600@100%_p04.png
+960x600,960x600,100 %,@100%,5,V-101 separator,0,,960x600@100%_p05_tV101separator.png
+960x600,960x600,100 %,@100%,5,E-101 heater,0,,960x600@100%_p05_tE101heater.png
+960x600,960x600,100 %,@100%,5,E-102 condenser,0,,960x600@100%_p05_tE102condenser.png
+960x600,960x600,100 %,@100%,5,P-101 pump,0,,960x600@100%_p05_tP101pump.png
+960x600,960x600,100 %,@100%,6,,0,,960x600@100%_p06.png
+960x600,960x600,100 %,@100%,7,,0,,960x600@100%_p07.png
+960x600,960x600,100 %,@100%,8,,0,,960x600@100%_p08.png
+960x600,960x600,100 %,@100%,9,Hand vs software,0,,960x600@100%_p09_tHandvssoftware.png
+960x600,960x600,100 %,@100%,9,Measured VLE,0,,960x600@100%_p09_tMeasuredVLE.png
+960x600,960x600,100 %,@100%,9,Reference EOS and code checks,0,,960x600@100%_p09_tReferenceEOSandcod.png
+960x600,960x600,100 %,@100%,9,Unit tests,0,,960x600@100%_p09_tUnittests.png
+960x600,960x600,100 %,@100%,10,Property database,0,,960x600@100%_p10_tPropertydatabase.png
+960x600,960x600,100 %,@100%,10,Design basis (inputs),0,,960x600@100%_p10_tDesignbasisinputs.png
+960x600,960x600,100 %,@100%,11,,0,,960x600@100%_p11.png
+1280x720,1280x720,100 %,@100%,1   Dashboard,,0,,1280x720@100%_p01.png
+1280x720,1280x720,100 %,@100%,2   Inputs and model,,0,,1280x720@100%_p02.png
+1280x720,1280x720,100 %,@100%,3   Phase equilibrium,T–x–y diagram,0,,1280x720@100%_p03_tTxydiagram.png
+1280x720,1280x720,100 %,@100%,3   Phase equilibrium,K-value factors,0,,1280x720@100%_p03_tKvaluefactors.png
+1280x720,1280x720,100 %,@100%,3   Phase equilibrium,Convergence,0,,1280x720@100%_p03_tConvergence.png
+1280x720,1280x720,100 %,@100%,4   Streams and balances,,0,,1280x720@100%_p04.png
+1280x720,1280x720,100 %,@100%,5   Equipment,V-101 separator,0,,1280x720@100%_p05_tV101separator.png
+1280x720,1280x720,100 %,@100%,5   Equipment,E-101 heater,0,,1280x720@100%_p05_tE101heater.png
+1280x720,1280x720,100 %,@100%,5   Equipment,E-102 condenser,0,,1280x720@100%_p05_tE102condenser.png
+1280x720,1280x720,100 %,@100%,5   Equipment,P-101 pump,0,,1280x720@100%_p05_tP101pump.png
+1280x720,1280x720,100 %,@100%,6   Utilities and cost,,0,,1280x720@100%_p06.png
+1280x720,1280x720,100 %,@100%,7   Sensitivity,,0,,1280x720@100%_p07.png
+1280x720,1280x720,100 %,@100%,8   Model benchmark,,0,,1280x720@100%_p08.png
+1280x720,1280x720,100 %,@100%,9   Verification,Hand vs software,0,,1280x720@100%_p09_tHandvssoftware.png
+1280x720,1280x720,100 %,@100%,9   Verification,Measured VLE,0,,1280x720@100%_p09_tMeasuredVLE.png
+1280x720,1280x720,100 %,@100%,9   Verification,Reference EOS and code checks,0,,1280x720@100%_p09_tReferenceEOSandcod.png
+1280x720,1280x720,100 %,@100%,9   Verification,Unit tests,0,,1280x720@100%_p09_tUnittests.png
+1280x720,1280x720,100 %,@100%,10   Data and sources,Property database,0,,1280x720@100%_p10_tPropertydatabase.png
+1280x720,1280x720,100 %,@100%,10   Data and sources,Design basis (inputs),0,,1280x720@100%_p10_tDesignbasisinputs.png
+1280x720,1280x720,100 %,@100%,11   Log and export,,0,,1280x720@100%_p11.png
+1366x768,1366x768,100 %,@100%,1   Dashboard,,0,,1366x768@100%_p01.png
+1366x768,1366x768,100 %,@100%,2   Inputs and model,,0,,1366x768@100%_p02.png
+1366x768,1366x768,100 %,@100%,3   Phase equilibrium,T–x–y diagram,0,,1366x768@100%_p03_tTxydiagram.png
+1366x768,1366x768,100 %,@100%,3   Phase equilibrium,K-value factors,0,,1366x768@100%_p03_tKvaluefactors.png
+1366x768,1366x768,100 %,@100%,3   Phase equilibrium,Convergence,0,,1366x768@100%_p03_tConvergence.png
+1366x768,1366x768,100 %,@100%,4   Streams and balances,,0,,1366x768@100%_p04.png
+1366x768,1366x768,100 %,@100%,5   Equipment,V-101 separator,0,,1366x768@100%_p05_tV101separator.png
+1366x768,1366x768,100 %,@100%,5   Equipment,E-101 heater,0,,1366x768@100%_p05_tE101heater.png
+1366x768,1366x768,100 %,@100%,5   Equipment,E-102 condenser,0,,1366x768@100%_p05_tE102condenser.png
+1366x768,1366x768,100 %,@100%,5   Equipment,P-101 pump,0,,1366x768@100%_p05_tP101pump.png
+1366x768,1366x768,100 %,@100%,6   Utilities and cost,,0,,1366x768@100%_p06.png
+1366x768,1366x768,100 %,@100%,7   Sensitivity,,0,,1366x768@100%_p07.png
+1366x768,1366x768,100 %,@100%,8   Model benchmark,,0,,1366x768@100%_p08.png
+1366x768,1366x768,100 %,@100%,9   Verification,Hand vs software,0,,1366x768@100%_p09_tHandvssoftware.png
+1366x768,1366x768,100 %,@100%,9   Verification,Measured VLE,0,,1366x768@100%_p09_tMeasuredVLE.png
+1366x768,1366x768,100 %,@100%,9   Verification,Reference EOS and code checks,0,,1366x768@100%_p09_tReferenceEOSandcod.png
+1366x768,1366x768,100 %,@100%,9   Verification,Unit tests,0,,1366x768@100%_p09_tUnittests.png
+1366x768,1366x768,100 %,@100%,10   Data and sources,Property database,0,,1366x768@100%_p10_tPropertydatabase.png
+1366x768,1366x768,100 %,@100%,10   Data and sources,Design basis (inputs),0,,1366x768@100%_p10_tDesignbasisinputs.png
+1366x768,1366x768,100 %,@100%,11   Log and export,,0,,1366x768@100%_p11.png
+1920x1080,1920x1080,100 %,@100%,1   Dashboard,,0,,1920x1080@100%_p01.png
+1920x1080,1920x1080,100 %,@100%,2   Inputs and model,,0,,1920x1080@100%_p02.png
+1920x1080,1920x1080,100 %,@100%,3   Phase equilibrium,T–x–y diagram,0,,1920x1080@100%_p03_tTxydiagram.png
+1920x1080,1920x1080,100 %,@100%,3   Phase equilibrium,K-value factors,0,,1920x1080@100%_p03_tKvaluefactors.png
+1920x1080,1920x1080,100 %,@100%,3   Phase equilibrium,Convergence,0,,1920x1080@100%_p03_tConvergence.png
+1920x1080,1920x1080,100 %,@100%,4   Streams and balances,,0,,1920x1080@100%_p04.png
+1920x1080,1920x1080,100 %,@100%,5   Equipment,V-101 separator,0,,1920x1080@100%_p05_tV101separator.png
+1920x1080,1920x1080,100 %,@100%,5   Equipment,E-101 heater,0,,1920x1080@100%_p05_tE101heater.png
+1920x1080,1920x1080,100 %,@100%,5   Equipment,E-102 condenser,0,,1920x1080@100%_p05_tE102condenser.png
+1920x1080,1920x1080,100 %,@100%,5   Equipment,P-101 pump,0,,1920x1080@100%_p05_tP101pump.png
+1920x1080,1920x1080,100 %,@100%,6   Utilities and cost,,0,,1920x1080@100%_p06.png
+1920x1080,1920x1080,100 %,@100%,7   Sensitivity,,0,,1920x1080@100%_p07.png
+1920x1080,1920x1080,100 %,@100%,8   Model benchmark,,0,,1920x1080@100%_p08.png
+1920x1080,1920x1080,100 %,@100%,9   Verification,Hand vs software,0,,1920x1080@100%_p09_tHandvssoftware.png
+1920x1080,1920x1080,100 %,@100%,9   Verification,Measured VLE,0,,1920x1080@100%_p09_tMeasuredVLE.png
+1920x1080,1920x1080,100 %,@100%,9   Verification,Reference EOS and code checks,0,,1920x1080@100%_p09_tReferenceEOSandcod.png
+1920x1080,1920x1080,100 %,@100%,9   Verification,Unit tests,0,,1920x1080@100%_p09_tUnittests.png
+1920x1080,1920x1080,100 %,@100%,10   Data and sources,Property database,0,,1920x1080@100%_p10_tPropertydatabase.png
+1920x1080,1920x1080,100 %,@100%,10   Data and sources,Design basis (inputs),0,,1920x1080@100%_p10_tDesignbasisinputs.png
+1920x1080,1920x1080,100 %,@100%,11   Log and export,,0,,1920x1080@100%_p11.png
+2560x1440,2560x1440,100 %,@100%,1   Dashboard,,0,,2560x1440@100%_p01.png
+2560x1440,2560x1440,100 %,@100%,2   Inputs and model,,0,,2560x1440@100%_p02.png
+2560x1440,2560x1440,100 %,@100%,3   Phase equilibrium,T–x–y diagram,0,,2560x1440@100%_p03_tTxydiagram.png
+2560x1440,2560x1440,100 %,@100%,3   Phase equilibrium,K-value factors,0,,2560x1440@100%_p03_tKvaluefactors.png
+2560x1440,2560x1440,100 %,@100%,3   Phase equilibrium,Convergence,0,,2560x1440@100%_p03_tConvergence.png
+2560x1440,2560x1440,100 %,@100%,4   Streams and balances,,0,,2560x1440@100%_p04.png
+2560x1440,2560x1440,100 %,@100%,5   Equipment,V-101 separator,0,,2560x1440@100%_p05_tV101separator.png
+2560x1440,2560x1440,100 %,@100%,5   Equipment,E-101 heater,0,,2560x1440@100%_p05_tE101heater.png
+2560x1440,2560x1440,100 %,@100%,5   Equipment,E-102 condenser,0,,2560x1440@100%_p05_tE102condenser.png
+2560x1440,2560x1440,100 %,@100%,5   Equipment,P-101 pump,0,,2560x1440@100%_p05_tP101pump.png
+2560x1440,2560x1440,100 %,@100%,6   Utilities and cost,,0,,2560x1440@100%_p06.png
+2560x1440,2560x1440,100 %,@100%,7   Sensitivity,,0,,2560x1440@100%_p07.png
+2560x1440,2560x1440,100 %,@100%,8   Model benchmark,,0,,2560x1440@100%_p08.png
+2560x1440,2560x1440,100 %,@100%,9   Verification,Hand vs software,0,,2560x1440@100%_p09_tHandvssoftware.png
+2560x1440,2560x1440,100 %,@100%,9   Verification,Measured VLE,0,,2560x1440@100%_p09_tMeasuredVLE.png
+2560x1440,2560x1440,100 %,@100%,9   Verification,Reference EOS and code checks,0,,2560x1440@100%_p09_tReferenceEOSandcod.png
+2560x1440,2560x1440,100 %,@100%,9   Verification,Unit tests,0,,2560x1440@100%_p09_tUnittests.png
+2560x1440,2560x1440,100 %,@100%,10   Data and sources,Property database,0,,2560x1440@100%_p10_tPropertydatabase.png
+2560x1440,2560x1440,100 %,@100%,10   Data and sources,Design basis (inputs),0,,2560x1440@100%_p10_tDesignbasisinputs.png
+2560x1440,2560x1440,100 %,@100%,11   Log and export,,0,,2560x1440@100%_p11.png
+dialog,,100 %,@100%,About dialog,,0,,about@100%.png
+2560x1440,2560x1440,100 %,@100%_shrinking,1   Dashboard,,0,,2560x1440@100%_shrinking_p01.png
+2560x1440,2560x1440,100 %,@100%_shrinking,2   Inputs and model,,0,,2560x1440@100%_shrinking_p02.png
+2560x1440,2560x1440,100 %,@100%_shrinking,3   Phase equilibrium,T–x–y diagram,0,,2560x1440@100%_shrinking_p03_tTxydiagram.png
+2560x1440,2560x1440,100 %,@100%_shrinking,3   Phase equilibrium,K-value factors,0,,2560x1440@100%_shrinking_p03_tKvaluefactors.png
+2560x1440,2560x1440,100 %,@100%_shrinking,3   Phase equilibrium,Convergence,0,,2560x1440@100%_shrinking_p03_tConvergence.png
+2560x1440,2560x1440,100 %,@100%_shrinking,4   Streams and balances,,0,,2560x1440@100%_shrinking_p04.png
+2560x1440,2560x1440,100 %,@100%_shrinking,5   Equipment,V-101 separator,0,,2560x1440@100%_shrinking_p05_tV101separator.png
+2560x1440,2560x1440,100 %,@100%_shrinking,5   Equipment,E-101 heater,0,,2560x1440@100%_shrinking_p05_tE101heater.png
+2560x1440,2560x1440,100 %,@100%_shrinking,5   Equipment,E-102 condenser,0,,2560x1440@100%_shrinking_p05_tE102condenser.png
+2560x1440,2560x1440,100 %,@100%_shrinking,5   Equipment,P-101 pump,0,,2560x1440@100%_shrinking_p05_tP101pump.png
+2560x1440,2560x1440,100 %,@100%_shrinking,6   Utilities and cost,,0,,2560x1440@100%_shrinking_p06.png
+2560x1440,2560x1440,100 %,@100%_shrinking,7   Sensitivity,,0,,2560x1440@100%_shrinking_p07.png
+2560x1440,2560x1440,100 %,@100%_shrinking,8   Model benchmark,,0,,2560x1440@100%_shrinking_p08.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Verification,Hand vs software,0,,2560x1440@100%_shrinking_p09_tHandvssoftware.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Verification,Measured VLE,0,,2560x1440@100%_shrinking_p09_tMeasuredVLE.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Verification,Reference EOS and code checks,0,,2560x1440@100%_shrinking_p09_tReferenceEOSandcod.png
+2560x1440,2560x1440,100 %,@100%_shrinking,9   Verification,Unit tests,0,,2560x1440@100%_shrinking_p09_tUnittests.png
+2560x1440,2560x1440,100 %,@100%_shrinking,10   Data and sources,Property database,0,,2560x1440@100%_shrinking_p10_tPropertydatabase.png
+2560x1440,2560x1440,100 %,@100%_shrinking,10   Data and sources,Design basis (inputs),0,,2560x1440@100%_shrinking_p10_tDesignbasisinputs.png
+2560x1440,2560x1440,100 %,@100%_shrinking,11   Log and export,,0,,2560x1440@100%_shrinking_p11.png
+1920x1080,1920x1080,100 %,@100%_shrinking,1   Dashboard,,0,,1920x1080@100%_shrinking_p01.png
+1920x1080,1920x1080,100 %,@100%_shrinking,2   Inputs and model,,0,,1920x1080@100%_shrinking_p02.png
+1920x1080,1920x1080,100 %,@100%_shrinking,3   Phase equilibrium,T–x–y diagram,0,,1920x1080@100%_shrinking_p03_tTxydiagram.png
+1920x1080,1920x1080,100 %,@100%_shrinking,3   Phase equilibrium,K-value factors,0,,1920x1080@100%_shrinking_p03_tKvaluefactors.png
+1920x1080,1920x1080,100 %,@100%_shrinking,3   Phase equilibrium,Convergence,0,,1920x1080@100%_shrinking_p03_tConvergence.png
+1920x1080,1920x1080,100 %,@100%_shrinking,4   Streams and balances,,0,,1920x1080@100%_shrinking_p04.png
+1920x1080,1920x1080,100 %,@100%_shrinking,5   Equipment,V-101 separator,0,,1920x1080@100%_shrinking_p05_tV101separator.png
+1920x1080,1920x1080,100 %,@100%_shrinking,5   Equipment,E-101 heater,0,,1920x1080@100%_shrinking_p05_tE101heater.png
+1920x1080,1920x1080,100 %,@100%_shrinking,5   Equipment,E-102 condenser,0,,1920x1080@100%_shrinking_p05_tE102condenser.png
+1920x1080,1920x1080,100 %,@100%_shrinking,5   Equipment,P-101 pump,0,,1920x1080@100%_shrinking_p05_tP101pump.png
+1920x1080,1920x1080,100 %,@100%_shrinking,6   Utilities and cost,,0,,1920x1080@100%_shrinking_p06.png
+1920x1080,1920x1080,100 %,@100%_shrinking,7   Sensitivity,,0,,1920x1080@100%_shrinking_p07.png
+1920x1080,1920x1080,100 %,@100%_shrinking,8   Model benchmark,,0,,1920x1080@100%_shrinking_p08.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Verification,Hand vs software,0,,1920x1080@100%_shrinking_p09_tHandvssoftware.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Verification,Measured VLE,0,,1920x1080@100%_shrinking_p09_tMeasuredVLE.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Verification,Reference EOS and code checks,0,,1920x1080@100%_shrinking_p09_tReferenceEOSandcod.png
+1920x1080,1920x1080,100 %,@100%_shrinking,9   Verification,Unit tests,0,,1920x1080@100%_shrinking_p09_tUnittests.png
+1920x1080,1920x1080,100 %,@100%_shrinking,10   Data and sources,Property database,0,,1920x1080@100%_shrinking_p10_tPropertydatabase.png
+1920x1080,1920x1080,100 %,@100%_shrinking,10   Data and sources,Design basis (inputs),0,,1920x1080@100%_shrinking_p10_tDesignbasisinputs.png
+1920x1080,1920x1080,100 %,@100%_shrinking,11   Log and export,,0,,1920x1080@100%_shrinking_p11.png
+1366x768,1366x768,100 %,@100%_shrinking,1   Dashboard,,0,,1366x768@100%_shrinking_p01.png
+1366x768,1366x768,100 %,@100%_shrinking,2   Inputs and model,,0,,1366x768@100%_shrinking_p02.png
+1366x768,1366x768,100 %,@100%_shrinking,3   Phase equilibrium,T–x–y diagram,0,,1366x768@100%_shrinking_p03_tTxydiagram.png
+1366x768,1366x768,100 %,@100%_shrinking,3   Phase equilibrium,K-value factors,0,,1366x768@100%_shrinking_p03_tKvaluefactors.png
+1366x768,1366x768,100 %,@100%_shrinking,3   Phase equilibrium,Convergence,0,,1366x768@100%_shrinking_p03_tConvergence.png
+1366x768,1366x768,100 %,@100%_shrinking,4   Streams and balances,,0,,1366x768@100%_shrinking_p04.png
+1366x768,1366x768,100 %,@100%_shrinking,5   Equipment,V-101 separator,0,,1366x768@100%_shrinking_p05_tV101separator.png
+1366x768,1366x768,100 %,@100%_shrinking,5   Equipment,E-101 heater,0,,1366x768@100%_shrinking_p05_tE101heater.png
+1366x768,1366x768,100 %,@100%_shrinking,5   Equipment,E-102 condenser,0,,1366x768@100%_shrinking_p05_tE102condenser.png
+1366x768,1366x768,100 %,@100%_shrinking,5   Equipment,P-101 pump,0,,1366x768@100%_shrinking_p05_tP101pump.png
+1366x768,1366x768,100 %,@100%_shrinking,6   Utilities and cost,,0,,1366x768@100%_shrinking_p06.png
+1366x768,1366x768,100 %,@100%_shrinking,7   Sensitivity,,0,,1366x768@100%_shrinking_p07.png
+1366x768,1366x768,100 %,@100%_shrinking,8   Model benchmark,,0,,1366x768@100%_shrinking_p08.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Verification,Hand vs software,0,,1366x768@100%_shrinking_p09_tHandvssoftware.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Verification,Measured VLE,0,,1366x768@100%_shrinking_p09_tMeasuredVLE.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Verification,Reference EOS and code checks,0,,1366x768@100%_shrinking_p09_tReferenceEOSandcod.png
+1366x768,1366x768,100 %,@100%_shrinking,9   Verification,Unit tests,0,,1366x768@100%_shrinking_p09_tUnittests.png
+1366x768,1366x768,100 %,@100%_shrinking,10   Data and sources,Property database,0,,1366x768@100%_shrinking_p10_tPropertydatabase.png
+1366x768,1366x768,100 %,@100%_shrinking,10   Data and sources,Design basis (inputs),0,,1366x768@100%_shrinking_p10_tDesignbasisinputs.png
+1366x768,1366x768,100 %,@100%_shrinking,11   Log and export,,0,,1366x768@100%_shrinking_p11.png
+960x600,960x600,100 %,@100%_shrinking,1,,0,,960x600@100%_shrinking_p01.png
+960x600,960x600,100 %,@100%_shrinking,2,,0,,960x600@100%_shrinking_p02.png
+960x600,960x600,100 %,@100%_shrinking,3,T–x–y diagram,0,,960x600@100%_shrinking_p03_tTxydiagram.png
+960x600,960x600,100 %,@100%_shrinking,3,K-value factors,0,,960x600@100%_shrinking_p03_tKvaluefactors.png
+960x600,960x600,100 %,@100%_shrinking,3,Convergence,0,,960x600@100%_shrinking_p03_tConvergence.png
+960x600,960x600,100 %,@100%_shrinking,4,,0,,960x600@100%_shrinking_p04.png
+960x600,960x600,100 %,@100%_shrinking,5,V-101 separator,0,,960x600@100%_shrinking_p05_tV101separator.png
+960x600,960x600,100 %,@100%_shrinking,5,E-101 heater,0,,960x600@100%_shrinking_p05_tE101heater.png
+960x600,960x600,100 %,@100%_shrinking,5,E-102 condenser,0,,960x600@100%_shrinking_p05_tE102condenser.png
+960x600,960x600,100 %,@100%_shrinking,5,P-101 pump,0,,960x600@100%_shrinking_p05_tP101pump.png
+960x600,960x600,100 %,@100%_shrinking,6,,0,,960x600@100%_shrinking_p06.png
+960x600,960x600,100 %,@100%_shrinking,7,,0,,960x600@100%_shrinking_p07.png
+960x600,960x600,100 %,@100%_shrinking,8,,0,,960x600@100%_shrinking_p08.png
+960x600,960x600,100 %,@100%_shrinking,9,Hand vs software,0,,960x600@100%_shrinking_p09_tHandvssoftware.png
+960x600,960x600,100 %,@100%_shrinking,9,Measured VLE,0,,960x600@100%_shrinking_p09_tMeasuredVLE.png
+960x600,960x600,100 %,@100%_shrinking,9,Reference EOS and code checks,0,,960x600@100%_shrinking_p09_tReferenceEOSandcod.png
+960x600,960x600,100 %,@100%_shrinking,9,Unit tests,0,,960x600@100%_shrinking_p09_tUnittests.png
+960x600,960x600,100 %,@100%_shrinking,10,Property database,0,,960x600@100%_shrinking_p10_tPropertydatabase.png
+960x600,960x600,100 %,@100%_shrinking,10,Design basis (inputs),0,,960x600@100%_shrinking_p10_tDesignbasisinputs.png
+960x600,960x600,100 %,@100%_shrinking,11,,0,,960x600@100%_shrinking_p11.png
+dialog,,100 %,@100%_shrinking,About dialog,,0,,about@100%_shrinking.png
+1366x768,1366x768,100 %,@100%_text125%,1   Dashboard,,0,,1366x768@100%_text125%_p01.png
+1366x768,1366x768,100 %,@100%_text125%,2   Inputs and model,,0,,1366x768@100%_text125%_p02.png
+1366x768,1366x768,100 %,@100%_text125%,3   Phase equilibrium,T–x–y diagram,0,,1366x768@100%_text125%_p03_tTxydiagram.png
+1366x768,1366x768,100 %,@100%_text125%,3   Phase equilibrium,K-value factors,0,,1366x768@100%_text125%_p03_tKvaluefactors.png
+1366x768,1366x768,100 %,@100%_text125%,3   Phase equilibrium,Convergence,0,,1366x768@100%_text125%_p03_tConvergence.png
+1366x768,1366x768,100 %,@100%_text125%,4   Streams and balances,,0,,1366x768@100%_text125%_p04.png
+1366x768,1366x768,100 %,@100%_text125%,5   Equipment,V-101 separator,0,,1366x768@100%_text125%_p05_tV101separator.png
+1366x768,1366x768,100 %,@100%_text125%,5   Equipment,E-101 heater,0,,1366x768@100%_text125%_p05_tE101heater.png
+1366x768,1366x768,100 %,@100%_text125%,5   Equipment,E-102 condenser,0,,1366x768@100%_text125%_p05_tE102condenser.png
+1366x768,1366x768,100 %,@100%_text125%,5   Equipment,P-101 pump,0,,1366x768@100%_text125%_p05_tP101pump.png
+1366x768,1366x768,100 %,@100%_text125%,6   Utilities and cost,,0,,1366x768@100%_text125%_p06.png
+1366x768,1366x768,100 %,@100%_text125%,7   Sensitivity,,0,,1366x768@100%_text125%_p07.png
+1366x768,1366x768,100 %,@100%_text125%,8   Model benchmark,,0,,1366x768@100%_text125%_p08.png
+1366x768,1366x768,100 %,@100%_text125%,9   Verification,Hand vs software,0,,1366x768@100%_text125%_p09_tHandvssoftware.png
+1366x768,1366x768,100 %,@100%_text125%,9   Verification,Measured VLE,0,,1366x768@100%_text125%_p09_tMeasuredVLE.png
+1366x768,1366x768,100 %,@100%_text125%,9   Verification,Reference EOS and code checks,0,,1366x768@100%_text125%_p09_tReferenceEOSandcod.png
+1366x768,1366x768,100 %,@100%_text125%,9   Verification,Unit tests,0,,1366x768@100%_text125%_p09_tUnittests.png
+1366x768,1366x768,100 %,@100%_text125%,10   Data and sources,Property database,0,,1366x768@100%_text125%_p10_tPropertydatabase.png
+1366x768,1366x768,100 %,@100%_text125%,10   Data and sources,Design basis (inputs),0,,1366x768@100%_text125%_p10_tDesignbasisinputs.png
+1366x768,1366x768,100 %,@100%_text125%,11   Log and export,,0,,1366x768@100%_text125%_p11.png
+1920x1080,1920x1080,100 %,@100%_text125%,1   Dashboard,,0,,1920x1080@100%_text125%_p01.png
+1920x1080,1920x1080,100 %,@100%_text125%,2   Inputs and model,,0,,1920x1080@100%_text125%_p02.png
+1920x1080,1920x1080,100 %,@100%_text125%,3   Phase equilibrium,T–x–y diagram,0,,1920x1080@100%_text125%_p03_tTxydiagram.png
+1920x1080,1920x1080,100 %,@100%_text125%,3   Phase equilibrium,K-value factors,0,,1920x1080@100%_text125%_p03_tKvaluefactors.png
+1920x1080,1920x1080,100 %,@100%_text125%,3   Phase equilibrium,Convergence,0,,1920x1080@100%_text125%_p03_tConvergence.png
+1920x1080,1920x1080,100 %,@100%_text125%,4   Streams and balances,,0,,1920x1080@100%_text125%_p04.png
+1920x1080,1920x1080,100 %,@100%_text125%,5   Equipment,V-101 separator,0,,1920x1080@100%_text125%_p05_tV101separator.png
+1920x1080,1920x1080,100 %,@100%_text125%,5   Equipment,E-101 heater,0,,1920x1080@100%_text125%_p05_tE101heater.png
+1920x1080,1920x1080,100 %,@100%_text125%,5   Equipment,E-102 condenser,0,,1920x1080@100%_text125%_p05_tE102condenser.png
+1920x1080,1920x1080,100 %,@100%_text125%,5   Equipment,P-101 pump,0,,1920x1080@100%_text125%_p05_tP101pump.png
+1920x1080,1920x1080,100 %,@100%_text125%,6   Utilities and cost,,0,,1920x1080@100%_text125%_p06.png
+1920x1080,1920x1080,100 %,@100%_text125%,7   Sensitivity,,0,,1920x1080@100%_text125%_p07.png
+1920x1080,1920x1080,100 %,@100%_text125%,8   Model benchmark,,0,,1920x1080@100%_text125%_p08.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Verification,Hand vs software,0,,1920x1080@100%_text125%_p09_tHandvssoftware.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Verification,Measured VLE,0,,1920x1080@100%_text125%_p09_tMeasuredVLE.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Verification,Reference EOS and code checks,0,,1920x1080@100%_text125%_p09_tReferenceEOSandcod.png
+1920x1080,1920x1080,100 %,@100%_text125%,9   Verification,Unit tests,0,,1920x1080@100%_text125%_p09_tUnittests.png
+1920x1080,1920x1080,100 %,@100%_text125%,10   Data and sources,Property database,0,,1920x1080@100%_text125%_p10_tPropertydatabase.png
+1920x1080,1920x1080,100 %,@100%_text125%,10   Data and sources,Design basis (inputs),0,,1920x1080@100%_text125%_p10_tDesignbasisinputs.png
+1920x1080,1920x1080,100 %,@100%_text125%,11   Log and export,,0,,1920x1080@100%_text125%_p11.png
+dialog,,100 %,@100%_text125%,About dialog,,0,,about@100%_text125%.png
+1366x768,1366x768,100 %,@100%_text150%,1   Dashboard,,0,,1366x768@100%_text150%_p01.png
+1366x768,1366x768,100 %,@100%_text150%,2   Inputs and model,,0,,1366x768@100%_text150%_p02.png
+1366x768,1366x768,100 %,@100%_text150%,3   Phase equilibrium,T–x–y diagram,0,,1366x768@100%_text150%_p03_tTxydiagram.png
+1366x768,1366x768,100 %,@100%_text150%,3   Phase equilibrium,K-value factors,0,,1366x768@100%_text150%_p03_tKvaluefactors.png
+1366x768,1366x768,100 %,@100%_text150%,3   Phase equilibrium,Convergence,0,,1366x768@100%_text150%_p03_tConvergence.png
+1366x768,1366x768,100 %,@100%_text150%,4   Streams and balances,,0,,1366x768@100%_text150%_p04.png
+1366x768,1366x768,100 %,@100%_text150%,5   Equipment,V-101 separator,0,,1366x768@100%_text150%_p05_tV101separator.png
+1366x768,1366x768,100 %,@100%_text150%,5   Equipment,E-101 heater,0,,1366x768@100%_text150%_p05_tE101heater.png
+1366x768,1366x768,100 %,@100%_text150%,5   Equipment,E-102 condenser,0,,1366x768@100%_text150%_p05_tE102condenser.png
+1366x768,1366x768,100 %,@100%_text150%,5   Equipment,P-101 pump,0,,1366x768@100%_text150%_p05_tP101pump.png
+1366x768,1366x768,100 %,@100%_text150%,6   Utilities and cost,,0,,1366x768@100%_text150%_p06.png
+1366x768,1366x768,100 %,@100%_text150%,7   Sensitivity,,0,,1366x768@100%_text150%_p07.png
+1366x768,1366x768,100 %,@100%_text150%,8   Model benchmark,,0,,1366x768@100%_text150%_p08.png
+1366x768,1366x768,100 %,@100%_text150%,9   Verification,Hand vs software,0,,1366x768@100%_text150%_p09_tHandvssoftware.png
+1366x768,1366x768,100 %,@100%_text150%,9   Verification,Measured VLE,0,,1366x768@100%_text150%_p09_tMeasuredVLE.png
+1366x768,1366x768,100 %,@100%_text150%,9   Verification,Reference EOS and code checks,0,,1366x768@100%_text150%_p09_tReferenceEOSandcod.png
+1366x768,1366x768,100 %,@100%_text150%,9   Verification,Unit tests,0,,1366x768@100%_text150%_p09_tUnittests.png
+1366x768,1366x768,100 %,@100%_text150%,10   Data and sources,Property database,0,,1366x768@100%_text150%_p10_tPropertydatabase.png
+1366x768,1366x768,100 %,@100%_text150%,10   Data and sources,Design basis (inputs),0,,1366x768@100%_text150%_p10_tDesignbasisinputs.png
+1366x768,1366x768,100 %,@100%_text150%,11   Log and export,,0,,1366x768@100%_text150%_p11.png
+1920x1080,1920x1080,100 %,@100%_text150%,1   Dashboard,,0,,1920x1080@100%_text150%_p01.png
+1920x1080,1920x1080,100 %,@100%_text150%,2   Inputs and model,,0,,1920x1080@100%_text150%_p02.png
+1920x1080,1920x1080,100 %,@100%_text150%,3   Phase equilibrium,T–x–y diagram,0,,1920x1080@100%_text150%_p03_tTxydiagram.png
+1920x1080,1920x1080,100 %,@100%_text150%,3   Phase equilibrium,K-value factors,0,,1920x1080@100%_text150%_p03_tKvaluefactors.png
+1920x1080,1920x1080,100 %,@100%_text150%,3   Phase equilibrium,Convergence,0,,1920x1080@100%_text150%_p03_tConvergence.png
+1920x1080,1920x1080,100 %,@100%_text150%,4   Streams and balances,,0,,1920x1080@100%_text150%_p04.png
+1920x1080,1920x1080,100 %,@100%_text150%,5   Equipment,V-101 separator,0,,1920x1080@100%_text150%_p05_tV101separator.png
+1920x1080,1920x1080,100 %,@100%_text150%,5   Equipment,E-101 heater,0,,1920x1080@100%_text150%_p05_tE101heater.png
+1920x1080,1920x1080,100 %,@100%_text150%,5   Equipment,E-102 condenser,0,,1920x1080@100%_text150%_p05_tE102condenser.png
+1920x1080,1920x1080,100 %,@100%_text150%,5   Equipment,P-101 pump,0,,1920x1080@100%_text150%_p05_tP101pump.png
+1920x1080,1920x1080,100 %,@100%_text150%,6   Utilities and cost,,0,,1920x1080@100%_text150%_p06.png
+1920x1080,1920x1080,100 %,@100%_text150%,7   Sensitivity,,0,,1920x1080@100%_text150%_p07.png
+1920x1080,1920x1080,100 %,@100%_text150%,8   Model benchmark,,0,,1920x1080@100%_text150%_p08.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Verification,Hand vs software,0,,1920x1080@100%_text150%_p09_tHandvssoftware.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Verification,Measured VLE,0,,1920x1080@100%_text150%_p09_tMeasuredVLE.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Verification,Reference EOS and code checks,0,,1920x1080@100%_text150%_p09_tReferenceEOSandcod.png
+1920x1080,1920x1080,100 %,@100%_text150%,9   Verification,Unit tests,0,,1920x1080@100%_text150%_p09_tUnittests.png
+1920x1080,1920x1080,100 %,@100%_text150%,10   Data and sources,Property database,0,,1920x1080@100%_text150%_p10_tPropertydatabase.png
+1920x1080,1920x1080,100 %,@100%_text150%,10   Data and sources,Design basis (inputs),0,,1920x1080@100%_text150%_p10_tDesignbasisinputs.png
+1920x1080,1920x1080,100 %,@100%_text150%,11   Log and export,,0,,1920x1080@100%_text150%_p11.png
+dialog,,100 %,@100%_text150%,About dialog,,0,,about@100%_text150%.png
+1366x768,1093x614,125 %,@125%,1,,0,,1366x768@125%_p01.png
+1366x768,1093x614,125 %,@125%,2,,0,,1366x768@125%_p02.png
+1366x768,1093x614,125 %,@125%,3,T–x–y diagram,0,,1366x768@125%_p03_tTxydiagram.png
+1366x768,1093x614,125 %,@125%,3,K-value factors,0,,1366x768@125%_p03_tKvaluefactors.png
+1366x768,1093x614,125 %,@125%,3,Convergence,0,,1366x768@125%_p03_tConvergence.png
+1366x768,1093x614,125 %,@125%,4,,0,,1366x768@125%_p04.png
+1366x768,1093x614,125 %,@125%,5,V-101 separator,0,,1366x768@125%_p05_tV101separator.png
+1366x768,1093x614,125 %,@125%,5,E-101 heater,0,,1366x768@125%_p05_tE101heater.png
+1366x768,1093x614,125 %,@125%,5,E-102 condenser,0,,1366x768@125%_p05_tE102condenser.png
+1366x768,1093x614,125 %,@125%,5,P-101 pump,0,,1366x768@125%_p05_tP101pump.png
+1366x768,1093x614,125 %,@125%,6,,0,,1366x768@125%_p06.png
+1366x768,1093x614,125 %,@125%,7,,0,,1366x768@125%_p07.png
+1366x768,1093x614,125 %,@125%,8,,0,,1366x768@125%_p08.png
+1366x768,1093x614,125 %,@125%,9,Hand vs software,0,,1366x768@125%_p09_tHandvssoftware.png
+1366x768,1093x614,125 %,@125%,9,Measured VLE,0,,1366x768@125%_p09_tMeasuredVLE.png
+1366x768,1093x614,125 %,@125%,9,Reference EOS and code checks,0,,1366x768@125%_p09_tReferenceEOSandcod.png
+1366x768,1093x614,125 %,@125%,9,Unit tests,0,,1366x768@125%_p09_tUnittests.png
+1366x768,1093x614,125 %,@125%,10,Property database,0,,1366x768@125%_p10_tPropertydatabase.png
+1366x768,1093x614,125 %,@125%,10,Design basis (inputs),0,,1366x768@125%_p10_tDesignbasisinputs.png
+1366x768,1093x614,125 %,@125%,11,,0,,1366x768@125%_p11.png
+1920x1080,1536x864,125 %,@125%,1   Dashboard,,0,,1920x1080@125%_p01.png
+1920x1080,1536x864,125 %,@125%,2   Inputs and model,,0,,1920x1080@125%_p02.png
+1920x1080,1536x864,125 %,@125%,3   Phase equilibrium,T–x–y diagram,0,,1920x1080@125%_p03_tTxydiagram.png
+1920x1080,1536x864,125 %,@125%,3   Phase equilibrium,K-value factors,0,,1920x1080@125%_p03_tKvaluefactors.png
+1920x1080,1536x864,125 %,@125%,3   Phase equilibrium,Convergence,0,,1920x1080@125%_p03_tConvergence.png
+1920x1080,1536x864,125 %,@125%,4   Streams and balances,,0,,1920x1080@125%_p04.png
+1920x1080,1536x864,125 %,@125%,5   Equipment,V-101 separator,0,,1920x1080@125%_p05_tV101separator.png
+1920x1080,1536x864,125 %,@125%,5   Equipment,E-101 heater,0,,1920x1080@125%_p05_tE101heater.png
+1920x1080,1536x864,125 %,@125%,5   Equipment,E-102 condenser,0,,1920x1080@125%_p05_tE102condenser.png
+1920x1080,1536x864,125 %,@125%,5   Equipment,P-101 pump,0,,1920x1080@125%_p05_tP101pump.png
+1920x1080,1536x864,125 %,@125%,6   Utilities and cost,,0,,1920x1080@125%_p06.png
+1920x1080,1536x864,125 %,@125%,7   Sensitivity,,0,,1920x1080@125%_p07.png
+1920x1080,1536x864,125 %,@125%,8   Model benchmark,,0,,1920x1080@125%_p08.png
+1920x1080,1536x864,125 %,@125%,9   Verification,Hand vs software,0,,1920x1080@125%_p09_tHandvssoftware.png
+1920x1080,1536x864,125 %,@125%,9   Verification,Measured VLE,0,,1920x1080@125%_p09_tMeasuredVLE.png
+1920x1080,1536x864,125 %,@125%,9   Verification,Reference EOS and code checks,0,,1920x1080@125%_p09_tReferenceEOSandcod.png
+1920x1080,1536x864,125 %,@125%,9   Verification,Unit tests,0,,1920x1080@125%_p09_tUnittests.png
+1920x1080,1536x864,125 %,@125%,10   Data and sources,Property database,0,,1920x1080@125%_p10_tPropertydatabase.png
+1920x1080,1536x864,125 %,@125%,10   Data and sources,Design basis (inputs),0,,1920x1080@125%_p10_tDesignbasisinputs.png
+1920x1080,1536x864,125 %,@125%,11   Log and export,,0,,1920x1080@125%_p11.png
+2560x1440,2048x1152,125 %,@125%,1   Dashboard,,0,,2560x1440@125%_p01.png
+2560x1440,2048x1152,125 %,@125%,2   Inputs and model,,0,,2560x1440@125%_p02.png
+2560x1440,2048x1152,125 %,@125%,3   Phase equilibrium,T–x–y diagram,0,,2560x1440@125%_p03_tTxydiagram.png
+2560x1440,2048x1152,125 %,@125%,3   Phase equilibrium,K-value factors,0,,2560x1440@125%_p03_tKvaluefactors.png
+2560x1440,2048x1152,125 %,@125%,3   Phase equilibrium,Convergence,0,,2560x1440@125%_p03_tConvergence.png
+2560x1440,2048x1152,125 %,@125%,4   Streams and balances,,0,,2560x1440@125%_p04.png
+2560x1440,2048x1152,125 %,@125%,5   Equipment,V-101 separator,0,,2560x1440@125%_p05_tV101separator.png
+2560x1440,2048x1152,125 %,@125%,5   Equipment,E-101 heater,0,,2560x1440@125%_p05_tE101heater.png
+2560x1440,2048x1152,125 %,@125%,5   Equipment,E-102 condenser,0,,2560x1440@125%_p05_tE102condenser.png
+2560x1440,2048x1152,125 %,@125%,5   Equipment,P-101 pump,0,,2560x1440@125%_p05_tP101pump.png
+2560x1440,2048x1152,125 %,@125%,6   Utilities and cost,,0,,2560x1440@125%_p06.png
+2560x1440,2048x1152,125 %,@125%,7   Sensitivity,,0,,2560x1440@125%_p07.png
+2560x1440,2048x1152,125 %,@125%,8   Model benchmark,,0,,2560x1440@125%_p08.png
+2560x1440,2048x1152,125 %,@125%,9   Verification,Hand vs software,0,,2560x1440@125%_p09_tHandvssoftware.png
+2560x1440,2048x1152,125 %,@125%,9   Verification,Measured VLE,0,,2560x1440@125%_p09_tMeasuredVLE.png
+2560x1440,2048x1152,125 %,@125%,9   Verification,Reference EOS and code checks,0,,2560x1440@125%_p09_tReferenceEOSandcod.png
+2560x1440,2048x1152,125 %,@125%,9   Verification,Unit tests,0,,2560x1440@125%_p09_tUnittests.png
+2560x1440,2048x1152,125 %,@125%,10   Data and sources,Property database,0,,2560x1440@125%_p10_tPropertydatabase.png
+2560x1440,2048x1152,125 %,@125%,10   Data and sources,Design basis (inputs),0,,2560x1440@125%_p10_tDesignbasisinputs.png
+2560x1440,2048x1152,125 %,@125%,11   Log and export,,0,,2560x1440@125%_p11.png
+dialog,,125 %,@125%,About dialog,,0,,about@125%.png
+1920x1080,1280x720,150 %,@150%,1   Dashboard,,0,,1920x1080@150%_p01.png
+1920x1080,1280x720,150 %,@150%,2   Inputs and model,,0,,1920x1080@150%_p02.png
+1920x1080,1280x720,150 %,@150%,3   Phase equilibrium,T–x–y diagram,0,,1920x1080@150%_p03_tTxydiagram.png
+1920x1080,1280x720,150 %,@150%,3   Phase equilibrium,K-value factors,0,,1920x1080@150%_p03_tKvaluefactors.png
+1920x1080,1280x720,150 %,@150%,3   Phase equilibrium,Convergence,0,,1920x1080@150%_p03_tConvergence.png
+1920x1080,1280x720,150 %,@150%,4   Streams and balances,,0,,1920x1080@150%_p04.png
+1920x1080,1280x720,150 %,@150%,5   Equipment,V-101 separator,0,,1920x1080@150%_p05_tV101separator.png
+1920x1080,1280x720,150 %,@150%,5   Equipment,E-101 heater,0,,1920x1080@150%_p05_tE101heater.png
+1920x1080,1280x720,150 %,@150%,5   Equipment,E-102 condenser,0,,1920x1080@150%_p05_tE102condenser.png
+1920x1080,1280x720,150 %,@150%,5   Equipment,P-101 pump,0,,1920x1080@150%_p05_tP101pump.png
+1920x1080,1280x720,150 %,@150%,6   Utilities and cost,,0,,1920x1080@150%_p06.png
+1920x1080,1280x720,150 %,@150%,7   Sensitivity,,0,,1920x1080@150%_p07.png
+1920x1080,1280x720,150 %,@150%,8   Model benchmark,,0,,1920x1080@150%_p08.png
+1920x1080,1280x720,150 %,@150%,9   Verification,Hand vs software,0,,1920x1080@150%_p09_tHandvssoftware.png
+1920x1080,1280x720,150 %,@150%,9   Verification,Measured VLE,0,,1920x1080@150%_p09_tMeasuredVLE.png
+1920x1080,1280x720,150 %,@150%,9   Verification,Reference EOS and code checks,0,,1920x1080@150%_p09_tReferenceEOSandcod.png
+1920x1080,1280x720,150 %,@150%,9   Verification,Unit tests,0,,1920x1080@150%_p09_tUnittests.png
+1920x1080,1280x720,150 %,@150%,10   Data and sources,Property database,0,,1920x1080@150%_p10_tPropertydatabase.png
+1920x1080,1280x720,150 %,@150%,10   Data and sources,Design basis (inputs),0,,1920x1080@150%_p10_tDesignbasisinputs.png
+1920x1080,1280x720,150 %,@150%,11   Log and export,,0,,1920x1080@150%_p11.png
+2560x1440,1707x960,150 %,@150%,1   Dashboard,,0,,2560x1440@150%_p01.png
+2560x1440,1707x960,150 %,@150%,2   Inputs and model,,0,,2560x1440@150%_p02.png
+2560x1440,1707x960,150 %,@150%,3   Phase equilibrium,T–x–y diagram,0,,2560x1440@150%_p03_tTxydiagram.png
+2560x1440,1707x960,150 %,@150%,3   Phase equilibrium,K-value factors,0,,2560x1440@150%_p03_tKvaluefactors.png
+2560x1440,1707x960,150 %,@150%,3   Phase equilibrium,Convergence,0,,2560x1440@150%_p03_tConvergence.png
+2560x1440,1707x960,150 %,@150%,4   Streams and balances,,0,,2560x1440@150%_p04.png
+2560x1440,1707x960,150 %,@150%,5   Equipment,V-101 separator,0,,2560x1440@150%_p05_tV101separator.png
+2560x1440,1707x960,150 %,@150%,5   Equipment,E-101 heater,0,,2560x1440@150%_p05_tE101heater.png
+2560x1440,1707x960,150 %,@150%,5   Equipment,E-102 condenser,0,,2560x1440@150%_p05_tE102condenser.png
+2560x1440,1707x960,150 %,@150%,5   Equipment,P-101 pump,0,,2560x1440@150%_p05_tP101pump.png
+2560x1440,1707x960,150 %,@150%,6   Utilities and cost,,0,,2560x1440@150%_p06.png
+2560x1440,1707x960,150 %,@150%,7   Sensitivity,,0,,2560x1440@150%_p07.png
+2560x1440,1707x960,150 %,@150%,8   Model benchmark,,0,,2560x1440@150%_p08.png
+2560x1440,1707x960,150 %,@150%,9   Verification,Hand vs software,0,,2560x1440@150%_p09_tHandvssoftware.png
+2560x1440,1707x960,150 %,@150%,9   Verification,Measured VLE,0,,2560x1440@150%_p09_tMeasuredVLE.png
+2560x1440,1707x960,150 %,@150%,9   Verification,Reference EOS and code checks,0,,2560x1440@150%_p09_tReferenceEOSandcod.png
+2560x1440,1707x960,150 %,@150%,9   Verification,Unit tests,0,,2560x1440@150%_p09_tUnittests.png
+2560x1440,1707x960,150 %,@150%,10   Data and sources,Property database,0,,2560x1440@150%_p10_tPropertydatabase.png
+2560x1440,1707x960,150 %,@150%,10   Data and sources,Design basis (inputs),0,,2560x1440@150%_p10_tDesignbasisinputs.png
+2560x1440,1707x960,150 %,@150%,11   Log and export,,0,,2560x1440@150%_p11.png
+3840x2160,2560x1440,150 %,@150%,1   Dashboard,,0,,3840x2160@150%_p01.png
+3840x2160,2560x1440,150 %,@150%,2   Inputs and model,,0,,3840x2160@150%_p02.png
+3840x2160,2560x1440,150 %,@150%,3   Phase equilibrium,T–x–y diagram,0,,3840x2160@150%_p03_tTxydiagram.png
+3840x2160,2560x1440,150 %,@150%,3   Phase equilibrium,K-value factors,0,,3840x2160@150%_p03_tKvaluefactors.png
+3840x2160,2560x1440,150 %,@150%,3   Phase equilibrium,Convergence,0,,3840x2160@150%_p03_tConvergence.png
+3840x2160,2560x1440,150 %,@150%,4   Streams and balances,,0,,3840x2160@150%_p04.png
+3840x2160,2560x1440,150 %,@150%,5   Equipment,V-101 separator,0,,3840x2160@150%_p05_tV101separator.png
+3840x2160,2560x1440,150 %,@150%,5   Equipment,E-101 heater,0,,3840x2160@150%_p05_tE101heater.png
+3840x2160,2560x1440,150 %,@150%,5   Equipment,E-102 condenser,0,,3840x2160@150%_p05_tE102condenser.png
+3840x2160,2560x1440,150 %,@150%,5   Equipment,P-101 pump,0,,3840x2160@150%_p05_tP101pump.png
+3840x2160,2560x1440,150 %,@150%,6   Utilities and cost,,0,,3840x2160@150%_p06.png
+3840x2160,2560x1440,150 %,@150%,7   Sensitivity,,0,,3840x2160@150%_p07.png
+3840x2160,2560x1440,150 %,@150%,8   Model benchmark,,0,,3840x2160@150%_p08.png
+3840x2160,2560x1440,150 %,@150%,9   Verification,Hand vs software,0,,3840x2160@150%_p09_tHandvssoftware.png
+3840x2160,2560x1440,150 %,@150%,9   Verification,Measured VLE,0,,3840x2160@150%_p09_tMeasuredVLE.png
+3840x2160,2560x1440,150 %,@150%,9   Verification,Reference EOS and code checks,0,,3840x2160@150%_p09_tReferenceEOSandcod.png
+3840x2160,2560x1440,150 %,@150%,9   Verification,Unit tests,0,,3840x2160@150%_p09_tUnittests.png
+3840x2160,2560x1440,150 %,@150%,10   Data and sources,Property database,0,,3840x2160@150%_p10_tPropertydatabase.png
+3840x2160,2560x1440,150 %,@150%,10   Data and sources,Design basis (inputs),0,,3840x2160@150%_p10_tDesignbasisinputs.png
+3840x2160,2560x1440,150 %,@150%,11   Log and export,,0,,3840x2160@150%_p11.png
+dialog,,150 %,@150%,About dialog,,0,,about@150%.png
+1920x1080,1097x617,175 %,@175%,1,,0,,1920x1080@175%_p01.png
+1920x1080,1097x617,175 %,@175%,2,,0,,1920x1080@175%_p02.png
+1920x1080,1097x617,175 %,@175%,3,T–x–y diagram,0,,1920x1080@175%_p03_tTxydiagram.png
+1920x1080,1097x617,175 %,@175%,3,K-value factors,0,,1920x1080@175%_p03_tKvaluefactors.png
+1920x1080,1097x617,175 %,@175%,3,Convergence,0,,1920x1080@175%_p03_tConvergence.png
+1920x1080,1097x617,175 %,@175%,4,,0,,1920x1080@175%_p04.png
+1920x1080,1097x617,175 %,@175%,5,V-101 separator,0,,1920x1080@175%_p05_tV101separator.png
+1920x1080,1097x617,175 %,@175%,5,E-101 heater,0,,1920x1080@175%_p05_tE101heater.png
+1920x1080,1097x617,175 %,@175%,5,E-102 condenser,0,,1920x1080@175%_p05_tE102condenser.png
+1920x1080,1097x617,175 %,@175%,5,P-101 pump,0,,1920x1080@175%_p05_tP101pump.png
+1920x1080,1097x617,175 %,@175%,6,,0,,1920x1080@175%_p06.png
+1920x1080,1097x617,175 %,@175%,7,,0,,1920x1080@175%_p07.png
+1920x1080,1097x617,175 %,@175%,8,,0,,1920x1080@175%_p08.png
+1920x1080,1097x617,175 %,@175%,9,Hand vs software,0,,1920x1080@175%_p09_tHandvssoftware.png
+1920x1080,1097x617,175 %,@175%,9,Measured VLE,0,,1920x1080@175%_p09_tMeasuredVLE.png
+1920x1080,1097x617,175 %,@175%,9,Reference EOS and code checks,0,,1920x1080@175%_p09_tReferenceEOSandcod.png
+1920x1080,1097x617,175 %,@175%,9,Unit tests,0,,1920x1080@175%_p09_tUnittests.png
+1920x1080,1097x617,175 %,@175%,10,Property database,0,,1920x1080@175%_p10_tPropertydatabase.png
+1920x1080,1097x617,175 %,@175%,10,Design basis (inputs),0,,1920x1080@175%_p10_tDesignbasisinputs.png
+1920x1080,1097x617,175 %,@175%,11,,0,,1920x1080@175%_p11.png
+2560x1440,1463x823,175 %,@175%,1   Dashboard,,0,,2560x1440@175%_p01.png
+2560x1440,1463x823,175 %,@175%,2   Inputs and model,,0,,2560x1440@175%_p02.png
+2560x1440,1463x823,175 %,@175%,3   Phase equilibrium,T–x–y diagram,0,,2560x1440@175%_p03_tTxydiagram.png
+2560x1440,1463x823,175 %,@175%,3   Phase equilibrium,K-value factors,0,,2560x1440@175%_p03_tKvaluefactors.png
+2560x1440,1463x823,175 %,@175%,3   Phase equilibrium,Convergence,0,,2560x1440@175%_p03_tConvergence.png
+2560x1440,1463x823,175 %,@175%,4   Streams and balances,,0,,2560x1440@175%_p04.png
+2560x1440,1463x823,175 %,@175%,5   Equipment,V-101 separator,0,,2560x1440@175%_p05_tV101separator.png
+2560x1440,1463x823,175 %,@175%,5   Equipment,E-101 heater,0,,2560x1440@175%_p05_tE101heater.png
+2560x1440,1463x823,175 %,@175%,5   Equipment,E-102 condenser,0,,2560x1440@175%_p05_tE102condenser.png
+2560x1440,1463x823,175 %,@175%,5   Equipment,P-101 pump,0,,2560x1440@175%_p05_tP101pump.png
+2560x1440,1463x823,175 %,@175%,6   Utilities and cost,,0,,2560x1440@175%_p06.png
+2560x1440,1463x823,175 %,@175%,7   Sensitivity,,0,,2560x1440@175%_p07.png
+2560x1440,1463x823,175 %,@175%,8   Model benchmark,,0,,2560x1440@175%_p08.png
+2560x1440,1463x823,175 %,@175%,9   Verification,Hand vs software,0,,2560x1440@175%_p09_tHandvssoftware.png
+2560x1440,1463x823,175 %,@175%,9   Verification,Measured VLE,0,,2560x1440@175%_p09_tMeasuredVLE.png
+2560x1440,1463x823,175 %,@175%,9   Verification,Reference EOS and code checks,0,,2560x1440@175%_p09_tReferenceEOSandcod.png
+2560x1440,1463x823,175 %,@175%,9   Verification,Unit tests,0,,2560x1440@175%_p09_tUnittests.png
+2560x1440,1463x823,175 %,@175%,10   Data and sources,Property database,0,,2560x1440@175%_p10_tPropertydatabase.png
+2560x1440,1463x823,175 %,@175%,10   Data and sources,Design basis (inputs),0,,2560x1440@175%_p10_tDesignbasisinputs.png
+2560x1440,1463x823,175 %,@175%,11   Log and export,,0,,2560x1440@175%_p11.png
+dialog,,175 %,@175%,About dialog,,0,,about@175%.png
+3840x2160,1920x1080,200 %,@200%,1   Dashboard,,0,,3840x2160@200%_p01.png
+3840x2160,1920x1080,200 %,@200%,2   Inputs and model,,0,,3840x2160@200%_p02.png
+3840x2160,1920x1080,200 %,@200%,3   Phase equilibrium,T–x–y diagram,0,,3840x2160@200%_p03_tTxydiagram.png
+3840x2160,1920x1080,200 %,@200%,3   Phase equilibrium,K-value factors,0,,3840x2160@200%_p03_tKvaluefactors.png
+3840x2160,1920x1080,200 %,@200%,3   Phase equilibrium,Convergence,0,,3840x2160@200%_p03_tConvergence.png
+3840x2160,1920x1080,200 %,@200%,4   Streams and balances,,0,,3840x2160@200%_p04.png
+3840x2160,1920x1080,200 %,@200%,5   Equipment,V-101 separator,0,,3840x2160@200%_p05_tV101separator.png
+3840x2160,1920x1080,200 %,@200%,5   Equipment,E-101 heater,0,,3840x2160@200%_p05_tE101heater.png
+3840x2160,1920x1080,200 %,@200%,5   Equipment,E-102 condenser,0,,3840x2160@200%_p05_tE102condenser.png
+3840x2160,1920x1080,200 %,@200%,5   Equipment,P-101 pump,0,,3840x2160@200%_p05_tP101pump.png
+3840x2160,1920x1080,200 %,@200%,6   Utilities and cost,,0,,3840x2160@200%_p06.png
+3840x2160,1920x1080,200 %,@200%,7   Sensitivity,,0,,3840x2160@200%_p07.png
+3840x2160,1920x1080,200 %,@200%,8   Model benchmark,,0,,3840x2160@200%_p08.png
+3840x2160,1920x1080,200 %,@200%,9   Verification,Hand vs software,0,,3840x2160@200%_p09_tHandvssoftware.png
+3840x2160,1920x1080,200 %,@200%,9   Verification,Measured VLE,0,,3840x2160@200%_p09_tMeasuredVLE.png
+3840x2160,1920x1080,200 %,@200%,9   Verification,Reference EOS and code checks,0,,3840x2160@200%_p09_tReferenceEOSandcod.png
+3840x2160,1920x1080,200 %,@200%,9   Verification,Unit tests,0,,3840x2160@200%_p09_tUnittests.png
+3840x2160,1920x1080,200 %,@200%,10   Data and sources,Property database,0,,3840x2160@200%_p10_tPropertydatabase.png
+3840x2160,1920x1080,200 %,@200%,10   Data and sources,Design basis (inputs),0,,3840x2160@200%_p10_tDesignbasisinputs.png
+3840x2160,1920x1080,200 %,@200%,11   Log and export,,0,,3840x2160@200%_p11.png
+dialog,,200 %,@200%,About dialog,,0,,about@200%.png

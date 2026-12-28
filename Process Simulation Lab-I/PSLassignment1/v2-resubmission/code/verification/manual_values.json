@@ -1,0 +1,262 @@
+{
+ "F_mol_s": {
+  "value": 138.889,
+  "unit": "mol/s"
+ },
+ "MW_feed": {
+  "value": 0.0259403,
+  "unit": "kg/mol"
+ },
+ "m_feed_kg_s": {
+  "value": 3.60282,
+  "unit": "kg/s"
+ },
+ "T_flash_K": {
+  "value": 435.342,
+  "unit": "K"
+ },
+ "Psat_methanol": {
+  "value": 1839880.0,
+  "unit": "Pa"
+ },
+ "Psat_ethanol": {
+  "value": 1319050.0,
+  "unit": "Pa"
+ },
+ "Psat_water": {
+  "value": 651977.0,
+  "unit": "Pa"
+ },
+ "gamma_methanol": {
+  "value": 1.42887,
+  "unit": "-"
+ },
+ "gamma_ethanol": {
+  "value": 2.45844,
+  "unit": "-"
+ },
+ "gamma_water": {
+  "value": 1.03191,
+  "unit": "-"
+ },
+ "srk_a_methanol": {
+  "value": 1.15469,
+  "unit": "Pa m6/mol2"
+ },
+ "srk_b_methanol": {
+  "value": 4.50131e-05,
+  "unit": "m3/mol"
+ },
+ "srk_a_ethanol": {
+  "value": 1.551,
+  "unit": "Pa m6/mol2"
+ },
+ "srk_b_ethanol": {
+  "value": 5.91543e-05,
+  "unit": "m3/mol"
+ },
+ "srk_a_water": {
+  "value": 0.780872,
+  "unit": "Pa m6/mol2"
+ },
+ "srk_b_water": {
+  "value": 2.1127e-05,
+  "unit": "m3/mol"
+ },
+ "srk_A": {
+  "value": 0.0807587,
+  "unit": "-"
+ },
+ "srk_B": {
+  "value": 0.0100541,
+  "unit": "-"
+ },
+ "Z_vapour": {
+  "value": 0.924588,
+  "unit": "-"
+ },
+ "phiV_methanol": {
+  "value": 0.924975,
+  "unit": "-"
+ },
+ "phiV_ethanol": {
+  "value": 0.902678,
+  "unit": "-"
+ },
+ "phiV_water": {
+  "value": 0.948126,
+  "unit": "-"
+ },
+ "phisat_methanol": {
+  "value": 0.862011,
+  "unit": "-"
+ },
+ "poynting_methanol": {
+  "value": 0.98816,
+  "unit": "-"
+ },
+ "vL_methanol": {
+  "value": 5.13327e-05,
+  "unit": "m3/mol"
+ },
+ "phisat_ethanol": {
+  "value": 0.866567,
+  "unit": "-"
+ },
+ "poynting_ethanol": {
+  "value": 0.993579,
+  "unit": "-"
+ },
+ "vL_ethanol": {
+  "value": 7.30779e-05,
+  "unit": "m3/mol"
+ },
+ "phisat_water": {
+  "value": 0.965016,
+  "unit": "-"
+ },
+ "poynting_water": {
+  "value": 1.00192,
+  "unit": "-"
+ },
+ "vL_water": {
+  "value": 1.98999e-05,
+  "unit": "m3/mol"
+ },
+ "K_methanol": {
+  "value": 2.42099,
+  "unit": "-"
+ },
+ "K_ethanol": {
+  "value": 3.09309,
+  "unit": "-"
+ },
+ "K_water": {
+  "value": 0.686081,
+  "unit": "-"
+ },
+ "beta": {
+  "value": 0.563958,
+  "unit": "-"
+ },
+ "x_methanol": {
+  "value": 0.00277567,
+  "unit": "-"
+ },
+ "y_methanol": {
+  "value": 0.0067198,
+  "unit": "-"
+ },
+ "x_ethanol": {
+  "value": 0.128417,
+  "unit": "-"
+ },
+ "y_ethanol": {
+  "value": 0.397203,
+  "unit": "-"
+ },
+ "x_water": {
+  "value": 0.868807,
+  "unit": "-"
+ },
+ "y_water": {
+  "value": 0.596078,
+  "unit": "-"
+ },
+ "recovery_EtOH": {
+  "value": 0.800021,
+  "unit": "-"
+ },
+ "V_mol_s": {
+  "value": 78.3276,
+  "unit": "mol/s"
+ },
+ "L_mol_s": {
+  "value": 60.5614,
+  "unit": "mol/s"
+ },
+ "h_vapour": {
+  "value": 6076.46,
+  "unit": "J/mol"
+ },
+ "h_liquid": {
+  "value": -31321.1,
+  "unit": "J/mol"
+ },
+ "hE_liquid": {
+  "value": 476.813,
+  "unit": "J/mol"
+ },
+ "v_feed": {
+  "value": 2.97686e-05,
+  "unit": "m3/mol"
+ },
+ "W_pump_shaft": {
+  "value": 5533.91,
+  "unit": "W"
+ },
+ "W_pump_elec": {
+  "value": 5950.44,
+  "unit": "W"
+ },
+ "Q_pump_m3_h": {
+  "value": 14.8843,
+  "unit": "m3/h"
+ },
+ "h_feed": {
+  "value": -42019.3,
+  "unit": "J/mol"
+ },
+ "Q_E101": {
+  "value": 4409600.0,
+  "unit": "W"
+ },
+ "T_steam": {
+  "value": 471.539,
+  "unit": "K"
+ },
+ "m_steam": {
+  "value": 2.26419,
+  "unit": "kg/s"
+ },
+ "T_condensate": {
+  "value": 426.013,
+  "unit": "K"
+ },
+ "Q_E102": {
+  "value": 2769000.0,
+  "unit": "W"
+ },
+ "m_cw": {
+  "value": 66.244,
+  "unit": "kg/s"
+ },
+ "rho_V": {
+  "value": 8.74072,
+  "unit": "kg/m3"
+ },
+ "rho_L": {
+  "value": 807.601,
+  "unit": "kg/m3"
+ },
+ "u_max": {
+  "value": 0.669206,
+  "unit": "m/s"
+ },
+ "Qv_m3_s": {
+  "value": 0.262137,
+  "unit": "m3/s"
+ },
+ "D_req": {
+  "value": 0.789577,
+  "unit": "m"
+ },
+ "H_liq": {
+  "value": 1.35697,
+  "unit": "m"
+ },
+ "t_shell_mm": {
+  "value": 3.66428,
+  "unit": "mm"
+ }
+}

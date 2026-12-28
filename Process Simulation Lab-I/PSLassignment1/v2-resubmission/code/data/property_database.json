@@ -1,0 +1,278 @@
+{
+ "_about": "CPS-22 property database. Every constant has value, unit, validity range, source and status. SI inside the engine.",
+ "R": {
+  "value": 8.314462618,
+  "unit": "J/(mol K)",
+  "source": "CODATA 2018 / SI 2019 (exact)",
+  "status": "SOURCED"
+ },
+ "components": [
+  "methanol",
+  "ethanol",
+  "water"
+ ],
+ "CAS": [
+  "67-56-1",
+  "64-17-5",
+  "7732-18-5"
+ ],
+ "MW": {
+  "value": [
+   32.04186,
+   46.06844,
+   18.01528
+  ],
+  "unit": "g/mol",
+  "source": "IUPAC standard atomic weights, as tabulated in chemicals 1.5.2",
+  "status": "SOURCED"
+ },
+ "Tc": {
+  "value": [
+   513.38,
+   514.71,
+   647.096
+  ],
+  "unit": "K",
+  "source": "Critical points of the reference EOS: de Reuck & Craven (1993) methanol; Schroeder et al. (2014) ethanol; IAPWS-95 water (Wagner & Pruss 2002); as listed in CoolProp 8.1 and chemicals 1.5.2 (HEOS)",
+  "status": "SOURCED"
+ },
+ "Pc": {
+  "value": [
+   8215850.0,
+   6268000.0,
+   22064000.0
+  ],
+  "unit": "Pa",
+  "source": "as Tc",
+  "status": "SOURCED"
+ },
+ "omega": {
+  "value": [
+   0.5625,
+   0.646,
+   0.3443
+  ],
+  "unit": "-",
+  "source": "Acentric factors of the same reference EOS (CoolProp 8.1 / chemicals 1.5.2)",
+  "status": "SOURCED"
+ },
+ "psat": {
+  "eq": "ln(Psat/Pa) = C1 + C2/T + C3 ln(T/K) + C4 T^C5",
+  "C1": [
+   82.718,
+   73.304,
+   73.649
+  ],
+  "C2": [
+   -6904.5,
+   -7122.3,
+   -7258.2
+  ],
+  "C3": [
+   -8.8622,
+   -7.1424,
+   -7.3037
+  ],
+  "C4": [
+   7.4664e-06,
+   2.8853e-06,
+   4.1653e-06
+  ],
+  "C5": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "Tmin": [
+   175.47,
+   159.05,
+   273.16
+  ],
+  "Tmax": [
+   512.5,
+   514.0,
+   647.096
+  ],
+  "source": "Perry's Chemical Engineers' Handbook, 8th ed. (2008), Table 2-8, DIPPR eq. 101; transcribed in chemicals 1.5.2 (Psat_data_Perrys2_8)",
+  "status": "SOURCED"
+ },
+ "hvap": {
+  "eq": "Hvap/(J/mol) = C1 (1-Tr)^(C2 + C3 Tr + C4 Tr^2), Tr = T/Tc_corr",
+  "Tc_corr": [
+   512.5,
+   514.0,
+   647.096
+  ],
+  "C1": [
+   50451.0,
+   55789.0,
+   52053.0
+  ],
+  "C2": [
+   0.33594,
+   0.31245,
+   0.3199
+  ],
+  "C3": [
+   0.0,
+   0.0,
+   -0.212
+  ],
+  "C4": [
+   0.0,
+   0.0,
+   0.25795
+  ],
+  "Tmin": [
+   175.47,
+   159.05,
+   273.16
+  ],
+  "source": "Perry's Handbook, 8th ed., Table 2-150, DIPPR eq. 106; chemicals 1.5.2 (phase_change_data_Perrys2_150)",
+  "status": "SOURCED"
+ },
+ "cp_ig": {
+  "eq": "Cp_ig/R = a0 + a1 T + a2 T^2 + a3 T^3 + a4 T^4",
+  "a": [
+   [
+    4.714,
+    -0.006986,
+    4.211e-05,
+    -4.443e-08,
+    1.535e-11
+   ],
+   [
+    4.396,
+    0.000628,
+    5.546e-05,
+    -7.024e-08,
+    2.685e-11
+   ],
+   [
+    4.395,
+    -0.004186,
+    1.405e-05,
+    -1.564e-08,
+    6.32e-12
+   ]
+  ],
+  "Tmin": 50.0,
+  "Tmax": 1000.0,
+  "source": "Poling, Prausnitz & O'Connell, The Properties of Gases and Liquids, 5th ed. (2001), Appendix A, Section C; chemicals 1.5.2 (Cp_data_Poling)",
+  "status": "SOURCED"
+ },
+ "nrtl": {
+  "eq": "tau_ij = b_ij / T ;  G_ij = exp(-alpha_ij tau_ij)",
+  "b": [
+   [
+    0.0,
+    33.86174305303865,
+    -95.13209282738782
+   ],
+   [
+    -35.48160673137118,
+    0.0,
+    -29.166654483541816
+   ],
+   [
+    398.95345259688855,
+    624.8676222389441,
+    0.0
+   ]
+  ],
+  "alpha": [
+   [
+    0.0,
+    0.3009,
+    0.2999
+   ],
+   [
+    0.3009,
+    0.0,
+    0.2937
+   ],
+   [
+    0.2999,
+    0.2937,
+    0.0
+   ]
+  ],
+  "unit": "b in K",
+  "range": "fitted to low-pressure VLE (about 300-380 K); used here up to 460 K = EXTRAPOLATED, checked against Cristino et al. 2013 data to 424 K",
+  "source": "ChemSep v8 binary interaction parameter database (Kooijman & Taylor), NRTL Bij converted from cal/mol to K by thermo 0.6.1 (IPDB 'ChemSep NRTL')",
+  "status": "SOURCED"
+ },
+ "srk": {
+  "eq": "Soave (1972): a = 0.42748 R^2 Tc^2/Pc alpha(T), b = 0.08664 R Tc/Pc, m = 0.480 + 1.574 w - 0.176 w^2",
+  "Omega_a": 0.42748,
+  "Omega_b": 0.08664,
+  "m": [
+   0.48,
+   1.574,
+   -0.176
+  ],
+  "kij": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "source": "Soave, Chem. Eng. Sci. 27 (1972) 1197. kij = 0 (CHOSEN: vapour phase only in the gamma-phi model; no SRK kij for these pairs in ChemSep)",
+  "status": "SOURCED / CHOSEN"
+ },
+ "rho_liq": {
+  "eq": "methanol, ethanol: DIPPR 105 rho/(mol/m3) = C1 / C2^(1 + (1 - T/C3)^C4); water: IAPWS-95 auxiliary saturated-liquid density rho/rho_c = 1 + sum b_k tau^e_k, tau = 1 - T/Tc",
+  "C1": [
+   2326.7,
+   1628.8,
+   null
+  ],
+  "C2": [
+   0.27073,
+   0.27469,
+   null
+  ],
+  "C3": [
+   512.5,
+   514.0,
+   null
+  ],
+  "C4": [
+   0.24713,
+   0.23178,
+   null
+  ],
+  "water_b": [
+   1.99274064,
+   1.09965342,
+   -0.510839303,
+   -1.75493479,
+   -45.5170352,
+   -674694.45
+  ],
+  "water_e": [
+   0.3333333333333333,
+   0.6666666666666666,
+   1.6666666666666667,
+   5.333333333333333,
+   14.333333333333334,
+   36.666666666666664
+  ],
+  "water_rho_c": 322.0,
+  "water_Tc": 647.096,
+  "Tmax_r": 0.95,
+  "source": "Perry's Handbook 8th ed., Table 2-32 (DIPPR 105), via chemicals 1.5.2 rho_data_Perry_8E_105_l; Wagner & Pruss, J. Phys. Chem. Ref. Data 31 (2002) 387, eq. 2.6 (water)",
+  "status": "SOURCED"
+ }
+}

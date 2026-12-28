@@ -1,0 +1,55 @@
+Check group,Item,Label A,Value A,Label B,Value B,Criterion,Status
+"V1 measured VLE (Cristino et al. 2013, 76 points)",M1 Raoult (ideal liquid + ideal gas),AARD(P) %,22.9989,AAD(y),0.07276,comparison only,COMPARE
+"V1 measured VLE (Cristino et al. 2013, 76 points)",M2 NRTL + ideal gas (modified Raoult),AARD(P) %,1.4131,AAD(y),0.02618,comparison only,COMPARE
+"V1 measured VLE (Cristino et al. 2013, 76 points)",M3 NRTL + SRK vapour fugacity,AARD(P) %,6.4359,AAD(y),0.03354,comparison only,COMPARE
+"V1 measured VLE (Cristino et al. 2013, 76 points)",M4 NRTL-SRK full gamma-phi (phi_sat + Poynting),AARD(P) %,1.6131,AAD(y),0.02223,M4: AARD(P) <= 3 % and AAD(y) <= 0.03 (typical gE-model accuracy for extrapolated low-pressure parameters),PASS
+"V1 measured VLE (Cristino et al. 2013, 76 points)","M5 SRK equation of state, both phases (phi-phi, kij = 0)",AARD(P) %,32.9303,AAD(y),0.09022,comparison only,COMPARE
+V2 vapour pressure vs reference EOS,methanol at 300 K,model Pa,18525.713,reference Pa,18682.399,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,ethanol at 300 K,model Pa,8812.981,reference Pa,8767.936,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,water at 300 K,model Pa,3537.448,reference Pa,3536.807,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,methanol at 340 K,model Pa,110910.744,reference Pa,111139.699,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,ethanol at 340 K,model Pa,63382.199,reference Pa,63032.63,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,water at 340 K,model Pa,27173.337,reference Pa,27187.814,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,methanol at 380 K,model Pa,435141.107,reference Pa,436965.341,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,ethanol at 380 K,model Pa,282282.445,reference Pa,282147.034,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,water at 380 K,model Pa,128632.429,reference Pa,128853.054,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,methanol at 420 K,model Pa,1284450.995,reference Pa,1291435.202,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,ethanol at 420 K,model Pa,902744.212,reference Pa,906364.403,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,water at 420 K,model Pa,436315.993,reference Pa,437296.683,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,methanol at 460 K,model Pa,3115662.089,reference Pa,3121608.146,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,ethanol at 460 K,model Pa,2279796.02,reference Pa,2289023.49,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V2 vapour pressure vs reference EOS,water at 460 K,model Pa,1168279.739,reference Pa,1170887.603,|dev| <= 1 % vs reference EOS (DIPPR-101 quality class < 1 %),PASS
+V3 building blocks vs thermo 0.6.1,"NRTL gamma, methanol (x = 0.02/0.30/0.68, 430 K)",engine,1.0920024133908977,thermo,1.0920024133908977,rel. dev. < 1e-6,PASS
+V3 building blocks vs thermo 0.6.1,"NRTL gamma, ethanol (x = 0.02/0.30/0.68, 430 K)",engine,1.599445370063835,thermo,1.599445370063835,rel. dev. < 1e-6,PASS
+V3 building blocks vs thermo 0.6.1,"NRTL gamma, water (x = 0.02/0.30/0.68, 430 K)",engine,1.1668627412613566,thermo,1.1668627412613566,rel. dev. < 1e-6,PASS
+V3 building blocks vs thermo 0.6.1,"NRTL excess enthalpy hE, J/mol",engine,717.8878888996461,thermo,717.8878889128772,rel. dev. < 1e-6,PASS
+V3 building blocks vs thermo 0.6.1,"SRK vapour Z (y = 0.007/0.40/0.593, 435 K, 10 bar)",engine,0.9242271455460772,thermo,0.9242271471252831,rel. dev. < 1e-6,PASS
+V3 building blocks vs thermo 0.6.1,"SRK ln phi_V, methanol",engine,-0.07821704623309354,thermo,-0.07821704039268182,rel. dev. < 1e-6,PASS
+V3 building blocks vs thermo 0.6.1,"SRK ln phi_V, ethanol",engine,-0.10272661388455599,thermo,-0.10272660490067907,rel. dev. < 1e-6,PASS
+V3 building blocks vs thermo 0.6.1,"SRK ln phi_V, water",engine,-0.05336081878250064,thermo,-0.0533608269000385,rel. dev. < 1e-6,PASS
+V3 building blocks vs thermo 0.6.1,"SRK residual enthalpy H^R, J/mol",engine,-883.2613748597039,thermo,-883.2616876345078,rel. dev. < 1e-6,PASS
+V3 full flash vs thermo 0.6.1,vapour fraction beta,engine,0.5639316795610689,thermo,0.5641126653781303,rel. dev. < 2 %,PASS
+V3 full flash vs thermo 0.6.1,y methanol,engine,0.0067199498628057125,thermo,0.006708246002768224,rel. dev. < 2 %,PASS
+V3 full flash vs thermo 0.6.1,x methanol,engine,0.002775728780488907,thermo,0.002789237885108372,rel. dev. < 2 %,PASS
+V3 full flash vs thermo 0.6.1,y ethanol,engine,0.3972112369610921,thermo,0.39703901217569837,rel. dev. < 2 %,PASS
+V3 full flash vs thermo 0.6.1,x ethanol,engine,0.1284202437444527,thermo,0.12853152668697884,rel. dev. < 2 %,PASS
+V3 full flash vs thermo 0.6.1,y water,engine,0.5960688131761022,thermo,0.5962527418215333,rel. dev. < 2 %,PASS
+V3 full flash vs thermo 0.6.1,x water,engine,0.8688040274750582,thermo,0.8686792354279127,rel. dev. < 2 %,PASS
+V4 enthalpy vs reference EOS,"methanol: 35 C liquid at 10.5 bar -> saturated vapour at 10 bar, kJ/kg",engine,1274.5314940069677,reference,1220.8977741415008,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",FAIL
+V4 enthalpy vs reference EOS,"methanol: saturation T at 10 bar, K",engine,409.9624994270261,reference,409.7515444213965,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",PASS
+V4 enthalpy vs reference EOS,"methanol: enthalpy of vaporisation at 420 K, kJ/kg",engine,885.856049824025,reference,872.7382770256172,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",PASS
+V4 enthalpy vs reference EOS,"ethanol: 35 C liquid at 10.5 bar -> saturated vapour at 10 bar, kJ/kg",engine,1066.0042478725375,reference,1047.2660344390224,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",PASS
+V4 enthalpy vs reference EOS,"ethanol: saturation T at 10 bar, K",engine,424.01175554356104,reference,423.84472495198816,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",PASS
+V4 enthalpy vs reference EOS,"ethanol: enthalpy of vaporisation at 420 K, kJ/kg",engine,712.2106147402491,reference,697.9584037378921,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",PASS
+V4 enthalpy vs reference EOS,"water: 35 C liquid at 10.5 bar -> saturated vapour at 10 bar, kJ/kg",engine,2658.459511522529,reference,2629.536343466067,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",PASS
+V4 enthalpy vs reference EOS,"water: saturation T at 10 bar, K",engine,453.12650763198326,reference,453.0280078816743,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",PASS
+V4 enthalpy vs reference EOS,"water: enthalpy of vaporisation at 420 K, kJ/kg",engine,2130.515236273305,reference,2123.4927651416047,"|dev| <= 3 % vs reference EOS (typical DIPPR Hvap uncertainty class, ASSUMED)",PASS
+V5 density / Z vs reference EOS,"methanol saturated liquid density at 308.15 K, kg/m3",engine,779.9060501415959,reference,776.8336231422693,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",PASS
+V5 density / Z vs reference EOS,"ethanol saturated liquid density at 308.15 K, kg/m3",engine,776.8569797482229,reference,776.3888484103687,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",PASS
+V5 density / Z vs reference EOS,"water saturated liquid density at 308.15 K, kg/m3",engine,993.9866498034435,reference,993.9910382574519,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",PASS
+V5 density / Z vs reference EOS,"methanol saturated liquid density at 435.00 K, kg/m3",engine,624.7587600201892,reference,627.3545066730677,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",PASS
+V5 density / Z vs reference EOS,"ethanol saturated liquid density at 435.00 K, kg/m3",engine,630.9324687695735,reference,630.3483537186047,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",PASS
+V5 density / Z vs reference EOS,"water saturated liquid density at 435.00 K, kg/m3",engine,905.6347857203945,reference,905.6333004138938,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",PASS
+V5 density / Z vs reference EOS,methanol saturated vapour Z at 435 K (SRK),engine,0.8400830541099262,reference,0.75657969276547,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",FAIL
+V5 density / Z vs reference EOS,ethanol saturated vapour Z at 435 K (SRK),engine,0.8463205143181342,reference,0.8303441656391443,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",PASS
+V5 density / Z vs reference EOS,water saturated vapour Z at 435 K (SRK),engine,0.963955997532325,reference,0.9471383355606297,"|dev| <= 1 % for liquid density (DIPPR 105 / IAPWS), <= 3 % for SRK vapour Z",PASS
