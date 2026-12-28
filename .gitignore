@@ -1,0 +1,14 @@
+# Chat links and chat exports are never committed: they can hold personal or
+# sensitive information, and they are working conversations, not submissions.
+*CHAT_LINKS*
+LINKS.txt
+prompts/
+# Full reference works (copyright) and oversized Index originals
+indexReferences/
+Index file*.docx
+# System files and generated output
+desktop.ini
+~$*
+__pycache__/
+*.pyc
+**/outputs/test_runs/
