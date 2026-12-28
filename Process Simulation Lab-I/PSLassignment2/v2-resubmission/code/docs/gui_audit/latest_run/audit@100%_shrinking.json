@@ -1,0 +1,1274 @@
+{
+ "scale": 1.0,
+ "font_dpi": null,
+ "cases": [
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "1   Dashboard",
+   "tab": null,
+   "png": "2560x1440@100%_shrinking_p01.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "2   Design basis",
+   "tab": null,
+   "png": "2560x1440@100%_shrinking_p02.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "3   Operating conditions",
+   "tab": "Inputs",
+   "png": "2560x1440@100%_shrinking_p03_tInputs.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "3   Operating conditions",
+   "tab": "Base vs alternatives",
+   "png": "2560x1440@100%_shrinking_p03_tBasevsalternatives.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "3   Operating conditions",
+   "tab": "Reactor equilibrium",
+   "png": "2560x1440@100%_shrinking_p03_tReactorequilibrium.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "3   Operating conditions",
+   "tab": "Convergence",
+   "png": "2560x1440@100%_shrinking_p03_tConvergence.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "4   Streams",
+   "tab": "Process flow diagram",
+   "png": "2560x1440@100%_shrinking_p04_tProcessflowdiagram.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "4   Streams",
+   "tab": "Stream conditions",
+   "png": "2560x1440@100%_shrinking_p04_tStreamconditions.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "4   Streams",
+   "tab": "Stream compositions (mole fractions)",
+   "png": "2560x1440@100%_shrinking_p04_tStreamcompositions.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "5   Balances",
+   "tab": "Mass and elements",
+   "png": "2560x1440@100%_shrinking_p05_tMassandelements.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "5   Balances",
+   "tab": "Energy by unit",
+   "png": "2560x1440@100%_shrinking_p05_tEnergybyunit.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "5   Balances",
+   "tab": "Entropy and exergy",
+   "png": "2560x1440@100%_shrinking_p05_tEntropyandexergy.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "5   Balances",
+   "tab": "Constraints",
+   "png": "2560x1440@100%_shrinking_p05_tConstraints.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "6   Equipment",
+   "tab": "Heat exchangers",
+   "png": "2560x1440@100%_shrinking_p06_tHeatexchangers.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "6   Equipment",
+   "tab": "Reactor R-201",
+   "png": "2560x1440@100%_shrinking_p06_tReactorR201.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "6   Equipment",
+   "tab": "Vessels and column",
+   "png": "2560x1440@100%_shrinking_p06_tVesselsandcolumn.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "6   Equipment",
+   "tab": "Machines",
+   "png": "2560x1440@100%_shrinking_p06_tMachines.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "6   Equipment",
+   "tab": "Datasheets",
+   "png": "2560x1440@100%_shrinking_p06_tDatasheets.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "7   Utilities",
+   "tab": null,
+   "png": "2560x1440@100%_shrinking_p07.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "8   Economics",
+   "tab": "CAPEX",
+   "png": "2560x1440@100%_shrinking_p08_tCAPEX.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "8   Economics",
+   "tab": "OPEX and LCOM",
+   "png": "2560x1440@100%_shrinking_p08_tOPEXandLCOM.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "8   Economics",
+   "tab": "Price inputs",
+   "png": "2560x1440@100%_shrinking_p08_tPriceinputs.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "9   Automation",
+   "tab": "P&&ID sketch",
+   "png": "2560x1440@100%_shrinking_p09_tPIDsketch.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "9   Automation",
+   "tab": "State sequence",
+   "png": "2560x1440@100%_shrinking_p09_tStatesequence.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "9   Automation",
+   "tab": "Loop register",
+   "png": "2560x1440@100%_shrinking_p09_tLoopregister.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "9   Automation",
+   "tab": "Alarm register",
+   "png": "2560x1440@100%_shrinking_p09_tAlarmregister.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "9   Automation",
+   "tab": "Cause and effect",
+   "png": "2560x1440@100%_shrinking_p09_tCauseandeffect.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "9   Automation",
+   "tab": "Dynamic simulation",
+   "png": "2560x1440@100%_shrinking_p09_tDynamicsimulation.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "10   Sensitivity",
+   "tab": null,
+   "png": "2560x1440@100%_shrinking_p10.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "11   Verification",
+   "tab": "Hand vs software",
+   "png": "2560x1440@100%_shrinking_p11_tHandvssoftware.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "11   Verification",
+   "tab": "Validation",
+   "png": "2560x1440@100%_shrinking_p11_tValidation.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "11   Verification",
+   "tab": "Unit tests",
+   "png": "2560x1440@100%_shrinking_p11_tUnittests.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "12   Data and sources",
+   "tab": "Property database",
+   "png": "2560x1440@100%_shrinking_p12_tPropertydatabase.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "12   Data and sources",
+   "tab": "Design basis (inputs)",
+   "png": "2560x1440@100%_shrinking_p12_tDesignbasisinputs.png",
+   "issues": []
+  },
+  {
+   "screen": "2560x1440",
+   "scale": 1.0,
+   "logical": "2560x1440",
+   "page": "13   Reports and log",
+   "tab": null,
+   "png": "2560x1440@100%_shrinking_p13.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "1   Dashboard",
+   "tab": null,
+   "png": "1920x1080@100%_shrinking_p01.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "2   Design basis",
+   "tab": null,
+   "png": "1920x1080@100%_shrinking_p02.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "3   Operating conditions",
+   "tab": "Inputs",
+   "png": "1920x1080@100%_shrinking_p03_tInputs.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "3   Operating conditions",
+   "tab": "Base vs alternatives",
+   "png": "1920x1080@100%_shrinking_p03_tBasevsalternatives.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "3   Operating conditions",
+   "tab": "Reactor equilibrium",
+   "png": "1920x1080@100%_shrinking_p03_tReactorequilibrium.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "3   Operating conditions",
+   "tab": "Convergence",
+   "png": "1920x1080@100%_shrinking_p03_tConvergence.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "4   Streams",
+   "tab": "Process flow diagram",
+   "png": "1920x1080@100%_shrinking_p04_tProcessflowdiagram.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "4   Streams",
+   "tab": "Stream conditions",
+   "png": "1920x1080@100%_shrinking_p04_tStreamconditions.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "4   Streams",
+   "tab": "Stream compositions (mole fractions)",
+   "png": "1920x1080@100%_shrinking_p04_tStreamcompositions.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "5   Balances",
+   "tab": "Mass and elements",
+   "png": "1920x1080@100%_shrinking_p05_tMassandelements.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "5   Balances",
+   "tab": "Energy by unit",
+   "png": "1920x1080@100%_shrinking_p05_tEnergybyunit.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "5   Balances",
+   "tab": "Entropy and exergy",
+   "png": "1920x1080@100%_shrinking_p05_tEntropyandexergy.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "5   Balances",
+   "tab": "Constraints",
+   "png": "1920x1080@100%_shrinking_p05_tConstraints.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "6   Equipment",
+   "tab": "Heat exchangers",
+   "png": "1920x1080@100%_shrinking_p06_tHeatexchangers.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "6   Equipment",
+   "tab": "Reactor R-201",
+   "png": "1920x1080@100%_shrinking_p06_tReactorR201.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "6   Equipment",
+   "tab": "Vessels and column",
+   "png": "1920x1080@100%_shrinking_p06_tVesselsandcolumn.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "6   Equipment",
+   "tab": "Machines",
+   "png": "1920x1080@100%_shrinking_p06_tMachines.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "6   Equipment",
+   "tab": "Datasheets",
+   "png": "1920x1080@100%_shrinking_p06_tDatasheets.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "7   Utilities",
+   "tab": null,
+   "png": "1920x1080@100%_shrinking_p07.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "8   Economics",
+   "tab": "CAPEX",
+   "png": "1920x1080@100%_shrinking_p08_tCAPEX.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "8   Economics",
+   "tab": "OPEX and LCOM",
+   "png": "1920x1080@100%_shrinking_p08_tOPEXandLCOM.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "8   Economics",
+   "tab": "Price inputs",
+   "png": "1920x1080@100%_shrinking_p08_tPriceinputs.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "9   Automation",
+   "tab": "P&&ID sketch",
+   "png": "1920x1080@100%_shrinking_p09_tPIDsketch.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "9   Automation",
+   "tab": "State sequence",
+   "png": "1920x1080@100%_shrinking_p09_tStatesequence.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "9   Automation",
+   "tab": "Loop register",
+   "png": "1920x1080@100%_shrinking_p09_tLoopregister.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "9   Automation",
+   "tab": "Alarm register",
+   "png": "1920x1080@100%_shrinking_p09_tAlarmregister.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "9   Automation",
+   "tab": "Cause and effect",
+   "png": "1920x1080@100%_shrinking_p09_tCauseandeffect.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "9   Automation",
+   "tab": "Dynamic simulation",
+   "png": "1920x1080@100%_shrinking_p09_tDynamicsimulation.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "10   Sensitivity",
+   "tab": null,
+   "png": "1920x1080@100%_shrinking_p10.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "11   Verification",
+   "tab": "Hand vs software",
+   "png": "1920x1080@100%_shrinking_p11_tHandvssoftware.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "11   Verification",
+   "tab": "Validation",
+   "png": "1920x1080@100%_shrinking_p11_tValidation.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "11   Verification",
+   "tab": "Unit tests",
+   "png": "1920x1080@100%_shrinking_p11_tUnittests.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "12   Data and sources",
+   "tab": "Property database",
+   "png": "1920x1080@100%_shrinking_p12_tPropertydatabase.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "12   Data and sources",
+   "tab": "Design basis (inputs)",
+   "png": "1920x1080@100%_shrinking_p12_tDesignbasisinputs.png",
+   "issues": []
+  },
+  {
+   "screen": "1920x1080",
+   "scale": 1.0,
+   "logical": "1920x1080",
+   "page": "13   Reports and log",
+   "tab": null,
+   "png": "1920x1080@100%_shrinking_p13.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "1   Dashboard",
+   "tab": null,
+   "png": "1366x768@100%_shrinking_p01.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "2   Design basis",
+   "tab": null,
+   "png": "1366x768@100%_shrinking_p02.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "3   Operating conditions",
+   "tab": "Inputs",
+   "png": "1366x768@100%_shrinking_p03_tInputs.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "3   Operating conditions",
+   "tab": "Base vs alternatives",
+   "png": "1366x768@100%_shrinking_p03_tBasevsalternatives.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "3   Operating conditions",
+   "tab": "Reactor equilibrium",
+   "png": "1366x768@100%_shrinking_p03_tReactorequilibrium.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "3   Operating conditions",
+   "tab": "Convergence",
+   "png": "1366x768@100%_shrinking_p03_tConvergence.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "4   Streams",
+   "tab": "Process flow diagram",
+   "png": "1366x768@100%_shrinking_p04_tProcessflowdiagram.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "4   Streams",
+   "tab": "Stream conditions",
+   "png": "1366x768@100%_shrinking_p04_tStreamconditions.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "4   Streams",
+   "tab": "Stream compositions (mole fractions)",
+   "png": "1366x768@100%_shrinking_p04_tStreamcompositions.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "5   Balances",
+   "tab": "Mass and elements",
+   "png": "1366x768@100%_shrinking_p05_tMassandelements.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "5   Balances",
+   "tab": "Energy by unit",
+   "png": "1366x768@100%_shrinking_p05_tEnergybyunit.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "5   Balances",
+   "tab": "Entropy and exergy",
+   "png": "1366x768@100%_shrinking_p05_tEntropyandexergy.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "5   Balances",
+   "tab": "Constraints",
+   "png": "1366x768@100%_shrinking_p05_tConstraints.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "6   Equipment",
+   "tab": "Heat exchangers",
+   "png": "1366x768@100%_shrinking_p06_tHeatexchangers.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "6   Equipment",
+   "tab": "Reactor R-201",
+   "png": "1366x768@100%_shrinking_p06_tReactorR201.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "6   Equipment",
+   "tab": "Vessels and column",
+   "png": "1366x768@100%_shrinking_p06_tVesselsandcolumn.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "6   Equipment",
+   "tab": "Machines",
+   "png": "1366x768@100%_shrinking_p06_tMachines.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "6   Equipment",
+   "tab": "Datasheets",
+   "png": "1366x768@100%_shrinking_p06_tDatasheets.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "7   Utilities",
+   "tab": null,
+   "png": "1366x768@100%_shrinking_p07.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "8   Economics",
+   "tab": "CAPEX",
+   "png": "1366x768@100%_shrinking_p08_tCAPEX.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "8   Economics",
+   "tab": "OPEX and LCOM",
+   "png": "1366x768@100%_shrinking_p08_tOPEXandLCOM.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "8   Economics",
+   "tab": "Price inputs",
+   "png": "1366x768@100%_shrinking_p08_tPriceinputs.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "9   Automation",
+   "tab": "P&&ID sketch",
+   "png": "1366x768@100%_shrinking_p09_tPIDsketch.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "9   Automation",
+   "tab": "State sequence",
+   "png": "1366x768@100%_shrinking_p09_tStatesequence.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "9   Automation",
+   "tab": "Loop register",
+   "png": "1366x768@100%_shrinking_p09_tLoopregister.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "9   Automation",
+   "tab": "Alarm register",
+   "png": "1366x768@100%_shrinking_p09_tAlarmregister.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "9   Automation",
+   "tab": "Cause and effect",
+   "png": "1366x768@100%_shrinking_p09_tCauseandeffect.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "9   Automation",
+   "tab": "Dynamic simulation",
+   "png": "1366x768@100%_shrinking_p09_tDynamicsimulation.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "10   Sensitivity",
+   "tab": null,
+   "png": "1366x768@100%_shrinking_p10.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "11   Verification",
+   "tab": "Hand vs software",
+   "png": "1366x768@100%_shrinking_p11_tHandvssoftware.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "11   Verification",
+   "tab": "Validation",
+   "png": "1366x768@100%_shrinking_p11_tValidation.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "11   Verification",
+   "tab": "Unit tests",
+   "png": "1366x768@100%_shrinking_p11_tUnittests.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "12   Data and sources",
+   "tab": "Property database",
+   "png": "1366x768@100%_shrinking_p12_tPropertydatabase.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "12   Data and sources",
+   "tab": "Design basis (inputs)",
+   "png": "1366x768@100%_shrinking_p12_tDesignbasisinputs.png",
+   "issues": []
+  },
+  {
+   "screen": "1366x768",
+   "scale": 1.0,
+   "logical": "1366x768",
+   "page": "13   Reports and log",
+   "tab": null,
+   "png": "1366x768@100%_shrinking_p13.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "1",
+   "tab": null,
+   "png": "960x600@100%_shrinking_p01.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "2",
+   "tab": null,
+   "png": "960x600@100%_shrinking_p02.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "3",
+   "tab": "Inputs",
+   "png": "960x600@100%_shrinking_p03_tInputs.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "3",
+   "tab": "Base vs alternatives",
+   "png": "960x600@100%_shrinking_p03_tBasevsalternatives.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "3",
+   "tab": "Reactor equilibrium",
+   "png": "960x600@100%_shrinking_p03_tReactorequilibrium.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "3",
+   "tab": "Convergence",
+   "png": "960x600@100%_shrinking_p03_tConvergence.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "4",
+   "tab": "Process flow diagram",
+   "png": "960x600@100%_shrinking_p04_tProcessflowdiagram.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "4",
+   "tab": "Stream conditions",
+   "png": "960x600@100%_shrinking_p04_tStreamconditions.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "4",
+   "tab": "Stream compositions (mole fractions)",
+   "png": "960x600@100%_shrinking_p04_tStreamcompositions.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "5",
+   "tab": "Mass and elements",
+   "png": "960x600@100%_shrinking_p05_tMassandelements.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "5",
+   "tab": "Energy by unit",
+   "png": "960x600@100%_shrinking_p05_tEnergybyunit.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "5",
+   "tab": "Entropy and exergy",
+   "png": "960x600@100%_shrinking_p05_tEntropyandexergy.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "5",
+   "tab": "Constraints",
+   "png": "960x600@100%_shrinking_p05_tConstraints.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "6",
+   "tab": "Heat exchangers",
+   "png": "960x600@100%_shrinking_p06_tHeatexchangers.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "6",
+   "tab": "Reactor R-201",
+   "png": "960x600@100%_shrinking_p06_tReactorR201.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "6",
+   "tab": "Vessels and column",
+   "png": "960x600@100%_shrinking_p06_tVesselsandcolumn.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "6",
+   "tab": "Machines",
+   "png": "960x600@100%_shrinking_p06_tMachines.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "6",
+   "tab": "Datasheets",
+   "png": "960x600@100%_shrinking_p06_tDatasheets.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "7",
+   "tab": null,
+   "png": "960x600@100%_shrinking_p07.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "8",
+   "tab": "CAPEX",
+   "png": "960x600@100%_shrinking_p08_tCAPEX.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "8",
+   "tab": "OPEX and LCOM",
+   "png": "960x600@100%_shrinking_p08_tOPEXandLCOM.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "8",
+   "tab": "Price inputs",
+   "png": "960x600@100%_shrinking_p08_tPriceinputs.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "9",
+   "tab": "P&&ID sketch",
+   "png": "960x600@100%_shrinking_p09_tPIDsketch.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "9",
+   "tab": "State sequence",
+   "png": "960x600@100%_shrinking_p09_tStatesequence.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "9",
+   "tab": "Loop register",
+   "png": "960x600@100%_shrinking_p09_tLoopregister.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "9",
+   "tab": "Alarm register",
+   "png": "960x600@100%_shrinking_p09_tAlarmregister.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "9",
+   "tab": "Cause and effect",
+   "png": "960x600@100%_shrinking_p09_tCauseandeffect.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "9",
+   "tab": "Dynamic simulation",
+   "png": "960x600@100%_shrinking_p09_tDynamicsimulation.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "10",
+   "tab": null,
+   "png": "960x600@100%_shrinking_p10.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "11",
+   "tab": "Hand vs software",
+   "png": "960x600@100%_shrinking_p11_tHandvssoftware.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "11",
+   "tab": "Validation",
+   "png": "960x600@100%_shrinking_p11_tValidation.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "11",
+   "tab": "Unit tests",
+   "png": "960x600@100%_shrinking_p11_tUnittests.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "12",
+   "tab": "Property database",
+   "png": "960x600@100%_shrinking_p12_tPropertydatabase.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "12",
+   "tab": "Design basis (inputs)",
+   "png": "960x600@100%_shrinking_p12_tDesignbasisinputs.png",
+   "issues": []
+  },
+  {
+   "screen": "960x600",
+   "scale": 1.0,
+   "logical": "960x600",
+   "page": "13",
+   "tab": null,
+   "png": "960x600@100%_shrinking_p13.png",
+   "issues": []
+  },
+  {
+   "screen": "dialog",
+   "scale": 1.0,
+   "page": "About dialog",
+   "tab": null,
+   "png": "about@100%_shrinking.png",
+   "issues": []
+  }
+ ]
+}

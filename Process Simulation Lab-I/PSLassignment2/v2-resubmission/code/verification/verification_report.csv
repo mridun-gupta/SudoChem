@@ -1,0 +1,51 @@
+No.,Quantity,Unit,Hand (6 s.f.),Software,Relative deviation,Status
+1,Methanol product mass flow,kg/s,1.15741,1.15740741,2.240e-06,PASS
+2,Distillate methanol mole fraction,mol/mol,0.998223,0.99822279,2.102e-07,PASS
+3,Bottoms methanol mole fraction,mol/mol,0.000281183,0.000281182554,1.588e-06,PASS
+4,Methanol in product,mol/s,36.0857,36.0854511,6.898e-06,PASS
+5,Equilibrium temperature T_R + dT_app,K,533.15,533.15,0.000e+00,PASS
+6,Standard Gibbs energy of R1,J/mol,48523,48523.0065,1.348e-07,PASS
+7,Standard Gibbs energy of R2 (RWGS),J/mol,19182.8,19182.8425,2.216e-06,PASS
+8,ln K1 (CO2 + 3H2 = CH3OH + H2O),-,-10.9462,-10.9462183,1.669e-06,PASS
+9,ln K2 (CO2 + H2 = CO + H2O),-,-4.32741,-4.32742314,3.036e-06,PASS
+10,"SRK a(T), H2",Pa m6/mol2,0.00956694,0.00956694354,3.704e-07,PASS
+11,"SRK b, H2",m3/mol,1.84178e-05,1.84177718e-05,1.530e-06,PASS
+12,"SRK a(T), CO2",Pa m6/mol2,0.199133,0.199133349,1.751e-06,PASS
+13,"SRK b, CO2",m3/mol,2.9697e-05,2.96969585e-05,1.399e-06,PASS
+14,Extent of R1,mol/s,36.1764,36.1764077,2.132e-07,PASS
+15,CO leaving the reactor,mol/s,10.0444,10.0442555,1.439e-05,PASS
+16,Reactor outlet methanol mole fraction,mol/mol,0.0737549,0.0737550025,1.390e-06,PASS
+17,Reactor outlet CO2 mole fraction,mol/mol,0.146657,0.146656989,7.362e-08,PASS
+18,Reactor outlet CO mole fraction,mol/mol,0.0194255,0.0194252612,1.229e-05,PASS
+19,Per-pass CO2 conversion,-,0.323595,0.323595665,2.055e-06,PASS
+20,Reactor outlet molar flow,mol/s,517.072,517.071834,3.209e-07,PASS
+21,Reaction enthalpy R1 at T_R,J/mol,-58784.8,-58784.7752,4.218e-07,PASS
+22,Reaction enthalpy R2 at T_R,J/mol,39609,39609.0124,3.122e-07,PASS
+23,Reactor heat removed to steam (negative = released),W,-1.45327e+06,-1453274.58,3.153e-06,PASS
+24,E-201 feed-effluent duty,W,2.68193e+06,2681932.97,1.108e-06,PASS
+25,K-102 isentropic discharge T,K,407.77,407.76983,4.181e-07,PASS
+26,K-102 actual discharge T,K,434.703,434.703051,1.173e-07,PASS
+27,K-102 specific work,J/mol,3611.87,3611.8794,2.602e-06,PASS
+28,K-102 shaft power,W,404761,404760.706,7.271e-07,PASS
+29,K-102 exergy destruction,W,63048.9,63049.0236,1.960e-06,PASS
+30,K-101 stage-1 discharge pressure,Pa,337966,337965.736,7.811e-07,PASS
+31,K-101 stage-1 specific work,J/mol,3850.83,3850.81528,3.823e-06,PASS
+32,Electrolyser power,W,4.47322e+07,44732258.1,1.299e-06,PASS
+33,Electrolyser water feed,kg/s,2.2592,2.25920495,2.193e-06,PASS
+34,By-product O2,kg/s,1.79291,1.79290774,1.260e-06,PASS
+35,H2 per t methanol,t/t,0.195194,0.195195308,6.701e-06,PASS
+36,Steam drum temperature,K,513.15,513.15,0.000e+00,PASS
+37,Steam drum pressure,Pa,3.34233e+06,3342330.19,5.798e-08,PASS
+38,Latent heat at the drum,J/mol,31743.9,31743.875,7.866e-07,PASS
+39,Column feed methanol mole fraction,mol/mol,0.498861,0.498861259,5.191e-07,PASS
+40,Distillate flow,mol/s,36.1497,36.1496967,9.241e-08,PASS
+41,Bottoms flow,mol/s,36.2064,36.2063563,1.208e-06,PASS
+42,V-201 vapour density,kg/m3,30.3028,30.3027362,2.105e-06,PASS
+43,V-201 Souders-Brown velocity,m/s,0.362653,0.362652896,2.867e-07,PASS
+44,V-201 minimum diameter,m,0.751653,0.751652558,5.876e-07,PASS
+45,P-401 head,m,376.219,376.21933,8.758e-07,PASS
+46,P-401 shaft power,W,3455.63,3455.63712,2.060e-06,PASS
+47,Standard chemical exergy H2,J/mol,236102,236102.068,2.867e-07,PASS
+48,Standard chemical exergy CO2,J/mol,19867.4,19867.7077,1.549e-05,PASS
+49,Capital recovery factor,1/y,0.11746,0.117459625,3.195e-06,PASS
+50,Levelised cost of methanol,INR/kg,89.8155,89.8155137,1.527e-07,PASS

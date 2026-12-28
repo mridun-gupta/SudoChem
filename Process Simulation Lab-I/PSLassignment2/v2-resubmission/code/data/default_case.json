@@ -1,0 +1,888 @@
+{
+ "_about": "ENERGY-008 base case: 100 t/d green methanol from captured CO2 and PEM electrolytic H2 (illustrative design basis for an Indian site). Engineering units here; the engine converts to SI at input.",
+ "case_name": "Base case: 75 bar boiling-water reactor loop, 250 degC, 1 % purge",
+ "plant": {
+  "capacity": {
+   "value": 100.0,
+   "unit": "t/d",
+   "status": "CHOSEN",
+   "note": "methanol product; about 33 kt/y, a first-of-a-kind demonstration scale (CRI George Olah plant: ~4 kt/y; Pérez-Fortes 2016 case: 440 kt/y)",
+   "range": [
+    10,
+    1000
+   ]
+  },
+  "hours": {
+   "value": 8000.0,
+   "unit": "h/y",
+   "status": "ASSUMED",
+   "note": "stream factor 0.913; 760 h/y downtime incl. electrolyser stack service",
+   "range": [
+    6000,
+    8600
+   ]
+  },
+  "load": {
+   "value": 1.0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "fraction of design throughput (turndown case: 0.4)",
+   "range": [
+    0.3,
+    1.1
+   ]
+  }
+ },
+ "co2_feed": {
+  "T": {
+   "value": 40.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "after the capture-plant product cooler",
+   "range": [
+    20,
+    50
+   ]
+  },
+  "P": {
+   "value": 1.2,
+   "unit": "bar(a)",
+   "status": "ASSUMED",
+   "note": "amine-stripper CO2 product (Carbon Clean / NTPC Vindhyachal type unit)",
+   "range": [
+    1.05,
+    3.0
+   ]
+  },
+  "y_N2": {
+   "value": 0.005,
+   "unit": "mol/mol",
+   "status": "ASSUMED",
+   "note": "balance CO2, dry basis (water knocked out); 99.5 % CO2 purity",
+   "range": [
+    0.0,
+    0.03
+   ]
+  }
+ },
+ "h2_feed": {
+  "T": {
+   "value": 40.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "after the electrolyser gas cooler and dryer",
+   "range": [
+    20,
+    50
+   ]
+  },
+  "P": {
+   "value": 30.0,
+   "unit": "bar(a)",
+   "status": "SOURCED",
+   "note": "PEM stacks deliver H2 at up to ~30 bar (IRENA 2020: <70 bar)",
+   "range": [
+    10,
+    70
+   ]
+  }
+ },
+ "electrolyser": {
+  "sec": {
+   "value": 55.0,
+   "unit": "kWh/kg H2",
+   "status": "SOURCED",
+   "note": "system specific energy, PEM 2020 range 50-83 kWh/kg (IRENA 2020, Table ES1)",
+   "range": [
+    47,
+    70
+   ]
+  },
+  "water": {
+   "value": 10.0,
+   "unit": "kg/kg H2",
+   "status": "ASSUMED",
+   "note": "demineralised water incl. losses (stoichiometric 8.94 kg/kg)",
+   "range": [
+    9.0,
+    14.0
+   ]
+  },
+  "capex": {
+   "value": 1100.0,
+   "unit": "USD/kW",
+   "status": "SOURCED",
+   "note": "installed PEM system 700-1400 USD/kW (IRENA 2020, Table ES1); mid value",
+   "range": [
+    500,
+    1600
+   ]
+  },
+  "stack_life": {
+   "value": 60000.0,
+   "unit": "h",
+   "status": "SOURCED",
+   "note": "PEM stack lifetime 30 000-90 000 h (IRENA 2020)",
+   "range": [
+    30000,
+    90000
+   ]
+  }
+ },
+ "loop": {
+  "P": {
+   "value": 75.0,
+   "unit": "bar(a)",
+   "status": "CHOSEN",
+   "note": "reactor inlet pressure (industrial Cu/ZnO/Al2O3 loops: 50-100 bar)",
+   "range": [
+    40,
+    100
+   ]
+  },
+  "T_R": {
+   "value": 250.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "boiling-water reactor temperature (Cu/ZnO catalyst: 200-280 degC, sintering above ~280 degC)",
+   "range": [
+    210,
+    280
+   ]
+  },
+  "dT_app": {
+   "value": 10.0,
+   "unit": "K",
+   "status": "ASSUMED",
+   "note": "approach to equilibrium: outlet composition at equilibrium for T_R + dT_app",
+   "range": [
+    0,
+    30
+   ]
+  },
+  "T_in": {
+   "value": 210.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "reactor inlet after the feed-effluent exchanger E-201",
+   "range": [
+    180,
+    240
+   ]
+  },
+  "T_sep": {
+   "value": 40.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "HP separator temperature (cooling water 30 -> 40 degC, 10 K approach to its return would need 35 degC; 40 degC used with 33 degC supply)",
+   "range": [
+    30,
+    50
+   ]
+  },
+  "purge": {
+   "value": 0.01,
+   "unit": "mol/mol",
+   "status": "CHOSEN",
+   "note": "fraction of separator vapour purged (Nyári 2018: 0.5 %)",
+   "range": [
+    0.002,
+    0.05
+   ]
+  },
+  "H2_CO2": {
+   "value": 3.0,
+   "unit": "mol/mol",
+   "status": "CHOSEN",
+   "note": "fresh H2 / fresh CO2 (stoichiometric for methanol from CO2)",
+   "range": [
+    2.8,
+    3.2
+   ]
+  },
+  "dP_fehe": {
+   "value": 0.5,
+   "unit": "bar",
+   "status": "ASSUMED",
+   "note": "per side of E-201",
+   "range": [
+    0.2,
+    1.0
+   ]
+  },
+  "dP_reactor": {
+   "value": 1.0,
+   "unit": "bar",
+   "status": "ASSUMED",
+   "note": "catalyst-tube pressure drop",
+   "range": [
+    0.5,
+    3.0
+   ]
+  },
+  "dP_cooler": {
+   "value": 0.5,
+   "unit": "bar",
+   "status": "ASSUMED",
+   "note": "E-202",
+   "range": [
+    0.2,
+    1.0
+   ]
+  },
+  "GHSV": {
+   "value": 8000.0,
+   "unit": "1/h",
+   "status": "ASSUMED",
+   "note": "gas hourly space velocity at STP (industrial 4000-12000 1/h)",
+   "range": [
+    4000,
+    12000
+   ]
+  },
+  "rho_cat": {
+   "value": 1200.0,
+   "unit": "kg/m3",
+   "status": "ASSUMED",
+   "note": "Cu/ZnO/Al2O3 bulk density (1100-1300 kg/m3)",
+   "range": [
+    1000,
+    1400
+   ]
+  }
+ },
+ "compressors": {
+  "eta_s": {
+   "value": 0.78,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "isentropic efficiency, centrifugal/reciprocating (0.72-0.85)",
+   "range": [
+    0.65,
+    0.88
+   ]
+  },
+  "eta_motor": {
+   "value": 0.95,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "motor and drive efficiency",
+   "range": [
+    0.9,
+    0.97
+   ]
+  },
+  "n_CO2": {
+   "value": 4,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "CO2 compressor stages (pressure ratio about 2.8 per stage)",
+   "range": [
+    3,
+    6
+   ]
+  },
+  "T_ic": {
+   "value": 40.0,
+   "unit": "degC",
+   "status": "CHOSEN",
+   "note": "intercooler outlet temperature",
+   "range": [
+    30,
+    50
+   ]
+  },
+  "min_flow": {
+   "value": 0.7,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "anti-surge minimum flow as a fraction of design flow",
+   "range": [
+    0.5,
+    0.8
+   ]
+  }
+ },
+ "separation": {
+  "P_lp": {
+   "value": 1.5,
+   "unit": "bar(a)",
+   "status": "CHOSEN",
+   "note": "let-down (LP) flash drum V-202",
+   "range": [
+    1.2,
+    5.0
+   ]
+  },
+  "P_col": {
+   "value": 1.2,
+   "unit": "bar(a)",
+   "status": "CHOSEN",
+   "note": "column T-301 pressure (constant along the column)",
+   "range": [
+    1.05,
+    2.0
+   ]
+  },
+  "w_D": {
+   "value": 0.999,
+   "unit": "kg/kg",
+   "status": "CHOSEN",
+   "note": "methanol in product; IMPCA / ASTM D1152 grade AA requires >= 99.85 wt%",
+   "range": [
+    0.9985,
+    0.9999
+   ]
+  },
+  "w_B": {
+   "value": 0.0005,
+   "unit": "kg/kg",
+   "status": "CHOSEN",
+   "note": "methanol in bottoms (wastewater COD limit driver)",
+   "range": [
+    0.0001,
+    0.002
+   ]
+  },
+  "R_factor": {
+   "value": 1.3,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "reflux ratio / minimum reflux ratio",
+   "range": [
+    1.1,
+    2.0
+   ]
+  },
+  "eff_tray": {
+   "value": 0.7,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "overall tray efficiency (methanol-water sieve trays 0.6-0.8)",
+   "range": [
+    0.5,
+    0.85
+   ]
+  },
+  "tray_spacing": {
+   "value": 0.6,
+   "unit": "m",
+   "status": "CHOSEN",
+   "note": "",
+   "range": [
+    0.45,
+    0.75
+   ]
+  },
+  "C_sb": {
+   "value": 0.08,
+   "unit": "m/s",
+   "status": "ASSUMED",
+   "note": "Souders-Brown flooding factor at 0.6 m spacing (0.07-0.10)",
+   "range": [
+    0.06,
+    0.11
+   ]
+  },
+  "flood": {
+   "value": 0.8,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "design fraction of flooding",
+   "range": [
+    0.6,
+    0.85
+   ]
+  },
+  "dTmin": {
+   "value": 10.0,
+   "unit": "K",
+   "status": "CHOSEN",
+   "note": "minimum approach in process-process exchangers",
+   "range": [
+    5,
+    20
+   ]
+  },
+  "V_min": {
+   "value": 0.5,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "minimum vapour load (weeping limit) as a fraction of design",
+   "range": [
+    0.3,
+    0.7
+   ]
+  }
+ },
+ "steam": {
+  "dT_drum": {
+   "value": 10.0,
+   "unit": "K",
+   "status": "CHOSEN",
+   "note": "reactor temperature minus steam saturation temperature",
+   "range": [
+    5,
+    20
+   ]
+  },
+  "T_bfw": {
+   "value": 105.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "deaerator outlet",
+   "range": [
+    100,
+    130
+   ]
+  },
+  "blowdown": {
+   "value": 0.02,
+   "unit": "kg/kg",
+   "status": "ASSUMED",
+   "note": "steam drum blowdown fraction",
+   "range": [
+    0.01,
+    0.05
+   ]
+  },
+  "P_lp": {
+   "value": 3.5,
+   "unit": "bar(a)",
+   "status": "CHOSEN",
+   "note": "LP steam to the reboiler (Tsat about 139 degC)",
+   "range": [
+    2.5,
+    6.0
+   ]
+  },
+  "turbine": {
+   "value": 0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "1 = back-pressure turbine MP -> LP instead of the let-down valve (Alt B)",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "eta_turb": {
+   "value": 0.7,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "back-pressure turbine isentropic efficiency",
+   "range": [
+    0.6,
+    0.8
+   ]
+  },
+  "reboiler_from_effluent": {
+   "value": 0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "1 = reactor effluent heats a side reboiler before E-202 (Alt B)",
+   "range": [
+    0,
+    1
+   ]
+  },
+  "bottoms_to_electrolyser": {
+   "value": 0,
+   "unit": "-",
+   "status": "CHOSEN",
+   "note": "1 = treated bottoms water recycled as electrolyser make-up (Alt B)",
+   "range": [
+    0,
+    1
+   ]
+  }
+ },
+ "cooling_water": {
+  "T_in": {
+   "value": 32.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "Indian cooling-tower supply (wet bulb ~28 degC)",
+   "range": [
+    28,
+    35
+   ]
+  },
+  "T_out": {
+   "value": 40.0,
+   "unit": "degC",
+   "status": "ASSUMED",
+   "note": "return limit",
+   "range": [
+    38,
+    45
+   ]
+  }
+ },
+ "pumps": {
+  "eta_p": {
+   "value": 0.65,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "small centrifugal pump efficiency",
+   "range": [
+    0.5,
+    0.8
+   ]
+  },
+  "eta_m": {
+   "value": 0.93,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "motor efficiency",
+   "range": [
+    0.88,
+    0.96
+   ]
+  },
+  "service_factor": {
+   "value": 1.15,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "motor sizing margin",
+   "range": [
+    1.1,
+    1.25
+   ]
+  }
+ },
+ "heat_transfer": {
+  "U_fehe": {
+   "value": 300.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "high-pressure gas-gas / condensing, shell-and-tube",
+   "range": [
+    150,
+    500
+   ]
+  },
+  "U_cooler": {
+   "value": 450.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "HP gas with condensation vs cooling water",
+   "range": [
+    250,
+    700
+   ]
+  },
+  "U_ic": {
+   "value": 150.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "low-pressure gas vs cooling water (intercoolers)",
+   "range": [
+    80,
+    300
+   ]
+  },
+  "U_cond": {
+   "value": 800.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "condensing methanol vs cooling water",
+   "range": [
+    500,
+    1200
+   ]
+  },
+  "U_reb": {
+   "value": 1000.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "condensing steam vs boiling water",
+   "range": [
+    700,
+    1500
+   ]
+  },
+  "U_liq": {
+   "value": 600.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "liquid-liquid interchanger",
+   "range": [
+    300,
+    900
+   ]
+  },
+  "U_reactor": {
+   "value": 250.0,
+   "unit": "W/(m2 K)",
+   "status": "ASSUMED",
+   "note": "catalyst bed (tube side) to boiling water",
+   "range": [
+    150,
+    400
+   ]
+  }
+ },
+ "economics": {
+  "cepci": {
+   "value": 800.0,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "CEPCI 2024 (about 800; Turton base 397 for 2001)",
+   "range": [
+    700,
+    900
+   ]
+  },
+  "usd_inr": {
+   "value": 85.0,
+   "unit": "INR/USD",
+   "status": "ASSUMED",
+   "note": "2024-25 average",
+   "range": [
+    80,
+    90
+   ]
+  },
+  "location": {
+   "value": 0.85,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "India location factor on US Gulf Coast costs",
+   "range": [
+    0.7,
+    1.0
+   ]
+  },
+  "price_el": {
+   "value": 4.5,
+   "unit": "INR/kWh",
+   "status": "ASSUMED",
+   "note": "round-the-clock renewable power PPA incl. storage and open-access charges",
+   "range": [
+    2.5,
+    7.0
+   ]
+  },
+  "price_co2": {
+   "value": 3000.0,
+   "unit": "INR/t",
+   "status": "ASSUMED",
+   "note": "captured CO2 at the fence (about 35 USD/t)",
+   "range": [
+    0,
+    6000
+   ]
+  },
+  "price_water": {
+   "value": 60.0,
+   "unit": "INR/m3",
+   "status": "ASSUMED",
+   "note": "demineralised water",
+   "range": [
+    20,
+    120
+   ]
+  },
+  "price_cw": {
+   "value": 4.0,
+   "unit": "INR/m3",
+   "status": "ASSUMED",
+   "note": "cooling water circulated (incl. fan and pump power)",
+   "range": [
+    2,
+    8
+   ]
+  },
+  "price_steam": {
+   "value": 2200.0,
+   "unit": "INR/t",
+   "status": "ASSUMED",
+   "note": "imported LP steam (or credit for exported steam)",
+   "range": [
+    1200,
+    3500
+   ]
+  },
+  "price_o2": {
+   "value": 0.0,
+   "unit": "INR/kg",
+   "status": "ASSUMED",
+   "note": "oxygen by-product credit (0 = vented; 5 INR/kg if sold)",
+   "range": [
+    0,
+    8
+   ]
+  },
+  "price_ww": {
+   "value": 50.0,
+   "unit": "INR/m3",
+   "status": "ASSUMED",
+   "note": "wastewater treatment",
+   "range": [
+    20,
+    150
+   ]
+  },
+  "price_meoh": {
+   "value": 32.0,
+   "unit": "INR/kg",
+   "status": "ASSUMED",
+   "note": "grey methanol import parity price (Indian market 2024)",
+   "range": [
+    25,
+    45
+   ]
+  },
+  "cat_cost": {
+   "value": 2500.0,
+   "unit": "INR/kg",
+   "status": "ASSUMED",
+   "note": "Cu/ZnO/Al2O3 catalyst (about 30 USD/kg)",
+   "range": [
+    1500,
+    4000
+   ]
+  },
+  "cat_life": {
+   "value": 4.0,
+   "unit": "y",
+   "status": "ASSUMED",
+   "note": "catalyst life",
+   "range": [
+    2,
+    6
+   ]
+  },
+  "operators": {
+   "value": 5,
+   "unit": "per shift",
+   "status": "ASSUMED",
+   "note": "5 shifts",
+   "range": [
+    3,
+    8
+   ]
+  },
+  "salary": {
+   "value": 1200000.0,
+   "unit": "INR/(person y)",
+   "status": "ASSUMED",
+   "note": "loaded cost",
+   "range": [
+    800000.0,
+    2000000.0
+   ]
+  },
+  "maint": {
+   "value": 0.03,
+   "unit": "1/y",
+   "status": "ASSUMED",
+   "note": "maintenance as a fraction of fixed capital",
+   "range": [
+    0.02,
+    0.05
+   ]
+  },
+  "interest": {
+   "value": 0.1,
+   "unit": "1/y",
+   "status": "ASSUMED",
+   "note": "real discount rate",
+   "range": [
+    0.06,
+    0.14
+   ]
+  },
+  "life": {
+   "value": 20.0,
+   "unit": "y",
+   "status": "ASSUMED",
+   "note": "plant life",
+   "range": [
+    15,
+    30
+   ]
+  },
+  "f_install": {
+   "value": 0.47,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "equipment erection (factorial method, Sinnott/Towler)",
+   "range": [
+    0.3,
+    0.6
+   ]
+  },
+  "f_piping": {
+   "value": 0.66,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "piping (fluids plant)",
+   "range": [
+    0.4,
+    0.8
+   ]
+  },
+  "f_ic": {
+   "value": 0.2,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "instrumentation and control",
+   "range": [
+    0.1,
+    0.3
+   ]
+  },
+  "f_elec": {
+   "value": 0.1,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "electrical",
+   "range": [
+    0.05,
+    0.15
+   ]
+  },
+  "f_civil": {
+   "value": 0.2,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "civil and structural",
+   "range": [
+    0.1,
+    0.3
+   ]
+  },
+  "f_eng": {
+   "value": 0.3,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "engineering, supervision and commissioning (on direct cost)",
+   "range": [
+    0.2,
+    0.4
+   ]
+  },
+  "f_cont": {
+   "value": 0.25,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "contingency for a Class 5 estimate (on direct + engineering)",
+   "range": [
+    0.15,
+    0.4
+   ]
+  },
+  "f_elec_ely": {
+   "value": 0.1,
+   "unit": "-",
+   "status": "ASSUMED",
+   "note": "engineering + contingency on the (already installed) electrolyser price",
+   "range": [
+    0.05,
+    0.25
+   ]
+  }
+ }
+}

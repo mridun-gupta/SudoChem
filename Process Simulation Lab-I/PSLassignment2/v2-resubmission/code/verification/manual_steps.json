@@ -1,0 +1,409 @@
+[
+ {
+  "title": "STEP 01 - Design basis and product composition",
+  "doing": "Convert the 100 t/d product target and the 99.9 wt% purity into SI molar quantities.",
+  "data": [
+   [
+    "Capacity",
+    "100 t/d",
+    "CHOSEN"
+   ],
+   [
+    "w_D, w_B",
+    "0.999, 0.0005 kg/kg",
+    "CHOSEN"
+   ],
+   [
+    "M_MeOH, M_H2O",
+    "32.04186, 18.01528 g/mol",
+    "SOURCED (IUPAC)"
+   ]
+  ],
+  "eq": [
+   "\\dot m_P = \\frac{100\\,000\\ \\mathrm{kg/d}}{86\\,400\\ \\mathrm{s/d}}",
+   "x_D = \\frac{w_D/M_M}{w_D/M_M + (1-w_D)/M_W}"
+  ],
+  "lines": [
+   "\\dot m_P = 1.15741\\ \\mathrm{kg/s}",
+   "x_D = 0.998223,\\quad x_B = 0.000281183",
+   "\\bar M_D = 32.0169\\ \\mathrm{g/mol}",
+   "\\dot n_{MeOH} = \\dot m_P x_D/\\bar M_D = 36.0857\\ \\mathrm{mol/s}"
+  ],
+  "result": "m_P = 1.15741 kg/s; x_D = 0.998223; methanol in product 36.0857 mol/s",
+  "meaning": "Every flow in the plant is scaled so that the distillate carries this methanol rate.",
+  "note": "0.1 wt% water in the product corresponds to only 0.18 mol% because water is lighter."
+ },
+ {
+  "title": "STEP 02 - Equilibrium constants at T_R + dT_app",
+  "doing": "Standard Gibbs energies of reaction from the NASA-7 polynomials give ln K of methanol synthesis (R1) and RWGS (R2).",
+  "data": [
+   [
+    "T_R, dT_app",
+    "250 degC, 10 K",
+    "CHOSEN / ASSUMED"
+   ],
+   [
+    "NASA-7 coefficients",
+    "GRI-Mech 3.0",
+    "SOURCED"
+   ]
+  ],
+  "eq": [
+   "\\Delta G_r^\\circ = \\sum_i \\nu_{ri}\\,(h_i - T s_i^\\circ)",
+   "\\ln K_r = -\\Delta G_r^\\circ/(R\\,T_{eq})"
+  ],
+  "lines": [
+   "T_{eq} = 533.15\\ \\mathrm{K}",
+   "\\Delta G_1^\\circ = 48523,\\ \\Delta G_2^\\circ = 19182.8\\ \\mathrm{J/mol}",
+   "\\ln K_1 = -10.9462,\\quad \\ln K_2 = -4.32741"
+  ],
+  "result": "ln K1 = -10.9462, ln K2 = -4.32741",
+  "meaning": "K1 << 1 at 260 degC: methanol formation is equilibrium limited, so high pressure and a recycle are needed.",
+  "note": "Approach temperature: the outlet is assumed to sit at the equilibrium of a temperature 10 K above the bed (ASSUMED)."
+ },
+ {
+  "title": "STEP 03 - SRK parameters at the reactor outlet",
+  "doing": "Soave a(T) and b for H2 and CO2 (the other species follow the same formula).",
+  "data": [
+   [
+    "Tc, Pc, omega",
+    "CoolProp reference EOS",
+    "SOURCED"
+   ],
+   [
+    "Omega_a, Omega_b",
+    "0.42748, 0.08664",
+    "SOURCED (Soave 1972)"
+   ]
+  ],
+  "eq": [
+   "m = 0.48 + 1.574\\,\\omega - 0.176\\,\\omega^2",
+   "a = \\Omega_a \\frac{R^2T_c^2}{P_c}\\,[1 + m(1-\\sqrt{T/T_c})]^2",
+   "b = \\Omega_b R T_c / P_c"
+  ],
+  "lines": [
+   "a_{H_2} = 0.00956694,\\ b_{H_2} = 1.84178e-05",
+   "a_{CO_2} = 0.199133,\\ b_{CO_2} = 2.9697e-05"
+  ],
+  "result": "a(H2) = 0.00956694 Pa m6/mol2; a(CO2) = 0.199133 Pa m6/mol2",
+  "meaning": "H2 is far above its critical temperature, so its attraction term is small; CO2 dominates the non-ideality.",
+  "note": "kij = 0 for every pair (CHOSEN, Section 5)."
+ },
+ {
+  "title": "STEP 04 - Reactor outlet at chemical equilibrium",
+  "doing": "Solve the two equilibrium conditions for the extents xi1 (R1) and xi2 (R2) with SRK fugacity coefficients.",
+  "data": [
+   [
+    "Reactor feed S7",
+    "589.425 mol/s (converged loop, given)",
+    "from the loop solution"
+   ],
+   [
+    "P_out",
+    "74 bar(a)",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "\\sum_i \\nu_{ri}\\,[\\ln\\varphi_i + \\ln y_i + \\ln(P/P^\\circ)] = \\ln K_r",
+   "n_i = n_{i,7} + \\nu_{1i}\\xi_1 + \\nu_{2i}\\xi_2"
+  ],
+  "lines": [
+   "\\xi_1 = 36.1764\\ \\mathrm{mol/s},\\quad \\xi_2 = 0.102246\\ \\mathrm{mol/s}",
+   "y_{MeOH} = 0.0737549,\\ y_{CO_2} = 0.146657,\\ y_{CO} = 0.0194255",
+   "X_{CO_2} = 1 - n_{CO_2,8}/n_{CO_2,7} = 0.323595"
+  ],
+  "result": "per-pass CO2 conversion 0.323595; 36.1764 mol/s methanol formed",
+  "meaning": "About one third of the CO2 reacts per pass; the rest is recycled.",
+  "note": "Newton iteration with a forward-difference Jacobian, 6 s.f. at each iterate. The RWGS extent xi2 is the small difference between CO leaving and CO recycled, so 6-s.f. rounding of the feed moves it by about 0.5 %; the CO outlet flow is therefore the quantity checked against the software."
+ },
+ {
+  "title": "STEP 05 - Reactor heat removed to the steam drum",
+  "doing": "Energy balance of R-201: feed heated from 210 to 250 degC, heats of reaction at 250 degC, SRK departure terms.",
+  "data": [
+   [
+    "T_in, T_R",
+    "483.15 K, 523.15 K",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "Q_R = \\sum_i n_{i,7}\\int_{T_{in}}^{T_R} c_{p,i}\\,dT + \\xi_1\\Delta H_1 + \\xi_2\\Delta H_2",
+   "\\qquad + N_8 H^R_8 - N_7 H^R_7"
+  ],
+  "lines": [
+   "\\int c_p\\,dT\\ \\text{term} = 762791\\ \\mathrm{W}",
+   "\\Delta H_1 = -58784.8,\\ \\Delta H_2 = 39609\\ \\mathrm{J/mol}",
+   "H^R_7 = -20.7947,\\ H^R_8 = -204.513\\ \\mathrm{J/mol}",
+   "Q_R = -1.45327e+06\\ \\mathrm{W}"
+  ],
+  "result": "Q_R = -1453.27 kW (negative: heat leaves the reactor)",
+  "meaning": "This heat raises medium-pressure steam in D-401.",
+  "note": "Computed as a sum of small terms (no difference of formation enthalpies) to keep 6 s.f. accuracy."
+ },
+ {
+  "title": "STEP 06 - Feed-effluent exchanger E-201",
+  "doing": "Heat needed to bring the mixed loop gas S6 to the reactor inlet temperature (cold side).",
+  "data": [
+   [
+    "T6 (mixer outlet)",
+    "343.815 K (from the mixer energy balance, given)",
+    "from the loop solution"
+   ]
+  ],
+  "eq": [
+   "Q_{201} = \\sum_i n_{i}\\int_{T_6}^{T_7} c_{p,i}\\,dT + N(H^R_7 - H^R_6)"
+  ],
+  "lines": [
+   "Q_{201} = 2.68193e+06\\ \\mathrm{W}"
+  ],
+  "result": "Q(E-201) = 2681.93 kW",
+  "meaning": "Recovered from the reactor effluent; without E-201 this duty would be imported steam.",
+  "note": "Single-phase gas on the cold side (checked: above dew point)."
+ },
+ {
+  "title": "STEP 07 - H2 compressor K-102",
+  "doing": "Isentropic end temperature by bisection on s(T, P2) = s1, then actual work with the isentropic efficiency.",
+  "data": [
+   [
+    "P1, P2",
+    "30, 75.5 bar(a)",
+    "SOURCED / CHOSEN"
+   ],
+   [
+    "eta_s",
+    "0.78",
+    "ASSUMED"
+   ]
+  ],
+  "eq": [
+   "\\Delta s = \\int_{T_1}^{T_{2s}} \\frac{c_p}{T}dT - R\\ln\\frac{P_2}{P_1} + \\Delta S^R = 0",
+   "w = \\Delta h(T_1 \\to T_{2s})/\\eta_s",
+   "\\dot E_D = T_0\\,\\dot N\\,\\Delta s(T_1 \\to T_2)"
+  ],
+  "lines": [
+   "T_{2s} = 407.77\\ \\mathrm{K},\\ T_2 = 434.703\\ \\mathrm{K}",
+   "w = 3611.87\\ \\mathrm{J/mol},\\ \\dot W = 404761\\ \\mathrm{W}",
+   "\\dot E_D = 63048.9\\ \\mathrm{W}"
+  ],
+  "result": "K-102 shaft power 404.761 kW, discharge 161.553 degC",
+  "meaning": "A single stage is enough for the 2.5 pressure ratio.",
+  "note": "Exergy destruction of an adiabatic compressor equals T0 times its entropy generation."
+ },
+ {
+  "title": "STEP 08 - CO2 compressor K-101, stage 1",
+  "doing": "Equal pressure ratio over four stages; first-stage specific work.",
+  "data": [
+   [
+    "P_in, P_out",
+    "1.2, 75.5 bar(a)",
+    "ASSUMED / CHOSEN"
+   ],
+   [
+    "stages",
+    "4",
+    "CHOSEN"
+   ]
+  ],
+  "eq": [
+   "r = (P_{out}/P_{in})^{1/4}",
+   "w_1 = [h(T_{2s},P_2) - h_1]/\\eta_s"
+  ],
+  "lines": [
+   "P_2 = 337966\\ \\mathrm{Pa}",
+   "T_{2s} = 390.482\\ \\mathrm{K},\\ w_1 = 3850.83\\ \\mathrm{J/mol}"
+  ],
+  "result": "stage-1 work 3850.83 J/mol CO2",
+  "meaning": "Intercooling to 40 degC between stages keeps every discharge below 150 degC.",
+  "note": "Captured CO2 is taken dry (99.5 % CO2, 0.5 % N2)."
+ },
+ {
+  "title": "STEP 09 - PEM electrolyser EL-101",
+  "doing": "Electric power, water demand and oxygen by-product for the H2 consumed by the loop.",
+  "data": [
+   [
+    "Specific energy",
+    "55 kWh/kg H2",
+    "SOURCED (IRENA 2020)"
+   ],
+   [
+    "Water",
+    "10 kg/kg H2",
+    "ASSUMED"
+   ]
+  ],
+  "eq": [
+   "\\dot W_{el} = e_{sp}\\,\\dot m_{H_2}",
+   "\\dot m_{O_2} = \\tfrac{1}{2}\\dot N_{H_2} M_{O_2}"
+  ],
+  "lines": [
+   "\\dot m_{H_2} = 0.22592\\ \\mathrm{kg/s}",
+   "\\dot W_{el} = 4.47322e+07\\ \\mathrm{W}",
+   "\\dot m_{w} = 2.2592,\\ \\dot m_{O_2} = 1.79291\\ \\mathrm{kg/s}"
+  ],
+  "result": "electrolyser 44.7322 MW; 0.195194 t H2 per t methanol",
+  "meaning": "The electrolyser takes about 97 % of all electricity: its efficiency dominates every energy KPI.",
+  "note": "Stack heat goes to cooling water."
+ },
+ {
+  "title": "STEP 10 - Steam raised in the reactor drum",
+  "doing": "Saturation pressure (DIPPR-101) and latent heat (DIPPR-106) of water at the drum temperature.",
+  "data": [
+   [
+    "T_drum",
+    "T_R - 10 K",
+    "CHOSEN"
+   ],
+   [
+    "DIPPR-101, -106 water",
+    "Perry's 8th ed.",
+    "SOURCED"
+   ]
+  ],
+  "eq": [
+   "\\ln P^{sat} = C_1 + C_2/T + C_3\\ln T + C_4T^{C_5}",
+   "\\Delta h_{vap} = C_1(1-T_r)^{C_2 + C_3T_r + C_4T_r^2}"
+  ],
+  "lines": [
+   "T = 513.15\\ \\mathrm{K}",
+   "P^{sat} = 3.34233e+06\\ \\mathrm{Pa}",
+   "\\Delta h_{vap} = 31743.9\\ \\mathrm{J/mol}"
+  ],
+  "result": "MP steam at 33.4233 bar(a)",
+  "meaning": "33 bar steam is valuable: it could drive a turbine before the reboiler (Alt B discussion).",
+  "note": "CoolProp (IAPWS-95) gives 33.47 bar at 513.15 K (Chapter 13)."
+ },
+ {
+  "title": "STEP 11 - Column T-301 component balance",
+  "doing": "Distillate and bottoms flows from the methanol balance on the water-methanol column feed.",
+  "data": [
+   [
+    "Column feed S16",
+    "72.3561 mol/s (given)",
+    "from the flowsheet"
+   ]
+  ],
+  "eq": [
+   "D = F\\,\\frac{x_F - x_B}{x_D - x_B},\\quad B = F - D"
+  ],
+  "lines": [
+   "x_F = 0.498861",
+   "D = 36.1497\\ \\mathrm{mol/s},\\ B = 36.2064\\ \\mathrm{mol/s}"
+  ],
+  "result": "D = 36.1497 mol/s, B = 36.2064 mol/s",
+  "meaning": "The crude is almost equimolar methanol-water, as the CO2 route makes one water per methanol.",
+  "note": "Dissolved gases leave through the condenser vent (not part of this binary balance)."
+ },
+ {
+  "title": "STEP 12 - HP separator V-201 diameter",
+  "doing": "Souders-Brown allowable vapour velocity and the minimum diameter.",
+  "data": [
+   [
+    "K_SB",
+    "0.07 m/s",
+    "ASSUMED"
+   ],
+   [
+    "rho_L",
+    "843.635 kg/m3 (liquid model)",
+    "model"
+   ]
+  ],
+  "eq": [
+   "\\rho_V = \\frac{P\\bar M}{ZRT}",
+   "u_{max} = K\\sqrt{(\\rho_L-\\rho_V)/\\rho_V}",
+   "D = \\sqrt{4Q_V/(\\pi u_{max})}"
+  ],
+  "lines": [
+   "Z = 1.01558,\\ \\rho_V = 30.3028\\ \\mathrm{kg/m^3}",
+   "u_{max} = 0.362653\\ \\mathrm{m/s}",
+   "Q_V = 0.160922\\ \\mathrm{m^3/s},\\ D = 0.751653\\ \\mathrm{m}"
+  ],
+  "result": "D(min) = 0.751653 m (selected size in Chapter 9 also meets the hold-up and L/D)",
+  "meaning": "The dense 73 bar gas gives a low allowable velocity.",
+  "note": "A wire-mesh demister is assumed."
+ },
+ {
+  "title": "STEP 13 - Boiler feed-water pump P-401",
+  "doing": "Pump head and shaft power (statement Section 5 pump equation).",
+  "data": [
+   [
+    "eta_p",
+    "0.65",
+    "ASSUMED"
+   ],
+   [
+    "BFW flow",
+    "0.608807 kg/s",
+    "from STEP 10 steam balance"
+   ]
+  ],
+  "eq": [
+   "H = \\Delta P/(\\rho g)",
+   "P_{shaft} = \\rho g \\dot Q_V H/\\eta_p"
+  ],
+  "lines": [
+   "\\Delta P = 3.52233e+06\\ \\mathrm{Pa},\\ H = 376.219\\ \\mathrm{m}",
+   "P_{shaft} = 3455.63\\ \\mathrm{W}"
+  ],
+  "result": "P-401 shaft power 3.45563 kW",
+  "meaning": "Pumps are negligible next to the compressors.",
+  "note": "Motor efficiency 0.93 and service factor 1.15 give the motor rating."
+ },
+ {
+  "title": "STEP 14 - Standard chemical exergy of H2 and CO2",
+  "doing": "Element reference potentials from the Szargut reference atmosphere, then the chemical exergy of each gas.",
+  "data": [
+   [
+    "T0, P0",
+    "298.15 K, 101.325 kPa",
+    "CHOSEN"
+   ],
+   [
+    "y_ref O2, H2O, CO2",
+    "0.2012, 0.0217, 0.000331",
+    "ASSUMED (Szargut 1988)"
+   ]
+  ],
+  "eq": [
+   "\\mu_O = \\tfrac12[g_{O_2} + RT_0\\ln(y_{O_2}P_0/P^\\circ)]",
+   "\\mu_H = \\tfrac12[\\mu_{H_2O} - \\mu_O]",
+   "ex_{H_2} = g_{H_2}(T_0,P_0) - 2\\mu_H"
+  ],
+  "lines": [
+   "\\mu_O = -32553.4,\\ \\mu_H = -137516,\\ \\mu_C = -411976\\ \\mathrm{J/mol}",
+   "ex_{H_2} = 236102,\\ ex_{CO_2} = 19867.4\\ \\mathrm{J/mol}"
+  ],
+  "result": "ex(H2) = 236.102 kJ/mol (Szargut 236.09); ex(CO2) = 19.8674 kJ/mol (19.87)",
+  "meaning": "The hydrogen carries almost all the chemical exergy that ends up in the methanol.",
+  "note": "Same reference environment as the software; values agree with Szargut's table."
+ },
+ {
+  "title": "STEP 15 - Levelised cost of methanol",
+  "doing": "Capital recovery factor and LCOM from the CAPEX and OPEX totals of Chapter 11 (given).",
+  "data": [
+   [
+    "i, n",
+    "0.1, 20 y",
+    "ASSUMED"
+   ],
+   [
+    "CAPEX, OPEX",
+    "5.50985e+09 INR, 2.34667e+09 INR/y",
+    "from Chapter 11"
+   ]
+  ],
+  "eq": [
+   "CRF = \\frac{i(1+i)^n}{(1+i)^n - 1}",
+   "LCOM = \\frac{CRF\\cdot CAPEX + OPEX}{\\dot m_{P,annual}}"
+  ],
+  "lines": [
+   "CRF = 0.11746\\ \\mathrm{y^{-1}}",
+   "\\dot m_{P,annual} = 33333.4\\ \\mathrm{t/y}",
+   "LCOM = 89.8155\\ \\mathrm{INR/kg}"
+  ],
+  "result": "LCOM = 89.8155 INR/kg",
+  "meaning": "About 2.8 times the grey-methanol price: electricity cost dominates.",
+  "note": "Screening (Class 5) estimate; all prices ASSUMED."
+ }
+]

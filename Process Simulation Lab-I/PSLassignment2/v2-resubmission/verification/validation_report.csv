@@ -1,0 +1,55 @@
+id,quantity,reference,model,deviation,criterion,status,source,note
+V1,"CO2 Z at 313 K, 75 bar (SRK)",0.5475333164375598,0.561476252999025,0.025465001202452528,|dev| <= 5 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)","SRK, kij = 0; 5 % criterion for a cubic EOS near the CO2 critical point"
+V1,"CO2 Z at 353 K, 75 bar (SRK)",0.7653375273253716,0.7770301600421197,0.015277746483450674,|dev| <= 5 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)","SRK, kij = 0; 5 % criterion for a cubic EOS near the CO2 critical point"
+V1,"CO2 Z at 415 K, 27 bar (SRK)",0.9574180841154964,0.9614359669092348,0.004196581264130051,|dev| <= 5 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)","SRK, kij = 0; 5 % criterion for a cubic EOS near the CO2 critical point"
+V1,"H2 Z at 523 K, 75 bar",1.0282732801836563,1.028235635878444,-3.660924185994137e-05,|dev| <= 1 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Water Psat at 378.15 K,120903.09185504256,120701.04466222499,-0.0016711499244354648,|dev| <= 0.5 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Water Hvap at 378.15 K (steam system),40409.718585799055,40561.76862501327,0.003762709678152697,|dev| <= 1 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Water Psat at 411.00 K,340079.06243845227,339338.48396406317,-0.0021776655965791147,|dev| <= 0.5 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Water Hvap at 411.00 K (steam system),38744.78941907173,38883.311893878126,0.0035752542956966745,|dev| <= 1 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Water Psat at 513.15 K,3346925.1442691,3342330.193776609,-0.0013728871410102772,|dev| <= 0.5 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Water Hvap at 513.15 K (steam system),31803.74924165244,31743.87502961789,-0.0018826148948543836,|dev| <= 1 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Methanol Psat at 313.15 K,35518.29875856362,35361.89147242542,-0.004403569191232463,|dev| <= 1 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Methanol Psat at 337.60 K,101196.18054330492,100987.53360907176,-0.0020618064151528763,|dev| <= 1 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Methanol Psat at 373.15 K,353734.6468368815,352416.8969386076,-0.0037252497318464887,|dev| <= 1 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,Methanol Hvap at 313.15 K,36689.37606226428,36737.39010682841,0.0013086634256915962,|dev| <= 1 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V1,"CO2 stage-1 discharge T (K), eta_s 0.78",410.42640611130844,410.6992643407058,0.0006648164575535218,|dev| <= 0.5 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",pure CO2
+V1,"CO2 stage-4 discharge T (K), 26.9 -> 75.5 bar",412.28977298650216,414.9581316817272,0.0064720467740353015,|dev| <= 2 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",dense CO2: SRK error grows near the critical point
+V1,Cooling-water cp at 36 degC (J/(kg K)),4178.730908588854,4180.0,0.00030370259270292676,|dev| <= 0.5 %,PASS,"CoolProp 8.1.0 reference EOS (Span-Wagner CO2, Leachman H2, IAPWS-95 water, de Reuck-Craven methanol)",
+V2,V-201 vapour fraction,0.8581981293900574,0.8591866817054814,0.0011518928806412572,|dev| <= 1 %,PASS,"thermo 0.6.1, Peng-Robinson phi-phi flash with ChemSep PR kij (independent model)",
+V2,V-201 methanol in vapour (mol/mol),0.004393564615439297,0.004456897932527683,0.014415018926961643,|dev| <= 25 %,COMPARE,"thermo 0.6.1, Peng-Robinson phi-phi flash with ChemSep PR kij (independent model)",methanol loss to recycle and purge
+V2,V-201 CO2 in liquid (mol/mol),0.010130401909508301,0.004407506806210116,-0.564922809027619,|dev| <= 25 %,COMPARE,"thermo 0.6.1, Peng-Robinson phi-phi flash with ChemSep PR kij (independent model)",model uses Henry's law in water for the whole methanol-water liquid: CO2 is about 2x more soluble per PR
+V2,V-201 water in liquid (mol/mol),0.49502490545342726,0.49820332240213094,0.006420721288340752,|dev| <= 2 %,PASS,"thermo 0.6.1, Peng-Robinson phi-phi flash with ChemSep PR kij (independent model)",
+V3,CO2 use >= stoichiometric 1.3735 t/t,1.3735001650965333,1.4203621544818033,0.03411866308874917,-,PASS,stoichiometry CO2 + 3 H2 -> CH3OH + H2O,
+V3,H2 use >= stoichiometric 0.1887 t/t,0.1887418520647678,0.19519530801213264,0.03419197107989759,-,PASS,stoichiometry,
+V3,"CO2 consumption (t/t), Alt A 50 bar",1.4,1.4439447424130614,0.03138910172361533,|dev| <= 5 %,PASS,"Nyari J. (2018) MSc thesis, Aalto University, Table 4.1 (Aspen Plus, 50 bar, 250 degC isothermal reactor)",
+V3,"H2 consumption (t/t), Alt A 50 bar",0.2,0.1984361790114339,-0.007819104942830557,|dev| <= 5 %,PASS,"Nyari J. (2018) MSc thesis, Aalto University, Table 4.1 (Aspen Plus, 50 bar, 250 degC isothermal reactor)",
+V3,"Overall CO2 conversion, Alt A",0.9619,0.9502476568868936,-0.012113882017991857,|dev| <= 5 %,PASS,"Nyari J. (2018) MSc thesis, Aalto University, Table 4.1 (Aspen Plus, 50 bar, 250 degC isothermal reactor)",
+V3,"Per-pass CO2 conversion, Alt A",0.291,0.21821628428231965,-0.25011586157278465,-,COMPARE,"Nyari J. (2018) MSc thesis, Aalto University, Table 4.1 (Aspen Plus, 50 bar, 250 degC isothermal reactor)",kinetic reactor in the thesis vs equilibrium approach (dT_app 10 K) here
+V3,"Recycle / fresh feed ratio, Alt A",4.8,4.487526479659341,-0.06509865007097068,-,COMPARE,"Nyari J. (2018) MSc thesis, Aalto University, Table 4.1 (Aspen Plus, 50 bar, 250 degC isothermal reactor)",different purge (0.5 %) and conversion
+V3,"Process electricity (kWh/t), Alt A",174.0,214.5755267162901,0.2331926822775294,-,COMPARE,"Nyari J. (2018) MSc thesis, Aalto University, Table 4.1 (Aspen Plus, 50 bar, 250 degC isothermal reactor)",thesis compressor efficiencies and H2 supply pressure differ
+V3,"Cooling water (t/t), Alt A",272.1,512.7363350441752,0.8843672732237235,-,COMPARE,"Nyari J. (2018) MSc thesis, Aalto University, Table 4.1 (Aspen Plus, 50 bar, 250 degC isothermal reactor)",here incl. electrolyser stack cooling
+V4,dH298 CO2 + 3H2 -> CH3OH(g) + H2O(g) (J/mol),-49500.0,-49255.71886710113,-0.004934972381795318,|dev| <= 1 %,PASS,textbook value -49.5 kJ/mol (e.g. Graaf et al. 1986; ASSUMED from memory),
+V4,dH298 reverse water-gas shift (J/mol),41200.0,41153.76626829128,-0.0011221779540951987,|dev| <= 1 %,PASS,textbook value +41.2 kJ/mol (ASSUMED from memory),
+V4,ln K1 (CO2 hydrogenation) at 473 K,-9.46828830040719,-9.287264119446462,-0.019118997565055446,|dev| <= 3 %,COMPARE,"Graaf, Sijtsema, Stamhuis, Joosten (1986) Chem. Eng. Sci. 41:2883 (correlation ASSUMED from memory)",NASA/GRI data vs Graaf's correlation
+V4,ln K2 (RWGS) at 473 K,-5.416312053916598,-5.46594241070905,0.009163127290009778,|dev| <= 3 %,COMPARE,as above,
+V4,ln K1 (CO2 hydrogenation) at 523 K,-10.894331787417205,-10.691958485194931,-0.018576017893636377,|dev| <= 3 %,COMPARE,"Graaf, Sijtsema, Stamhuis, Joosten (1986) Chem. Eng. Sci. 41:2883 (correlation ASSUMED from memory)",NASA/GRI data vs Graaf's correlation
+V4,ln K2 (RWGS) at 523 K,-4.4521280524254845,-4.498023956724336,0.01030875656728873,|dev| <= 3 %,COMPARE,as above,
+V4,ln K1 (CO2 hydrogenation) at 573 K,-12.071567198529104,-11.888075337753415,-0.01520033461753393,|dev| <= 3 %,COMPARE,"Graaf, Sijtsema, Stamhuis, Joosten (1986) Chem. Eng. Sci. 41:2883 (correlation ASSUMED from memory)",NASA/GRI data vs Graaf's correlation
+V4,ln K2 (RWGS) at 573 K,-3.6561694721140126,-3.708185208257367,0.014226839466847505,|dev| <= 3 %,COMPARE,as above,
+V4,LHV of liquid methanol (MJ/kg),19.9,19.928464238842533,0.0014303637609313913,|dev| <= 1 %,PASS,commonly quoted 19.9 MJ/kg (ASSUMED from memory),
+V4,LHV of H2 (MJ/kg),120.0,119.95268930672692,-0.00039425577727563165,|dev| <= 0.5 %,PASS,commonly quoted 120 MJ/kg (119.96),
+V5,Standard chemical exergy H2 (kJ/mol),236.09,236.10206769896004,5.11148246856637e-05,|dev| <= 1 %,PASS,Szargut et al. (1988) table (ASSUMED from memory),
+V5,Standard chemical exergy CO2 (kJ/mol),19.87,19.86770773993159,-0.00011536286202374824,|dev| <= 1 %,PASS,Szargut et al. (1988) table (ASSUMED from memory),
+V5,Standard chemical exergy CO (kJ/mol),275.1,275.10183097330713,6.655664511478724e-06,|dev| <= 1 %,PASS,Szargut et al. (1988) table (ASSUMED from memory),
+V5,Standard chemical exergy H2O(g) (kJ/mol),9.5,9.494097566858633,-0.0006213087517228494,|dev| <= 1 %,PASS,Szargut et al. (1988) table (ASSUMED from memory),
+V5,Standard chemical exergy H2O(l) (kJ/mol),0.9,0.9063883601669004,0.0070981779632226264,|dev| <= 5 %,PASS,Szargut et al. (1988) table (ASSUMED from memory),
+V5,Standard chemical exergy CH3OH(l) (kJ/mol),718.0,717.730387794497,-0.0003755044644888504,|dev| <= 1 %,PASS,Szargut et al. (1988) table (ASSUMED from memory),
+V5,Standard chemical exergy N2 (kJ/mol),0.72,0.720133960343599,0.0001860560327764259,|dev| <= 1 %,PASS,Szargut et al. (1988) table (ASSUMED from memory),
+V5,Standard chemical exergy O2 (kJ/mol),3.97,3.974483515452179,0.0011293489803976655,|dev| <= 1 %,PASS,Szargut et al. (1988) table (ASSUMED from memory),
+V6,Levelised cost of e-methanol (USD/t),800-1600,1056.6531025352822,,inside range,PASS,IRENA and Methanol Institute (2021) Innovation Outlook: Renewable Methanol (e-methanol today 800-1600 USD/t),range check only; different power price and scale assumptions
+V7,Overall mass closure eps_p (%),0.0,-1.1135177927357627e-12,1.1135177927357628e-14,|eps_p| <= 1e-6 %,PASS,statement Section 7,
+V7,"Element balances C, H, O, N (max rel.)",0.0,4.503906485769784e-13,4.503906485769784e-13,<= 1e-9,PASS,atom conservation,
+V7,Overall energy closure (rel. to power),0.0,2.2157908074662332e-11,2.2157908074662332e-11,<= 1e-6,PASS,statement Section 8,
+V7,Second law: min unit S_gen (W/K),0.0,2.6047928258776665e-09,,>= -1e-6,PASS,entropy balance,
+V7,"Gouy-Stodola T0*S_gen vs exergy balance (max |diff|, W)",0.0,0.0010291209327988327,,<= 1 W,PASS,"identity (bookkeeping check: same h, s)",not independent of the energy balance

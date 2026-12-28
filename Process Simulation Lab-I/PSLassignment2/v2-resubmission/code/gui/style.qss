@@ -1,0 +1,78 @@
+/* ENERGY-008 Green Methanol - light engineering theme (layout rules).
+   Sizes are in pt (text) or logical px (spacing); Qt scales both with the Windows display scale.
+   No rule here fixes a height that text must fit into. */
+QMainWindow, QWidget#Page, QWidget#Central { background: #F3F5F8; }
+QWidget { color: #1A1F27; }
+QToolTip { background: #FFFFFF; color: #1A1F27; border: 1px solid #B8C4D1; padding: 4px 6px; }
+
+/* header */
+#Header { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #14324F, stop:1 #1F4E79); }
+#HeaderTitle { color: white; font-size: 14pt; font-weight: 600; background: transparent; }
+#HeaderSub { color: #C9D7E6; background: transparent; }
+#Badge { color: white; border-radius: 10px; padding: 5px 14px; font-weight: 600; }
+
+/* sidebar */
+#Sidebar { background: #10273D; border: none; color: #D6E2EE; outline: 0; }
+#Sidebar::item { padding: 9px 14px; border-left: 4px solid transparent; }
+#Sidebar::item:selected { background: #1F4E79; color: white; border-left: 4px solid #F0A04B; }
+#Sidebar::item:hover:!selected { background: #17344F; }
+#SidebarFoot { background: #10273D; color: #8FA6BD; padding: 8px 14px; }
+
+/* pages */
+QScrollArea#PageScroll { background: #F3F5F8; border: none; }
+QScrollArea#PageScroll > QWidget > QWidget { background: #F3F5F8; }
+#PageTitle { font-size: 15pt; font-weight: 700; color: #1F4E79; }
+#PageSub { color: #4B5563; }
+#Section { background: white; border: 1px solid #D5DCE4; border-radius: 8px; }
+#SectionTitle { font-weight: 700; color: #1F4E79; font-size: 10.5pt; }
+#SectionSub { color: #6B7280; }
+#Card { background: white; border: 1px solid #D5DCE4; border-radius: 8px; }
+#CardValue { font-size: 17pt; font-weight: 700; color: #1F4E79; }
+#CardUnit { color: #6B7280; }
+#CardLabel { color: #374151; font-weight: 600; }
+#Hint { color: #6B7280; }
+#BannerGood { background: #E9F5EA; border: 1px solid #7DBE82; border-radius: 6px; }
+#BannerWarn { background: #FFF4E5; border: 1px solid #F0A04B; border-radius: 6px; }
+#BannerError { background: #FDE7E7; border: 1px solid #D9534F; border-radius: 6px; }
+#BannerInfo { background: #EAF1F8; border: 1px solid #9DB7D2; border-radius: 6px; }
+#BannerGood QLabel { color: #1B5E20; } #BannerWarn QLabel { color: #7A3E00; }
+#BannerError QLabel { color: #8B0000; } #BannerInfo QLabel { color: #163A5C; }
+#BannerIcon { font-weight: 700; }
+
+/* inputs */
+QDoubleSpinBox, QSpinBox, QComboBox, QLineEdit { background: white; border: 1px solid #B8C4D1; border-radius: 4px; padding: 3px 6px; }
+QDoubleSpinBox:focus, QSpinBox:focus, QComboBox:focus, QLineEdit:focus { border: 1px solid #1F4E79; }
+QDoubleSpinBox:disabled, QSpinBox:disabled { background: #EEF1F4; color: #8A939E; }
+QLabel:disabled { color: #9AA3AD; }
+QComboBox QAbstractItemView { background: white; selection-background-color: #CFE0F1; selection-color: #1A1F27; }
+
+/* buttons */
+QPushButton { background: #1F4E79; color: white; border: none; border-radius: 5px; padding: 6px 14px; font-weight: 600; }
+QPushButton:hover { background: #2A6299; }
+QPushButton:pressed { background: #163A5C; }
+QPushButton:disabled { background: #AAB6C3; }
+QPushButton#Secondary { background: white; color: #1F4E79; border: 1px solid #1F4E79; }
+QPushButton#Secondary:hover { background: #E8EEF4; }
+QPushButton#Run { background: #2E7D32; font-size: 10.5pt; padding: 8px 18px; }
+QPushButton#Run:hover { background: #379139; }
+
+/* tables and trees */
+QTableWidget, QTreeWidget { background: white; gridline-color: #E1E6EC; border: 1px solid #D5DCE4; border-radius: 4px;
+    alternate-background-color: #F5F8FB; selection-background-color: #CFE0F1; selection-color: #1A1F27; }
+QHeaderView::section { background: #1F4E79; color: white; padding: 5px 8px; border: none; border-right: 1px solid #2A6299; font-weight: 600; }
+
+
+/* tool bar, status bar, tabs, splitters */
+QToolBar#MainToolBar { background: white; border: none; border-bottom: 1px solid #D5DCE4; spacing: 4px; padding: 3px 6px; }
+QToolBar#MainToolBar QToolButton { padding: 4px 8px; border-radius: 4px; color: #1F4E79; font-weight: 600; }
+QToolBar#MainToolBar QToolButton:hover { background: #E8EEF4; }
+QStatusBar { background: white; border-top: 1px solid #D5DCE4; color: #4B5563; }
+QStatusBar QLabel { padding: 0 6px; }
+QPlainTextEdit { background: #0F1E2E; color: #D6E2EE; font-family: Consolas, "DejaVu Sans Mono", monospace; border-radius: 4px; }
+QTabWidget::pane { border: 1px solid #D5DCE4; border-radius: 4px; background: white; top: -1px; }
+QTabBar::tab { background: #E5EBF2; padding: 6px 14px; border-top-left-radius: 5px; border-top-right-radius: 5px; margin-right: 2px; color: #1F4E79; }
+QTabBar::tab:selected { background: white; font-weight: 600; }
+QSplitter::handle { background: transparent; }
+QSplitter::handle:hover { background: #D5DCE4; }
+#PlotFrame { background: white; border: 1px solid #D5DCE4; border-radius: 6px; }
+#Details { background: #F8FAFC; border: 1px solid #D5DCE4; border-radius: 4px; }

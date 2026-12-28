@@ -1,0 +1,54 @@
+ENERGY-008 hand calculation vs software (tolerance 1e-04 relative)
+
+  1  Methanol product mass flow                              1.15741       1.15740741    2.24e-06  PASS
+  2  Distillate methanol mole fraction                      0.998223       0.99822279    2.10e-07  PASS
+  3  Bottoms methanol mole fraction                      0.000281183   0.000281182554    1.59e-06  PASS
+  4  Methanol in product                                     36.0857       36.0854511    6.90e-06  PASS
+  5  Equilibrium temperature T_R + dT_app                     533.15           533.15    0.00e+00  PASS
+  6  Standard Gibbs energy of R1                               48523       48523.0065    1.35e-07  PASS
+  7  Standard Gibbs energy of R2 (RWGS)                      19182.8       19182.8425    2.22e-06  PASS
+  8  ln K1 (CO2 + 3H2 = CH3OH + H2O)                        -10.9462      -10.9462183    1.67e-06  PASS
+  9  ln K2 (CO2 + H2 = CO + H2O)                            -4.32741      -4.32742314    3.04e-06  PASS
+ 10  SRK a(T), H2                                         0.00956694    0.00956694354    3.70e-07  PASS
+ 11  SRK b, H2                                           1.84178e-05   1.84177718e-05    1.53e-06  PASS
+ 12  SRK a(T), CO2                                          0.199133      0.199133349    1.75e-06  PASS
+ 13  SRK b, CO2                                           2.9697e-05   2.96969585e-05    1.40e-06  PASS
+ 14  Extent of R1                                            36.1764       36.1764077    2.13e-07  PASS
+ 15  CO leaving the reactor                                  10.0444       10.0442555    1.44e-05  PASS
+ 16  Reactor outlet methanol mole fraction                 0.0737549     0.0737550025    1.39e-06  PASS
+ 17  Reactor outlet CO2 mole fraction                       0.146657      0.146656989    7.36e-08  PASS
+ 18  Reactor outlet CO mole fraction                       0.0194255     0.0194252612    1.23e-05  PASS
+ 19  Per-pass CO2 conversion                                0.323595      0.323595665    2.05e-06  PASS
+ 20  Reactor outlet molar flow                               517.072       517.071834    3.21e-07  PASS
+ 21  Reaction enthalpy R1 at T_R                            -58784.8      -58784.7752    4.22e-07  PASS
+ 22  Reaction enthalpy R2 at T_R                               39609       39609.0124    3.12e-07  PASS
+ 23  Reactor heat removed to steam (negative = released)   -1.45327e+06      -1453274.58    3.15e-06  PASS
+ 24  E-201 feed-effluent duty                            2.68193e+06       2681932.97    1.11e-06  PASS
+ 25  K-102 isentropic discharge T                             407.77        407.76983    4.18e-07  PASS
+ 26  K-102 actual discharge T                                434.703       434.703051    1.17e-07  PASS
+ 27  K-102 specific work                                     3611.87        3611.8794    2.60e-06  PASS
+ 28  K-102 shaft power                                        404761       404760.706    7.27e-07  PASS
+ 29  K-102 exergy destruction                                63048.9       63049.0236    1.96e-06  PASS
+ 30  K-101 stage-1 discharge pressure                         337966       337965.736    7.81e-07  PASS
+ 31  K-101 stage-1 specific work                             3850.83       3850.81528    3.82e-06  PASS
+ 32  Electrolyser power                                  4.47322e+07       44732258.1    1.30e-06  PASS
+ 33  Electrolyser water feed                                  2.2592       2.25920495    2.19e-06  PASS
+ 34  By-product O2                                           1.79291       1.79290774    1.26e-06  PASS
+ 35  H2 per t methanol                                      0.195194      0.195195308    6.70e-06  PASS
+ 36  Steam drum temperature                                   513.15           513.15    0.00e+00  PASS
+ 37  Steam drum pressure                                 3.34233e+06       3342330.19    5.80e-08  PASS
+ 38  Latent heat at the drum                                 31743.9        31743.875    7.87e-07  PASS
+ 39  Column feed methanol mole fraction                     0.498861      0.498861259    5.19e-07  PASS
+ 40  Distillate flow                                         36.1497       36.1496967    9.24e-08  PASS
+ 41  Bottoms flow                                            36.2064       36.2063563    1.21e-06  PASS
+ 42  V-201 vapour density                                    30.3028       30.3027362    2.11e-06  PASS
+ 43  V-201 Souders-Brown velocity                           0.362653      0.362652896    2.87e-07  PASS
+ 44  V-201 minimum diameter                                 0.751653      0.751652558    5.88e-07  PASS
+ 45  P-401 head                                              376.219        376.21933    8.76e-07  PASS
+ 46  P-401 shaft power                                       3455.63       3455.63712    2.06e-06  PASS
+ 47  Standard chemical exergy H2                              236102       236102.068    2.87e-07  PASS
+ 48  Standard chemical exergy CO2                            19867.4       19867.7077    1.55e-05  PASS
+ 49  Capital recovery factor                                 0.11746      0.117459625    3.19e-06  PASS
+ 50  Levelised cost of methanol                              89.8155       89.8155137    1.53e-07  PASS
+
+50 of 50 quantities PASS
