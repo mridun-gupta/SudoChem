@@ -1,0 +1,6 @@
+PASS every major item has a complete datasheet (28 datasheets; calc11_datasheets.py asserts all 25 union fields present) linked to calc IDs (field 24 + Equipment_Register 'Calc ref')
+PASS PFD and P&ID tags/streams match registers (04_drawings/Tag_Consistency_Check.txt OVERALL PASS: drawings vs Equipment_Register/Instrument_Index/Stream_Register; datasheet instrument tags vs Instrument_Index)
+PASS system boundary shown on all three PFDs (dashed cluster 'SYSTEM BOUNDARY')
+NOTE HX-D preliminary only: Kern shell side ±25 % (U-37); U within sourced SRC-54 ranges
+NOTE relief sizing NOT RUN (P14, OI-41); ratings/line class to verify (OI-42)
+NOTE RTM rows owned by P11 updated: 62

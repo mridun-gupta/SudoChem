@@ -1,0 +1,223 @@
+Case,ID,Quantity,Symbol,Expected,Unit,Tol_type,Tolerance,Calc_ref,Source,Notes
+A,A-E01,Nominal stored energy,E_nom,18.41338039,MWh_th,rel,0.002,CALC-07 §1,CALC-07_results.json base.E_nom_MWh,
+A,A-E02,Delivered energy per cycle (heat to user at S-302),E_del,16,MWh_th,rel,0.001,CALC-10,CALC-10_results.json Base|design.E_use,"P23: label renamed from E_use (usable) to E_del (delivered), D22-03/OI-P23-02; value unchanged"
+A,A-E03,Charge energy per cycle,E_ch,16.62438123,MWh_th,rel,0.005,CALC-10 §6,Base|design.E_ch,
+A,A-E04,Discharged energy at storage boundary,E_dis,16.027271,MWh_th,rel,0.005,CALC-10 §6,Base|design.E_dis,
+A,A-E05,Storage efficiency,η_st,0.9640822586,–,abs,0.002,CALC-10 / KPI,Base|design.eta_st,
+A,A-E06,Round-trip efficiency,η_rt,0.9624418367,–,abs,0.002,CALC-10 / KPI,Base|design.eta_rt,
+A,A-E07,Exergy efficiency (KPI),η_ex,0.8764255985,–,abs,0.005,CALC-10 §8,Base|design.eta_ex_KPI,
+A,A-E08,Exergy destruction per cycle,Ex_D,676.8944011,kWh,rel,0.01,CALC-10 §8,Base|design.XD_total,
+A,A-E09,Entropy generation per cycle,S_gen,8173.133805,kJ/K,rel,0.01,CALC-10 §7 (Gouy–Stodola),Base|design.XD_total / T₀,
+A,A-E10,Gouy–Stodola residual |Ex_D(balance) − T₀S_gen| / Ex_D,—,2.827600406e-05,–,abs,0.001,CALC-10 §11,Base|design.XD_bal vs XD_total,"limit, not a target"
+A,A-R-eps_t,Mass closure residual eps_t,ε_m,-1.564361561e-09,% (A§7.12),abs,0.01,CALC-10 §5,Base|design.closure.eps_t,residual ≤ 0.01 %
+A,A-R-eps_o,Mass closure residual eps_o,ε_m,-1.25758176e-09,% (A§7.12),abs,0.01,CALC-10 §5,Base|design.closure.eps_o,residual ≤ 0.01 %
+A,A-R-eps_N2,Mass closure residual eps_N2,ε_m,-2.625053357e-06,% (A§7.12),abs,0.01,CALC-10 §5,Base|design.closure.eps_N2,residual ≤ 0.01 %
+A,A-R-E_res_o,Energy residual E_res_o,r_E,-0.000255887875,kWh per cycle,abs,16.62438123,CALC-10 §11,Base|design.closure.E_res_o,≤ 0.1 % of E_ch
+A,A-E11,Pumping electricity per cycle,W_el,12.14041077,kWh_e,rel,0.02,CALC-10 (P16 rerun),Base|design.W_el,
+A,A-E12,Utilisation,f_use,0.8689333333,–,abs,0.003,KPI,E_use/E_nom,
+A,A-V-N,Vessel/inventory N,N,4,–,exact,0,CALC-07,CALC-07_results.json base.N,
+A,A-V-D,Vessel/inventory D,D,3.2,m,exact,0,CALC-07,CALC-07_results.json base.D,
+A,A-V-L_shell,Vessel/inventory L_shell,L_shell,9.567603658,m,rel,0.002,CALC-07,CALC-07_results.json base.L_shell,
+A,A-V-H,Vessel/inventory H,H,11.16760366,m,rel,0.002,CALC-07,CALC-07_results.json base.H,
+A,A-V-V_each,Vessel/inventory V_each,V_each,85.52587655,m³,rel,0.002,CALC-07,CALC-07_results.json base.V_each,
+A,A-V-V_gross,Vessel/inventory V_gross,V_gross,342.1035062,m³,rel,0.002,CALC-07,CALC-07_results.json base.V_gross,
+A,A-V-t_shell_mm,Vessel/inventory t_shell_mm,t_shell_mm,37.45022586,mm,rel,0.005,CALC-07,CALC-07_results.json base.t_shell_mm,
+A,A-V-M_tot_t,Vessel/inventory M_tot_t,M_tot_t,279.8007806,t,rel,0.002,CALC-07,CALC-07_results.json base.M_tot_t,
+A,A-V-M_act_t,Vessel/inventory M_act_t,M_act_t,250.6612304,t,rel,0.002,CALC-07,CALC-07_results.json base.M_act_t,
+A,A-V-p_op_bar,Vessel/inventory p_op_bar,p_op_bar,23.1958617,bar(a),rel,0.001,CALC-07,CALC-07_results.json base.p_op_bar,
+A,A-V-dV,Vessel/inventory dV,dV,23.22188205,m³,rel,0.005,CALC-07,CALC-07_results.json base.dV,
+A,A-V-phi_min,Vessel/inventory phi_min,phi_min,0.8821203038,–,rel,0.002,CALC-07,CALC-07_results.json base.phi_min,
+A,A-V-steel_t,Vessel/inventory steel_t,steel_t,138.9341498,t,rel,0.005,CALC-07,CALC-07_results.json base.steel_t,
+A,A-L01,"Standing heat loss at 27 °C, 5 m/s",Q_loss,14.87241909,kW,rel,0.01,CALC-08 §3,CALC-08 cases.Base.ambient.mean.Qtot,
+A,A-L02,Loss fraction,f_loss,1.938471104,% E_nom/day,rel,0.01,CALC-08 §3,loss_pct_day,
+A,A-L03,Max surface temperature at 46 °C,"T_s,max",48.10951343,°C,abs,0.5,CALC-08,ambient.max.Ts_max,
+A,A-L05,Insulation thickness selected,t_ins,0.325,m,abs,1e-06,CALC-08 §4,sel.t_sel,"grid 25 mm; selection rule max(t_PP, t_loss, t_econ)"
+A,A-H-P201-dp-N,P-201 circuit Δp (normal),Δp_pump,91.46543159,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+A,A-H-P201-dp-Tn,P-201 circuit Δp (min),Δp_pump,11.58864702,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+A,A-H-P201-dp-Mx,P-201 circuit Δp (max),Δp_pump,140.7143895,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+A,A-H-P201-fric,P-201 circuit line friction + minor (normal),ΔP_f,36.12359253,kPa,rel,0.005,CALC-09,consistent engine,
+A,A-H-P201-eq,P-201 circuit equipment ΔP (normal),ΔP_eq,51.78271385,kPa,rel,0.005,CALC-09/11,consistent engine,
+A,A-H-P201-st,P-201 circuit static (normal),ΔP_z,3.559125214,kPa,abs,0.05,CALC-09,consistent engine,
+A,A-H-P201-H,P-201 head (normal),H,10.15941461,m,rel,0.005,CALC-11 §3,consistent engine,
+A,A-H-P201-Hr,P-201 rated head (1.10 × H at 1.25 × flow),H_r,17.19265279,m,rel,0.005,CALC-09 §4,consistent engine,
+A,A-H-P201-Ps,P-201 shaft power at rated point,P_shaft,2.710674636,kW,rel,0.005,CALC-09 §4,consistent engine,
+A,A-H-P201-mot-rule,P-201 minimum IEC motor at design rated point (SF 1.15),"P_motor,min",4,kW,exact,0,CALC-09 rule,consistent engine,
+A,A-H-P201-mot,"P-201 selected motor = IEC ≥ SF × max(design rated, cold-restart rated) shaft power",P_motor,4,kW,exact,0,CALC-09/11; P16 D-16.1,consistent engine,equals installed rating in Equipment_Register/CALC-14
+A,A-H-P201-Pin,P-201 electrical input at normal flow,P_in,1.423805485,kW,rel,0.005,CALC-09 §4,consistent engine,
+A,A-H-P201-NPSH,P-201 minimum NPSHa (min/normal/max),NPSHa,203.2701084,m,rel,0.01,CALC-09 §4,consistent engine,NPSHa rises slightly vs CALC-09 because the HX-D upstream of the pump now has its computed ΔP
+A,A-H-P201-vs,Max suction velocity at 1.25 × flow,v_s,0.8140133262,m/s,rel,0.005,CALC-09,consistent engine,limit 1.0 m/s
+A,A-H-P201-vd,Max discharge velocity at 1.25 × flow,v_d,2.371372857,m/s,rel,0.005,CALC-09,consistent engine,limit 2.5 m/s
+A,A-H-CH-dp,Charge circuit ΔP (normal; field-driven or P-101 duty),ΔP_ch,21.58980602,kPa,rel,0.005,CALC-09 §3,consistent engine,
+A,A-U01,Annual electricity (all TES loads),"E_el,yr",25.53100305,MWh_e/yr,rel,0.01,CALC-13 §4,CALC-13_results.json,
+A,A-U02,Annual N₂,m_N2,22.50159799,t/yr,rel,0.01,CALC-13 §4,CALC-13_results.json,
+A,A-U03,Annual thermal loss,"Q_loss,yr",172.329625,MWh_th/yr,rel,0.01,CALC-13 §5,CALC-13_results.json,
+A,A-U04,Grid CO₂,m_CO2,17.23342706,t/yr,rel,0.01,CALC-13 §5,CALC-13_results.json,
+A,A-C-FCI-T,Fixed capital investment (LF 1.02),FCI,40.9178948,₹ Cr,rel,0.001,CALC-14 §3,calc14_model.compute,
+A,A-C-OPEX-T,Annual OPEX (LF 1.02),OPEX,105.5938419,₹ lakh/yr,rel,0.001,CALC-14 §4,calc14_model.compute,
+A,A-C-LCOH-T,Levelised cost of delivered heat (LF 1.02),LCOH,12.20128072,₹/kWh_th,rel,0.001,CALC-14 §5,calc14_model.compute,
+A,A-C-FCI-L,Fixed capital investment (LF LF_cal),FCI,14.65734515,₹ Cr,rel,0.001,CALC-14 §3,calc14_model.compute,
+A,A-C-OPEX-L,Annual OPEX (LF LF_cal),OPEX,42.56852272,₹ lakh/yr,rel,0.001,CALC-14 §4,calc14_model.compute,
+A,A-C-LCOH-L,Levelised cost of delivered heat (LF LF_cal),LCOH,4.474685714,₹/kWh_th,rel,0.001,CALC-14 §5,calc14_model.compute,
+A,A-C-SPEC,Specific CAPEX per usable kWh (LF 1.02),c_CAPEX,25573.68425,₹/kWh_th,rel,0.001,CALC-14,calc14_model.compute,
+A,A-C-CRF,"Capital recovery factor (10 %, 25 yr)",CRF,0.1101680722,–,rel,1e-06,EQ-C08,calc14_model.compute,
+A,A-K-vE,Gross volume per usable MWh,v_E,21.38146914,m³/MWh,rel,0.003,KPI,CALC-07,
+A,A-K-epump,Specific pumping energy,e_pump,0.7587756729,kWh_e/MWh_th,rel,0.02,KPI,CALC-10,
+B,B-E01,Nominal stored energy,E_nom,24.12787775,MWh_th,rel,0.002,CALC-07 §1,CALC-07_results.json alt1.E_nom_MWh,
+B,B-E02,Delivered energy per cycle (heat to user at S-302),E_del,16,MWh_th,rel,0.001,CALC-10,CALC-10_results.json Alt-1|design.E_use,"P23: label renamed from E_use (usable) to E_del (delivered), D22-03/OI-P23-02; value unchanged"
+B,B-E03,Charge energy per cycle,E_ch,16.30500962,MWh_th,rel,0.005,CALC-10 §6,Alt-1|design.E_ch,
+B,B-E04,Discharged energy at storage boundary,E_dis,16.03330903,MWh_th,rel,0.005,CALC-10 §6,Alt-1|design.E_dis,
+B,B-E05,Storage efficiency,η_st,0.9833363732,–,abs,0.002,CALC-10 / KPI,Alt-1|design.eta_st,
+B,B-E06,Round-trip efficiency,η_rt,0.9812935024,–,abs,0.002,CALC-10 / KPI,Alt-1|design.eta_rt,
+B,B-E07,Exergy efficiency (KPI),η_ex,0.7400335733,–,abs,0.005,CALC-10 §8,Alt-1|design.eta_ex_KPI,
+B,B-E08,Exergy destruction per cycle,Ex_D,1745.109747,kWh,rel,0.01,CALC-10 §8,Alt-1|design.XD_total,
+B,B-E09,Entropy generation per cycle,S_gen,21071.25638,kJ/K,rel,0.01,CALC-10 §7 (Gouy–Stodola),Alt-1|design.XD_total / T₀,
+B,B-E10,Gouy–Stodola residual |Ex_D(balance) − T₀S_gen| / Ex_D,—,0.0001232666529,–,abs,0.001,CALC-10 §11,Alt-1|design.XD_bal vs XD_total,"limit, not a target"
+B,B-R-eps_t,Mass closure residual eps_t,ε_m,1.369478831e-14,% (A§7.12),abs,0.01,CALC-10 §5,Alt-1|design.closure.eps_t,residual ≤ 0.01 %
+B,B-R-eps_o,Mass closure residual eps_o,ε_m,2.114177761e-14,% (A§7.12),abs,0.01,CALC-10 §5,Alt-1|design.closure.eps_o,residual ≤ 0.01 %
+B,B-R-eps_N2,Mass closure residual eps_N2,ε_m,0,% (A§7.12),abs,0.01,CALC-10 §5,Alt-1|design.closure.eps_N2,residual ≤ 0.01 %
+B,B-R-E_res_o,Energy residual E_res_o,r_E,-1.098231845e-05,kWh per cycle,abs,16.30500962,CALC-10 §11,Alt-1|design.closure.E_res_o,≤ 0.1 % of E_ch
+B,B-E11,Pumping electricity per cycle,W_el,58.57867989,kWh_e,rel,0.02,CALC-10 (P16 rerun),Alt-1|design.W_el,
+B,B-E12,Utilisation,f_use,0.6631333333,–,abs,0.003,KPI,E_use/E_nom,
+B,B-V-D,Tank/bed D,D,7,m,exact,0,CALC-07,CALC-07_results.json alt1.D,
+B,B-V-H_bed,Tank/bed H_bed,H_bed,7.289656186,m,rel,0.002,CALC-07,CALC-07_results.json alt1.H_bed,
+B,B-V-H_shell,Tank/bed H_shell,H_shell,9.169042913,m,rel,0.002,CALC-07,CALC-07_results.json alt1.H_shell,
+B,B-V-V_bed,Tank/bed V_bed,V_bed,280.5388464,m³,rel,0.002,CALC-07,CALC-07_results.json alt1.V_bed,
+B,B-V-filler_t,Tank/bed filler_t,filler_t,526.0103371,t,rel,0.003,CALC-07,CALC-07_results.json alt1.filler_t,
+B,B-V-oil_t,Tank/bed oil_t,oil_t,99.27796856,t,rel,0.003,CALC-07,CALC-07_results.json alt1.oil_t,
+B,B-V-dV_oil,Tank/bed dV_oil,dV_oil,14.60051229,m³,rel,0.01,CALC-07,CALC-07_results.json alt1.dV_oil,
+B,B-V-bearing_kPa,Tank/bed bearing_kPa,bearing_kPa,164.3364073,kPa,rel,0.005,CALC-07,CALC-07_results.json alt1.bearing_kPa,
+B,B-V-e_v_kWh_m3,Tank/bed e_v_kWh_m3,e_v_kWh_m3,90.30575253,kWh/m³,rel,0.003,CALC-07,CALC-07_results.json alt1.e_v_kWh_m3,
+B,B-L01,"Standing heat loss at 27 °C, 5 m/s",Q_loss,11.52932488,kW,rel,0.01,CALC-08 §3,CALC-08 cases.Alt-1.ambient.mean.Qtot,
+B,B-L02,Loss fraction,f_loss,1.146821946,% E_nom/day,rel,0.01,CALC-08 §3,loss_pct_day,
+B,B-L03,Max surface temperature at 46 °C,"T_s,max",49.48809037,°C,abs,0.5,CALC-08,ambient.max.Ts_max,
+B,B-L04,Soil interface temperature (no cooling),T_if,118.7468887,°C,abs,1,CALC-08 §3,ambient.mean.T_if,
+B,B-L05,Insulation thickness selected,t_ins,0.375,m,abs,1e-06,CALC-08 §4,sel.t_sel,"grid 25 mm; selection rule max(t_PP, t_loss, t_econ)"
+B,B-H-P201-dp-N,P-201 circuit Δp (normal),Δp_pump,60.89328968,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+B,B-H-P201-dp-Tn,P-201 circuit Δp (min),Δp_pump,9.345660937,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+B,B-H-P201-dp-Mx,P-201 circuit Δp (max),Δp_pump,92.39447536,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+B,B-H-P201-fric,P-201 circuit line friction + minor (normal),ΔP_f,17.2306585,kPa,rel,0.005,CALC-09,consistent engine,
+B,B-H-P201-eq,P-201 circuit equipment ΔP (normal),ΔP_eq,39.73822827,kPa,rel,0.005,CALC-09/11,consistent engine,
+B,B-H-P201-st,P-201 circuit static (normal),ΔP_z,3.924402909,kPa,abs,0.05,CALC-09,consistent engine,
+B,B-H-P201-H,P-201 head (normal),H,6.793640563,m,rel,0.005,CALC-11 §3,consistent engine,
+B,B-H-P201-Hr,P-201 rated head (1.10 × H at 1.25 × flow),H_r,11.3389233,m,rel,0.005,CALC-09 §4,consistent engine,
+B,B-H-P201-Ps,P-201 shaft power at rated point,P_shaft,1.459634863,kW,rel,0.005,CALC-09 §4,consistent engine,
+B,B-H-P201-mot-rule,P-201 minimum IEC motor at design rated point (SF 1.15),"P_motor,min",2.2,kW,exact,0,CALC-09 rule,consistent engine,
+B,B-H-P201-mot,"P-201 selected motor = IEC ≥ SF × max(design rated, cold-restart rated) shaft power",P_motor,3,kW,exact,0,CALC-09/11; P16 D-16.1,consistent engine,equals installed rating in Equipment_Register/CALC-14
+B,B-H-P201-Pin,P-201 electrical input at normal flow,P_in,0.7773604718,kW,rel,0.005,CALC-09 §4,consistent engine,
+B,B-H-P201-NPSH,P-201 minimum NPSHa (min/normal/max),NPSHa,11.31523144,m,rel,0.01,CALC-09 §4,consistent engine,NPSHa rises slightly vs CALC-09 because the HX-D upstream of the pump now has its computed ΔP
+B,B-H-P201-vs,Max suction velocity at 1.25 × flow,v_s,0.6675608477,m/s,rel,0.005,CALC-09,consistent engine,limit 1.0 m/s
+B,B-H-P201-vd,Max discharge velocity at 1.25 × flow,v_d,2.043418358,m/s,rel,0.005,CALC-09,consistent engine,limit 2.5 m/s
+B,B-H-CH-dp,Charge circuit ΔP (normal; field-driven or P-101 duty),ΔP_ch,106.9416363,kPa,rel,0.005,CALC-09 §3,consistent engine,
+B,B-H-P101-dp,P-101 Δp (normal),dp,455.1603705,kPa,rel,0.005,CALC-09 §4,consistent engine,
+B,B-H-P101-H_r,P-101 rated head,H_r,57.94903468,m,rel,0.005,CALC-09 §4,consistent engine,
+B,B-H-P101-P_shaft_kW,P-101 shaft power rated,P_shaft_kW,8.794483108,kW,rel,0.005,CALC-09 §4,consistent engine,
+B,B-H-P101-motor_kW,P-101 minimum IEC motor at design rated point,motor_kW,11,kW,exact,0,CALC-09 §4,consistent engine,
+B,B-H-P101-P_in_normal_kW,P-101 input at normal,P_in_normal_kW,6.850293225,kW,rel,0.005,CALC-09 §4,consistent engine,
+B,B-H-P101-mot,P-101 selected motor (incl. cold restart),P_motor,11,kW,exact,0,CALC-09,consistent engine,
+B,B-H-P101-NPSH,P-101 minimum NPSHa,NPSHa,17.76477685,m,rel,0.01,CALC-09,consistent engine,
+B,B-U01,Annual electricity (all TES loads),"E_el,yr",33.49027592,MWh_e/yr,rel,0.01,CALC-13 §4,CALC-13_results.json,
+B,B-U02,Annual N₂,m_N2,1.286989001,t/yr,rel,0.01,CALC-13 §4,CALC-13_results.json,
+B,B-U03,Annual thermal loss,"Q_loss,yr",117.8812723,MWh_th/yr,rel,0.01,CALC-13 §5,CALC-13_results.json,
+B,B-U04,Grid CO₂,m_CO2,22.60593624,t/yr,rel,0.01,CALC-13 §5,CALC-13_results.json,
+B,B-C-FCI-T,Fixed capital investment (LF 1.02),FCI,25.9765425,₹ Cr,rel,0.001,CALC-14 §3,calc14_model.compute,
+B,B-C-OPEX-T,Annual OPEX (LF 1.02),OPEX,78.91554612,₹ lakh/yr,rel,0.001,CALC-14 §4,calc14_model.compute,
+B,B-C-LCOH-T,Levelised cost of delivered heat (LF 1.02),LCOH,8.006449717,₹/kWh_th,rel,0.001,CALC-14 §5,calc14_model.compute,
+B,B-C-FCI-L,Fixed capital investment (LF LF_cal),FCI,17.11255643,₹ Cr,rel,0.001,CALC-14 §3,calc14_model.compute,
+B,B-C-OPEX-L,Annual OPEX (LF LF_cal),OPEX,57.64197953,₹ lakh/yr,rel,0.001,CALC-14 §4,calc14_model.compute,
+B,B-C-LCOH-L,Levelised cost of delivered heat (LF LF_cal),LCOH,5.398414797,₹/kWh_th,rel,0.001,CALC-14 §5,calc14_model.compute,
+B,B-C-SPEC,Specific CAPEX per usable kWh (LF 1.02),c_CAPEX,16235.33907,₹/kWh_th,rel,0.001,CALC-14,calc14_model.compute,
+B,B-C-CRF,"Capital recovery factor (10 %, 25 yr)",CRF,0.1101680722,–,rel,1e-06,EQ-C08,calc14_model.compute,
+B,B-K-vE,Gross volume per usable MWh,v_E,22.05413273,m³/MWh,rel,0.003,KPI,CALC-07,
+B,B-K-epump,Specific pumping energy,e_pump,3.661167493,kWh_e/MWh_th,rel,0.02,KPI,CALC-10,
+D,D-E01,Nominal stored energy,E_nom,22.16271124,MWh_th,rel,0.002,CALC-07 §1,CALC-07_results.json alt2.E_nom_MWh,
+D,D-E02,Delivered energy per cycle (heat to user at S-302),E_del,16,MWh_th,rel,0.001,CALC-10,CALC-10_results.json Alt-2|design.E_use,"P23: label renamed from E_use (usable) to E_del (delivered), D22-03/OI-P23-02; value unchanged"
+D,D-E03,Charge energy per cycle,E_ch,16.33367431,MWh_th,rel,0.005,CALC-10 §6,Alt-2|design.E_ch,
+D,D-E04,Discharged energy at storage boundary,E_dis,16.03384793,MWh_th,rel,0.005,CALC-10 §6,Alt-2|design.E_dis,
+D,D-E05,Storage efficiency,η_st,0.981643666,–,abs,0.002,CALC-10 / KPI,Alt-2|design.eta_st,
+D,D-E06,Round-trip efficiency,η_rt,0.9795713869,–,abs,0.002,CALC-10 / KPI,Alt-2|design.eta_rt,
+D,D-E07,Exergy efficiency (KPI),η_ex,0.728406861,–,abs,0.005,CALC-10 §8,Alt-2|design.eta_ex_KPI,
+D,D-E08,Exergy destruction per cycle,Ex_D,1853.87897,kWh,rel,0.01,CALC-10 §8,Alt-2|design.XD_total,
+D,D-E09,Entropy generation per cycle,S_gen,22384.58592,kJ/K,rel,0.01,CALC-10 §7 (Gouy–Stodola),Alt-2|design.XD_total / T₀,
+D,D-E10,Gouy–Stodola residual |Ex_D(balance) − T₀S_gen| / Ex_D,—,5.973343303e-08,–,abs,0.001,CALC-10 §11,Alt-2|design.XD_bal vs XD_total,"limit, not a target"
+D,D-R-eps_t,Mass closure residual eps_t,ε_m,-3.32480092e-15,% (A§7.12),abs,0.01,CALC-10 §5,Alt-2|design.closure.eps_t,residual ≤ 0.01 %
+D,D-R-eps_o,Mass closure residual eps_o,ε_m,-2.360663765e-15,% (A§7.12),abs,0.01,CALC-10 §5,Alt-2|design.closure.eps_o,residual ≤ 0.01 %
+D,D-R-eps_N2,Mass closure residual eps_N2,ε_m,0,% (A§7.12),abs,0.01,CALC-10 §5,Alt-2|design.closure.eps_N2,residual ≤ 0.01 %
+D,D-R-E_res_o,Energy residual E_res_o,r_E,-2.771100786e-05,kWh per cycle,abs,16.33367431,CALC-10 §11,Alt-2|design.closure.E_res_o,≤ 0.1 % of E_ch
+D,D-E11,Pumping electricity per cycle,W_el,8.601429224,kWh_e,rel,0.02,CALC-10 (P16 rerun),Alt-2|design.W_el,
+D,D-E12,Utilisation,f_use,0.7219333333,–,abs,0.003,KPI,E_use/E_nom,
+D,D-V-N_modules,Module/inventory N_modules,N_modules,4,–,exact,0,CALC-07,CALC-07_results.json alt2.N_modules,
+D,D-V-V_module,Module/inventory V_module,V_module,69.12,m³,rel,0.002,CALC-07,CALC-07_results.json alt2.V_module,
+D,D-V-V_storage,Module/inventory V_storage,V_storage,252.7100808,m³,rel,0.003,CALC-07,CALC-07_results.json alt2.V_storage,
+D,D-V-concrete_t,Module/inventory concrete_t,concrete_t,560.0030668,t,rel,0.003,CALC-07,CALC-07_results.json alt2.concrete_t,
+D,D-V-tube_km,Module/inventory tube_km,tube_km,15.0109788,km,rel,0.003,CALC-07,CALC-07_results.json alt2.tube_km,
+D,D-V-oil_inventory,Module/inventory oil_inventory,oil_inventory,6.310760655,m³,rel,0.005,CALC-07,CALC-07_results.json alt2.oil_inventory,
+D,D-V-V_exp_tank,Module/inventory V_exp_tank,V_exp_tank,2.609550281,m³,rel,0.01,CALC-07,CALC-07_results.json alt2.V_exp_tank,
+D,D-V-e_v_kWh_m3,Module/inventory e_v_kWh_m3,e_v_kWh_m3,92.08515438,kWh/m³,rel,0.003,CALC-07,CALC-07_results.json alt2.e_v_kWh_m3,
+D,D-L01,"Standing heat loss at 27 °C, 5 m/s",Q_loss,10.14418736,kW,rel,0.01,CALC-08 §3,CALC-08 cases.Alt-2.ambient.mean.Qtot,
+D,D-L02,Loss fraction,f_loss,1.098514049,% E_nom/day,rel,0.01,CALC-08 §3,loss_pct_day,
+D,D-L03,Max surface temperature at 46 °C,"T_s,max",48.84878761,°C,abs,0.5,CALC-08,ambient.max.Ts_max,
+D,D-L04,Soil interface temperature (no cooling),T_if,128.9495944,°C,abs,1,CALC-08 §3,ambient.mean.T_if,
+D,D-L05,Insulation thickness selected,t_ins,0.4,m,abs,1e-06,CALC-08 §4,sel.t_sel,"grid 25 mm; selection rule max(t_PP, t_loss, t_econ)"
+D,D-H-P201-dp-N,P-201 circuit Δp (normal),Δp_pump,77.08352552,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+D,D-H-P201-dp-Tn,P-201 circuit Δp (min),Δp_pump,8.511018174,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+D,D-H-P201-dp-Mx,P-201 circuit Δp (max),Δp_pump,119.1185025,kPa,rel,0.005,CALC-09 §4 + CALC-11 §3,p16_audit consistent engine,
+D,D-H-P201-fric,P-201 circuit line friction + minor (normal),ΔP_f,19.84926503,kPa,rel,0.005,CALC-09,consistent engine,
+D,D-H-P201-eq,P-201 circuit equipment ΔP (normal),ΔP_eq,55.78269799,kPa,rel,0.005,CALC-09/11,consistent engine,
+D,D-H-P201-st,P-201 circuit static (normal),ΔP_z,1.451562503,kPa,abs,0.05,CALC-09,consistent engine,
+D,D-H-P201-H,P-201 head (normal),H,8.599925681,m,rel,0.005,CALC-11 §3,consistent engine,
+D,D-H-P201-Hr,P-201 rated head (1.10 × H at 1.25 × flow),H_r,14.61857495,m,rel,0.005,CALC-09 §4,consistent engine,
+D,D-H-P201-Ps,P-201 shaft power at rated point,P_shaft,1.881817266,kW,rel,0.005,CALC-09 §4,consistent engine,
+D,D-H-P201-mot-rule,P-201 minimum IEC motor at design rated point (SF 1.15),"P_motor,min",2.2,kW,exact,0,CALC-09 rule,consistent engine,
+D,D-H-P201-mot,"P-201 selected motor = IEC ≥ SF × max(design rated, cold-restart rated) shaft power",P_motor,3,kW,exact,0,CALC-09/11; P16 D-16.1,consistent engine,equals installed rating in Equipment_Register/CALC-14
+D,D-H-P201-Pin,P-201 electrical input at normal flow,P_in,0.9840441546,kW,rel,0.005,CALC-09 §4,consistent engine,
+D,D-H-P201-NPSH,P-201 minimum NPSHa (min/normal/max),NPSHa,15.0192468,m,rel,0.01,CALC-09 §4,consistent engine,NPSHa rises slightly vs CALC-09 because the HX-D upstream of the pump now has its computed ΔP
+D,D-H-P201-vs,Max suction velocity at 1.25 × flow,v_s,0.6675608477,m/s,rel,0.005,CALC-09,consistent engine,limit 1.0 m/s
+D,D-H-P201-vd,Max discharge velocity at 1.25 × flow,v_d,2.043418358,m/s,rel,0.005,CALC-09,consistent engine,limit 2.5 m/s
+D,D-H-CH-dp,Charge circuit ΔP (normal; field-driven or P-101 duty),ΔP_ch,55.30224579,kPa,rel,0.005,CALC-09 §3,consistent engine,
+D,D-U01,Annual electricity (all TES loads),"E_el,yr",17.84037297,MWh_e/yr,rel,0.01,CALC-13 §4,CALC-13_results.json,
+D,D-U02,Annual N₂,m_N2,0.05888194662,t/yr,rel,0.01,CALC-13 §4,CALC-13_results.json,
+D,D-U03,Annual thermal loss,"Q_loss,yr",113.2667061,MWh_th/yr,rel,0.01,CALC-13 §5,CALC-13_results.json,
+D,D-U04,Grid CO₂,m_CO2,12.04225176,t/yr,rel,0.01,CALC-13 §5,CALC-13_results.json,
+D,D-C-FCI-T,Fixed capital investment (LF 1.02),FCI,16.25710165,₹ Cr,rel,0.001,CALC-14 §3,calc14_model.compute,
+D,D-C-OPEX-T,Annual OPEX (LF 1.02),OPEX,45.23999686,₹ lakh/yr,rel,0.001,CALC-14 §4,calc14_model.compute,
+D,D-C-LCOH-T,Levelised cost of delivered heat (LF 1.02),LCOH,4.919766484,₹/kWh_th,rel,0.001,CALC-14 §5,calc14_model.compute,
+D,D-C-FCI-L,Fixed capital investment (LF LF_cal),FCI,6.963702944,₹ Cr,rel,0.001,CALC-14 §3,calc14_model.compute,
+D,D-C-OPEX-L,Annual OPEX (LF LF_cal),OPEX,22.93583996,₹ lakh/yr,rel,0.001,CALC-14 §4,calc14_model.compute,
+D,D-C-LCOH-L,Levelised cost of delivered heat (LF LF_cal),LCOH,2.185386246,₹/kWh_th,rel,0.001,CALC-14 §5,calc14_model.compute,
+D,D-C-SPEC,Specific CAPEX per usable kWh (LF 1.02),c_CAPEX,10160.68853,₹/kWh_th,rel,0.001,CALC-14,calc14_model.compute,
+D,D-C-CRF,"Capital recovery factor (10 %, 25 yr)",CRF,0.1101680722,–,rel,1e-06,EQ-C08,calc14_model.compute,
+D,D-K-vE,Gross volume per usable MWh,v_E,15.95747694,m³/MWh,rel,0.003,KPI,CALC-07,
+D,D-K-epump,Specific pumping energy,e_pump,0.5375893265,kWh_e/MWh_th,rel,0.02,KPI,CALC-10,
+C,C-E01,Nominal stored energy,E_nom,24.12787775,MWh_th,rel,0.002,CALC-07 §1,CALC-07_results.json alt1.E_nom_MWh,
+C,C-E02,Delivered energy per cycle (heat to user at S-302),E_del,16,MWh_th,rel,0.001,CALC-10,CALC-10_results.json Alt-1|cold_day.E_use,"P23: label renamed from E_use (usable) to E_del (delivered), D22-03/OI-P23-02; value unchanged"
+C,C-E03,Charge energy per cycle,E_ch,16.33393937,MWh_th,rel,0.005,CALC-10 §6,Alt-1|cold_day.E_ch,
+C,C-E04,Discharged energy at storage boundary,E_dis,16.03605366,MWh_th,rel,0.005,CALC-10 §6,Alt-1|cold_day.E_dis,
+C,C-E05,Storage efficiency,η_st,0.9817627759,–,abs,0.002,CALC-10 / KPI,Alt-1|cold_day.eta_st,
+C,C-E06,Round-trip efficiency,η_rt,0.9795554908,–,abs,0.002,CALC-10 / KPI,Alt-1|cold_day.eta_rt,
+C,C-E07,Exergy efficiency (KPI),η_ex,0.7388910936,–,abs,0.005,CALC-10 §8,Alt-1|cold_day.eta_ex_KPI,
+C,C-E08,Exergy destruction per cycle,Ex_D,1790.728762,kWh,rel,0.01,CALC-10 §8,Alt-1|cold_day.XD_total,
+C,C-E09,Entropy generation per cycle,S_gen,21622.08131,kJ/K,rel,0.01,CALC-10 §7 (Gouy–Stodola),Alt-1|cold_day.XD_total / T₀,
+C,C-E10,Gouy–Stodola residual |Ex_D(balance) − T₀S_gen| / Ex_D,—,0.0001202587209,–,abs,0.001,CALC-10 §11,Alt-1|cold_day.XD_bal vs XD_total,"limit, not a target"
+C,C-R-eps_t,Mass closure residual eps_t,ε_m,7.477097199e-15,% (A§7.12),abs,0.01,CALC-10 §5,Alt-1|cold_day.closure.eps_t,residual ≤ 0.01 %
+C,C-R-eps_o,Mass closure residual eps_o,ε_m,5.440136622e-15,% (A§7.12),abs,0.01,CALC-10 §5,Alt-1|cold_day.closure.eps_o,residual ≤ 0.01 %
+C,C-R-eps_N2,Mass closure residual eps_N2,ε_m,0,% (A§7.12),abs,0.01,CALC-10 §5,Alt-1|cold_day.closure.eps_N2,residual ≤ 0.01 %
+C,C-R-E_res_o,Energy residual E_res_o,r_E,-1.080000559e-05,kWh per cycle,abs,16.33393937,CALC-10 §11,Alt-1|cold_day.closure.E_res_o,≤ 0.1 % of E_ch
+C,C-E11,Pumping electricity per cycle,W_el,58.63447587,kWh_e,rel,0.02,CALC-10 (P16 rerun),Alt-1|cold_day.W_el,
+C,C-E12,Utilisation,f_use,0.6631333333,–,abs,0.003,KPI,E_use/E_nom,
+C,C-L01,"Standing heat loss at 2 °C, 5 m/s",Q_loss,12.03406656,kW,rel,0.01,CALC-08 model,p16_audit case_loss,
+C,C-L02,Loss fraction at 2 °C,f_loss,1.1970286,% E_nom/day,rel,0.01,CALC-08 model,p16_audit,
+C,C-L03,Max surface temperature at 49 °C calm,"T_s,max",57.84735031,°C,abs,0.5,CALC-08 model,p16_audit,limit 60 °C
+C,C-L04,Soil interface temperature at 2 °C (no cooling),T_if,118.7468887,°C,abs,1,CALC-08 model,p16_audit,
+C,C-H-P201-dp-Tn,P-201 Δp at turndown 0.30 (normal temperature),Δp_pump,9.345660937,kPa,rel,0.005,CALC-09,consistent engine,
+C,C-H-P201-Re-Tn,Minimum Reynolds number at turndown 0.30,Re_min,14062.25777,–,rel,0.01,CALC-09,consistent engine,
+C,C-H-P201-cold-dp-Tn,P-201 Δp at 60 °C oil (min flow) — maximum viscosity,Δp_pump,1.834763283,kPa,rel,0.01,CALC-09 §6 + CALC-11,"consistent engine, Tover = 60 °C",
+C,C-H-P201-cold-Re-Tn,Minimum Re at 60 °C oil (min flow),Re_min,1545.460272,–,rel,0.02,CALC-09,consistent engine,"regimes: TRANSITIONAL — Churchill (flag),laminar 64/Re"
+C,C-H-P201-cold-dp-N,P-201 Δp at 60 °C oil (normal flow) — maximum viscosity,Δp_pump,87.3027473,kPa,rel,0.01,CALC-09 §6 + CALC-11,"consistent engine, Tover = 60 °C",
+C,C-H-P201-cold-Re-N,Minimum Re at 60 °C oil (normal flow),Re_min,5151.534241,–,rel,0.02,CALC-09,consistent engine,regimes: turbulent Colebrook (Haaland check)
+C,C-H-P201-cold-dp-Mx,P-201 Δp at 60 °C oil (max flow) — maximum viscosity,Δp_pump,137.3505881,kPa,rel,0.01,CALC-09 §6 + CALC-11,"consistent engine, Tover = 60 °C",
+C,C-H-P201-cold-Re-Mx,Minimum Re at 60 °C oil (max flow),Re_min,6439.417802,–,rel,0.02,CALC-09,consistent engine,regimes: turbulent Colebrook (Haaland check)
+C,C-H-P201-cold-NPSH,P-201 minimum NPSHa at 60 °C oil,NPSHa,7.185812212,m,rel,0.01,CALC-09,consistent engine,
+C,C-H-P201-cold-Ps,"P-201 shaft power at the cold-restart rated point (60 °C, 1.25 × flow, +10 % head)",P_shaft,2.022021529,kW,rel,0.01,CALC-09 §6,consistent engine,
+C,C-H-P201-cold-mot,Installed P-201 motor adequate at cold restart (SF × P_shaft ≤ installed 3.0 kW); design-only rule would give 2.2 kW,flag,1,1 = yes,exact,0,CALC-09; D-16.1,consistent engine,SF × P_shaft = 2.33 kW vs 2.2 kW (fails) and 3.0 kW (passes)
+C,C-H-P101-cold-dp,P-101 Δp at 60 °C oil (normal flow),Δp_pump,461.5399484,kPa,rel,0.01,CALC-09 §6,consistent engine,
+C,C-H-P101-cold-NPSH,P-101 minimum NPSHa at 60 °C oil,NPSHa,16.56205129,m,rel,0.01,CALC-09,consistent engine,

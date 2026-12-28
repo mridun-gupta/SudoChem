@@ -1,0 +1,30 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+L-01,layout,PASS,"",0.001,Octave 8.4.0
+L-02,layout,PASS,"",0.002,Octave 8.4.0
+L-03-input_validation,layout,PASS,"",0.011,Octave 8.4.0
+L-03-property_models,layout,PASS,"",0.011,Octave 8.4.0
+L-03-material_balance,layout,PASS,"",0.011,Octave 8.4.0
+L-03-energy_balance,layout,PASS,"",0.011,Octave 8.4.0
+L-03-entropy_exergy,layout,PASS,"",0.011,Octave 8.4.0
+L-03-equipment_sizing,layout,PASS,"",0.011,Octave 8.4.0
+L-03-utilities_model,layout,PASS,"",0.011,Octave 8.4.0
+L-03-control_logic,layout,PASS,"",0.012,Octave 8.4.0
+L-03-economics,layout,PASS,"",0.011,Octave 8.4.0
+L-03-sensitivity_optimisation,layout,PASS,"",0.011,Octave 8.4.0
+L-03-validation_checks,layout,PASS,"",0.011,Octave 8.4.0
+L-03-reporting_plots,layout,PASS,"",0.011,Octave 8.4.0
+L-03-main,layout,PASS,"",0.013,Octave 8.4.0
+L-06-input_validation,layout,PASS,"",0.001,Octave 8.4.0
+L-06-property_models,layout,FAIL,"ENERGY025:tf:assertFailed: property_models header lacks ERROR HANDLING",0.001,Octave 8.4.0
+L-06-material_balance,layout,PASS,"",0.001,Octave 8.4.0
+L-06-energy_balance,layout,PASS,"",0.001,Octave 8.4.0
+L-06-entropy_exergy,layout,PASS,"",0.001,Octave 8.4.0
+L-04-equipment_sizing,layout,PASS,"",0.001,Octave 8.4.0
+L-04-utilities_model,layout,PASS,"",0.001,Octave 8.4.0
+L-04-control_logic,layout,PASS,"",0.000,Octave 8.4.0
+L-04-economics,layout,PASS,"",0.000,Octave 8.4.0
+L-04-sensitivity_optimisation,layout,PASS,"",0.000,Octave 8.4.0
+L-04-validation_checks,layout,PASS,"",0.000,Octave 8.4.0
+L-04-reporting_plots,layout,PASS,"",0.000,Octave 8.4.0
+L-04-main,layout,PASS,"",0.001,Octave 8.4.0
+L-05,layout,PASS,"",0.175,Octave 8.4.0

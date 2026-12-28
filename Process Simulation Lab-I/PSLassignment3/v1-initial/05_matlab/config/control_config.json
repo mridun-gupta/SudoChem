@@ -1,0 +1,3027 @@
+{
+ "meta": {
+  "title": "Control configuration for control_logic.m (P19)",
+  "generated_by": "tools/make_control_config.py",
+  "sources": [
+   "00_admin/State_Table.csv",
+   "01_registers/Cause_Effect_Matrix.csv",
+   "01_registers/Alarm_Interlock_Register.csv",
+   "06_tests/Control_Test_Cases.csv"
+  ],
+  "status": "Logic test harness with a lumped plant proxy — BPCS/SIS candidates are tested as logic only; no SIL claimed"
+ },
+ "states": [
+  {
+   "id": "S0",
+   "name": "OFF / DE-ENERGISED",
+   "safe_state": "Vessels isolated, pressurised by cushion, PSVs active"
+  },
+  {
+   "id": "S1",
+   "name": "MAINTENANCE",
+   "safe_state": "Equipment isolated; rest of plant in HOLD"
+  },
+  {
+   "id": "S2",
+   "name": "MANUAL",
+   "safe_state": "Interlocks active; trips lead to S11"
+  },
+  {
+   "id": "S3",
+   "name": "FIRST FILL / START-UP",
+   "safe_state": "Fill stopped, pressurised, isolated"
+  },
+  {
+   "id": "S4",
+   "name": "AUTO – HOLD / STANDBY",
+   "safe_state": "Itself is a safe state"
+  },
+  {
+   "id": "S5",
+   "name": "CHARGING",
+   "safe_state": "XV-101/103 closed"
+  },
+  {
+   "id": "S6",
+   "name": "DISCHARGING",
+   "safe_state": "Pumps stopped"
+  },
+  {
+   "id": "S6b",
+   "name": "DISCHARGING – TURNDOWN",
+   "safe_state": "As S6"
+  },
+  {
+   "id": "S7",
+   "name": "SIMULTANEOUS CHARGE + DISCHARGE (part load, DBP-32)",
+   "safe_state": "As S5/S6"
+  },
+  {
+   "id": "S9",
+   "name": "NORMAL SHUTDOWN",
+   "safe_state": "Pressurised hold"
+  },
+  {
+   "id": "S10",
+   "name": "DRAIN-DOWN / REFILL (maintenance; 'cleaning/regeneration' per P01)",
+   "safe_state": "Vessel isolated, depressurised, drained"
+  },
+  {
+   "id": "S11",
+   "name": "EMERGENCY / SAFE STATE (ESD)",
+   "safe_state": "Vessels isolated, pressurised by cushion, PSVs last line of defence"
+  }
+ ],
+ "interlocks": [
+  {
+   "id": "IL-01",
+   "cause": "LAHH-101x (LSHH) overfill",
+   "actions": [
+    "Close XV-101",
+    "Close XV-103",
+    "Interface SP → 0",
+    "Stop P-704",
+    "Sequence → HOLD"
+   ],
+   "target": "S4",
+   "classification": "SIF-1 candidate",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-02",
+   "cause": "LALL-101x (LSLL) low-low",
+   "actions": [
+    "Close XV-101",
+    "Trip P-201A/B",
+    "Close XV-1x1/x2 (affected vessel)",
+    "Sequence → SAFE STATE"
+   ],
+   "target": "S11",
+   "classification": "SIF-2 candidate",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-03",
+   "cause": "PAHH-601 overpressure",
+   "actions": [
+    "Close XV-101",
+    "Close XV-103",
+    "Interface SP → 0",
+    "Close PV-601A",
+    "Sequence → HOLD"
+   ],
+   "target": "S4",
+   "classification": "SIF-3 candidate",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-04",
+   "cause": "PALL-601 cushion loss",
+   "actions": [
+    "Close XV-101",
+    "Close XV-103",
+    "Interface SP → 0",
+    "Close PV-601B"
+   ],
+   "target": "",
+   "classification": "SIF-5 candidate",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-05",
+   "cause": "TAHH-101 / TAHH-101P overtemperature",
+   "actions": [
+    "Close XV-101",
+    "Close XV-103",
+    "XV-102 to DIVERT",
+    "Interface SP → 0",
+    "Sequence → HOLD"
+   ],
+   "target": "S4",
+   "classification": "SIF-4 candidate",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-07",
+   "cause": "FALL-201 or PALL-201A/B (pump protection)",
+   "actions": [
+    "Trip P-201A/B",
+    "Open FV-401",
+    "Signal user backup",
+    "Sequence → HOLD"
+   ],
+   "target": "S4",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-08",
+   "cause": "YA/VAHH/TAHH-205/206/PDAHH (duty pump fault)",
+   "actions": [
+    "Start standby pump"
+   ],
+   "target": "",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-09",
+   "cause": "TALL-302 off-spec product",
+   "actions": [
+    "Trip P-201A/B",
+    "Signal user backup",
+    "Sequence → HOLD"
+   ],
+   "target": "S4",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-10",
+   "cause": "FALL-301 loss of user flow",
+   "actions": [
+    "Trip P-201A/B",
+    "Signal user backup",
+    "Sequence → HOLD"
+   ],
+   "target": "S4",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-11",
+   "cause": "AAH-704 make-up quality",
+   "actions": [
+    "Stop P-704"
+   ],
+   "target": "",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-12",
+   "cause": "LALL-302 (Alt-2) oil low",
+   "actions": [
+    "Trip P-201A/B",
+    "Sequence → SAFE STATE"
+   ],
+   "target": "S11",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-13",
+   "cause": "TALL-HT (Alt) cold line",
+   "actions": [
+    "Inhibit pump start"
+   ],
+   "target": "",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-14",
+   "cause": "TAHH-FND (Alt) foundation",
+   "actions": [
+    "Close XV-101",
+    "Interface SP → 0",
+    "Inhibit charging"
+   ],
+   "target": "",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-15",
+   "cause": "ZDA-XV discordance",
+   "actions": [
+    "Sequence → HOLD"
+   ],
+   "target": "S4",
+   "classification": "BPCS",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-16",
+   "cause": "XA-COM communications loss",
+   "actions": [
+    "Close XV-101",
+    "Close XV-103",
+    "XV-102 to DIVERT",
+    "Interface SP → 0",
+    "Open FV-401",
+    "Close PV-601A",
+    "Close PV-601B",
+    "Sequence → SAFE STATE"
+   ],
+   "target": "S11",
+   "classification": "BPCS I/O failsafe",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-17",
+   "cause": "XA-PWR / ESD-1 (power loss or push-button)",
+   "actions": [
+    "Close XV-101",
+    "Close XV-103",
+    "XV-102 to DIVERT",
+    "Interface SP → 0",
+    "Trip P-201A/B",
+    "Open FV-401",
+    "Close PV-601A",
+    "Close PV-601B",
+    "Stop P-704",
+    "Close XV-1x1/x2 (affected vessel)",
+    "Close all XV-1A1…D2",
+    "Signal user backup",
+    "Sequence → SAFE STATE"
+   ],
+   "target": "S11",
+   "classification": "ESD — candidate independent function",
+   "source": "Cause_Effect_Matrix.csv"
+  },
+  {
+   "id": "IL-16b",
+   "cause": "XA-COM heat-source heartbeat lost (> 10 s)",
+   "actions": [
+    "Close XV-101",
+    "Close XV-103",
+    "Interface SP → 0",
+    "Sequence → HOLD"
+   ],
+   "target": "S4",
+   "classification": "BPCS",
+   "source": "Alarm_Interlock_Register XA-COM (2 s / 10 s) + Control_Test_Cases CT-12 (DERIVED, DR)"
+  }
+ ],
+ "action_map": [
+  {
+   "action": "Close XV-101",
+   "commands": [
+    {
+     "element": "XV-101",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Close XV-103",
+   "commands": [
+    {
+     "element": "XV-103",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "XV-102 to DIVERT",
+   "commands": [
+    {
+     "element": "XV-102",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "action": "Interface SP → 0",
+   "commands": [
+    {
+     "element": "SP-101",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Trip P-201A/B",
+   "commands": [
+    {
+     "element": "P-201A",
+     "value": 0
+    },
+    {
+     "element": "P-201B",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Start standby pump",
+   "commands": [
+    {
+     "element": "STANDBY",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "action": "Open FV-401",
+   "commands": [
+    {
+     "element": "FV-401",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "action": "Close PV-601A",
+   "commands": [
+    {
+     "element": "PV-601A",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Close PV-601B",
+   "commands": [
+    {
+     "element": "PV-601B",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Stop P-704",
+   "commands": [
+    {
+     "element": "P-704",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Close XV-1x1/x2 (affected vessel)",
+   "commands": [
+    {
+     "element": "XV-VESSEL",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Close all XV-1A1…D2",
+   "commands": [
+    {
+     "element": "XV-1ALL",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Signal user backup",
+   "commands": [
+    {
+     "element": "BACKUP",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "action": "Inhibit pump start",
+   "commands": [
+    {
+     "element": "INH-PUMP",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "action": "Inhibit charging",
+   "commands": [
+    {
+     "element": "INH-CHG",
+     "value": 1
+    },
+    {
+     "element": "XV-101",
+     "value": 0
+    },
+    {
+     "element": "SP-101",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "action": "Sequence → HOLD",
+   "commands": []
+  },
+  {
+   "action": "Sequence → SAFE STATE",
+   "commands": []
+  }
+ ],
+ "elements": [
+  {
+   "tag": "XV-101",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "fail closed (CP §1); stroke A-175 [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "tag": "XV-103",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "fail closed; A-175"
+  },
+  {
+   "tag": "XV-102",
+   "kind": "valve",
+   "fail": 1,
+   "stroke_s": 15.0,
+   "source": "fails to DIVERT (1 = divert); A-175"
+  },
+  {
+   "tag": "PV-601A",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 10.0,
+   "source": "fail closed; A-175"
+  },
+  {
+   "tag": "PV-601B",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 10.0,
+   "source": "fail closed; A-175"
+  },
+  {
+   "tag": "FV-401",
+   "kind": "valve",
+   "fail": 1,
+   "stroke_s": 5.0,
+   "source": "fail open; A-175"
+  },
+  {
+   "tag": "P-201A",
+   "kind": "pump",
+   "fail": 0,
+   "stroke_s": 3.0,
+   "source": "stops on power/I-O loss; flow lag A-176"
+  },
+  {
+   "tag": "P-201B",
+   "kind": "pump",
+   "fail": 0,
+   "stroke_s": 3.0,
+   "source": "standby; start delay 3 s A-176"
+  },
+  {
+   "tag": "P-101A",
+   "kind": "pump",
+   "fail": 0,
+   "stroke_s": 3.0,
+   "source": "Alt-1 charge pump"
+  },
+  {
+   "tag": "P-704",
+   "kind": "pump",
+   "fail": 0,
+   "stroke_s": 1.0,
+   "source": "make-up pump (Base)"
+  },
+  {
+   "tag": "SP-101",
+   "kind": "signal",
+   "fail": 0,
+   "stroke_s": 10.0,
+   "source": "interface flow set point; heat-source response lag A-177"
+  },
+  {
+   "tag": "BACKUP",
+   "kind": "flag",
+   "fail": 1,
+   "stroke_s": 0.0,
+   "source": "user backup signal"
+  },
+  {
+   "tag": "INH-PUMP",
+   "kind": "flag",
+   "fail": 0,
+   "stroke_s": 0.0,
+   "source": "pump start inhibit"
+  },
+  {
+   "tag": "INH-CHG",
+   "kind": "flag",
+   "fail": 0,
+   "stroke_s": 0.0,
+   "source": "charging inhibit"
+  },
+  {
+   "tag": "XV-1A1",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "vessel port isolation (Base), fail closed"
+  },
+  {
+   "tag": "XV-1A2",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "vessel port isolation (Base), fail closed"
+  },
+  {
+   "tag": "XV-1B1",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "vessel port isolation (Base), fail closed"
+  },
+  {
+   "tag": "XV-1B2",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "vessel port isolation (Base), fail closed"
+  },
+  {
+   "tag": "XV-1C1",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "vessel port isolation (Base), fail closed"
+  },
+  {
+   "tag": "XV-1C2",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "vessel port isolation (Base), fail closed"
+  },
+  {
+   "tag": "XV-1D1",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "vessel port isolation (Base), fail closed"
+  },
+  {
+   "tag": "XV-1D2",
+   "kind": "valve",
+   "fail": 0,
+   "stroke_s": 15.0,
+   "source": "vessel port isolation (Base), fail closed"
+  }
+ ],
+ "alarms": [
+  {
+   "tag": "TAHH-101",
+   "register_tag": "TAHH-101",
+   "signal": "TT101",
+   "kind": "H",
+   "sp": 488.15,
+   "db": 2.0,
+   "delay": 5.0,
+   "priority": "1-Critical",
+   "il": "IL-05",
+   "active_states": [
+    "S5",
+    "S7"
+   ],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "215 °C base / 315 °C Alt-1 / 320 °C Alt-2 (TT-101)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "TAHH-101",
+   "register_tag": "TAHH-101",
+   "signal": "TT101",
+   "kind": "H",
+   "sp": 588.15,
+   "db": 2.0,
+   "delay": 5.0,
+   "priority": "1-Critical",
+   "il": "IL-05",
+   "active_states": [
+    "S5",
+    "S7"
+   ],
+   "cases": "Alt-1",
+   "mask": "",
+   "register_setpoint": "215 °C base / 315 °C Alt-1 / 320 °C Alt-2 (TT-101)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "TAHH-101",
+   "register_tag": "TAHH-101",
+   "signal": "TT101",
+   "kind": "H",
+   "sp": 593.15,
+   "db": 2.0,
+   "delay": 5.0,
+   "priority": "1-Critical",
+   "il": "IL-05",
+   "active_states": [
+    "S5",
+    "S7"
+   ],
+   "cases": "Alt-2",
+   "mask": "",
+   "register_setpoint": "215 °C base / 315 °C Alt-1 / 320 °C Alt-2 (TT-101)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "PAHH-601",
+   "register_tag": "PAHH-601",
+   "signal": "PT601",
+   "kind": "H",
+   "sp": 2450000.0,
+   "db": 20000.0,
+   "delay": 2.0,
+   "priority": "1-Critical",
+   "il": "IL-03",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "24.5 bar(a) (PT-601 + PT-101A–D 2oo4)",
+   "register_delay": "2 s"
+  },
+  {
+   "tag": "PAH-601",
+   "register_tag": "PAH-601",
+   "signal": "PT601",
+   "kind": "H",
+   "sp": 2400000.0,
+   "db": 20000.0,
+   "delay": 10.0,
+   "priority": "2-High",
+   "il": "",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "24.0 bar(a)",
+   "register_delay": "10 s"
+  },
+  {
+   "tag": "PAL-601",
+   "register_tag": "PAL-601",
+   "signal": "PT601",
+   "kind": "L",
+   "sp": 2240000.0,
+   "db": 20000.0,
+   "delay": 10.0,
+   "priority": "2-High",
+   "il": "",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "22.4 bar(a)",
+   "register_delay": "10 s"
+  },
+  {
+   "tag": "PALL-601",
+   "register_tag": "PALL-601",
+   "signal": "PT601",
+   "kind": "L",
+   "sp": 2100000.0,
+   "db": 20000.0,
+   "delay": 5.0,
+   "priority": "1-Critical",
+   "il": "IL-04",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "21.0 bar(a)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "LAHH-101",
+   "register_tag": "LAHH-101A…D",
+   "signal": "LS101",
+   "kind": "H",
+   "sp": 96.5,
+   "db": 0.5,
+   "delay": 5.0,
+   "priority": "1-Critical",
+   "il": "IL-01",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "96.5 % (LSHH-101x, independent)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "LAH-101",
+   "register_tag": "LAH-101A…D",
+   "signal": "LT101",
+   "kind": "H",
+   "sp": 95.0,
+   "db": 0.5,
+   "delay": 30.0,
+   "priority": "2-High",
+   "il": "",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "95 % (LT-101x)",
+   "register_delay": "30 s"
+  },
+  {
+   "tag": "LAL-101",
+   "register_tag": "LAL-101A…D",
+   "signal": "LT101",
+   "kind": "L",
+   "sp": 85.0,
+   "db": 0.5,
+   "delay": 60.0,
+   "priority": "2-High",
+   "il": "",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "85 %",
+   "register_delay": "60 s"
+  },
+  {
+   "tag": "LALL-101",
+   "register_tag": "LALL-101A…D",
+   "signal": "LS101",
+   "kind": "L",
+   "sp": 82.0,
+   "db": 0.5,
+   "delay": 5.0,
+   "priority": "1-Critical",
+   "il": "IL-02",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "82 % (LSLL-101x, independent)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "TAL-302",
+   "register_tag": "TAL-302",
+   "signal": "TT302",
+   "kind": "L",
+   "sp": 453.15,
+   "db": 1.0,
+   "delay": 5.0,
+   "priority": "2-High",
+   "il": "",
+   "active_states": [
+    "S6",
+    "S6b",
+    "S7"
+   ],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "180 °C (TT-302)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "TALL-302",
+   "register_tag": "TALL-302",
+   "signal": "TT302",
+   "kind": "L",
+   "sp": 448.15,
+   "db": 1.0,
+   "delay": 60.0,
+   "priority": "2-High",
+   "il": "IL-09",
+   "active_states": [
+    "S6",
+    "S6b",
+    "S7"
+   ],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "175 °C",
+   "register_delay": "60 s"
+  },
+  {
+   "tag": "FALL-301",
+   "register_tag": "FALL-301",
+   "signal": "FT301",
+   "kind": "L",
+   "sp": 2.0,
+   "db": 0.2,
+   "delay": 10.0,
+   "priority": "2-High",
+   "il": "IL-10",
+   "active_states": [
+    "S6",
+    "S6b",
+    "S7"
+   ],
+   "cases": "All",
+   "mask": "pump_running",
+   "register_setpoint": "2.0 kg/s with pump running",
+   "register_delay": "10 s"
+  },
+  {
+   "tag": "FAL-201",
+   "register_tag": "FAL-201",
+   "signal": "FT201",
+   "kind": "L",
+   "sp": 2.3,
+   "db": 0.2,
+   "delay": 5.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "pump_running",
+   "register_setpoint": "Base 2.3 kg/s; Alt-1/Alt-2 1.9 kg/s (0.30 × design flow, FT-201; P16 INC-03)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "FAL-201",
+   "register_tag": "FAL-201",
+   "signal": "FT201",
+   "kind": "L",
+   "sp": 1.9,
+   "db": 0.2,
+   "delay": 5.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "Alt-1",
+   "mask": "pump_running",
+   "register_setpoint": "Base 2.3 kg/s; Alt-1/Alt-2 1.9 kg/s (0.30 × design flow, FT-201; P16 INC-03)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "FAL-201",
+   "register_tag": "FAL-201",
+   "signal": "FT201",
+   "kind": "L",
+   "sp": 1.9,
+   "db": 0.2,
+   "delay": 5.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "Alt-2",
+   "mask": "pump_running",
+   "register_setpoint": "Base 2.3 kg/s; Alt-1/Alt-2 1.9 kg/s (0.30 × design flow, FT-201; P16 INC-03)",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "FALL-201",
+   "register_tag": "FALL-201",
+   "signal": "FT201",
+   "kind": "L",
+   "sp": 1.9,
+   "db": 0.1,
+   "delay": 10.0,
+   "priority": "2-High",
+   "il": "IL-07",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "pump_running",
+   "register_setpoint": "Base 1.9 kg/s; Alt-1/Alt-2 1.5 kg/s, for 10 s (P23: Base raised from 1.5 so 20 % demand with FV-401 failed closed is detected)",
+   "register_delay": "10 s"
+  },
+  {
+   "tag": "FALL-201",
+   "register_tag": "FALL-201",
+   "signal": "FT201",
+   "kind": "L",
+   "sp": 1.5,
+   "db": 0.1,
+   "delay": 10.0,
+   "priority": "2-High",
+   "il": "IL-07",
+   "active_states": [],
+   "cases": "Alt-1",
+   "mask": "pump_running",
+   "register_setpoint": "Base 1.9 kg/s; Alt-1/Alt-2 1.5 kg/s, for 10 s (P23: Base raised from 1.5 so 20 % demand with FV-401 failed closed is detected)",
+   "register_delay": "10 s"
+  },
+  {
+   "tag": "FALL-201",
+   "register_tag": "FALL-201",
+   "signal": "FT201",
+   "kind": "L",
+   "sp": 1.5,
+   "db": 0.1,
+   "delay": 10.0,
+   "priority": "2-High",
+   "il": "IL-07",
+   "active_states": [],
+   "cases": "Alt-2",
+   "mask": "pump_running",
+   "register_setpoint": "Base 1.9 kg/s; Alt-1/Alt-2 1.5 kg/s, for 10 s (P23: Base raised from 1.5 so 20 % demand with FV-401 failed closed is detected)",
+   "register_delay": "10 s"
+  },
+  {
+   "tag": "PALL-201",
+   "register_tag": "PALL-201A/B",
+   "signal": "PT201",
+   "kind": "L",
+   "sp": 1500000.0,
+   "db": 20000.0,
+   "delay": 3.0,
+   "priority": "2-High",
+   "il": "IL-07",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "pump_running",
+   "register_setpoint": "Base 15 bar(a); Alt 0.4 bar(a)",
+   "register_delay": "3 s"
+  },
+  {
+   "tag": "PALL-201",
+   "register_tag": "PALL-201A/B",
+   "signal": "PT201",
+   "kind": "L",
+   "sp": 40000.0,
+   "db": 5000.0,
+   "delay": 3.0,
+   "priority": "2-High",
+   "il": "IL-07",
+   "active_states": [],
+   "cases": "Alt-1",
+   "mask": "pump_running",
+   "register_setpoint": "Base 15 bar(a); Alt 0.4 bar(a)",
+   "register_delay": "3 s"
+  },
+  {
+   "tag": "PALL-201",
+   "register_tag": "PALL-201A/B",
+   "signal": "PT201",
+   "kind": "L",
+   "sp": 40000.0,
+   "db": 5000.0,
+   "delay": 3.0,
+   "priority": "2-High",
+   "il": "IL-07",
+   "active_states": [],
+   "cases": "Alt-2",
+   "mask": "pump_running",
+   "register_setpoint": "Base 15 bar(a); Alt 0.4 bar(a)",
+   "register_delay": "3 s"
+  },
+  {
+   "tag": "PDAH-201",
+   "register_tag": "PDAH-201A/B",
+   "signal": "PDT201",
+   "kind": "H",
+   "sp": 25000.0,
+   "db": 2000.0,
+   "delay": 60.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "All",
+   "mask": "pump_running",
+   "register_setpoint": "0.25 bar",
+   "register_delay": "60 s"
+  },
+  {
+   "tag": "PDAHH-201",
+   "register_tag": "PDAHH-201A/B",
+   "signal": "PDT201",
+   "kind": "H",
+   "sp": 50000.0,
+   "db": 2000.0,
+   "delay": 10.0,
+   "priority": "2-High",
+   "il": "IL-08",
+   "active_states": [],
+   "cases": "All",
+   "mask": "pump_running",
+   "register_setpoint": "0.50 bar",
+   "register_delay": "10 s"
+  },
+  {
+   "tag": "VAH-201",
+   "register_tag": "VAH-201A/B",
+   "signal": "VT201",
+   "kind": "H",
+   "sp": 4.5,
+   "db": 0.3,
+   "delay": 30.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "All",
+   "mask": "pump_running",
+   "register_setpoint": "4.5 mm/s RMS",
+   "register_delay": "30 s"
+  },
+  {
+   "tag": "VAHH-201",
+   "register_tag": "VAHH-201A/B",
+   "signal": "VT201",
+   "kind": "H",
+   "sp": 7.1,
+   "db": 0.3,
+   "delay": 5.0,
+   "priority": "2-High",
+   "il": "IL-08",
+   "active_states": [],
+   "cases": "All",
+   "mask": "pump_running",
+   "register_setpoint": "7.1 mm/s RMS",
+   "register_delay": "5 s"
+  },
+  {
+   "tag": "YA-201",
+   "register_tag": "YA-201A/B",
+   "signal": "YA201",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 0.0,
+   "priority": "2-High",
+   "il": "IL-08",
+   "active_states": [],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "Pump trip / VFD fault",
+   "register_delay": "0 s"
+  },
+  {
+   "tag": "TAL-HT",
+   "register_tag": "TAL-HT",
+   "signal": "TTHT",
+   "kind": "L",
+   "sp": 276.15,
+   "db": 1.0,
+   "delay": 300.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "Base",
+   "mask": "",
+   "register_setpoint": "Base dead legs 3 °C; Alt 15 °C",
+   "register_delay": "300 s"
+  },
+  {
+   "tag": "TAL-HT",
+   "register_tag": "TAL-HT",
+   "signal": "TTHT",
+   "kind": "L",
+   "sp": 288.15,
+   "db": 1.0,
+   "delay": 300.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "Alt-1",
+   "mask": "",
+   "register_setpoint": "Base dead legs 3 °C; Alt 15 °C",
+   "register_delay": "300 s"
+  },
+  {
+   "tag": "TAL-HT",
+   "register_tag": "TAL-HT",
+   "signal": "TTHT",
+   "kind": "L",
+   "sp": 288.15,
+   "db": 1.0,
+   "delay": 300.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "Alt-2",
+   "mask": "",
+   "register_setpoint": "Base dead legs 3 °C; Alt 15 °C",
+   "register_delay": "300 s"
+  },
+  {
+   "tag": "TALL-HT",
+   "register_tag": "TALL-HT",
+   "signal": "TTHT",
+   "kind": "L",
+   "sp": 285.15,
+   "db": 1.0,
+   "delay": 60.0,
+   "priority": "2-High",
+   "il": "IL-13",
+   "active_states": [],
+   "cases": "Alt-1",
+   "mask": "",
+   "register_setpoint": "Alt 12 °C (pumpability 11 °C)",
+   "register_delay": "60 s"
+  },
+  {
+   "tag": "TALL-HT",
+   "register_tag": "TALL-HT",
+   "signal": "TTHT",
+   "kind": "L",
+   "sp": 285.15,
+   "db": 1.0,
+   "delay": 60.0,
+   "priority": "2-High",
+   "il": "IL-13",
+   "active_states": [],
+   "cases": "Alt-2",
+   "mask": "",
+   "register_setpoint": "Alt 12 °C (pumpability 11 °C)",
+   "register_delay": "60 s"
+  },
+  {
+   "tag": "XA-HT",
+   "register_tag": "XA-HT",
+   "signal": "HTFAULT",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 10.0,
+   "priority": "3-Medium",
+   "il": "",
+   "active_states": [],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "Tracing circuit fault (ground fault/open)",
+   "register_delay": "10 s"
+  },
+  {
+   "tag": "TAH-FND",
+   "register_tag": "TAH-FND",
+   "signal": "TTFND",
+   "kind": "H",
+   "sp": 358.15,
+   "db": 2.0,
+   "delay": 600.0,
+   "priority": "2-High",
+   "il": "",
+   "active_states": [],
+   "cases": "Alt-1",
+   "mask": "",
+   "register_setpoint": "85 °C",
+   "register_delay": "600 s"
+  },
+  {
+   "tag": "TAHH-FND",
+   "register_tag": "TAHH-FND",
+   "signal": "TTFND",
+   "kind": "H",
+   "sp": 368.15,
+   "db": 2.0,
+   "delay": 600.0,
+   "priority": "2-High",
+   "il": "IL-14",
+   "active_states": [],
+   "cases": "Alt-1",
+   "mask": "",
+   "register_setpoint": "95 °C",
+   "register_delay": "600 s"
+  },
+  {
+   "tag": "XA-COM",
+   "register_tag": "XA-COM",
+   "signal": "COMMSLOSS",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 2.0,
+   "priority": "1-Critical",
+   "il": "IL-16",
+   "active_states": [],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "Communications loss controller ↔ remote I/O or HMI > 2 s; heat-source interface link > 10 s",
+   "register_delay": "2 s / 10 s"
+  },
+  {
+   "tag": "XA-COM-HS",
+   "register_tag": "XA-COM",
+   "signal": "HBLOSS",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 10.0,
+   "priority": "1-Critical",
+   "il": "IL-16b",
+   "active_states": [
+    "S5",
+    "S7"
+   ],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "Communications loss controller ↔ remote I/O or HMI > 2 s; heat-source interface link > 10 s",
+   "register_delay": "2 s / 10 s"
+  },
+  {
+   "tag": "XA-PWR",
+   "register_tag": "XA-PWR",
+   "signal": "PWRLOSS",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 0.0,
+   "priority": "1-Critical",
+   "il": "IL-17",
+   "active_states": [],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "UPS on battery / mains loss",
+   "register_delay": "0 s"
+  },
+  {
+   "tag": "ESD-1",
+   "register_tag": "XA-PWR",
+   "signal": "ESD",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 0.0,
+   "priority": "1-Critical",
+   "il": "IL-17",
+   "active_states": [],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "UPS on battery / mains loss",
+   "register_delay": "0 s"
+  },
+  {
+   "tag": "ZDA-XV",
+   "register_tag": "ZDA-XV",
+   "signal": "ZDA",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 30.0,
+   "priority": "2-High",
+   "il": "IL-15",
+   "active_states": [],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "Position discordance > 30 s",
+   "register_delay": "30 s"
+  },
+  {
+   "tag": "XA-SEN",
+   "register_tag": "XA-SEN",
+   "signal": "SENFAULT",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 0.0,
+   "priority": "2-High",
+   "il": "",
+   "active_states": [],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "Bad PV: out of range (< 3.8 or > 20.5 mA), frozen (no change > 2 % in 30 min while process moving), drift (|PV − redundant/estimate| > 3 σ)",
+   "register_delay": "per check"
+  },
+  {
+   "tag": "XA-REC",
+   "register_tag": "XA-SEN",
+   "signal": "RECFAULT",
+   "kind": "D",
+   "sp": 0.5,
+   "db": 0.0,
+   "delay": 0.0,
+   "priority": "2-High",
+   "il": "",
+   "active_states": [],
+   "cases": "All",
+   "mask": "",
+   "register_setpoint": "Bad PV: out of range (< 3.8 or > 20.5 mA), frozen (no change > 2 % in 30 min while process moving), drift (|PV − redundant/estimate| > 3 σ)",
+   "register_delay": "per check"
+  }
+ ],
+ "plant": {
+  "dt_default": 1.0,
+  "T_user_supply_sp": 455.15,
+  "T_user_return": 413.15,
+  "approach_K": 10.0,
+  "tau_T302": 20.0,
+  "tau_T302_loss": 60.0,
+  "min_flow_frac_T302": 0.25,
+  "tau_flow": 2.0,
+  "standby_start_delay": 3.0,
+  "standby_start_speed": 0.3,
+  "speed_ramp": 0.1,
+  "tau_line_h": 23.631710579887166,
+  "line_T0": 433.15,
+  "deadleg_T0": 278.15,
+  "tau_deadleg_h": 6.0,
+  "tau_fnd_h": 24.0,
+  "T_fnd_nocool": 391.8968887,
+  "leak_level_rate_per_kg": null,
+  "N2_supply_kg_h": 15.6,
+  "PIC_sp": 2320000.0,
+  "PIC_band": 10000.0,
+  "rec_tolerance": 0.01,
+  "frozen_window": 300.0,
+  "frozen_change": 0.02,
+  "crosscheck_K": 2.0,
+  "crosscheck_delay": 60.0,
+  "mA_lo": 3.8,
+  "mA_hi": 20.5,
+  "notes": "First-order lumped plant proxy for logic testing (not a process model): lags and stroke times [ASSUMED-ILLUSTRATIVE] A-175…A-182; tau_line from CALC-08 line cool-down 160 → 11 °C in 67.7 h at 2 °C (exponential fit, ln(158/9) = 2.8655); T_fnd_nocool from CALC-08 Alt-1 soil interface; gas volume, flows, densities and suction pressures from the P19 engine (sz) when supplied.",
+  "per_config": {
+   "Base": {
+    "m_dis": 7.717116584414583,
+    "m_ch": 9.09801742602973,
+    "rho_h": 853.0555013101605,
+    "rho_c": 918.0524993139519,
+    "Vg0": 20.735607958421,
+    "T_gas": 483.15,
+    "p_sat_top": 1906460.0,
+    "M_per_pct": 785.1724472206023,
+    "p_suction": 2306044.7583103906,
+    "T_hot": 483.15,
+    "TTHT0": 278.15,
+    "source": "CALC-07/09/13; TTHT0 = dead-leg temperature with tracing (A-180); p_suction from NPSHa + p_sat(150 °C) (approx.)"
+   },
+   "Alt-1": {
+    "m_dis": 6.300760501792567,
+    "m_ch": 7.428218585983328,
+    "rho_h": 814.0,
+    "rho_c": 914.0,
+    "Vg0": 0.0,
+    "T_gas": 573.15,
+    "p_sat_top": 0.0,
+    "M_per_pct": 0.0,
+    "p_suction": 101801.56616258346,
+    "T_hot": 573.15,
+    "TTHT0": 293.15,
+    "source": "CALC-09; TTHT0 = tracing maintain temperature 20 °C (CALC-08); p_suction from NPSHa (approx.)"
+   },
+   "Alt-2": {
+    "m_dis": 6.300760501792567,
+    "m_ch": 7.428218585983328,
+    "rho_h": 805.0,
+    "rho_c": 914.0,
+    "Vg0": 0.0,
+    "T_gas": 573.15,
+    "p_sat_top": 0.0,
+    "M_per_pct": 0.0,
+    "p_suction": 135001.68592093507,
+    "T_hot": 573.15,
+    "TTHT0": 293.15,
+    "source": "CALC-09; TTHT0 = tracing maintain temperature 20 °C (CALC-08); p_suction from NPSHa (approx.)"
+   }
+  }
+ },
+ "tests": [
+  {
+   "id": "CT-01",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6",
+   "init": {
+    "T302": 455.15,
+    "PT601": 2320000.0
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "PWR",
+     "t": 10.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 60,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-PWR",
+      "max_delay": 1.0
+     }
+    ],
+    "interlocks": [
+     "IL-17"
+    ],
+    "final_state": "S11",
+    "checks": [
+     {
+      "what": "elem_pos",
+      "target": "XV-ALL",
+      "op": "<=",
+      "value": 0.02,
+      "by": 30,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "P-201A",
+      "op": "<=",
+      "value": 0.0,
+      "by": 30,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "PV-601A",
+      "op": "<=",
+      "value": 0.02,
+      "by": 30,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "PV-601B",
+      "op": "<=",
+      "value": 0.02,
+      "by": 30,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "FV-401",
+      "op": ">=",
+      "value": 0.98,
+      "by": 30,
+      "ref": "t_inject"
+     },
+     {
+      "what": "event",
+      "target": "XA-PWR",
+      "op": "logged",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 30,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Loss of electrical power (mains + UPS for MCC)",
+    "initial": "P-201A running 100 %, TT-302 182 °C, PT-601 23.2",
+    "fault": "PWR_MAIN=0, t=10 s",
+    "detection": "XA-PWR ≤ 1 s",
+    "action": "IL-17: pumps stop (no power), XV/PV to fail position (spring), FV-401 open, controller on UPS logs event",
+    "final": "S11 → S0 if UPS exhausted",
+    "criteria": "All XV closed (ZSC), P-201 stopped, PV-601A/B closed, event time-stamped",
+    "t_safe": "30"
+   }
+  },
+  {
+   "id": "CT-02",
+   "case": "Alt-1",
+   "config": "Alt-1",
+   "init_state": "S5",
+   "init": {
+    "FT101": 7.4
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "PWR",
+     "t": 10.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 60,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-PWR",
+      "max_delay": 1.0
+     }
+    ],
+    "interlocks": [
+     "IL-17"
+    ],
+    "final_state": "S11",
+    "checks": [
+     {
+      "what": "elem_pos",
+      "target": "XV-101",
+      "op": "<=",
+      "value": 0.02,
+      "by": 30,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "XV-103",
+      "op": "<=",
+      "value": 0.02,
+      "by": 30,
+      "ref": "t_inject"
+     },
+     {
+      "what": "signal",
+      "target": "FT101",
+      "op": "<=",
+      "value": 0.05,
+      "by": 30,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 30,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Loss of electrical power during charging",
+    "initial": "FT-101 7.4 kg/s, P-101A running",
+    "fault": "PWR_MAIN=0, t=10 s",
+    "detection": "XA-PWR ≤ 1 s",
+    "action": "IL-17: XV-101/103 close, P-101 stops, interface SP → 0 (heat source must divert/stop on its own logic)",
+    "final": "S11",
+    "criteria": "XV-101/103 ZSC ≤ 30 s; no flow into TK-201",
+    "t_safe": "30"
+   }
+  },
+  {
+   "id": "CT-03",
+   "case": "Alt-1",
+   "config": "Alt-1",
+   "init_state": "S4",
+   "init": {
+    "T_amb": 275.15,
+    "TTHT": 433.15
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "HTPWR",
+     "t": 0.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    },
+    {
+     "type": "cmd",
+     "target": "START-P201",
+     "t": 252000.0,
+     "value": 1,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 259200,
+   "dt": 10.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-HT",
+      "max_delay": 10.0
+     },
+     {
+      "tag": "TAL-HT",
+      "max_delay": null
+     },
+     {
+      "tag": "TALL-HT",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-13"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "start_refused",
+      "target": "P-201A",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "P-201A",
+      "op": "<=",
+      "value": 0.0,
+      "by": null,
+      "ref": "end"
+     }
+    ],
+    "t_safe": 60,
+    "t_safe_ref": "onset"
+   },
+   "note": "pump start command issued at 70 h, after TALL-HT; detection limit 60 s applies to XA-HT",
+   "source_text": {
+    "scenario": "Loss of heat tracing, cold night",
+    "initial": "T_amb 2 °C, lines 160 °C, tracing on",
+    "fault": "HT circuit 2 power = 0 at t=0; line T decays (CALC-08 τ)",
+    "detection": "XA-HT ≤ 10 s; TAL-HT when TT-HT2 < 15 °C; TALL-HT < 12 °C",
+    "action": "IL-13 inhibit P-201 start; advisory drain-back if outage forecast > 48 h",
+    "final": "S4 with start inhibit",
+    "criteria": "Pump start command refused while TALL-HT active",
+    "t_safe": "60 (detection); inhibit immediate"
+   }
+  },
+  {
+   "id": "CT-04",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S4",
+   "init": {
+    "T_amb": 275.15,
+    "TTHT": 278.15
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "HTPWR",
+     "t": 0.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 43200,
+   "dt": 10.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-HT",
+      "max_delay": 10.0
+     },
+     {
+      "tag": "TAL-HT",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "no_interlock",
+      "target": "any",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": null,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Loss of heat tracing, base dead leg",
+    "initial": "T_amb 2 °C",
+    "fault": "HT-701 power = 0",
+    "detection": "XA-HT ≤ 10 s; TAL-HT at 3 °C",
+    "action": "Alarm only; operator repairs (main lines cannot freeze, CALC-08)",
+    "final": "S4",
+    "criteria": "Alarm raised; no trip",
+    "t_safe": "—"
+   }
+  },
+  {
+   "id": "CT-05",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6",
+   "init": {
+    "TT201": 465.15,
+    "FT301": 11.5
+   },
+   "faults": [
+    {
+     "type": "meas_freeze",
+     "target": "TT302",
+     "t": 60.0,
+     "value": null,
+     "rate": null,
+     "limit": null
+    },
+    {
+     "type": "signal_ramp",
+     "target": "TT201",
+     "t": 60.0,
+     "value": null,
+     "rate": -0.016666666666666666,
+     "limit": null
+    }
+   ],
+   "t_end": 900,
+   "dt": 1.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-SEN",
+      "max_delay": 600.0
+     }
+    ],
+    "interlocks": [],
+    "final_state": "S6",
+    "checks": [
+     {
+      "what": "detected_before",
+      "target": "XA-SEN",
+      "op": "true_below",
+      "value": 448.15,
+      "by": 60.0,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 600,
+    "t_safe_ref": "onset"
+   },
+   "note": "detection must precede true TT-302 < 175 °C for > 60 s",
+   "source_text": {
+    "scenario": "Sensor frozen — TT-302",
+    "initial": "TT-302 182 °C stable; FT-301 11.5",
+    "fault": "TT-302 output frozen at 182 °C while true T falls 1 K/min (SOC depletion), t=60 s",
+    "detection": "XA-SEN (frozen: < 2 % change in 30 min while QI-301 implies change; or cross-check vs TT-201/FT-301/QI) ≤ 600 s; TALL backup via energy-balance estimate",
+    "action": "TIC-302 to MANUAL hold; discharge continues on estimate; operator alarm",
+    "final": "S6 (degraded) or S4 if estimate < 175 °C",
+    "criteria": "Detected before true T < 175 °C for > 60 s",
+    "t_safe": "600"
+   }
+  },
+  {
+   "id": "CT-06",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S5",
+   "init": {
+    "LT101": 92.0
+   },
+   "faults": [
+    {
+     "type": "meas_mA",
+     "target": "LT101",
+     "t": 30.0,
+     "value": 22.0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 120,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-SEN",
+      "max_delay": 2.0
+     }
+    ],
+    "interlocks": [],
+    "final_state": "S5",
+    "checks": [
+     {
+      "what": "no_interlock",
+      "target": "any",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     },
+     {
+      "what": "no_alarm",
+      "target": "LAH-101",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 2,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Sensor out-of-range — LT-101B",
+    "initial": "LT-101B 92 %",
+    "fault": "LT-101B signal = 22 mA, t=30 s",
+    "detection": "XA-SEN ≤ 2 s",
+    "action": "LIC-101 excludes LT-101B; LSHH/LSLL-101B (independent) remain; charge continues",
+    "final": "S5",
+    "criteria": "No spurious trip; alarm raised",
+    "t_safe": "2 (detection)"
+   }
+  },
+  {
+   "id": "CT-07",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S5",
+   "init": {
+    "FT101": 8.86,
+    "gas_fixed": 1
+   },
+   "faults": [
+    {
+     "type": "meas_drift",
+     "target": "FT101",
+     "t": 0.0,
+     "value": null,
+     "rate": 1.388888888888889e-06,
+     "limit": null
+    }
+   ],
+   "t_end": 172800,
+   "dt": 60.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-REC",
+      "max_delay": 172800.0
+     }
+    ],
+    "interlocks": [],
+    "final_state": "S5",
+    "checks": [
+     {
+      "what": "no_interlock",
+      "target": "any",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": null,
+    "t_safe_ref": "onset"
+   },
+   "note": "daily reconciliation (charged mass from FT-101 vs inventory change); proxy charges continuously, gas volume held (gas_fixed) so the cushion does not drift over 48 h",
+   "source_text": {
+    "scenario": "Sensor drift — FT-101",
+    "initial": "FT-101 8.86 kg/s",
+    "fault": "FT-101 drift +0.5 %/h for 48 h",
+    "detection": "End-of-cycle closure check (εₘ / energy residual vs TT/LT inventory) flags > tolerance",
+    "action": "Reconciliation alarm; maintenance notification (no trip)",
+    "final": "S4 after cycle",
+    "criteria": "Drift detected within 2 cycles",
+    "t_safe": "—"
+   }
+  },
+  {
+   "id": "CT-08",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S5",
+   "init": {},
+   "faults": [
+    {
+     "type": "elem_stuck",
+     "target": "XV-101",
+     "t": 0.0,
+     "value": null,
+     "rate": null,
+     "limit": null
+    },
+    {
+     "type": "signal_set",
+     "target": "TT101",
+     "t": 0.0,
+     "value": 490.15,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 120,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "TAHH-101",
+      "max_delay": 5.0
+     },
+     {
+      "tag": "ZDA-XV",
+      "max_delay": 40.0
+     }
+    ],
+    "interlocks": [
+     "IL-05",
+     "IL-15"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "signal",
+      "target": "FT101",
+      "op": "<=",
+      "value": 0.05,
+      "by": 60,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "XV-103",
+      "op": "<=",
+      "value": 0.02,
+      "by": 60,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 60,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Actuator failure — XV-101 stuck open on trip",
+    "initial": "Charging",
+    "fault": "TAHH-101 forced at t=0; XV-101 does not move (ZSO stays)",
+    "detection": "TAHH-101 ≤ 5 s; ZDA-XV at 30 s",
+    "action": "IL-05 commands close; on discordance: XV-103 already closed → no through-flow; interface SP → 0; operator dispatched",
+    "final": "S4 with ZDA active",
+    "criteria": "Flow FT-101 → 0 within 60 s via XV-103 + interface; alarm ZDA",
+    "t_safe": "60"
+   }
+  },
+  {
+   "id": "CT-09",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6b",
+   "init": {
+    "demand": 0.2
+   },
+   "faults": [
+    {
+     "type": "elem_stuck",
+     "target": "FV-401",
+     "t": 0.0,
+     "value": 0.0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 120,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "FAL-201",
+      "max_delay": 5.0
+     },
+     {
+      "tag": "FALL-201",
+      "max_delay": 15.0
+     }
+    ],
+    "interlocks": [
+     "IL-07"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "elem_pos",
+      "target": "P-201A",
+      "op": "<=",
+      "value": 0.0,
+      "by": 60,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 20,
+    "t_safe_ref": "onset"
+   },
+   "note": "pump flow at 20 % demand = 0.20 × design discharge flow (proxy); FV-401 stuck closed",
+   "source_text": {
+    "scenario": "Actuator failure — FV-401 stuck closed at turndown",
+    "initial": "Demand 20 %",
+    "fault": "FV-401 position = 0 regardless of command",
+    "detection": "FAL-201 ≤ 5 s; FALL-201 after 10 s",
+    "action": "IL-07 trip running pump; standby not started (common cause); S4",
+    "final": "S4",
+    "criteria": "Pump tripped before dead-head time 60 s",
+    "t_safe": "20"
+   }
+  },
+  {
+   "id": "CT-10",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6",
+   "init": {},
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "YA201",
+     "t": 10.0,
+     "value": 1,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 120,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "YA-201",
+      "max_delay": 0.5
+     }
+    ],
+    "interlocks": [
+     "IL-08"
+    ],
+    "final_state": "S6",
+    "checks": [
+     {
+      "what": "elem_pos",
+      "target": "P-201B",
+      "op": ">=",
+      "value": 0.25,
+      "by": 10,
+      "ref": "t_inject"
+     },
+     {
+      "what": "signal",
+      "target": "FT201",
+      "op": "restored",
+      "value": 0.3,
+      "by": 10,
+      "ref": "t_inject"
+     },
+     {
+      "what": "signal_min",
+      "target": "TT302",
+      "op": ">=",
+      "value": 451.15,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 10,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Pump trip — duty pump",
+    "initial": "P-201A duty 100 %",
+    "fault": "YA-201A at t=10 s",
+    "detection": "YA-201A ≤ 0 s",
+    "action": "IL-08 start P-201B within 10 s (from 30 % speed), TIC-302 bumpless",
+    "final": "S6 on standby pump",
+    "criteria": "TT-302 stays ≥ 178 °C (TAL may sound); flow restored ≤ 10 s",
+    "t_safe": "10"
+   }
+  },
+  {
+   "id": "CT-11",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S7",
+   "init": {},
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "COMMS",
+     "t": 0.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 30,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-COM",
+      "max_delay": 2.5
+     }
+    ],
+    "interlocks": [
+     "IL-16"
+    ],
+    "final_state": "S11",
+    "checks": [
+     {
+      "what": "elem_cmd",
+      "target": "FAILSAFE-ALL",
+      "op": "==",
+      "value": 1,
+      "by": 4.5,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 5,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Communications loss — controller ↔ remote I/O",
+    "initial": "Charging and discharging",
+    "fault": "IO_COMMS=0 at t=0",
+    "detection": "XA-COM ≤ 2 s",
+    "action": "IL-16: I/O modules go to configured fail-safe values: XV close, XV-102 divert, pumps stop, PV close, FV-401 open",
+    "final": "S11",
+    "criteria": "All outputs at fail-safe ≤ 2 s after watchdog",
+    "t_safe": "5"
+   }
+  },
+  {
+   "id": "CT-12",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S5",
+   "init": {},
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "HB",
+     "t": 0.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 90,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "XA-COM-HS",
+      "max_delay": 10.5
+     }
+    ],
+    "interlocks": [
+     "IL-16b"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "signal",
+      "target": "FT101",
+      "op": "<=",
+      "value": 0.05,
+      "by": 40,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 40,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Communications loss — heat-source interface link",
+    "initial": "Charging",
+    "fault": "Interface heartbeat lost",
+    "detection": "XA-COM ≤ 10 s",
+    "action": "Close XV-101/103; interface SP → 0 (fail-safe at heat-source side assumed — interface agreement P13)",
+    "final": "S4",
+    "criteria": "No charge flow after 40 s",
+    "t_safe": "40"
+   }
+  },
+  {
+   "id": "CT-13",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6",
+   "init": {
+    "TT201": 468.15
+   },
+   "faults": [
+    {
+     "type": "signal_ramp",
+     "target": "TT201",
+     "t": 0.0,
+     "value": null,
+     "rate": -0.016666666666666666,
+     "limit": null
+    }
+   ],
+   "t_end": 1800,
+   "dt": 1.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "TAL-302",
+      "max_delay": null
+     },
+     {
+      "tag": "TALL-302",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-09"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "alarm_after",
+      "target": "TALL-302",
+      "op": "true_below",
+      "value": 448.15,
+      "by": 61.0,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "BACKUP",
+      "op": ">=",
+      "value": 1,
+      "by": null,
+      "ref": "end"
+     }
+    ],
+    "t_safe": 75,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Off-spec discharge temperature",
+    "initial": "SOC near minimum",
+    "fault": "Hot-zone T decays: TT-201 falls below 185 °C",
+    "detection": "TAL-302 at 180 °C (5 s); TALL-302 at 175 °C for 60 s",
+    "action": "Max speed first; then IL-09 stop discharge + user backup signal",
+    "final": "S4",
+    "criteria": "User backup signalled before 60 s at < 175 °C",
+    "t_safe": "75"
+   }
+  },
+  {
+   "id": "CT-14",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S5",
+   "init": {
+    "LT101": 94.0
+   },
+   "faults": [
+    {
+     "type": "signal_ramp",
+     "target": "LEVEL",
+     "t": 0.0,
+     "value": null,
+     "rate": 0.008333333333333333,
+     "limit": null
+    }
+   ],
+   "t_end": 600,
+   "dt": 0.5,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "LAH-101",
+      "max_delay": null
+     },
+     {
+      "tag": "LAHH-101",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-01"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "zsc_before_level",
+      "target": "XV-101",
+      "op": "<",
+      "value": 97.5,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 35,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "High level — overfill during charge",
+    "initial": "LT-101C 94 %",
+    "fault": "Make-up valve stuck + heating: level ramps 0.5 %/min",
+    "detection": "LAH 95 % (30 s); LSHH-101C at 96.5 % (5 s)",
+    "action": "IL-01 close XV-101/103, stop P-704, interface SP → 0",
+    "final": "S4",
+    "criteria": "XV-101 ZSC before level 97.5 %",
+    "t_safe": "35"
+   }
+  },
+  {
+   "id": "CT-15",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6",
+   "init": {
+    "LT101": 90.0
+   },
+   "faults": [
+    {
+     "type": "leak",
+     "target": "LEVEL",
+     "t": 0.0,
+     "value": 2.0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 5000,
+   "dt": 1.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "LAL-101",
+      "max_delay": null
+     },
+     {
+      "tag": "LALL-101",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-02"
+    ],
+    "final_state": "S11",
+    "checks": [
+     {
+      "what": "isolated_after",
+      "target": "LALL-101",
+      "op": "<=",
+      "value": 35.0,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 35,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Low level — leak from TK-101B",
+    "initial": "LT-101B 90 %",
+    "fault": "Leak 2 kg/s at t=0",
+    "detection": "LAL 85 % (60 s); LSLL-101B 82 % (5 s)",
+    "action": "IL-02 trip P-201A/B, close XV-1B1/XV-1B2, remaining vessels continue after operator restart",
+    "final": "S11 (vessel B isolated)",
+    "criteria": "Vessel isolated ≤ 35 s after LSLL",
+    "t_safe": "35"
+   }
+  },
+  {
+   "id": "CT-16",
+   "case": "Alt-2",
+   "config": "Alt-2",
+   "init_state": "S4",
+   "init": {
+    "T_amb": 275.15,
+    "TTHT": 433.15
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "HTPWR",
+     "t": 0.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    },
+    {
+     "type": "cmd",
+     "target": "START-P201",
+     "t": 257400.0,
+     "value": 1,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 259200,
+   "dt": 10.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "TAL-HT",
+      "max_delay": null
+     },
+     {
+      "tag": "TALL-HT",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-13"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "start_refused",
+      "target": "P-201A",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": null,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Freeze / pumpability approach (oil)",
+    "initial": "T_amb 2 °C, tracing failed, drain-back not done",
+    "fault": "Line T decays (CALC-08 τ ≈ 68 h to 11 °C)",
+    "detection": "TAL-HT 15 °C; TALL-HT 12 °C",
+    "action": "IL-13 inhibit start; advisory to drain-back to TK-703",
+    "final": "S4 (start inhibited)",
+    "criteria": "No pump start possible below 12 °C",
+    "t_safe": "—"
+   }
+  },
+  {
+   "id": "CT-17",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S4",
+   "init": {
+    "T_amb": 274.95,
+    "TTHT": 278.15
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "HTPWR",
+     "t": 0.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    },
+    {
+     "type": "signal_ramp",
+     "target": "TTHT",
+     "t": 0.0,
+     "value": null,
+     "rate": -0.0001388888888888889,
+     "limit": 274.15
+    }
+   ],
+   "t_end": 36000,
+   "dt": 10.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "TAL-HT",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "alarm_before_true",
+      "target": "TAL-HT",
+      "op": "true_above",
+      "value": 274.15,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": null,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Freeze approach (base dead legs)",
+    "initial": "T_amb 1.8 °C record min, HT-702 failed",
+    "fault": "Dead-leg TC falls 0.5 K/h",
+    "detection": "TAL-HT 3 °C",
+    "action": "Alarm; operator opens small flushing flow / repairs",
+    "final": "S4",
+    "criteria": "Alarm before 1 °C",
+    "t_safe": "—"
+   }
+  },
+  {
+   "id": "CT-18",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S4",
+   "init": {
+    "PT601": 2320000.0
+   },
+   "faults": [
+    {
+     "type": "elem_forced",
+     "target": "PIC-601",
+     "t": 0.0,
+     "value": 1.0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 10800,
+   "dt": 1.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "PAH-601",
+      "max_delay": null
+     },
+     {
+      "tag": "PAHH-601",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-03"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "signal_max",
+      "target": "PT601",
+      "op": "<",
+      "value": 2500000.0,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 60,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Cushion overpressure (PCV fail-open on N₂)",
+    "initial": "PT-601 23.2",
+    "fault": "PV-601A forced 100 % open; N₂ 15.6 kg/h",
+    "detection": "PAH 24.0 (10 s); PAHH 24.5 (2 s)",
+    "action": "IL-03 close PV-601A (fails closed on trip output), PSV-601 relieves N₂ supply; PV-601B vents",
+    "final": "S4",
+    "criteria": "PT-601 < 25.0 bar(a); vessel PSVs not lifted",
+    "t_safe": "60"
+   }
+  },
+  {
+   "id": "CT-19",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6",
+   "init": {
+    "PT601": 2320000.0
+   },
+   "faults": [
+    {
+     "type": "supply_loss",
+     "target": "N2",
+     "t": 0.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 21600,
+   "dt": 1.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "PAL-601",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [],
+    "final_state": "S6",
+    "checks": [
+     {
+      "what": "flash_margin",
+      "target": "PT601",
+      "op": ">=",
+      "value": 100000.0,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": null,
+    "t_safe_ref": "onset"
+   },
+   "note": "discharge continues; gas expands with the liquid contraction (proxy uses the engine flow and densities)",
+   "source_text": {
+    "scenario": "Loss of N₂ supply during discharge",
+    "initial": "PT-601 23.2",
+    "fault": "N₂ supply pressure = 0",
+    "detection": "PAL-601 22.4 (10 s); AAH none",
+    "action": "Alarm; discharge continues (cooling reduces T_hot); if PALL 21.0 → IL-04 stop charging only",
+    "final": "S6 or S4",
+    "criteria": "No flashing: PT-601 ≥ p_sat(TT top) + 1 bar at all times",
+    "t_safe": "—"
+   }
+  },
+  {
+   "id": "CT-20",
+   "case": "Alt-1",
+   "config": "Alt-1",
+   "init_state": "S6",
+   "init": {
+    "PDT201": 10000.0
+   },
+   "faults": [
+    {
+     "type": "signal_ramp",
+     "target": "PDT201",
+     "t": 0.0,
+     "value": null,
+     "rate": 27.77777777777778,
+     "limit": null
+    }
+   ],
+   "t_end": 2400,
+   "dt": 1.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "PDAH-201",
+      "max_delay": null
+     },
+     {
+      "tag": "PDAHH-201",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-08"
+    ],
+    "final_state": "S6",
+    "checks": [
+     {
+      "what": "changeover_before",
+      "target": "PALL-201",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "P-201B",
+      "op": ">=",
+      "value": 0.25,
+      "by": null,
+      "ref": "end"
+     }
+    ],
+    "t_safe": 10,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Strainer blockage",
+    "initial": "PDT-201A 0.10 bar",
+    "fault": "ΔP ramps to 0.6 bar over 30 min",
+    "detection": "PDAH 0.25 (60 s); PDAHH 0.50 (10 s)",
+    "action": "IL-08 change over to P-201B",
+    "final": "S6 on standby",
+    "criteria": "Changeover before PT-201A < PALL",
+    "t_safe": "10"
+   }
+  },
+  {
+   "id": "CT-21",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6",
+   "init": {
+    "VT201": 2.0
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "VT201",
+     "t": 10.0,
+     "value": 8.0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 60,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "VAHH-201",
+      "max_delay": 5.5
+     }
+    ],
+    "interlocks": [
+     "IL-08"
+    ],
+    "final_state": "S6",
+    "checks": [
+     {
+      "what": "elem_pos",
+      "target": "P-201B",
+      "op": ">=",
+      "value": 0.25,
+      "by": 15,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "P-201A",
+      "op": "<=",
+      "value": 0.0,
+      "by": 15,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 15,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Vibration trip",
+    "initial": "VT-201A 2 mm/s",
+    "fault": "VT-201A step to 8 mm/s",
+    "detection": "VAHH ≤ 5 s",
+    "action": "IL-08 trip A, start B",
+    "final": "S6",
+    "criteria": "B running ≤ 15 s",
+    "t_safe": "15"
+   }
+  },
+  {
+   "id": "CT-22",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S6",
+   "init": {
+    "FT301": 11.5
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "FT301",
+     "t": 10.0,
+     "value": 0.0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 60,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "FALL-301",
+      "max_delay": 10.5
+     }
+    ],
+    "interlocks": [
+     "IL-10"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "elem_pos",
+      "target": "P-201A",
+      "op": "<=",
+      "value": 0.0,
+      "by": 15,
+      "ref": "t_inject"
+     },
+     {
+      "what": "elem_pos",
+      "target": "BACKUP",
+      "op": ">=",
+      "value": 1,
+      "by": 15,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 15,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "Loss of user flow",
+    "initial": "FT-301 11.5",
+    "fault": "FT-301 → 0",
+    "detection": "FALL-301 ≤ 10 s",
+    "action": "IL-10 stop P-201, signal user; PSV-301 protects blocked-in user side",
+    "final": "S4",
+    "criteria": "P-201 stopped ≤ 15 s",
+    "t_safe": "15"
+   }
+  },
+  {
+   "id": "CT-23",
+   "case": "Base",
+   "config": "Base",
+   "init_state": "S5",
+   "init": {
+    "TT101": 483.15
+   },
+   "faults": [
+    {
+     "type": "signal_ramp",
+     "target": "TT101",
+     "t": 0.0,
+     "value": null,
+     "rate": 0.016666666666666666,
+     "limit": 490.15
+    }
+   ],
+   "t_end": 900,
+   "dt": 0.5,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "TAHH-101",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-05"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "zsc_after_alarm",
+      "target": "XV-101",
+      "op": "<=",
+      "value": 35.0,
+      "by": null,
+      "ref": "TAHH-101"
+     }
+    ],
+    "t_safe": 35,
+    "t_safe_ref": "onset"
+   },
+   "note": "ramp rate 1 K/min assumed (A-182); ZSC timed from the TAHH alarm",
+   "source_text": {
+    "scenario": "Overtemperature charge supply",
+    "initial": "TT-101 210",
+    "fault": "TT-101 ramps to 217 °C",
+    "detection": "TAHH-101 ≤ 5 s",
+    "action": "IL-05 close XV-101/103, XV-102 divert, interface SP → 0",
+    "final": "S4",
+    "criteria": "XV-101 ZSC ≤ 35 s",
+    "t_safe": "35"
+   }
+  },
+  {
+   "id": "CT-24",
+   "case": "Alt-1",
+   "config": "Alt-1",
+   "init_state": "S5",
+   "init": {
+    "TTFND": 353.15
+   },
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "FANS",
+     "t": 0.0,
+     "value": 0,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 172800,
+   "dt": 10.0,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "TAH-FND",
+      "max_delay": null
+     },
+     {
+      "tag": "TAHH-FND",
+      "max_delay": null
+     }
+    ],
+    "interlocks": [
+     "IL-14"
+    ],
+    "final_state": "S4",
+    "checks": [
+     {
+      "what": "flow_stop_after_alarm",
+      "target": "FT101",
+      "op": "<=",
+      "value": 60.0,
+      "by": null,
+      "ref": "TAHH-FND"
+     }
+    ],
+    "t_safe": 60,
+    "t_safe_ref": "alarm"
+   },
+   "note": "time to safe state counted from the TAHH-FND alarm (pass criterion wording)",
+   "source_text": {
+    "scenario": "Foundation overtemperature",
+    "initial": "TT-FND1 80 °C",
+    "fault": "FC-201 fans fail",
+    "detection": "TAH-FND 85 °C; TAHH-FND 95 °C",
+    "action": "IL-14 inhibit charging",
+    "final": "S4",
+    "criteria": "Charge stops ≤ 60 s after TAHH",
+    "t_safe": "60"
+   }
+  },
+  {
+   "id": "CT-25",
+   "case": "All",
+   "config": "Base",
+   "init_state": "S7",
+   "init": {},
+   "faults": [
+    {
+     "type": "signal_set",
+     "target": "ESD",
+     "t": 0.0,
+     "value": 1,
+     "rate": null,
+     "limit": null
+    },
+    {
+     "type": "cmd",
+     "target": "START-P201",
+     "t": 20.0,
+     "value": 1,
+     "rate": null,
+     "limit": null
+    }
+   ],
+   "t_end": 30,
+   "dt": 0.1,
+   "expect": {
+    "alarms": [
+     {
+      "tag": "ESD-1",
+      "max_delay": 0.5
+     }
+    ],
+    "interlocks": [
+     "IL-17"
+    ],
+    "final_state": "S11",
+    "checks": [
+     {
+      "what": "elem_cmd",
+      "target": "FAILSAFE-ALL",
+      "op": "==",
+      "value": 1,
+      "by": 2.0,
+      "ref": "t_inject"
+     },
+     {
+      "what": "first_out",
+      "target": "ESD-1",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     },
+     {
+      "what": "start_refused",
+      "target": "P-201A",
+      "op": "==",
+      "value": 1,
+      "by": null,
+      "ref": "t_inject"
+     }
+    ],
+    "t_safe": 5,
+    "t_safe_ref": "onset"
+   },
+   "note": "",
+   "source_text": {
+    "scenario": "ESD push-button",
+    "initial": "Both circuits running",
+    "fault": "ESD=1",
+    "detection": "ESD-1 ≤ 0.5 s",
+    "action": "IL-17 all final elements to fail position; first-out = ESD-PB; consequential alarms suppressed",
+    "final": "S11",
+    "criteria": "All outputs fail-safe ≤ 2 s; restart only after manual reset",
+    "t_safe": "5"
+   }
+  }
+ ]
+}

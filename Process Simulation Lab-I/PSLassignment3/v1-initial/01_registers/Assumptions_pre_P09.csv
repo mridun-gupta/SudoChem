@@ -1,0 +1,91 @@
+ID,Description,Value,Unit,Basis,Affects,Sensitivity planned (Y/N),Reviewer status
+A-001,Rated discharge thermal power (DBP-03),DB-1 0.5 / DB-2 2.0 / DB-3 10.0,MW_th,"Scale ladder from SME pilot to cluster; DB-2 near the scale of an operating Indian industrial TES (20 MWh, ≤1.8 MW) [SP-11]",Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-002,Discharge (storage) duration (DBP-04),DB-1 6 / DB-2 8 / DB-3 10,h,Evening + early-morning shift coverage of 06:00–22:00 plant when solar heat is unavailable (SC-03),Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-003,Charge window (effective solar hours) (DBP-06),7,h,Jodhpur clear-season sunshine ~9–10 h/day [SP-07]; 7 h effective for charging after direct-use priority,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-004,Design storage thermal efficiency (for charge sizing) (DBP-07),0.95,–,Loss allowance; consistent with ≤2 %/day loss target over a cycle; to be computed in P08,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-005,"Minimum delivered temperature (user side, S-302) (DBP-10)",180,°C,Typical industrial saturated steam 3–10 bar(g) ≈ 144–184 °C and HTHW 145–180 °C [SP-04]; industrial heat demand up to 250 °C [SP-03],Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-006,User return temperature (S-301) (DBP-11),140,°C,Condensate/hot-water return; depends on user process,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-007,Discharge HX minimum approach (DBP-12),10,K,Typical liquid–liquid/steam-generator approach; finalised P06/P11,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-008,Hot storage temperature (PLACEHOLDER) (DBP-13),300,°C,Must be ≥ T_min + ΔT_app; upper end set by medium stability (P03). Trough/LFR CST range 60–400 °C [SP-02],Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-009,Cold storage temperature (PLACEHOLDER) (DBP-14),200,°C,Must be ≥ T_ret + ΔT_app and ≥ freezing point + margin of the medium (P03),Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-010,Heat-source supply temperature at S-101 (DBP-15),310,°C,T_hot + 10 K charge approach (zero if direct system),Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-011,Plant operating schedule (DBP-16),16; 300; 4800,h/d; d/yr; h/yr,Two-shift Indian SME/medium plant (06:00–22:00),Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-012,Cycles per year (DBP-17),300,cycles/yr,One charge/discharge cycle per operating day,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-013,"Design hold time (charged, idle) (DBP-18)",16,h,Overnight + non-operating-day hold; 72 h extended outage case for freeze/cool-down (SC-10),Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-014,Cycle time (DBP-19),24,h,Daily solar cycle,Design basis; downstream P03–P15,N,PROPOSED — awaiting P02 gate
+A-015,Availability target (DBP-20),0.95,–,Screening target; storage availability for process supply,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-016,Planned downtime (DBP-21),14,d/yr,Annual inspection/maintenance window,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-017,Design life (DBP-22),25,yr,"Common CSP/industrial convention (e.g., 25-yr period in SolarPACES LCOE note [SP-14])",Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-018,Turndown (min/rated discharge flow) (DBP-23),0.30,–,Limited by pump minimum flow and HX control (P09/P12),Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-019,Allowable heat loss (DBP-24),DB-1 ≤3 / DB-2 ≤2 / DB-3 ≤1.5,% of E_nom per day,Larger tanks have lower surface/volume; well-insulated large salt tanks ≈1 K/day [SP-08],Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-020,Allowable line velocity (DBP-25),DB-1 ≤2.5 (discharge); ≤1.0 (pump suction) / DB-2 same / DB-3 same,m/s,Common liquid-line practice; to be sourced in P05 (SR-5),Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-021,"Allowable ΔP per circuit (friction + equipment, excl. static head) (DBP-26)",3.0,bar,Screening limit for pump-head budgeting; sensitivity in P15,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-022,Design ambient — minimum (DBP-27),2,°C,Below mean Jan minimum ≈9 °C [SP-07]; extreme value to be confirmed P05,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-023,Design ambient — annual mean (DBP-28),27,°C,Monthly normals 17.4 °C (Jan) to 34.6 °C (May) [SP-06],Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-024,Design ambient — maximum (DBP-29),46,°C,Above mean May maximum ≈41 °C [SP-07]; extreme value to be confirmed P05,Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-025,Design wind speed (heat-loss case) (DBP-30),5,m/s,Monthly mean ≈2.0–4.0 m/s (4.4–8.9 mph) [SP-07],Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-026,Dead state (DBP-31),298.15; 101.325,K; kPa,"Standard reference; site mean (~300 K, ~98.8 kPa at 217 m) as sensitivity",Design basis; downstream P03–P15,Y,PROPOSED — awaiting P02 gate
+A-027,Simultaneous charge/discharge (DBP-32),Allowed at part load,—,Needed during cloud transients/shift overlap (SC-04); not a rated design point,Design basis; downstream P03–P15,N,PROPOSED — awaiting P02 gate
+A-028,Cost basis (DBP-33),"INR, 2026",—,Indian context; USD rate dated in P14,Design basis; downstream P03–P15,N,PROPOSED — awaiting P02 gate
+A-029,Discharge HX (and charge HX if indirect) placed inside the storage boundary; product defined at user side S-302,—,—,"Boundary proposal (DR-18, TI-02)","Boundary, KPIs, balances",N,PROPOSED — awaiting P02 gate
+A-030,"Solar field, receiver and solar-field pumps outside boundary; enter as S-101 temperature/power profile",—,—,P02 boundary,"Boundary, balances",N,PROPOSED — awaiting P02 gate
+A-031,Direct solar heat to the process (bypassing storage) is outside boundary; storage covers non-solar operating hours,—,—,P02 scenario logic,"Duration, charge power",Y,PROPOSED — awaiting P02 gate
+A-032,Grid electricity supplies pumps/heat tracing; no on-site generation inside boundary,—,—,P02 boundary,"Utilities, OPEX",N,PROPOSED — awaiting P02 gate
+A-033,"Base storage window 150–210 °C, pressurised water, design pressure placeholder ≈25 bar(g)",150 / 210; 25,°C; bar(g),Heineken analogue [SP-16]; psat 19.1 bar(a) CoolProp,Base case all phases,Y,PROPOSED — awaiting P03 gate
+A-034,Alt-1/Alt-2 oil window 160–300 °C with Therminol 66,160 / 300,°C,T66 max bulk 345 °C [SP-19],Alternatives,Y,PROPOSED — awaiting P03 gate
+A-035,Thermocline bed porosity,0.30,–,[UNSOURCED-ESTIMATE] — verify P05,"Alt-1 energy density, Ergun ΔP",Y,PROPOSED — awaiting P03 gate
+A-036,Quartzite/sand filler ρ and c_p,2640; 900,kg/m³; J/(kg·K),[UNSOURCED-ESTIMATE] — verify P05,Alt-1,Y,PROPOSED — awaiting P03 gate
+A-037,"Concrete ρ, c_p, k",2250; 950; 1.2,kg/m³; J/(kg·K); W/(m·K),[UNSOURCED-ESTIMATE] — verify P05,Alt-2,Y,PROPOSED — awaiting P03 gate
+A-038,"Vessel-volume factor (two-tank 0.5, single-tank 1.0, concrete 0.9)",0.5/1.0/0.9,–,Screening convention,Matrix K02 only,N,PROPOSED — awaiting P03 gate
+A-039,User return temperature T_ret = 140 °C (drives K3 salt exclusion),140,°C,DBP-11 (P02),Technology screen,Y,PROPOSED — awaiting P03 gate
+A-040,Heat-source max temperature for Indian process-heat CST,400,°C,MNRE trough 60–400 °C [SP-02],Kill criterion K2,N,PROPOSED — awaiting P03 gate
+A-035r,Thermocline bed porosity (supersedes A-035 = 0.30),0.25 (range 0.22–0.30),–,Measured 0.22–0.25 [SRC-06]; salt-filled bed,"Alt-1 inventory, Ergun ΔP",Y,P05 revision
+A-036r,"Quartzite filler ρ, cₚ (supersedes A-036)",2500; cₚ(T) per PR-F01,kg/m³; J/(kg·K),[SRC-28] measured cₚ; ρ literature,Alt-1,Y,P05 revision
+A-037r,"Concrete ρ, cₚ, k (supersedes A-037)",2250; 1026–1181 (200–400 °C); k 1.5 (1.2–2.0),kg/m³; J/(kg·K); W/(m·K),"[SRC-12/13], secondary",Alt-2,Y,P05 revision
+A-041,Quartzite cₚ below 125 °C (cold start only),linear between 830 J/kg·K at 25 °C and PR-F01 at 125 °C,J/(kg·K),Bridges SRC-28 room value and fit; outside fit range,Alt-1 cold start only,N,P05 — registered extrapolation
+A-042,Insulation k(T): mineral wool,0.045 at 50 °C → 0.090 at 300 °C (linear); calcium silicate for hot faces >300 °C,W/(m·K),[ASSUMED-ILLUSTRATIVE] pending manufacturer sheet / ASTM C547,Heat loss P08,Y,P05
+A-043,"Cladding emissivity (aluminium, weathered)",0.15 (range 0.05–0.3); galvanised 0.3,–,[ASSUMED-ILLUSTRATIVE],Radiation loss P08,Y,P05
+A-044,Linear thermal expansion,carbon steel 12.5e-6; stainless 17e-6; quartzite 11e-6; concrete 10e-6,1/K,[ASSUMED-ILLUSTRATIVE] typical handbook order of magnitude; not opened,Nozzle/ratcheting screening,Y,P05
+A-045,Commercial steel pipe roughness,4.5e-5,m,[ASSUMED-ILLUSTRATIVE] widely used Moody value; source not opened in P05,ΔP P09,Y,P05
+A-046,Extreme ambient maximum for surface/personnel checks,49,°C,Record 48.8 °C [SRC-30]; design max 46 °C retained for normal heat-loss case,P08,Y,P05
+A-047,Allowable stress for preliminary thickness,PARAMETRIC (no value assumed) until ASME II-D/IS 2062/IS 2002 data obtained,MPa,SR-1: allowable stresses must not be assumed,CALC-07.4,—,OPEN (OI-21)
+A-048,Therminol 66 cold-line protection,Heat tracing/keep-warm required where oil may fall below 11 °C (pumpability limit) — supersedes DBP-42 Alt statement,°C,[SRC-03] pumpability 11 °C (DR-52),Alt-1/Alt-2 utilities,N,P05 correction
+A-047r,Allowable stress for preliminary thickness (supersedes A-047),SA-516 Gr 70: 138 MPa (20.0 ksi) ≤260 °C; 129.6 MPa (18.8 ksi) at 343 °C,MPa,Secondary sources SRC-43/44 quoting ASME II-D Table 1A — VERIFY,CALC-07 thickness,Y,P07 — VERIFY (OI-21)
+A-049,Discharge-path thermal efficiency η_dis (storage outlet → S-302),0.98,–,[ASSUMED-ILLUSTRATIVE]; P08/P09 compute piping loss,E_nom all cases,Y,P07
+A-050,Design margin on active inventory,5,% of M_act / V_bed / V_storage,[ASSUMED-ILLUSTRATIVE],Inventory,Y,P07
+A-051,"Usable fraction, base multi-vessel stratified water",0.90 (0.80–0.95),–,[ASSUMED-ILLUSTRATIVE]; replaced by L2 node model P08,Base E_nom,Y,P07
+A-052,Diffuser dead-zone fraction of vessel water,5,%,[ASSUMED-ILLUSTRATIVE]; set by diffuser elevations P11,Base inventory,Y,P07
+A-053,Subcooling margin ΔT_sub (base); minimum ullage 5 % of gross at all-hot (base) / 0.5 m (Alt-1),10 K; 5 %; 0.5 m,K; %; m,[ASSUMED-ILLUSTRATIVE],Base pressure; volumes,Y,P07
+A-054,"External loop inventory (piping + HX), each case",3.0,m³,Placeholder until P09 line list / P11 HX,"Inventory, expansion",N,P07
+A-055,Design temperature margin,base +20 K (230 °C); Alt +30 K (330 °C),K,[ASSUMED-ILLUSTRATIVE],"Allowable stress, thickness",N,P07
+A-056,Max normal operating pressure ≤ 0.9 × relief set (= P_d),0.9,–,"[ASSUMED-ILLUSTRATIVE] relief-margin convention, VERIFY",Pressurisation option A,N,P07
+A-057,"Base vessel constraints: D ≤ 4.0 m (road transport), H ≤ 18 m, 2.5 ≤ H/D ≤ 4.5; 1.5 m clearance",—,m,[ASSUMED-ILLUSTRATIVE]; Indian ODC transport limits not sourced,Base geometry,Y,P07
+A-058,Weld joint efficiency,0.85 (spot RT),–,[ASSUMED-ILLUSTRATIVE],Base thickness,Y,P07
+A-059,Corrosion allowance,base 1.5 mm; oil service 1.0 mm,mm,[ASSUMED-ILLUSTRATIVE] (O₂-controlled water; T66 'non-corrosive' SRC-03),Thickness,Y,P07
+A-060,Nozzle velocity limit,"1.5 (1.0 at pump suction, DBP-25)",m/s,[ASSUMED-ILLUSTRATIVE],Nozzle schedule,N,P07
+A-061,Thermocline usable fraction applied to T66/quartzite,0.69 (0.60–0.80),–,SRC-06 salt thermocline model value transferred to oil,Alt-1 E_nom,Y,P07
+A-062,2:1 quartzite:sand treated as one solid with quartzite properties,—,—,"Sand assumed silica, similar cₚ (not sourced)",Alt-1 e_v,N,P07
+A-063,Distributor plenum height (top and bottom),0.5 each,m,[ASSUMED-ILLUSTRATIVE]; P11,Alt-1 geometry,N,P07
+A-064,Allowable soil bearing; steel/floor allowance,200; +5,kPa,[ASSUMED-ILLUSTRATIVE] — no geotech data,Alt-1/Alt-2 geometry,Y,P07
+A-065,Max self-supporting roof span,12,m,[ASSUMED-ILLUSTRATIVE],Alt-1 geometry,N,P07
+A-066,Granular lateral pressure coefficient (buoyant filler on wall),0.4,–,[ASSUMED-ILLUSTRATIVE] active-earth order of magnitude; ratcheting not covered,Alt-1 shell,Y,P07
+A-067,N₂ blanket pressure; P/V relief,+5; +7.5/−0.5,kPa(g),[ASSUMED-ILLUSTRATIVE],Alt-1/Alt-2 ullage,N,P07
+A-068,"Usable fraction, concrete store",0.75 (0.60–0.85),–,[ASSUMED-ILLUSTRATIVE]; EQ-T04 model in P08,Alt-2 E_nom,Y,P07
+A-069,Register tube wall thickness,2.0,mm,[ASSUMED-ILLUSTRATIVE]; OD 18 mm from SRC-09,Alt-2,N,P07
+A-070,Steel cₚ (tube register),0.50,kJ/(kg·K),[ASSUMED-ILLUSTRATIVE] screening value,Alt-2 e_v (0.3 % effect),N,P07
+A-071,Concrete module envelope,12.0 × 2.4 × 2.4,m,[ASSUMED-ILLUSTRATIVE] container-like handling,Alt-2,N,P07
+A-072,Header oil volume (Alt-2),1.0,m³,[ASSUMED-ILLUSTRATIVE],TK-302,N,P07
+A-073,Register/header design pressure (Alt-2),10,bar(g),Placeholder; P09 sets pump head,Alt-2 pressure parts,N,P07
+A-042r,Insulation k(T) mineral wool (supersedes A-042),"0.032 (24 °C) … 0.094 (371 °C), at layer mean T",W/(m·K),"Manufacturer data SRC-45 (JM MinWool-1200, ASTM C335); PAROC SRC-46 ≈+10 % at 100–200 °C",Heat loss,Y,P08
+A-074,Internal film coefficient lower bound for negligibility check,50,W/(m²·K),[ASSUMED-ILLUSTRATIVE] conservative lower bound,"Heat loss (omitted term, 0.5 %)",N,P08
+A-075,Foundation insulating layer (Alt-1/2),"0.5 m, k 0.15",m; W/(m·K),[ASSUMED-ILLUSTRATIVE] insulating concrete/foam-glass composite,"Floor loss, soil T",Y,P08
+A-076,Soil thermal conductivity,1.0,W/(m·K),[ASSUMED-ILLUSTRATIVE] no geotech data,Floor loss,Y,P08
+A-077,Max soil/foundation interface temperature before active foundation cooling,90,°C,[ASSUMED-ILLUSTRATIVE] — criterion to source,Foundation design,Y,P08
+A-078,Thermal-bridge allowance on body loss,Base 15 %; Alt-1 10 %; Alt-2 10 %,%,[ASSUMED-ILLUSTRATIVE]; Sandia comparison suggests it may be optimistic (U-30),Heat loss,Y,P08
+A-079,Sky temperature for upward surfaces,T_amb − 20 K,K,[ASSUMED-ILLUSTRATIVE],Roof radiation,N,P08
+A-080,Value of lost heat for economic thickness,4.0,INR/kWh_th,[ASSUMED-ILLUSTRATIVE] displaced-heat value; P14 replaces,Economic insulation,Y,P08
+A-081,Installed insulation cost incl. cladding,"25,000",INR/m³,[ASSUMED-ILLUSTRATIVE]; P14 replaces (OI-27),Economic insulation,Y,P08
+A-082,Interconnecting piping per case (until P09 line list),"60 m hot + 60 m cold, NPS 4",m,[ASSUMED-ILLUSTRATIVE],"Piping loss, tracing",Y,P08
+A-083,Hours per year storage is hot,7200,h/yr,300 d × 24 h (DBP-17),Economic insulation,N,P08
+A-084,Oil-line maintain temperature and tracing safety factor,20 °C; ×1.2,°C; –,11 °C pumpability + 9 K (SRC-03); factor assumed,Tracing duty,N,P08
+A-085,Freeze tracing on water dead legs/instrument legs only,—,—,Engineering judgement (sky radiation on small bores),Utilities,N,P08

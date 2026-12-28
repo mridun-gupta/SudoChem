@@ -1,0 +1,813 @@
+{
+ "meta": {
+  "title": "Hydraulic network (CALC-09 layout)",
+  "source": "calc09_engine.NET; lengths, elevations, fittings [ASSUMED-ILLUSTRATIVE] A-086",
+  "provenance": "ASSUMED-ILLUSTRATIVE",
+  "note": "dz_rule: expression in the elevation variables of equipment_basis.hydraulics (const = use dz)"
+ },
+ "pipe": {
+  "columns": [
+   "nps",
+   "OD_mm",
+   "wall_mm"
+  ],
+  "units": [
+   "1",
+   "mm",
+   "mm"
+  ],
+  "rows": [
+   [
+    "2",
+    60.3,
+    3.91
+   ],
+   [
+    "2.5",
+    73.0,
+    5.16
+   ],
+   [
+    "3",
+    88.9,
+    5.49
+   ],
+   [
+    "4",
+    114.3,
+    6.02
+   ],
+   [
+    "5",
+    141.3,
+    6.55
+   ],
+   [
+    "6",
+    168.3,
+    7.11
+   ]
+  ],
+  "source": "ASME B36.10M Sch 40 standard dimensions (not opened; VERIFY OI-25)"
+ },
+ "K3": {
+  "columns": [
+   "type",
+   "K1",
+   "Ki",
+   "Kd"
+  ],
+  "units": [
+   "1",
+   "1",
+   "1",
+   "in^0.3"
+  ],
+  "rows": [
+   [
+    "elbow90",
+    800,
+    0.091,
+    4.0
+   ],
+   [
+    "gate",
+    300,
+    0.037,
+    3.9
+   ],
+   [
+    "ball",
+    300,
+    0.017,
+    3.5
+   ],
+   [
+    "globe",
+    1500,
+    1.7,
+    3.6
+   ],
+   [
+    "check",
+    1500,
+    0.46,
+    4.0
+   ],
+   [
+    "tee_run",
+    200,
+    0.091,
+    4.0
+   ]
+  ],
+  "source": "SRC-48 (Darby 3-K), SRC-49 tee run"
+ },
+ "KFIX": {
+  "columns": [
+   "type",
+   "K"
+  ],
+  "units": [
+   "1",
+   "1"
+  ],
+  "rows": [
+   [
+    "tee_branch",
+    2.0
+   ],
+   [
+    "entrance",
+    0.5
+   ],
+   [
+    "exit",
+    1.0
+   ]
+  ],
+  "source": "SRC-49 tee branch; A-091 entrance/exit"
+ },
+ "network": {
+  "Base": [
+   {
+    "tag": "L-101",
+    "circuit": "Charge (field-driven)",
+    "from_": "S-101 interface",
+    "to": "Hot header",
+    "fluid": "water",
+    "T_C": 210,
+    "L": 40,
+    "dz_rule": "z_top_b",
+    "dz": 11.6676036576155,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 6
+     },
+     {
+      "type": "gate",
+      "n": 1
+     },
+     {
+      "type": "check",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "4"
+   },
+   {
+    "tag": "L-102",
+    "circuit": "Charge (field-driven)",
+    "from_": "Hot header",
+    "to": "TK-101A…D top diffuser (each)",
+    "fluid": "water",
+    "T_C": 210,
+    "L": 10,
+    "dz_rule": "const",
+    "dz": 0,
+    "fittings": [
+     {
+      "type": "tee_branch",
+      "n": 1
+     },
+     {
+      "type": "elbow90",
+      "n": 2
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "2",
+     "2.5",
+     "3"
+    ],
+    "service": "discharge",
+    "share": 0.25,
+    "nps_python": "2"
+   },
+   {
+    "tag": "L-103",
+    "circuit": "Charge (field-driven)",
+    "from_": "TK-101 bottom diffuser (each)",
+    "to": "Cold header",
+    "fluid": "water",
+    "T_C": 150,
+    "L": 10,
+    "dz_rule": "z_pump - z_bot_b",
+    "dz": -1.0,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 2
+     },
+     {
+      "type": "gate",
+      "n": 1
+     },
+     {
+      "type": "tee_run",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "2",
+     "2.5",
+     "3"
+    ],
+    "service": "discharge",
+    "share": 0.25,
+    "nps_python": "2"
+   },
+   {
+    "tag": "L-104",
+    "circuit": "Charge (field-driven)",
+    "from_": "Cold header",
+    "to": "S-102 interface",
+    "fluid": "water",
+    "T_C": 150,
+    "L": 40,
+    "dz_rule": "const",
+    "dz": 0,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 6
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "4"
+   },
+   {
+    "tag": "L-201",
+    "circuit": "Discharge P-201",
+    "from_": "TK-101 top port (each) → hot header",
+    "to": "HX-D inlet",
+    "fluid": "water",
+    "T_C": 210,
+    "L": 30,
+    "dz_rule": "z_hx - z_top_b",
+    "dz": -10.6676036576155,
+    "fittings": [
+     {
+      "type": "tee_branch",
+      "n": 1
+     },
+     {
+      "type": "elbow90",
+      "n": 6
+     },
+     {
+      "type": "gate",
+      "n": 2
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "L-202",
+    "circuit": "Discharge P-201",
+    "from_": "HX-D outlet",
+    "to": "P-201 suction",
+    "fluid": "water",
+    "T_C": 150,
+    "L": 5,
+    "dz_rule": "z_pump - z_hx",
+    "dz": -0.5,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 2
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "suction",
+    "share": 1.0,
+    "nps_python": "5"
+   },
+   {
+    "tag": "L-203",
+    "circuit": "Discharge P-201",
+    "from_": "P-201 discharge",
+    "to": "Cold header → TK-101 bottom (each)",
+    "fluid": "water",
+    "T_C": 150,
+    "L": 30,
+    "dz_rule": "z_bot_b - z_pump",
+    "dz": 1.0,
+    "fittings": [
+     {
+      "type": "check",
+      "n": 1
+     },
+     {
+      "type": "gate",
+      "n": 2
+     },
+     {
+      "type": "elbow90",
+      "n": 6
+     },
+     {
+      "type": "tee_branch",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "R-401",
+    "circuit": "Min-flow recirculation",
+    "from_": "P-201 discharge",
+    "to": "P-201 suction (via cooler-free orifice to TK-101 bottom)",
+    "fluid": "water",
+    "T_C": 150,
+    "L": 15,
+    "dz_rule": "const",
+    "dz": 0,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 3
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "2",
+     "2.5"
+    ],
+    "service": "discharge",
+    "share": 0.3,
+    "nps_python": "2"
+   }
+  ],
+  "Alt-1": [
+   {
+    "tag": "L-101",
+    "circuit": "Charge (field-driven in)",
+    "from_": "S-101 interface",
+    "to": "TK-201 top distributor",
+    "fluid": "oil",
+    "T_C": 300,
+    "L": 40,
+    "dz_rule": "z_topd1",
+    "dz": 8.339656185974867,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 6
+     },
+     {
+      "type": "gate",
+      "n": 1
+     },
+     {
+      "type": "check",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "L-102",
+    "circuit": "Charge P-101",
+    "from_": "TK-201 bottom nozzle",
+    "to": "P-101 suction",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 6,
+    "dz_rule": "z_pump - z_botd1",
+    "dz": -0.09999999999999998,
+    "fittings": [
+     {
+      "type": "entrance",
+      "n": 1
+     },
+     {
+      "type": "elbow90",
+      "n": 2
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "4",
+     "5",
+     "6"
+    ],
+    "service": "suction",
+    "share": 1.0,
+    "nps_python": "5"
+   },
+   {
+    "tag": "L-103",
+    "circuit": "Charge P-101",
+    "from_": "P-101 discharge",
+    "to": "S-102 interface",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 40,
+    "dz_rule": "const",
+    "dz": 0,
+    "fittings": [
+     {
+      "type": "check",
+      "n": 1
+     },
+     {
+      "type": "gate",
+      "n": 2
+     },
+     {
+      "type": "elbow90",
+      "n": 6
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "L-201",
+    "circuit": "Discharge P-201",
+    "from_": "TK-201 top nozzle",
+    "to": "HX-D inlet",
+    "fluid": "oil",
+    "T_C": 300,
+    "L": 20,
+    "dz_rule": "z_hx - z_topd1",
+    "dz": -7.339656185974867,
+    "fittings": [
+     {
+      "type": "entrance",
+      "n": 1
+     },
+     {
+      "type": "elbow90",
+      "n": 4
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "L-202",
+    "circuit": "Discharge P-201",
+    "from_": "HX-D outlet",
+    "to": "P-201 suction",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 5,
+    "dz_rule": "z_pump - z_hx",
+    "dz": -0.5,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 2
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "4",
+     "5",
+     "6"
+    ],
+    "service": "suction",
+    "share": 1.0,
+    "nps_python": "5"
+   },
+   {
+    "tag": "L-203",
+    "circuit": "Discharge P-201",
+    "from_": "P-201 discharge",
+    "to": "TK-201 bottom distributor",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 20,
+    "dz_rule": "z_botd1 - z_pump",
+    "dz": 0.09999999999999998,
+    "fittings": [
+     {
+      "type": "check",
+      "n": 1
+     },
+     {
+      "type": "gate",
+      "n": 2
+     },
+     {
+      "type": "elbow90",
+      "n": 4
+     },
+     {
+      "type": "exit",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "R-401",
+    "circuit": "Min-flow recirculation",
+    "from_": "P-201 discharge",
+    "to": "TK-201 bottom",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 15,
+    "dz_rule": "const",
+    "dz": 0,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 3
+     },
+     {
+      "type": "gate",
+      "n": 1
+     },
+     {
+      "type": "exit",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "2",
+     "2.5"
+    ],
+    "service": "discharge",
+    "share": 0.3,
+    "nps_python": "2"
+   }
+  ],
+  "Alt-2": [
+   {
+    "tag": "L-101",
+    "circuit": "Charge (field-driven)",
+    "from_": "S-101 interface",
+    "to": "TES-301 supply headers",
+    "fluid": "oil",
+    "T_C": 300,
+    "L": 40,
+    "dz_rule": "z_mod",
+    "dz": 2.4,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 6
+     },
+     {
+      "type": "gate",
+      "n": 1
+     },
+     {
+      "type": "check",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "L-102",
+    "circuit": "Charge (field-driven)",
+    "from_": "TES-301 return headers",
+    "to": "S-102 interface",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 40,
+    "dz_rule": "-z_mod",
+    "dz": -2.4,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 6
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "L-201",
+    "circuit": "Discharge P-201",
+    "from_": "TES-301 outlet headers",
+    "to": "HX-D inlet",
+    "fluid": "oil",
+    "T_C": 300,
+    "L": 25,
+    "dz_rule": "z_hx - z_mod",
+    "dz": -1.4,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 6
+     },
+     {
+      "type": "gate",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "L-202",
+    "circuit": "Discharge P-201",
+    "from_": "HX-D outlet (TK-302 tie-in)",
+    "to": "P-201 suction",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 5,
+    "dz_rule": "z_pump - z_hx",
+    "dz": -0.5,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 2
+     },
+     {
+      "type": "gate",
+      "n": 1
+     },
+     {
+      "type": "tee_run",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "4",
+     "5",
+     "6"
+    ],
+    "service": "suction",
+    "share": 1.0,
+    "nps_python": "5"
+   },
+   {
+    "tag": "L-203",
+    "circuit": "Discharge P-201",
+    "from_": "P-201 discharge",
+    "to": "TES-301 inlet headers",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 25,
+    "dz_rule": "z_mod - z_pump",
+    "dz": 1.9,
+    "fittings": [
+     {
+      "type": "check",
+      "n": 1
+     },
+     {
+      "type": "gate",
+      "n": 2
+     },
+     {
+      "type": "elbow90",
+      "n": 6
+     }
+    ],
+    "candidates": [
+     "3",
+     "4",
+     "5"
+    ],
+    "service": "discharge",
+    "share": 1.0,
+    "nps_python": "3"
+   },
+   {
+    "tag": "R-401",
+    "circuit": "Min-flow recirculation",
+    "from_": "P-201 discharge",
+    "to": "TK-302",
+    "fluid": "oil",
+    "T_C": 160,
+    "L": 15,
+    "dz_rule": "const",
+    "dz": 5.5,
+    "fittings": [
+     {
+      "type": "elbow90",
+      "n": 3
+     },
+     {
+      "type": "gate",
+      "n": 1
+     },
+     {
+      "type": "exit",
+      "n": 1
+     }
+    ],
+    "candidates": [
+     "2",
+     "2.5"
+    ],
+    "service": "discharge",
+    "share": 0.3,
+    "nps_python": "2"
+   }
+  ]
+ }
+}

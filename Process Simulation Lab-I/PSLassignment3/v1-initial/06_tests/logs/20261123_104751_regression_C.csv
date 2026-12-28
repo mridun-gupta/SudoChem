@@ -1,0 +1,17 @@
+ID,Quantity,Expected,Model,Unit,Tol_type,Tolerance,Abs_err,Rel_err,Status,Owner
+C-E01,"Nominal stored energy",24.12787775,24.1278777521,MWh_th,rel,0.002,2.08606e-09,8.64584e-11,PASS,energy_balance
+C-E02,"Usable energy per cycle",16,16,MWh_th,rel,0.001,2.46914e-13,1.54321e-14,PASS,energy_balance
+C-E03,"Charge energy per cycle",16.33393937,16.3339395646,MWh_th,rel,0.005,1.94579e-07,1.19126e-08,PASS,energy_balance
+C-E04,"Discharged energy at storage boundary",16.03605366,16.0360536559,MWh_th,rel,0.005,4.08428e-09,2.54693e-10,PASS,energy_balance
+C-E05,"Storage efficiency",0.9817627759,0.981762764122,–,abs,0.002,1.17784e-08,1.19972e-08,PASS,energy_balance
+C-E06,"Round-trip efficiency",0.9795554908,0.979555479359,–,abs,0.002,1.14412e-08,1.168e-08,PASS,energy_balance
+C-E07,"Exergy efficiency (KPI)",0.7388910936,0.738891098575,–,abs,0.005,4.97523e-09,6.73338e-09,PASS,entropy_exergy
+C-E08,"Exergy destruction per cycle",1790.728762,1790.72873836,kWh,rel,0.01,2.36399e-05,1.32013e-08,PASS,entropy_exergy
+C-E09,"Entropy generation per cycle",21622.08131,21622.0810267,kJ/K,rel,0.01,0.000283348,1.31045e-08,PASS,entropy_exergy
+C-E10,"Gouy–Stodola residual |Ex_D(balance) − T₀S_gen| / Ex_D",0.0001202587209,0.000120259297543,–,abs,0.001,5.76643e-10,4.79502e-06,PASS,entropy_exergy
+C-R-eps_t,"Mass closure residual eps_t",7.477097199e-15,6.08394836325e-15,% (A§7.12),abs,0.01,1.39315e-15,0.186322,PASS,material_balance
+C-R-eps_o,"Mass closure residual eps_o",5.440136622e-15,4.42651867253e-15,% (A§7.12),abs,0.01,1.01362e-15,0.186322,PASS,material_balance
+C-R-eps_N2,"Mass closure residual eps_N2",0,0,% (A§7.12),abs,0.01,0,0,PASS,material_balance
+C-R-E_res_o,"Energy residual E_res_o",-1.080000559e-05,-1.08007134332e-05,kWh per cycle,abs,16.3339,7.07843e-10,6.5541e-05,PASS,energy_balance
+C-E11,"Pumping electricity per cycle",58.63447587,58.6344777073,kWh_e,rel,0.02,1.83726e-06,3.13342e-08,PASS,energy_balance
+C-E12,"Utilisation",0.6631333333,0.663133333333,–,abs,0.003,3.3323e-11,5.02508e-11,PASS,energy_balance

@@ -1,0 +1,701 @@
+{
+ "case": "C",
+ "title": "Boundary case — Alt-1 at design-minimum ambient (2 °C), turndown 0.30 and maximum viscosity (cold restart 60 °C oil)",
+ "configuration": "Alt-1",
+ "frozen": "2026-11-22 (P16)",
+ "status": "FROZEN — change only with a Change_Log entry",
+ "storage": {
+  "CALC07": {
+   "D": 7.0,
+   "H_bed": 7.289656185974867,
+   "H_shell": 9.169042912839497,
+   "V_bed": 280.5388464329119,
+   "e_v_kWh_m3": 90.30575252525253,
+   "E_nom_MWh": 24.127877752086057,
+   "filler_t": 526.0103370617098,
+   "oil_t": 99.27796855583848,
+   "dV_oil": 14.600512286345687,
+   "bearing_kPa": 164.33640732992654,
+   "t_one_foot_mm": 4.078344500934157,
+   "G_eff": 1.3898000000000001,
+   "e_v_cst": 90.1909255050505,
+   "oil_vapour_kg_cycle": 6.99190563186715
+  },
+  "T_hot_C": 300.0,
+  "T_cold_C": 160.0,
+  "cfg_CALC10": {
+   "T101": 573.15,
+   "Tret_hx": 433.15,
+   "dint": 3.0,
+   "p": 106325.0,
+   "p102": 601325.0,
+   "t_ins": 0.3750000000000001,
+   "gas": "hot",
+   "M_store": 625288.3056175483,
+   "M_oil": 102019.96855583848,
+   "Ta": 300.15
+  }
+ },
+ "insulation_thickness_m": 0.3750000000000001,
+ "lines": [
+  {
+   "tag": "L-101",
+   "circuit": "Charge (field-driven in)",
+   "fluid": "Therminol 66",
+   "T_nom_C": 300.0,
+   "NPS": "3",
+   "ID_mm": 77.9,
+   "L_m": 40.0,
+   "n_parallel": 1,
+   "dz_m": 8.34,
+   "fittings": "elbow90×6; gate×1; check×1",
+   "service": "discharge",
+   "flow_share": 1.0
+  },
+  {
+   "tag": "L-102",
+   "circuit": "Charge P-101",
+   "fluid": "Therminol 66",
+   "T_nom_C": 160.0,
+   "NPS": "5",
+   "ID_mm": 128.2,
+   "L_m": 6.0,
+   "n_parallel": 1,
+   "dz_m": -0.1,
+   "fittings": "entrance×1; elbow90×2; gate×1",
+   "service": "suction",
+   "flow_share": 1.0
+  },
+  {
+   "tag": "L-103",
+   "circuit": "Charge P-101",
+   "fluid": "Therminol 66",
+   "T_nom_C": 160.0,
+   "NPS": "3",
+   "ID_mm": 77.9,
+   "L_m": 40.0,
+   "n_parallel": 1,
+   "dz_m": 0.0,
+   "fittings": "check×1; gate×2; elbow90×6",
+   "service": "discharge",
+   "flow_share": 1.0
+  },
+  {
+   "tag": "L-201",
+   "circuit": "Discharge P-201",
+   "fluid": "Therminol 66",
+   "T_nom_C": 300.0,
+   "NPS": "3",
+   "ID_mm": 77.9,
+   "L_m": 20.0,
+   "n_parallel": 1,
+   "dz_m": -7.34,
+   "fittings": "entrance×1; elbow90×4; gate×1",
+   "service": "discharge",
+   "flow_share": 1.0
+  },
+  {
+   "tag": "L-202",
+   "circuit": "Discharge P-201",
+   "fluid": "Therminol 66",
+   "T_nom_C": 160.0,
+   "NPS": "5",
+   "ID_mm": 128.2,
+   "L_m": 5.0,
+   "n_parallel": 1,
+   "dz_m": -0.5,
+   "fittings": "elbow90×2; gate×1",
+   "service": "suction",
+   "flow_share": 1.0
+  },
+  {
+   "tag": "L-203",
+   "circuit": "Discharge P-201",
+   "fluid": "Therminol 66",
+   "T_nom_C": 160.0,
+   "NPS": "3",
+   "ID_mm": 77.9,
+   "L_m": 20.0,
+   "n_parallel": 1,
+   "dz_m": 0.1,
+   "fittings": "check×1; gate×2; elbow90×4; exit×1",
+   "service": "discharge",
+   "flow_share": 1.0
+  },
+  {
+   "tag": "R-401",
+   "circuit": "Min-flow recirculation",
+   "fluid": "Therminol 66",
+   "T_nom_C": 160.0,
+   "NPS": "2",
+   "ID_mm": 52.5,
+   "L_m": 15.0,
+   "n_parallel": 1,
+   "dz_m": 0.0,
+   "fittings": "elbow90×3; gate×1; exit×1",
+   "service": "discharge",
+   "flow_share": 0.3
+  }
+ ],
+ "design_basis": {
+  "Q_dis_W": 2000000.0,
+  "tau_dis_h": 8.0,
+  "E_use_MWh": 16.0,
+  "Q_ch_W": 2406000.0,
+  "charge_window_h": 7.0,
+  "T_min_deliv_C": 180.0,
+  "T_return_user_C": 140.0,
+  "dT_approach_K": 10.0,
+  "p_user_bar_a": 15.0,
+  "cycles_per_yr": 300,
+  "standby_days": 65,
+  "availability": 0.95,
+  "life_yr": 25,
+  "turndown": 0.3,
+  "max_flow_factor": 1.25,
+  "ambient_C": {
+   "min": 2.0,
+   "mean": 27.0,
+   "max": 46.0,
+   "extreme_PP": 49.0
+  },
+  "wind_m_s": 5.0,
+  "T0_K": 298.15,
+  "P0_Pa": 101325.0,
+  "schedule_h": {
+   "D1": 2,
+   "C": 7,
+   "H1": 1,
+   "D2": 6,
+   "H2": 8
+  },
+  "source": "Design_Basis_v1.csv DBP-03…31; A-106"
+ },
+ "properties": {
+  "water": "CoolProp 6.x IAPWS-95 (\"Water\"); MATLAB may use XSteam/IAPWS-IF97 — expected deviation < 0.05 % in ρ, h, cₚ over 140–230 °C, covered by tolerances",
+  "T66": "SRC-03 table (calc10_props.T66_*): ρ, cₚ linear in T; μ ln μ–1/T; p_v ln p–1/T; CoolProp INCOMP::T66 only for μ below 149 °C",
+  "nitrogen": "CoolProp \"Nitrogen\"",
+  "quartzite": "PR-F01 cₚ(T) (SRC-28); ρ 2 500 kg/m³; bed ε 0.25",
+  "concrete": "ρ 2 250; cₚ 1 026–1 181 J/kg·K; k 1.5 W/m·K (A-037r)",
+  "insulation": "mineral wool k(T) SRC-45 (A-042r)"
+ },
+ "hydraulics": {
+  "roughness_m": 4.5e-05,
+  "minor_loss": "3-K method (SRC-48/49); tee branch K 2.0; entrance 0.5; exit 1.0",
+  "friction": "Colebrook (Re >= 4000, Newton) with Haaland check; Churchill only for 2300 <= Re < 4000 (flagged); 64/Re below 2300 — as implemented in +hydraulics/friction.m (P23 text correction; no numerical change)",
+  "HX_D_dp_normal_kPa": {
+   "Base": 41.412532361042736,
+   "Alt-1": 27.884418266273286,
+   "Alt-2": 25.736935232903598
+  },
+  "strainer_dp_normal_kPa": 10.0,
+  "diffuser_K": 2.0,
+  "eta_pump": 0.6,
+  "eta_motor": 0.9,
+  "eta_vfd": 0.95,
+  "service_factor": 1.15,
+  "head_margin": 1.1,
+  "NPSH3_m": 3.0,
+  "v_suction_max": 1.0,
+  "v_discharge_max": 2.5
+ },
+ "heat_loss": {
+  "model": "CALC-08 surface model (conduction k(T), external convection, radiation ε 0.15, sky T−20 K, thermal-bridge factor)",
+  "bridges": {
+   "Base": 0.15,
+   "Alt1": 0.1,
+   "Alt2": 0.1
+  },
+  "foundation": "0.5 m layer k 0.15 on soil k 1.0, shape factor S = 2D, ground 27 °C"
+ },
+ "cost": {
+  "model": "calc14_model.py (Towler correlations, CEPCI 532.9 → 812.8, FX ₹94.1997/USD, hybrid factors)",
+  "inputs": {
+   "FX": {
+    "name": "Exchange rate",
+    "unit": "INR/USD",
+    "low": 94.1997,
+    "base": 94.1997,
+    "high": 94.1997
+   },
+   "CEPCI10": {
+    "name": "CEPCI of correlation basis (Jan 2010, USGC)",
+    "unit": "–",
+    "low": 532.9,
+    "base": 532.9,
+    "high": 532.9
+   },
+   "CEPCI26": {
+    "name": "CEPCI used for 2026 (latest annual = 2025)",
+    "unit": "–",
+    "low": 800.0,
+    "base": 812.8,
+    "high": 830.0
+   },
+   "LF": {
+    "name": "Location factor, India vs USGC",
+    "unit": "–",
+    "low": null,
+    "base": 1.02,
+    "high": 1.02
+   },
+   "FER": {
+    "name": "Equipment erection factor f_er",
+    "unit": "–",
+    "low": 0.3,
+    "base": 0.3,
+    "high": 0.3
+   },
+   "FEL": {
+    "name": "Electrical factor f_el (process equipment)",
+    "unit": "–",
+    "low": 0.2,
+    "base": 0.2,
+    "high": 0.2
+   },
+   "FC": {
+    "name": "Civil factor f_c (process equipment)",
+    "unit": "–",
+    "low": 0.3,
+    "base": 0.3,
+    "high": 0.3
+   },
+   "FS": {
+    "name": "Structures & buildings factor f_s (process equipment)",
+    "unit": "–",
+    "low": 0.2,
+    "base": 0.2,
+    "high": 0.2
+   },
+   "OS": {
+    "name": "Offsites fraction of direct cost",
+    "unit": "–",
+    "low": 0.0,
+    "base": 0.1,
+    "high": 0.3
+   },
+   "DE": {
+    "name": "Design & engineering fraction",
+    "unit": "–",
+    "low": 0.2,
+    "base": 0.3,
+    "high": 0.4
+   },
+   "X": {
+    "name": "Contingency fraction",
+    "unit": "–",
+    "low": 0.1,
+    "base": 0.1,
+    "high": 0.25
+   },
+   "COMM": {
+    "name": "Commissioning & start-up, fraction of direct cost",
+    "unit": "–",
+    "low": 0.02,
+    "base": 0.03,
+    "high": 0.05
+   },
+   "TK201CF": {
+    "name": "Thermocline tank complexity factor on cone-roof correlation (distributors, 300 °C, internals)",
+    "unit": "–",
+    "low": 1.1,
+    "base": 1.3,
+    "high": 1.6
+   },
+   "REGCF": {
+    "name": "Concrete-module tube register factor on U-tube S&T correlation (no shell)",
+    "unit": "–",
+    "low": 0.6,
+    "base": 0.8,
+    "high": 1.0
+   },
+   "T66L": {
+    "name": "Therminol 66 price",
+    "unit": "INR/L",
+    "low": 650,
+    "base": 850,
+    "high": 1050
+   },
+   "RHOT66": {
+    "name": "T66 density at 25 °C",
+    "unit": "kg/L",
+    "low": 1.005,
+    "base": 1.005,
+    "high": 1.005
+   },
+   "QZ": {
+    "name": "Quartzite filler price (proxy: 20 mm coarse aggregate, Jaipur)",
+    "unit": "INR/t",
+    "low": 1062,
+    "base": 1298,
+    "high": 1534
+   },
+   "QZF": {
+    "name": "Filler grading/washing premium on aggregate price",
+    "unit": "–",
+    "low": 1.2,
+    "base": 1.5,
+    "high": 2.0
+   },
+   "SAND": {
+    "name": "Silica sand price (proxy: M-sand, Jaipur)",
+    "unit": "INR/t",
+    "low": 1652,
+    "base": 2006,
+    "high": 2360
+   },
+   "CONC": {
+    "name": "Ready-mix concrete M30, delivered",
+    "unit": "INR/m3",
+    "low": 5600,
+    "base": 6500,
+    "high": 7700
+   },
+   "CONCHT": {
+    "name": "High-temperature concrete mix premium (Alt-2 storage concrete)",
+    "unit": "–",
+    "low": 1.2,
+    "base": 1.5,
+    "high": 2.0
+   },
+   "CONCPL": {
+    "name": "Concrete placing, formwork and curing (storage modules)",
+    "unit": "INR/m3",
+    "low": 1500,
+    "base": 2000,
+    "high": 3000
+   },
+   "REBAR": {
+    "name": "Reinforcement steel (TMT Fe500D)",
+    "unit": "INR/kg",
+    "low": 59,
+    "base": 62,
+    "high": 65
+   },
+   "REBARQ": {
+    "name": "Reinforcement quantity in foundations",
+    "unit": "kg/m3",
+    "low": 80,
+    "base": 100,
+    "high": 120
+   },
+   "FORM": {
+    "name": "Foundation formwork, labour and excavation",
+    "unit": "INR/m3",
+    "low": 2000,
+    "base": 3000,
+    "high": 4500
+   },
+   "FDNINS": {
+    "name": "Insulating foundation layer (foam-glass/insulating concrete)",
+    "unit": "INR/m3",
+    "low": 15000,
+    "base": 25000,
+    "high": 40000
+   },
+   "INSMAT": {
+    "name": "Mineral wool (LRB) material",
+    "unit": "INR/m3",
+    "low": 6420,
+    "base": 7500,
+    "high": 8573
+   },
+   "INSCLAD": {
+    "name": "Insulation application + aluminium cladding",
+    "unit": "INR/m2",
+    "low": 861,
+    "base": 1100,
+    "high": 1400
+   },
+   "PIPE": {
+    "name": "CS seamless pipe material",
+    "unit": "INR/kg",
+    "low": 90,
+    "base": 110,
+    "high": 130
+   },
+   "PIPEM": {
+    "name": "Installed-piping multiplier on pipe material (fittings, supports, fabrication, erection, NDT)",
+    "unit": "–",
+    "low": 2.0,
+    "base": 2.5,
+    "high": 3.5
+   },
+   "XV": {
+    "name": "Actuated on/off valve, installed",
+    "unit": "INR/each",
+    "low": 100000,
+    "base": 150000,
+    "high": 250000
+   },
+   "CV": {
+    "name": "Control valve, installed",
+    "unit": "INR/each",
+    "low": 150000,
+    "base": 250000,
+    "high": 400000
+   },
+   "PSV": {
+    "name": "Relief valve / PVRV, installed (sizing NOT RUN, OI-41)",
+    "unit": "INR/each",
+    "low": 80000,
+    "base": 120000,
+    "high": 200000
+   },
+   "NRV": {
+    "name": "Check valve, installed",
+    "unit": "INR/each",
+    "low": 40000,
+    "base": 60000,
+    "high": 100000
+   },
+   "OILV": {
+    "name": "Fire-safe premium on valves in hot-oil service",
+    "unit": "–",
+    "low": 1.2,
+    "base": 1.3,
+    "high": 1.5
+   },
+   "INST": {
+    "name": "Field instrument incl. cabling and loop check",
+    "unit": "INR/tag",
+    "low": 40000,
+    "base": 60000,
+    "high": 90000
+   },
+   "PLC": {
+    "name": "PLC/HMI/UPS system (lump)",
+    "unit": "INR",
+    "low": 1500000,
+    "base": 2500000,
+    "high": 4000000
+   },
+   "HT": {
+    "name": "Electric heat tracing incl. controllers, installed",
+    "unit": "INR/m",
+    "low": 1000,
+    "base": 1500,
+    "high": 2500
+   },
+   "PK601": {
+    "name": "PK-601 N₂ PSA + booster + receiver package (lump)",
+    "unit": "INR",
+    "low": 2500000,
+    "base": 4000000,
+    "high": 6000000
+   },
+   "PK704": {
+    "name": "PK-704 make-up water package (lump)",
+    "unit": "INR",
+    "low": 500000,
+    "base": 800000,
+    "high": 1200000
+   },
+   "FA701": {
+    "name": "Flame arrester FA-701 (lump)",
+    "unit": "INR",
+    "low": 100000,
+    "base": 200000,
+    "high": 300000
+   },
+   "IAPK": {
+    "name": "Instrument-air package for Alt cases (lump)",
+    "unit": "INR",
+    "low": 300000,
+    "base": 500000,
+    "high": 800000
+   },
+   "N2ALT": {
+    "name": "Small N₂ supply for Alt blanket (lump, D-13.2)",
+    "unit": "INR",
+    "low": 600000,
+    "base": 1000000,
+    "high": 1500000
+   },
+   "ELEC": {
+    "name": "Electricity energy charge (Rajasthan large industry)",
+    "unit": "INR/kWh",
+    "low": 5.2,
+    "base": 6.5,
+    "high": 7.8
+   },
+   "DEMAND": {
+    "name": "Demand charge",
+    "unit": "INR/kVA/month",
+    "low": 300,
+    "base": 300,
+    "high": 380
+   },
+   "PF": {
+    "name": "Power factor for demand",
+    "unit": "–",
+    "low": 0.9,
+    "base": 0.9,
+    "high": 0.9
+   },
+   "DMW": {
+    "name": "Demineralised water",
+    "unit": "INR/m3",
+    "low": 150,
+    "base": 210,
+    "high": 300
+   },
+   "CWP": {
+    "name": "Cooling water",
+    "unit": "INR/m3",
+    "low": 5,
+    "base": 10,
+    "high": 20
+   },
+   "CHEM": {
+    "name": "Water-conditioning chemicals",
+    "unit": "INR/kg",
+    "low": 200,
+    "base": 300,
+    "high": 500
+   },
+   "ETP": {
+    "name": "Wastewater treatment at host ETP",
+    "unit": "INR/m3",
+    "low": 20,
+    "base": 30,
+    "high": 50
+   },
+   "HAZ": {
+    "name": "Hazardous waste (used oil, oil-wet solids) handling/disposal",
+    "unit": "INR/t",
+    "low": 8000,
+    "base": 12000,
+    "high": 20000
+   },
+   "NONHAZ": {
+    "name": "Non-hazardous solid waste disposal",
+    "unit": "INR/t",
+    "low": 1000,
+    "base": 2000,
+    "high": 3000
+   },
+   "FTE": {
+    "name": "Operator time attributable to TES",
+    "unit": "FTE",
+    "low": 0.15,
+    "base": 0.25,
+    "high": 0.5
+   },
+   "WAGE": {
+    "name": "Loaded cost per operator FTE",
+    "unit": "INR/yr",
+    "low": 400000,
+    "base": 600000,
+    "high": 900000
+   },
+   "OVH": {
+    "name": "Supervision and overhead on labour",
+    "unit": "–",
+    "low": 0.25,
+    "base": 0.5,
+    "high": 0.65
+   },
+   "MAINT": {
+    "name": "Maintenance and repairs",
+    "unit": "fraction of FCI/yr",
+    "low": 0.01,
+    "base": 0.02,
+    "high": 0.04
+   },
+   "INSUR": {
+    "name": "Insurance",
+    "unit": "fraction of FCI/yr",
+    "low": 0.004,
+    "base": 0.004,
+    "high": 0.01
+   },
+   "QTW": {
+    "name": "Water-chemistry laboratory analysis",
+    "unit": "INR/sample",
+    "low": 2000,
+    "base": 3000,
+    "high": 5000
+   },
+   "QTO": {
+    "name": "Heat-transfer-oil laboratory analysis (flash point, viscosity, acidity, boilers)",
+    "unit": "INR/sample",
+    "low": 10000,
+    "base": 15000,
+    "high": 25000
+   },
+   "INSPV": {
+    "name": "Statutory/periodic inspection per item",
+    "unit": "INR/item/yr",
+    "low": 30000,
+    "base": 50000,
+    "high": 100000
+   },
+   "CHEAT": {
+    "name": "Value of charged heat (C_feed)",
+    "unit": "INR/kWh_th",
+    "low": 0.0,
+    "base": 0.0,
+    "high": 4.0
+   },
+   "AVAIL": {
+    "name": "Storage availability",
+    "unit": "–",
+    "low": 0.98,
+    "base": 0.95,
+    "high": 0.9
+   },
+   "DISC": {
+    "name": "Discount rate (real)",
+    "unit": "–",
+    "low": 0.08,
+    "base": 0.1,
+    "high": 0.12
+   },
+   "LIFE": {
+    "name": "Economic life",
+    "unit": "yr",
+    "low": 30,
+    "base": 25,
+    "high": 20
+   },
+   "BACKUP": {
+    "name": "Backup heat cost during storage downtime (memo)",
+    "unit": "INR/kWh_th",
+    "low": 4.0,
+    "base": 4.0,
+    "high": 4.0
+   },
+   "ACCL": {
+    "name": "Expected accuracy, low",
+    "unit": "–",
+    "low": -0.3,
+    "base": -0.3,
+    "high": -0.3
+   },
+   "ACCH": {
+    "name": "Expected accuracy, high",
+    "unit": "–",
+    "low": 0.5,
+    "base": 0.5,
+    "high": 0.5
+   }
+  },
+  "location_factor_cases": {
+   "towler": 1.02,
+   "calibrated": 0.29914803400726264
+  }
+ },
+ "boundary_modifiers": {
+  "ambient_C": 2.0,
+  "wind_m_s": 5.0,
+  "flow_factor_min": 0.3,
+  "flow_factor_max": 1.25,
+  "T_oil_restart_C": 60.0,
+  "PP_check": {
+   "ambient_C": 49.0,
+   "wind_m_s": 0.0
+  },
+  "CALC10_run": "Alt-1|cold_day"
+ }
+}

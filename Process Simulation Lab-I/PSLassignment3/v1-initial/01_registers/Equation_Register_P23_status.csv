@@ -1,0 +1,98 @@
+Eq ID,"Status (P23b; supersedes the P23a overlay, kept as Equation_Register_P23a_status_superseded.csv)",Implementing location (P22b audit / P23b),Note
+EQ-A5.1,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"material_balance.m:48-50,59-63",per-period tank and overall CV with accumulation
+EQ-A5.2a,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,energy_balance.m:38,
+EQ-A5.2b,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+hx/design.m:41,60","A = NTU·Cmin/U (ε-NTU form, equivalent to Q = UAFΔT_lm)"
+EQ-A5.3,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/pump_power.m:3; +hydraulics/pump_eval.m:23,P_hyd = Δp·Q_v ≡ ρgQ_vH; P_shaft = P_hyd/η_p
+EQ-A5.4,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,entropy_exergy.m:32,entropy_exergy.m:67 tank CV and :71 overall CV; sign Q into CV (loss enters +Q/Ta)
+EQ-A5.5a,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,entropy_exergy.m:32,"entropy_exergy.m:113; balance-form check :100,115"
+EQ-A5.5b,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,entropy_exergy.m:98-100,overall-CV exergy balance with accumulation
+EQ-A5.6a,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hx/design.m:60,A_req = NTU·Cmin/U_o
+EQ-A5.6b,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+vessel/size_storage.m:29-35,V_working check only (CALC-07 CB.4); sizing uses mass route
+EQ-A7.12,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,material_balance.m:26; material_balance.m:75,"material_balance.m:63,72; Alt-1/2 medium term from flows not inventory state (P22b-08)"
+EQ-A8.15,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,energy_balance.m:12; energy_balance.m:38; energy_balance.m:106 …,
+EQ-A16.17,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:29-45,extended per EQ-C05
+EQ-A17.12,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:46-54,by-product BYP = 0
+EQ-S01,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,energy_balance.m:137; +vessel/size_storage.m:28-29,m[h(T_hot)−h(T_cold)] from EOS table
+EQ-S02,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,energy_balance.m:38,approximation not used (energy_balance.m:38 header)
+EQ-S03,DOCUMENT-ONLY (CALC-07); not coded — P23b 2026-11-25,CALC-07 CB.2 hand calculation,Error bound is a hand-calc check; independent X-cpmid 0.193 %
+EQ-S04,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,equipment_sizing.m:368,
+EQ-S05,NOT APPLICABLE — P23b 2026-11-25,—,no PCM case
+EQ-S06,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,energy_balance.m:7; energy_balance.m:38; energy_balance.m:51 …,energy_balance.m:56 E_nom = E_dis/[η(f_use − f_hold)]; E_use_cap = f_use·E_nom; but eb.E_use (l.95) = delivered — D22-03 symbol clash remains in code
+EQ-S07,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,energy_balance.m:100,η_st = E_dis/E_ch; η_rt = E_use(delivered)/E_ch
+EQ-V01,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,material_balance.m:46-47; +cycle/run_cycle.m:236,zone masses updated per step
+EQ-V02,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+vessel/size_storage.m:32,"V = M/ρ(T,p)"
+EQ-V03,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,equipment_sizing.m:353,+vessel/size_storage.m:35 V_gross = (V_hot + ΔV_ext)/(1 − f_ullage)
+EQ-V04,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,equipment_sizing.m:369,+vessel/size_storage.m:33
+EQ-V05,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+vessel/size_storage.m:41,"P_bottom = P_design_g + ρ_c g H (design basis, full height, cold density)"
+EQ-V06,"IMPLEMENTED; T_sat computed from p_op (P23b, TS-P23-03) — P23b 2026-11-25","+vessel/size_storage.m:26; equipment_sizing.m st_storage (T_sat_op = ptab.uinv(props.sat,1,p_op))",D22-08 fixed in P23b
+EQ-V07,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,material_balance.m:26; +cycle/build.m:14; +cycle/gas_state.m:3 …,
+EQ-V08,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,material_balance.m:26,
+EQ-V09,IMPLEMENTED P23b (screening); TS-P23-04 — P23b 2026-11-25,equipment_sizing.m vacuum_check (st_storage),Implemented in P23b: closed-cool-down screening for Base and Alt-1; Alt-2 TK-302 not evaluated
+EQ-V10,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,equipment_sizing.m:359; equipment_sizing.m:360; +vessel/size_storage.m:8 …,+vessel/size_storage.m:42 UG-27(c)(1) form; head :43 UG-32(d) 2:1 form
+EQ-H01,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/seg_dp.m:9-10,v = ṁ/(ρA)
+EQ-H02,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/seg_dp.m:10,
+EQ-H03,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/friction.m:8,Re < 2300
+EQ-H04,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+hydraulics/friction.m:10,12-20","Colebrook (Newton on 1/√f, |Δx|<1e-12) for Re ≥ 4000 — matches register; P23 overlay text 'Churchill all-regime' is WRONG (D22-05 reopened as P22b-03)"
+EQ-H05,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+hydraulics/friction.m:10,28",Haaland as check value f_check
+EQ-H06,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+hydraulics/friction.m:9,32-35","Churchill only 2300–4000, flagged 'TRANSITIONAL'; Alt-2 register helper circuit.m:140 uses Colebrook in 2300–4000 without the flag"
+EQ-H07,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/seg_dp.m:12,
+EQ-H08,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/kfit.m:10,3-K (Darby) with D in inches; KFIX table for entrance/exit/tee branch
+EQ-H09,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+hydraulics/seg_dp.m:17; +hydraulics/circuit.m:51,70",lines ρgΔz; vessel column with mean density
+EQ-H10,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+hydraulics/circuit.m:48,67,93,121",Q²-scaled HX/strainer; Alt-1/2 HX ×(μ/μ_ref)^0.2 (undocumented in register)
+EQ-H11,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/circuit.m:131-134,Ergun with Re_p = ρud/(μ(1−ε)); validity for bimodal bed not established (OI-28)
+EQ-H12,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/system_curve.m:9,
+EQ-H13,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/circuit.m:108; +hydraulics/pump_eval.m:11,H = Δp_loop/(ρ_s g) on closed loop (velocity-head terms cancel)
+EQ-H14,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/pump_eval.m:22-25,"H_r = 1.10·H_max; P_shaft at (Q_max, H_r); P_in = P_shaft(normal)/η_m; IEC ≥ SF·P_shaft"
+EQ-H15,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hydraulics/pump_eval.m:24; +hydraulics/circuit.m:53,NPSHa = (p_suction − p_v)/(ρg) + v²/2g; strainer on suction side
+EQ-L01,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,equipment_sizing.m:49,"+thermal/surface.m:30 (cyl), :32 (plane, heads use one area for conduction and convection — small underestimate)"
+EQ-L02,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+thermal/surface.m:38,"radiation as εσA(Ts⁴−Tsur⁴), Tsur = Ta − ΔT_sky for 'hup'"
+EQ-L03,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+thermal/surface.m:18,37-38",Ts by fzero (TolX 1e-10); wall steel resistance neglected (stated in CALC-08)
+EQ-L04,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+thermal/h_conv.m:2,+thermal/h_conv.m:16
+EQ-L05,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+thermal/h_conv.m:34,
+EQ-L06,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+thermal/h_conv.m:36,
+EQ-L07,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+thermal/h_conv.m:21,range flag Ra<1e4 or >1e11
+EQ-L08,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+thermal/h_conv.m:40,"n = 3, assisting"
+EQ-L09,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,equipment_sizing.m:374; +thermal/foundation.m:2,+thermal/foundation.m:6 S = 2D disk shape factor
+EQ-L10,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+thermal/case_loss.m:13,f_tb × body
+EQ-L11,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,energy_balance.m:38,+thermal/cooldown.m:16 ode45 RelTol 1e-8
+EQ-X01,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hx/lmtd.m:4-7,temperature-cross error; arithmetic mean if |ΔT1−ΔT2| ≤ 1e-9·max (register: 1e-6 K)
+EQ-X02,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+hx/design.m:22,36","F = NTU_cf/NTU_N (ε-NTU route, EQ-X05)"
+EQ-X03,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hx/effectiveness.m:6,
+EQ-X04,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hx/design.m:47,outside-area referenced incl. wall ln term and both fouling factors
+EQ-T01,NOT IMPLEMENTED — superseded by EQ-T00 (two-zone model) — P23b 2026-11-25,—,P22b-02: future work (validated thermocline model)
+EQ-T02,NOT IMPLEMENTED — superseded by EQ-T00 (zone approach δ) — P23b 2026-11-25,—,P22b-02
+EQ-T03,NOT IMPLEMENTED — superseded by EQ-T00 (two-zone model) — P23b 2026-11-25,—,P22b-02: f_use is an input
+EQ-T04,"NOT IMPLEMENTED AS REGISTERED — superseded by EQ-T00 (zone model, internal approach) — P23b 2026-11-25",—,P22b-02
+EQ-T00,"IMPLEMENTED (as-built model; added to register P23b, P22b-02) — P23b 2026-11-25","+cycle/build.m, run_cycle.m","as-built model, P22b-02"
+EQ-E01,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"entropy_exergy.m:67,71",transient form with ΔS of CV
+EQ-E02,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,property_models.m:35; property_models.m:39,
+EQ-E03,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+cycle/run_cycle.m (sg_hxd, sg_tank_loss, sg_line_loss accumulators); entropy_exergy.m:72-74","by source; Q_loss booked at T_a (27 °C), dead state 25 °C"
+EQ-E04,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cycle/run_cycle.m (sg_friction); entropy_exergy.m:73,friction dissipation at tank temperature
+EQ-E05,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,entropy_exergy.m:128-132,"two-parcel adiabatic mixing of the transition-zone mass; reported separately (ex.strat), not in XD_total"
+EQ-E06,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,property_models.m:39,
+EQ-E07,NOT APPLICABLE — P23b 2026-11-25,—,"∫ form/EOS used instead (entropy_exergy.m:48 Xs from tabulated h, s) — correct per register condition"
+EQ-E08,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"entropy_exergy.m:88,98",heat exergy Q(1−T0/Ta); W_el as pure exergy
+EQ-E09,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,entropy_exergy.m:121-122,"η_ex,KPI = X_use/(X_ch + W_el)"
+EQ-X10,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,entropy_exergy.m:97-100,
+EQ-C01,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:10,CEPCI ratio × LF × FX
+EQ-C02,NOT USED (Towler correlations EQ-C07 replace capacity scaling) — P23b 2026-11-25,—,Re-mapped in P23b
+EQ-C03,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/crf.m:3,with i → 0 guard
+EQ-C04,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:57-59,"denominator E_use_cycle (= delivered 16 MWh, eb.E_use energy_balance.m:95) — D22-03 naming persists in code"
+EQ-C05,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:29-45,explicit C(1)…C(18) lines
+EQ-C06,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:46-54,V(1..9) + F(1..6); downtime cost as memo MEMO_DT only (not in OPEX)
+EQ-B01,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,energy_balance.m:39; +cycle/build.m:14; +cycle/run_cycle.m:15,
+EQ-B02,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,material_balance.m:26,
+EQ-B03,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,energy_balance.m:39; utilities_model.m:36; +cycle/run_cycle.m:15,
+EQ-X05,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hx/effectiveness.m:7-12; +hx/design.m:20-23,
+EQ-X06,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hx/tube_side.m:6-9,Petukhov f; Gnielinski; ΔP Np(fL/d+4)ρv²/2. Independently re-derived: ΔP within 0.11 % (X22-HX-dP)
+EQ-X07,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+hx/shell_side.m:6-12,Kern; De constant 0.907 (= exact triangular-pitch derivation; some texts print 0.917); μ_w correction omitted
+EQ-X08,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,equipment_sizing.m:336,Kv = Q√(SG/ΔP)
+EQ-U01,IMPLEMENTED (tag located); BODY NOT LINE-AUDITED — P23b 2026-11-25,utilities_model.m:36,
+EQ-U02,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,utilities_model.m:80,
+EQ-U03,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,utilities_model.m:164,
+EQ-U04,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,utilities_model.m:168,E (MWh) × EF (t/MWh)
+EQ-U05,DOCUMENT-ONLY (CALC-13); not coded — P23b 2026-11-25,CALC-13 §3 flash fraction,Re-mapped in P23b
+EQ-C07,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:23,
+EQ-C08,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,"+cost/compute.m:10,23",
+EQ-C09,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:30-40,
+EQ-C10,IMPLEMENTED; AUDITED P22b (line-referenced) — P23b 2026-11-25,+cost/compute.m:58-59,(FCI·CRF + OPEX)/(E_use·N·A·1000); independently re-derived (X22-LCOH)

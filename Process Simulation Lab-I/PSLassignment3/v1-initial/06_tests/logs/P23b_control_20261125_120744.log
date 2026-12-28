@@ -1,0 +1,34 @@
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+ENERGY-025 run_tests('control'): 25 tests on Octave 8.4.0, output /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_120744
+PASS     CT-01                    
+PASS     CT-02                    
+PASS     CT-03                    
+PASS     CT-04                    
+PASS     CT-05                    
+PASS     CT-06                    
+PASS     CT-07                    
+PASS     CT-08                    
+FAIL     CT-09                    ENERGY025:tf:controlFail: time to final state: expected <= 20 s from the condition onset, actual 83.6 s
+PASS     CT-10                    
+PASS     CT-11                    
+PASS     CT-12                    
+PASS     CT-13                    
+PASS     CT-14                    
+PASS     CT-15                    
+PASS     CT-16                    
+PASS     CT-17                    
+PASS     CT-18                    
+PASS     CT-19                    
+PASS     CT-20                    
+PASS     CT-21                    
+PASS     CT-22                    
+PASS     CT-23                    
+PASS     CT-24                    
+PASS     CT-25                    
+25 tests: 24 PASS, 1 FAIL, 0 NOT RUN  ->  /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_120744
+TOTALS PASS=24 FAIL=1

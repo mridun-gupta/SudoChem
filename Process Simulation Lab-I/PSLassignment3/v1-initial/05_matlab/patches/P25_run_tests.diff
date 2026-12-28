@@ -1,0 +1,13 @@
+--- patches/run_tests.m.pre_P25	2026-11-25 14:11:35.907879412 +0000
++++ tests/run_tests.m	2026-11-25 14:11:35.918278127 +0000
+@@ -31,7 +31,9 @@
+ root = fileparts(here);
+ addpath(root);                            % only long enough to call START_HERE ...
+ ctx = START_HERE('Tests', true);
+-rmpath(root);                             % ... root itself is never left on the path
++pp = strsplit(path, pathsep);             % ... root itself is never left on the path. P25 (P25-01): not rmpath(root),
++pp(strcmp(pp, root)) = [];                %   which Octave 8.4 maps to "." and refuses when pwd == root
++path(strjoin(pp, pathsep));
+ cleanup = onCleanup(@() path(entryPath)); %#ok<NASGU>
+ 
+ stamp = datestr(now, 'yyyymmdd_HHMMSS');

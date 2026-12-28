@@ -1,0 +1,45 @@
+ID,Parameter,Base value,Range,Distribution (planned),Source of uncertainty,Owner phase
+U-01,Q̇_dis (DBP-03),2 MW_th,0.25–20 MW_th,Uniform (scale study),Assumed scale,P15
+U-02,τ_dis (DBP-04),8 h,4–16 h,Uniform,Assumed schedule,P15
+U-03,T_min delivered (DBP-10),180 °C,150–250 °C,Uniform,User process unknown,P15
+U-04,T_ret user return (DBP-11),140 °C,100–170 °C (salt re-screen if ≥250),Uniform,User process unknown (DR-47),P03 gate / P15
+U-05,Base T_hot / T_cold,210 / 150 °C,190–230 / 140–170 °C,Uniform,Design choice,P15
+U-06,Alt T_hot / T_cold,300 / 160 °C,250–330 / 150–200 °C,Uniform,Design choice,P15
+U-07,Water properties (IAPWS),CoolProp,±0.1–1 %,Normal,Reference EOS (low),P05
+U-08,Therminol 66 properties,CoolProp fit,±2–5 % (verify vs TF8695),Normal,Manufacturer fit,P05
+U-09,"Quartzite/sand ρ, c_p; porosity",2640 kg/m³; 900 J/kg·K; 0.30,±10 %; 0.25–0.40,Uniform,UNSOURCED-ESTIMATE,P05
+U-10,"Concrete ρ, c_p, k",2250; 950; 1.2,±15 %,Uniform,UNSOURCED-ESTIMATE,P05
+U-11,Usable fraction of stratified/thermocline storage,0.83 implied (Heineken check),0.70–0.95,Triangular,Single field data point,P07/P15
+U-12,Ambient design min/mean/max; wind,2/27/46 °C; 5 m/s,−2–8 / 24–30 / 42–50 °C; 1–10 m/s,Uniform,Screening climate sources,P05/P08
+U-13,Insulation k(T),TBD P05,±20 %,Normal,Material data,P08
+U-14,Pipe roughness; minor-loss K,TBD P05/P09,±30–50 %,Uniform,Handbook scatter,P09
+U-15,Pump/motor efficiency,TBD P05,η_p 0.55–0.80; η_m 0.90–0.96,Uniform,No vendor curves,P09/P15
+U-16,Equipment cost correlations,TBD P05/P14,−30 % / +50 % (screening class),Triangular,Correlation accuracy,P14
+U-17,Electricity tariff (Rajasthan industrial),TBD P05,±20 %,Uniform,Tariff revisions,P14/P15
+U-18,Discount rate; life,TBD P14; 25 yr,8–14 %; 20–30 yr,Uniform,Financial assumptions,P14/P15
+U-19,Pressure-vessel cost premium (base),TBD P14,wide,—,Indian fabrication cost data sparse (R-01),P14
+U-20,Charged-heat value c_heat,0 INR/kWh_th,0 – levelised solar-heat cost,—,User decision TI-28,P14
+U-09r,Quartzite cₚ; ρ; bed ε (supersedes U-09),PR-F01; 2500; 0.25,±5 %; ±5 %; 0.22–0.30,Uniform,"Measured cₚ (Australian rock, air); ρ literature; ε salt-filled",P15
+U-10r,Concrete cₚ; k (supersedes U-10),1026–1181; 1.5,±10 %; 1.2–2.0,Uniform,Secondary/snippet data,P15
+U-21,Therminol 66 μ(T),Table + ln μ–1/T,±10 %,Normal,Manufacturer only; CoolProp −5.7 % at 160 °C,P09/P15
+U-22,Therminol 66 p_v(T),31 kPa at 300 °C,±10 %,Uniform,Manufacturer only,P07/P13
+U-23,Insulation k(T) (A-042),0.045–0.090,±20 %,Uniform,Assumed,P08/P15
+U-24,Cladding emissivity (A-043),0.15,0.05–0.3,Uniform,Assumed,P08
+U-25,Pipe roughness (A-045),4.5e-5 m,±50 %,Uniform,Assumed,P09
+U-26,Wind speed (DBP-30),5 m/s,1–10 m/s,Uniform,Not obtained from database,P08/P15
+U-27,Usable fraction f_use (supersedes U-11 by case),Base 0.90; Alt-1 0.69; Alt-2 0.75,0.80–0.95; 0.60–0.80; 0.60–0.85,Triangular,Assumed / salt-model transfer,P08/P15
+U-28,Granular lateral coefficient K (Alt-1 wall),0.4,0.3–1.0 (ratcheting),Uniform,Assumed,P15
+U-29,Allowable stress SA-516 Gr 70,138 / 129.6 MPa,±10 % (edition),Uniform,Secondary source,P15
+U-30,Heat-loss model multiplier (real vs idealised),1.0,1–3,Uniform,Sandia comparison: model 26–43 % of reported (single data point),P15
+U-31,Insulation k(T),SRC-45,+0 / +15 %,Uniform,Manufacturer spread (PAROC ≈+10 %),P15
+U-32,HX-D ΔP (A-088),0.5 bar,0.2–1.0 bar,Uniform,Assumed; ≈50 % of base pump head,P11/P15
+U-33,Pump/motor efficiency (A-094),0.60/0.90,0.45–0.75 / 0.85–0.93,Uniform,Assumed,P15
+U-34,Gas-space vapour saturation (A-107),saturated (upper bound),50–100 % of saturation,Uniform,Mass-transfer-limited humidity in the ullage; affects base steam venting ≈ ×0.5–1,P11/P15
+U-35,Transition-zone mixing fraction (A-113),1.0,0.25–1.0,Uniform,Parametric EQ-E05 add-on; to be replaced by 1-D model,P17
+U-36,Idle-line cool-down (lumped model),"exponential, liquid-full lines",±30 % on restart loss,Uniform,"Line geometry, insulation of fittings, drain-back practice",P11/P15
+U-37,Shell-side h and ΔP (Kern method),as computed,±25 % (or worse for baffled shells),Uniform,Simplified method; Bell-Delaware/vendor rating needed,P11 detail / P15
+U-38,Controls/instrument/panel-cooling load,1.5 kW,0.8–3.0 kW,Uniform,No vendor/IO list; Jodhpur panel cooling,P14/P15
+U-39,PSA N₂ specific energy,0.32 kWh/Nm³,0.19–0.50,Triangular,Manufacturer claims; purity; part-load,P15
+U-40,Instrument-air bleed,0.3 Nm³/h per positioner,0.05–0.6,Uniform,Positioner type not chosen,P15
+U-41,Grid emission factor,0.675 tCO₂/MWh,0.675–0.758,Discrete,Factor version/margin choice; state mix,P15
+U-42,Standby-day thermal loss,H2 rate × 24 h,−30 %/0,Uniform,Upper bound: no store cool-down,P15

@@ -1,0 +1,6 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+TS-P23-02,p23-unit,PASS,"",4.516,Octave 8.4.0
+TS-P23-03,p23-unit,PASS,"",1.397,Octave 8.4.0
+TS-P23-04,p23-unit,PASS,"",2.784,Octave 8.4.0
+TS-P23-05,p23-unit,FAIL,"ENERGY025:tf:assertFailed: TS-P23-05 concrete warning missing for Alt-2",2.863,Octave 8.4.0
+TS-P23-06,p23-unit,PASS,"",5.224,Octave 8.4.0

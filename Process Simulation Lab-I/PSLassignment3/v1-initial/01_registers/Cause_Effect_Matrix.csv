@@ -1,0 +1,17 @@
+Interlock,Cause,Close XV-101,Close XV-103,XV-102 to DIVERT,Interface SP → 0,Trip P-201A/B,Start standby pump,Open FV-401,Close PV-601A,Close PV-601B,Stop P-704,Close XV-1x1/x2 (affected vessel),Close all XV-1A1…D2,Signal user backup,Inhibit pump start,Inhibit charging,Sequence → HOLD,Sequence → SAFE STATE,Classification
+IL-01,LAHH-101x (LSHH) overfill,X,X,,X,,,,,,X,,,,,,X,,SIF-1 candidate
+IL-02,LALL-101x (LSLL) low-low,X,,,,X,,,,,,X,,,,,,X,SIF-2 candidate
+IL-03,PAHH-601 overpressure,X,X,,X,,,,X,,,,,,,,X,,SIF-3 candidate
+IL-04,PALL-601 cushion loss,X,X,,X,,,,,X,,,,,,,,,SIF-5 candidate
+IL-05,TAHH-101 / TAHH-101P overtemperature,X,X,X,X,,,,,,,,,,,,X,,SIF-4 candidate
+IL-07,FALL-201 or PALL-201A/B (pump protection),,,,,X(running),,X,,,,,,X,,,X,,BPCS
+IL-08,YA/VAHH/TAHH-205/206/PDAHH (duty pump fault),,,,,X(duty),X,,,,,,,,,,,,BPCS
+IL-09,TALL-302 off-spec product,,,,,X,,,,,,,,X,,,X,,BPCS
+IL-10,FALL-301 loss of user flow,,,,,X,,,,,,,,X,,,X,,BPCS
+IL-11,AAH-704 make-up quality,,,,,,,,,,X,,,,,,,,BPCS
+IL-12,LALL-302 (Alt-2) oil low,,,,,X,,,,,,,,,,,,X,BPCS
+IL-13,TALL-HT (Alt) cold line,,,,,,,,,,,,,,X,,,,BPCS
+IL-14,TAHH-FND (Alt) foundation,X,,,X,,,,,,,,,,,X,,,BPCS
+IL-15,ZDA-XV discordance,,,,,,,,,,,,,,,,X,,BPCS
+IL-16,XA-COM communications loss,X,X,X,X,X(I/O failsafe),,X,X,X,,,,,,,,X,BPCS I/O failsafe
+IL-17,XA-PWR / ESD-1 (power loss or push-button),X,X,X,X,X,,X,X,X,X,X,X,X,,,,X,ESD — candidate independent function

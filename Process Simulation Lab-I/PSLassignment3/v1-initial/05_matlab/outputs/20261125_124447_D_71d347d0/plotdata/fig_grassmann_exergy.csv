@@ -1,0 +1,14 @@
+stage,item,value
+-,-,J/cycle
+input,X_ch + W_el,2.460392246e+10
+destroyed,tank_loss,255938665.6
+destroyed,tank_internal,1387402564
+destroyed,line_loss,226911257.5
+destroyed,friction_pump,24349120.4
+destroyed,drive,4460773.712
+destroyed,hxd,4774891573
+destroyed,vent_throttle,757.9033527
+lost (waste),heat_loss,8282921.249
+lost (waste),vent_gas,4364.009511
+lost (waste),drain,8482.123216
+output,X_use,1.792167312e+10

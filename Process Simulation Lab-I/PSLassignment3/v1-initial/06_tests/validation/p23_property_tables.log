@@ -1,0 +1,8 @@
+t66_src03      cp         max |dev| = 0.3863 %
+t66_src03      k          max |dev| = 0.1966 %
+t66_src03      mu         max |dev| = 6.0121 %
+t66_src03      rho        max |dev| = 0.2311 %
+water_liquid   cp         max |dev| = 0.0811 %
+water_liquid   h-h(150C)  max |dev| = 0.0784 %
+water_liquid   rho        max |dev| = 0.0012 %
+water_sat      psat       max |dev| = 0.0176 %

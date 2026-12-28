@@ -1,0 +1,62 @@
+LF_basis,line,description,cost,cost_crore
+-,-,-,INR,INR crore
+towler,C01,storage equipment,28822169.12,2.882216912
+towler,C02,process equipment,24644845.97,2.464484597
+towler,C03,erection,16040104.52,1.604010452
+towler,C04,electrical,4928969.193,0.4928969193
+towler,C05,C&I,7393453.79,0.739345379
+towler,C06,structures,4928969.193,0.4928969193
+towler,C07,foundations,1944600,0.19446
+towler,C08,piping,455991.25,0.045599125
+towler,C09,valves,2054000,0.2054
+towler,C10,instruments + PLC,4600000,0.46
+towler,C11,insulation,1198406.992,0.1198406992
+towler,C12,heat tracing,225000,0.0225
+towler,C13,storage media,7802898.224,0.7802898224
+towler,C14,ISBL subtotal,105039408.2,10.50394082
+towler,C15,OSBL,10503940.82,1.050394082
+towler,C16,design & engineering,32322135.25,3.232213525
+towler,C17,contingency,11554334.91,1.155433491
+towler,C18,commissioning + first heat-up,3151182.247,0.3151182247
+towler,FCI,fixed capital investment,162571001.5,16.25710015
+towler,item,TES-301A–D tube registers,28822169.12,2.882216912
+towler,item,TK-302 expansion tank,2411850.486,0.2411850486
+towler,item,E-201 shells,10380203.72,1.038020372
+towler,item,P-201A/B pumps,2833217.287,0.2833217287
+towler,item,P-201A/B motors,867486.5625,0.08674865625
+towler,item,TK-703 drain/first-fill tank,2025182.421,0.2025182421
+towler,item,P-703 transfer pump,1238038.528,0.1238038528
+towler,item,P-703 motor,231314.249,0.0231314249
+towler,item,FC-301 foundation fans,3157552.709,0.3157552709
+towler,item,Instrument-air package,500000,0.05
+towler,item,N₂ blanket supply,1000000,0.1
+calibrated,C01,storage equipment,8453034.536,0.8453034536
+calibrated,C02,process equipment,8287975.655,0.8287975655
+calibrated,C03,erection,5022303.057,0.5022303057
+calibrated,C04,electrical,1657595.131,0.1657595131
+calibrated,C05,C&I,2486392.696,0.2486392696
+calibrated,C06,structures,1657595.131,0.1657595131
+calibrated,C07,foundations,1944600,0.19446
+calibrated,C08,piping,455991.25,0.045599125
+calibrated,C09,valves,2054000,0.2054
+calibrated,C10,instruments + PLC,4600000,0.46
+calibrated,C11,insulation,1198406.992,0.1198406992
+calibrated,C12,heat tracing,225000,0.0225
+calibrated,C13,storage media,7802898.224,0.7802898224
+calibrated,C14,ISBL subtotal,45845792.67,4.584579267
+calibrated,C15,OSBL,4584579.267,0.4584579267
+calibrated,C16,design & engineering,12788242.11,1.278824211
+calibrated,C17,contingency,5043037.194,0.5043037194
+calibrated,C18,commissioning + first heat-up,1375373.78,0.137537378
+calibrated,FCI,fixed capital investment,69637025.03,6.963702503
+calibrated,item,TES-301A–D tube registers,8453034.536,0.8453034536
+calibrated,item,TK-302 expansion tank,707353.2658,0.07073532658
+calibrated,item,E-201 shells,3044330.918,0.3044330918
+calibrated,item,P-201A/B pumps,830932.7268,0.08309327268
+calibrated,item,P-201A/B motors,254418.5291,0.02544185291
+calibrated,item,TK-703 drain/first-fill tank,593950.3332,0.05939503332
+calibrated,item,P-703 transfer pump,363094.8937,0.03630948937
+calibrated,item,P-703 motor,67840.39493,0.006784039493
+calibrated,item,FC-301 foundation fans,926054.5934,0.09260545934
+calibrated,item,Instrument-air package,500000,0.05
+calibrated,item,N₂ blanket supply,1000000,0.1

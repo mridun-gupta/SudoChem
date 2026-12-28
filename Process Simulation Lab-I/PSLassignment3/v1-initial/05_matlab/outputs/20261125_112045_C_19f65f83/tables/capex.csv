@@ -1,0 +1,70 @@
+LF_basis,line,description,cost,cost_crore
+-,-,-,INR,INR crore
+towler,C01,storage equipment,19615023.37,1.961502337
+towler,C02,process equipment,28894411.93,2.889441193
+towler,C03,erection,14552830.59,1.455283059
+towler,C04,electrical,5778882.387,0.5778882387
+towler,C05,C&I,8668323.58,0.866832358
+towler,C06,structures,5778882.387,0.5778882387
+towler,C07,foundations,2380756.375,0.2380756375
+towler,C08,piping,460864.25,0.046086425
+towler,C09,valves,2210000,0.221
+towler,C10,instruments + PLC,5020000,0.502
+towler,C11,insulation,1242029.667,0.1242029667
+towler,C12,heat tracing,219000,0.0219
+towler,C13,storage media,87320032.54,8.732003254
+towler,C14,ISBL subtotal,182141037.1,18.21410371
+towler,C15,OSBL,18214103.71,1.821410371
+towler,C16,design & engineering,33910532.47,3.391053247
+towler,C17,contingency,20035514.08,2.003551408
+towler,C18,commissioning + first heat-up,5464231.112,0.5464231112
+towler,FCI,fixed capital investment,259765418.4,25.97654184
+towler,item,TK-201 thermocline tank,19615023.37,1.961502337
+towler,item,E-201 shells,9407568.522,0.9407568522
+towler,item,P-101A/B pumps,2911949.105,0.2911949105
+towler,item,P-101A/B motors,2272201.5,0.22722015
+towler,item,P-201A/B pumps,2833217.287,0.2833217287
+towler,item,P-201A/B motors,867486.5625,0.08674865625
+towler,item,E-701 vent condenser,858053.892,0.0858053892
+towler,item,V-701 knock-out pot,1905232.886,0.1905232886
+towler,item,TK-703 drain/first-fill tank,2025182.421,0.2025182421
+towler,item,P-703 transfer pump,1238038.528,0.1238038528
+towler,item,P-703 motor,231314.249,0.0231314249
+towler,item,FC-201 foundation fans,2644166.981,0.2644166981
+towler,item,FA-701 flame arrester,200000,0.02
+towler,item,Instrument-air package,500000,0.05
+towler,item,N₂ blanket supply,1000000,0.1
+calibrated,C01,storage equipment,5752740.86,0.575274086
+calibrated,C02,process equipment,9675642.025,0.9675642025
+calibrated,C03,erection,4628514.866,0.4628514866
+calibrated,C04,electrical,1935128.405,0.1935128405
+calibrated,C05,C&I,2902692.608,0.2902692608
+calibrated,C06,structures,1935128.405,0.1935128405
+calibrated,C07,foundations,2380756.375,0.2380756375
+calibrated,C08,piping,460864.25,0.046086425
+calibrated,C09,valves,2210000,0.221
+calibrated,C10,instruments + PLC,5020000,0.502
+calibrated,C11,insulation,1242029.667,0.1242029667
+calibrated,C12,heat tracing,219000,0.0219
+calibrated,C13,storage media,87320032.54,8.732003254
+calibrated,C14,ISBL subtotal,125682530,12.568253
+calibrated,C15,OSBL,12568253,1.2568253
+calibrated,C16,design & engineering,15279225.14,1.527922514
+calibrated,C17,contingency,13825078.3,1.38250783
+calibrated,C18,commissioning + first heat-up,3770475.9,0.37704759
+calibrated,FCI,fixed capital investment,171125562.3,17.11255623
+calibrated,item,TK-201 thermocline tank,5752740.86,0.575274086
+calibrated,item,E-201 shells,2759074.145,0.2759074145
+calibrated,item,P-101A/B pumps,854023.3822,0.08540233822
+calibrated,item,P-101A/B motors,666396.6779,0.06663966779
+calibrated,item,P-201A/B pumps,830932.7268,0.08309327268
+calibrated,item,P-201A/B motors,254418.5291,0.02544185291
+calibrated,item,E-701 vent condenser,251652.093,0.0251652093
+calibrated,item,V-701 knock-out pot,558771.2473,0.05587712473
+calibrated,item,TK-703 drain/first-fill tank,593950.3332,0.05939503332
+calibrated,item,P-703 transfer pump,363094.8937,0.03630948937
+calibrated,item,P-703 motor,67840.39493,0.006784039493
+calibrated,item,FC-201 foundation fans,775487.6018,0.07754876018
+calibrated,item,FA-701 flame arrester,200000,0.02
+calibrated,item,Instrument-air package,500000,0.05
+calibrated,item,N₂ blanket supply,1000000,0.1

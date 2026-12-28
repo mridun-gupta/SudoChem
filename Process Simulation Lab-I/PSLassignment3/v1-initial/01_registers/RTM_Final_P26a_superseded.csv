@@ -1,0 +1,28 @@
+Requirement ID,Requirement (summary),Final status,Evidence,Note / open item
+A§1,Modular engineering model; reproducible calculations; feasible operating conditions,PASS,"07_report/ENERGY025_Report.docx Ch.1,4; 05_matlab/src (13 modules); 06_tests/independent/indep_caseA.py",Reproducibility of the engine itself not re-observed (D22-01)
+A§2,"Design basis → flows, conditions, equipment, utilities, cost, control; base + ≥2 alternatives; operating window",PASS,Report Ch.1–9; Operating_Window_Final.md,"Base, Alt-1, Alt-2 on identical boundaries"
+A§3,"Boundary; steady state, start-up/shutdown, turndown, disturbance; hazards",PASS,"Report §3.1, Fig.3.1/3.3; Operating_Scenarios.md; Hazard_Screening.md; Control_Test_Cases.csv",
+A§4,Engineering inputs; illustrative basis marked; impact tested,PASS,Design_Basis_v1; Assumptions.csv; Uncertainty.csv; Validation_Report §4,
+A§5,"Minimum balance/design equations with assumptions, units, validity",PASS,Equation_Register.csv + Equation_Register_P23_status.csv; Report Ch.4 (Eq. 4.1–4.21),Code-line audit of package bodies BLOCKED (D22-01)
+A§6,Numerical algorithm incl. recycle iteration with logged convergence,PASS (with defect),"Report §4.7, Fig.4.1; main.m","E-201 fixed point not enforced (D22-04, patch prepared, not applied)"
+A§7,"Material balances, stream table, closure εm",PASS,"Report §3.2, §8.1; CALC-10_Balances.md; Stream_Register.csv",Closure values are prior engine/Python results; engine rerun BLOCKED
+A§8,"Energy balance, duty table",PASS,Report §8.2; CALC-10; CALC-11,
+A§9,Entropy balance and irreversibility sources,PASS,"Report §4.5, §8.2; entropy_exergy.m audit (Verification_Report §2.3)",
+A§10,"Exergy balance, T0, ranking, two improvement measures",PASS,Report §8.2 (M1–M5); CALC-10 §8–9,
+A§11,"Equipment selection, design calcs, datasheets",PASS (with finding),Report Ch.5–7; Datasheets_P11_all.md; CALC-07/08/09/11,Finding CA-01: P-201 datasheet field 5 still shows rated head 18.8 m (pre-P16) vs 17.19 m
+A§12,PFD and P&ID-level sketch,PASS,"04_drawings/PFD_Base.dot, PID_Sketch_Base.dot; Report Fig.3.1/3.2",
+A§13,Control philosophy and loop register,PASS,Control_Philosophy.md; Loop_Register.csv (26 loops); Report §9.1,
+A§14,"Modes, sequence, HMI, alarm register, fault simulation, BPCS vs SIS",PASS (with defect),State_Table.csv; Automation_State_Diagram.mmd; HMI_Spec.md; Alarm_Interlock_Register.csv; Cause_Effect_Matrix.csv; Control_Test_Cases.csv,CT-09 FAIL (OI-72); control tests not re-observed (D22-01); no SIL assigned
+A§15,"Utilities, environment, waste, Indian regulatory checks",PASS,CALC-13; Regulatory_Checklist.md (all VERIFY); Report §9.2,
+A§16,CAPEX screening with basis,PASS,CALC-14_CAPEX_OPEX.md; Report §9.4,
+A§17,"OPEX screening, fixed/variable, by-product",PASS,CALC-14 §3; Report §9.4,
+A§18,"≥6 sensitivity variables, OAT + multivariable, constraints",PASS (with finding),CALC-15; Operating_Window_Final.md; HANDOFF_P20; Report §9.5,PRCC convergence criterion not met (OI-81)
+A§19,"Process, solver, automation flowcharts",PASS (with finding),"Report Fig.3.3, 4.1, 9.1; 04_drawings/*.mmd",DR-P24-01: Solver_Flowchart.mmd v1.0 order differs from main.m
+A§20,"13 MATLAB modules, layered architecture",PASS (partial evidence),05_matlab/src/*.m (13 present); Software_Architecture.md,Helper packages absent from project (D22-01)
+A§21,GUI prototype with listed features,BLOCKED,05_matlab/gui/energy025_app.m; GUI_Manual_Test_Checklist.md,"Never rendered: MATLAB not available (OI-84); gui/+ui,+guictl absent"
+A§22,Variable dictionary and units,PASS,01_registers/Variable_Dictionary.csv; Report symbol list,
+A§23,"V&V: ≥3 cases, closures, comparisons, limiting cases, automation tests, verification matrix",PASS (partial),"06_tests/Verification_Report.md, Verification_Matrix.csv, Validation_Report.md",Engine cases/tests BLOCKED in P22–P26; Case A independently verified; B–D NOT RUN independently
+A§24,Python migration note,PASS,09_python_migration/Migration_Note.md,Optional port NOT RUN
+A§25,Technical report structure,PASS,07_report/ENERGY025_Report.docx/.pdf; HANDOFF_P24,
+A§26,Final submission package,BLOCKED (partial),00_admin/Final_Audit.md §3; ENERGY025_Submission.zip (session package),Full package must be built in the original workspace with make_submission.py (D22-01; RTM.csv and binaries not in project)
+A§27,Acceptance checklist (9 checks),PASS 7 / PARTIAL 1 / BLOCKED-part 1,00_admin/Final_Audit.md §2,

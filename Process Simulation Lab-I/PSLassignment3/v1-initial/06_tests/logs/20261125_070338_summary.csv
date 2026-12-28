@@ -1,0 +1,2 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+TS-EV-01,p20-integration,FAIL,"ENERGY025:tf:notClose: TS-EV-01 LCOH_T: model 12.2012797838 vs expected 12.2012797832 (rel tol 1e-12)",106.648,Octave 8.4.0

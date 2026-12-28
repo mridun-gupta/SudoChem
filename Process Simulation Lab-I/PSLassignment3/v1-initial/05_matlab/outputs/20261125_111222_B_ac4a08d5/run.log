@@ -1,0 +1,16 @@
+2026-11-25T11:12:22 | INFO  | main | ENERGY-025 main: case B, config /home/claude/ENERGY025/05_matlab/config/case_B.json (sha256 ac4a08d5c6dd), Octave 8.4.0
+2026-11-25T11:12:22 | INFO  | main | run folder /home/claude/ENERGY025/05_matlab/outputs/20261125_111222_B_ac4a08d5
+2026-11-25T11:12:22 | INFO  | input_validation | Alt-1: 25 assumed-data items, 0 warnings
+2026-11-25T11:12:23 | WARN  | property_models | Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r). (ENERGY025:property_models:extrapolated)
+2026-11-25T11:12:23 | INFO  | equipment_sizing | storage: E_nom 24.128 MWh, V_gross 352.9 m3
+2026-11-25T11:12:27 | INFO  | equipment_sizing | heat loss: t_ins 0.375 m (economic), Q 11.53 kW at case ambient
+2026-11-25T11:16:39 | INFO  | energy_balance | cycle pass 1: 247 s, converged yes, steps not converged 0, E_use 16.000 MWh, closure 4.45e-10
+2026-11-25T11:16:39 | INFO  | equipment_sizing | E-201 pass 1: A 73.74 m2, storage-side ΔP 27.884 kPa
+2026-11-25T11:20:43 | INFO  | energy_balance | cycle pass 2: 240 s, converged yes, steps not converged 0, E_use 16.000 MWh, closure 4.45e-10
+2026-11-25T11:20:43 | INFO  | equipment_sizing | E-201 pass 2: A 73.74 m2, storage-side ΔP 27.884 kPa
+2026-11-25T11:20:43 | INFO  | main | E-201 ΔP fixed point: |Δ| between passes 0.0 Pa (tolerance 100 Pa)
+2026-11-25T11:20:43 | INFO  | economics | FCI 25.98 INR crore, OPEX 78.92 INR lakh/yr, LCOH 8.006 INR/kWh_th (Towler LF), 5.398 (LF_cal)
+2026-11-25T11:20:43 | INFO  | main | scenarios/sensitivity: no studies requested (run sensitivity_optimisation('all', ...) for the plan)
+2026-11-25T11:20:43 | INFO  | validation_checks | validation: n=64, n_pass=64, n_fail_error=0, n_fail_warning=0, n_not_run=0, verdict=PASS
+2026-11-25T11:20:45 | INFO  | reporting_plots | 30 files written; figures: NOT RUN (Render false)
+2026-11-25T11:20:45 | INFO  | main | status COMPLETE_WITH_WARNINGS; outputs in /home/claude/ENERGY025/05_matlab/outputs/20261125_111222_B_ac4a08d5

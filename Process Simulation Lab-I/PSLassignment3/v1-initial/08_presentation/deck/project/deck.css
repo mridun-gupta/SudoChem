@@ -1,0 +1,30 @@
+body { font-family: 'Inter', Arial, sans-serif; color: #2B3445; }
+section { padding: 112px 128px 160px; background: #F7F6F2; counter-increment: page; }
+section.dark { background: #14213D; color: #D7DEEA; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: #14213D; }
+section.dark h1, section.dark h2 { color: #F7F6F2; }
+h1 { font-size: 88px; font-weight: 700; line-height: 1.05; margin-bottom: 40px; }
+h2 { font-size: 60px; font-weight: 700; line-height: 1.1; margin-bottom: 20px; }
+.eyebrow { font-size: 24px; font-weight: 600; color: #B5561C; letter-spacing: 2px; margin-bottom: 12px; }
+section.dark .eyebrow { color: #F0A46A; }
+.lead { font-size: 28px; line-height: 1.35; color: #4A5568; margin-bottom: 28px; }
+section.dark .lead { color: #BFCBDD; }
+.cards { display: flex; gap: 24px; margin-bottom: 28px; }
+.card { flex: 1; background: #FFFFFF; border-radius: 8px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(20,33,61,0.08); }
+.card.warn { background: #FBEBDD; }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #14213D; line-height: 1.1; margin-bottom: 6px; }
+.card .lbl { font-size: 24px; line-height: 1.3; color: #4A5568; }
+.body { display: flex; gap: 48px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+table { font-size: 26px; color: #2B3445; width: 100%; }
+tr.head { background: #14213D; }
+th { color: #F7F6F2; }
+ul.pts { font-size: 26px; line-height: 1.35; color: #2B3445; }
+ul.pts li { margin-bottom: 8px; }
+li.warn { color: #9A4515; }
+.fig { border-radius: 6px; background: #FFFFFF; object-fit: contain; }
+.foot { position: absolute; left: 128px; top: 960px; width: 1664px; font-size: 24px; color: #6B7487; }
+section.dark .foot { color: #9FB0C8; }
+.tag { font-size: 28px; font-weight: 600; background: #F0A46A; color: #14213D; padding: 8px 20px; border-radius: 24px; align-self: flex-start; }
+.covercol { display: flex; flex-direction: column; gap: 28px; width: 1500px; }
+section.dark ul.pts { color: #D7DEEA; }

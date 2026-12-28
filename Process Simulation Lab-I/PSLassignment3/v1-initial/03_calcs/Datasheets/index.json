@@ -1,0 +1,170 @@
+[
+ {
+  "tag": "TK-101A\u2013D",
+  "case": "Base",
+  "title": "Pressurised hot-water storage vessels",
+  "file": "DS_Base_TK-101A-D.md"
+ },
+ {
+  "tag": "E-201",
+  "case": "Base",
+  "title": "Discharge heat exchanger (HX-D)",
+  "file": "DS_Base_E-201.md"
+ },
+ {
+  "tag": "P-201A/B",
+  "case": "Base",
+  "title": "Discharge circulation pumps",
+  "file": "DS_Base_P-201A-B.md"
+ },
+ {
+  "tag": "E-701",
+  "case": "Base",
+  "title": "Cushion vent condenser (measure M4)",
+  "file": "DS_Base_E-701.md"
+ },
+ {
+  "tag": "S-201A/B",
+  "case": "Base",
+  "title": "Pump suction strainers",
+  "file": "DS_Base_S-201A-B.md"
+ },
+ {
+  "tag": "PK-601",
+  "case": "Base",
+  "title": "N\u2082 pressurisation package (cushion)",
+  "file": "DS_Base_PK-601.md"
+ },
+ {
+  "tag": "PK-704",
+  "case": "Base",
+  "title": "Treated make-up water package",
+  "file": "DS_Base_PK-704.md"
+ },
+ {
+  "tag": "SC-701 / X-703",
+  "case": "Base",
+  "title": "Sampling cooler and drain/waste route",
+  "file": "DS_Base_SC-701-X-703.md"
+ },
+ {
+  "tag": "VLV-Base",
+  "case": "Base",
+  "title": "Valve schedule (actuated, control, check, manual major)",
+  "file": "DS_Base_VLV-Base.md"
+ },
+ {
+  "tag": "PSV-Base",
+  "case": "Base",
+  "title": "Relief devices (preliminary list)",
+  "file": "DS_Base_PSV-Base.md"
+ },
+ {
+  "tag": "INS/HT-Base",
+  "case": "Base",
+  "title": "Insulation and heat-tracing schedule",
+  "file": "DS_Base_INS-HT-Base.md"
+ },
+ {
+  "tag": "TK-201",
+  "case": "Alt-1",
+  "title": "Thermocline storage tank (T66 + quartzite/sand)",
+  "file": "DS_Alt-1_TK-201.md"
+ },
+ {
+  "tag": "E-201",
+  "case": "Alt-1",
+  "title": "Discharge heat exchanger (HX-D), oil/water",
+  "file": "DS_Alt-1_E-201.md"
+ },
+ {
+  "tag": "P-201A/B",
+  "case": "Alt-1",
+  "title": "Discharge circulation pumps (oil)",
+  "file": "DS_Alt-1_P-201A-B.md"
+ },
+ {
+  "tag": "E-201",
+  "case": "Alt-2",
+  "title": "Discharge heat exchanger (HX-D), oil/water",
+  "file": "DS_Alt-2_E-201.md"
+ },
+ {
+  "tag": "P-201A/B",
+  "case": "Alt-2",
+  "title": "Discharge circulation pumps (oil)",
+  "file": "DS_Alt-2_P-201A-B.md"
+ },
+ {
+  "tag": "P-101A/B",
+  "case": "Alt-1",
+  "title": "Charge return pumps (oil)",
+  "file": "DS_Alt-1_P-101A-B.md"
+ },
+ {
+  "tag": "E-701/V-701/FA-701",
+  "case": "Alt-1",
+  "title": "Blanket vent system (oil-vapour condenser, knock-out pot, flame arrester)",
+  "file": "DS_Alt-1_E-701-V-701-FA-701.md"
+ },
+ {
+  "tag": "TK-703/P-703",
+  "case": "Alt-1",
+  "title": "Oil drain / first-fill tank and transfer pump",
+  "file": "DS_Alt-1_TK-703-P-703.md"
+ },
+ {
+  "tag": "TK-703/P-703",
+  "case": "Alt-2",
+  "title": "Oil drain / first-fill tank and transfer pump",
+  "file": "DS_Alt-2_TK-703-P-703.md"
+ },
+ {
+  "tag": "TES-301A\u2013D",
+  "case": "Alt-2",
+  "title": "Concrete storage modules with T66 tube register",
+  "file": "DS_Alt-2_TES-301A-D.md"
+ },
+ {
+  "tag": "TK-302",
+  "case": "Alt-2",
+  "title": "T66 expansion tank",
+  "file": "DS_Alt-2_TK-302.md"
+ },
+ {
+  "tag": "INS/HT-Alt-1",
+  "case": "Alt-1",
+  "title": "Insulation, heat tracing and N\u2082 blanket",
+  "file": "DS_Alt-1_INS-HT-Alt-1.md"
+ },
+ {
+  "tag": "INS/HT-Alt-2",
+  "case": "Alt-2",
+  "title": "Insulation, heat tracing and N\u2082 blanket",
+  "file": "DS_Alt-2_INS-HT-Alt-2.md"
+ },
+ {
+  "tag": "VLV/PSV-Alt-1",
+  "case": "Alt-1",
+  "title": "Valve and relief schedule (oil system)",
+  "file": "DS_Alt-1_VLV-PSV-Alt-1.md"
+ },
+ {
+  "tag": "VLV/PSV-Alt-2",
+  "case": "Alt-2",
+  "title": "Valve and relief schedule (oil system)",
+  "file": "DS_Alt-2_VLV-PSV-Alt-2.md"
+ },
+ {
+  "tag": "S-101A/B, S-201A/B",
+  "case": "Alt-1",
+  "title": "Pump suction strainers (oil)",
+  "file": "DS_Alt-1_S-101A-B_S-201A-B.md"
+ },
+ {
+  "tag": "S-201A/B",
+  "case": "Alt-2",
+  "title": "Pump suction strainers (oil)",
+  "file": "DS_Alt-2_S-201A-B.md"
+ }
+]

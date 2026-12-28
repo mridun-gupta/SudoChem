@@ -1,0 +1,1222 @@
+{
+ "meta": {
+  "title": "Equipment sizing basis (P19)",
+  "produced_by": "tools/make_p19_config.py",
+  "note": "Python reference: calc07_engine, calc08_engine, calc09_engine, calc11_engine (frozen P16)"
+ },
+ "vessel_base": {
+  "dT_sub": {
+   "value": 10.0,
+   "unit": "K",
+   "source": "A-053 subcooling margin (p_op = p_sat(T_hot + ΔT_sub))",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "P_design_g": {
+   "value": 25.0,
+   "unit": "bar_g",
+   "source": "A-033 design pressure placeholder",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "margin": {
+   "value": 0.05,
+   "unit": "1",
+   "source": "A-050 design margin on active inventory",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "f_dead": {
+   "value": 0.05,
+   "unit": "1",
+   "source": "A-052 diffuser dead-zone fraction",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "V_ext": {
+   "value": 3.0,
+   "unit": "m3",
+   "source": "A-054 external loop inventory",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "f_ullage": {
+   "value": 0.05,
+   "unit": "1",
+   "source": "A-053 minimum ullage at all-hot",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "S_allow": {
+   "value": 138000000.0,
+   "unit": "Pa",
+   "source": "A-047r SA-516 Gr 70 ≤ 260 °C (secondary, VERIFY)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "E_joint": {
+   "value": 0.85,
+   "unit": "1",
+   "source": "A-058 weld joint efficiency",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "CA": {
+   "value": 1.5,
+   "unit": "mm",
+   "source": "A-059 corrosion allowance (base)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "rho_steel": {
+   "value": 7850.0,
+   "unit": "kg/m3",
+   "source": "A-171 carbon steel",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "N_candidates": {
+   "value": [
+    3,
+    4,
+    5,
+    6,
+    8
+   ],
+   "unit": "1",
+   "source": "CALC-07 CB.4 search set",
+   "provenance": "SOURCED"
+  },
+  "D_candidates": {
+   "value": [
+    3.2,
+    3.6,
+    4.0
+   ],
+   "unit": "m",
+   "source": "CALC-07 CB.4 search set (A-057 D ≤ 4.0 m)",
+   "provenance": "SOURCED"
+  },
+  "H_max": {
+   "value": 18.0,
+   "unit": "m",
+   "source": "A-057",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "HD_min": {
+   "value": 2.5,
+   "unit": "1",
+   "source": "A-057",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "HD_max": {
+   "value": 4.5,
+   "unit": "1",
+   "source": "A-057",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "D_max": {
+   "value": 4.0,
+   "unit": "m",
+   "source": "A-057",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "head_area_factor": {
+   "value": 1.084,
+   "unit": "1",
+   "source": "2:1 ellipsoidal head surface ≈ 1.084 D² (screening, CALC-07)",
+   "provenance": "SOURCED"
+  },
+  "T_design_add": {
+   "value": 20.0,
+   "unit": "K",
+   "source": "A-055 design temperature margin",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "T_hot": {
+   "value": 210.0,
+   "unit": "degC",
+   "source": "DBP-13 storage hot temperature (Base)",
+   "provenance": "SOURCED"
+  },
+  "T_cold": {
+   "value": 150.0,
+   "unit": "degC",
+   "source": "DBP-14 storage cold temperature (Base)",
+   "provenance": "SOURCED"
+  }
+ },
+ "vessel_alt1": {
+  "eps": {
+   "value": 0.25,
+   "unit": "1",
+   "source": "A-035r bed porosity (SRC-06)",
+   "provenance": "SOURCED"
+  },
+  "rho_solid": {
+   "value": 2500.0,
+   "unit": "kg/m3",
+   "source": "A-036r (SRC-28)",
+   "provenance": "SOURCED"
+  },
+  "T_hot": {
+   "value": 300.0,
+   "unit": "degC",
+   "source": "DBP-13 storage hot temperature (Alt-1)",
+   "provenance": "SOURCED"
+  },
+  "T_cold": {
+   "value": 160.0,
+   "unit": "degC",
+   "source": "DBP-14 storage cold temperature (Alt-1)",
+   "provenance": "SOURCED"
+  },
+  "cp_s_a": {
+   "value": 830.0,
+   "unit": "J/(kg*K)",
+   "source": "PR-F01 quartzite cp = a + b·T[°C] (CALC-07 CA1.2)",
+   "provenance": "SOURCED"
+  },
+  "cp_s_b": {
+   "value": 0.55,
+   "unit": "J/(kg*K)",
+   "source": "PR-F01 slope per K (CALC-07 CA1.2; unit per °C)",
+   "provenance": "SOURCED"
+  },
+  "margin": {
+   "value": 0.05,
+   "unit": "1",
+   "source": "A-050",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "H_plenum": {
+   "value": 0.5,
+   "unit": "m",
+   "source": "A-063 each plenum",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "V_ext": {
+   "value": 3.0,
+   "unit": "m3",
+   "source": "A-054",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "ullage": {
+   "value": 0.5,
+   "unit": "m",
+   "source": "A-053 ullage above liquid",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "S_allow": {
+   "value": 129600000.0,
+   "unit": "Pa",
+   "source": "A-047r at 343 °C (VERIFY)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "CA": {
+   "value": 1.0,
+   "unit": "mm",
+   "source": "A-059 oil service",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "K_lat": {
+   "value": 0.4,
+   "unit": "1",
+   "source": "A-066 granular lateral pressure coefficient",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "D_candidates": {
+   "value": [
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    9.0,
+    10.0
+   ],
+   "unit": "m",
+   "source": "CALC-07 CA1.4 search set",
+   "provenance": "SOURCED"
+  },
+  "q_bearing_max": {
+   "value": 200.0,
+   "unit": "kPa",
+   "source": "A-064 allowable soil bearing",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "q_allow_steel": {
+   "value": 5.0,
+   "unit": "kPa",
+   "source": "A-064 steel/floor allowance",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "D_max": {
+   "value": 12.0,
+   "unit": "m",
+   "source": "A-065 roof span",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "HD_min": {
+   "value": 0.7,
+   "unit": "1",
+   "source": "CALC-07",
+   "provenance": "SOURCED"
+  },
+  "HD_max": {
+   "value": 1.5,
+   "unit": "1",
+   "source": "CALC-07",
+   "provenance": "SOURCED"
+  },
+  "p_blanket_g": {
+   "value": 5.0,
+   "unit": "kPa",
+   "source": "A-067 N2 blanket",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "one_foot_offset": {
+   "value": 0.3,
+   "unit": "m",
+   "source": "one-foot method (API 650 form, screening)",
+   "provenance": "SOURCED"
+  },
+  "one_foot_coef": {
+   "value": 4.9,
+   "unit": "1",
+   "source": "one-foot method coefficient (US-customary form as CALC-07)",
+   "provenance": "SOURCED"
+  }
+ },
+ "vessel_alt2": {
+  "margin": {
+   "value": 0.05,
+   "unit": "1",
+   "source": "A-050",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "tube_OD": {
+   "value": 18.0,
+   "unit": "mm",
+   "source": "SRC-09 DLR module",
+   "provenance": "SOURCED"
+  },
+  "T_hot": {
+   "value": 300.0,
+   "unit": "degC",
+   "source": "DBP-13 storage hot temperature (Alt-2)",
+   "provenance": "SOURCED"
+  },
+  "T_cold": {
+   "value": 160.0,
+   "unit": "degC",
+   "source": "DBP-14 storage cold temperature (Alt-2)",
+   "provenance": "SOURCED"
+  },
+  "tube_wall": {
+   "value": 2.0,
+   "unit": "mm",
+   "source": "A-069",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "tube_m_per_m3": {
+   "value": 59.4,
+   "unit": "1",
+   "source": "SRC-09 DLR reference module: 132 tubes × 9 m per 20 m³ (m tube per m³)",
+   "provenance": "SOURCED"
+  },
+  "cp_steel": {
+   "value": 500.0,
+   "unit": "J/(kg*K)",
+   "source": "A-070",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "rho_steel": {
+   "value": 7850.0,
+   "unit": "kg/m3",
+   "source": "A-171",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "module_L": {
+   "value": 12.0,
+   "unit": "m",
+   "source": "A-071",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "module_W": {
+   "value": 2.4,
+   "unit": "m",
+   "source": "A-071",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "module_H": {
+   "value": 2.4,
+   "unit": "m",
+   "source": "A-071",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "V_headers": {
+   "value": 1.0,
+   "unit": "m3",
+   "source": "A-072",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "V_ext": {
+   "value": 3.0,
+   "unit": "m3",
+   "source": "A-054",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "exp_tank_free": {
+   "value": 0.2,
+   "unit": "1",
+   "source": "CALC-07 C2: expansion tank holds ΔV + 0.2 × inventory at 80 % fill",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "exp_tank_fill": {
+   "value": 0.8,
+   "unit": "1",
+   "source": "CALC-07 C2",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  }
+ },
+ "heat_loss": {
+  "eps_clad": {
+   "value": 0.15,
+   "unit": "1",
+   "source": "A-043 cladding emissivity",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "dT_sky": {
+   "value": 20.0,
+   "unit": "delta_degC",
+   "source": "A-079 sky temperature T_amb − 20 K",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "T_amb_min": {
+   "value": 2.0,
+   "unit": "degC",
+   "source": "DBP-27",
+   "provenance": "SOURCED"
+  },
+  "T_amb_mean": {
+   "value": 27.0,
+   "unit": "degC",
+   "source": "DBP-28",
+   "provenance": "SOURCED"
+  },
+  "T_amb_max": {
+   "value": 46.0,
+   "unit": "degC",
+   "source": "DBP-29",
+   "provenance": "SOURCED"
+  },
+  "wind": {
+   "value": 5.0,
+   "unit": "m/s",
+   "source": "DBP-30",
+   "provenance": "SOURCED"
+  },
+  "p_site": {
+   "value": 98800.0,
+   "unit": "Pa",
+   "source": "site pressure (CALC-08)",
+   "provenance": "SOURCED"
+  },
+  "T_PP": {
+   "value": 49.0,
+   "unit": "degC",
+   "source": "A-046 extreme ambient for personnel protection",
+   "provenance": "SOURCED"
+  },
+  "Ts_PP_max": {
+   "value": 60.0,
+   "unit": "degC",
+   "source": "personnel-protection surface limit (CALC-08)",
+   "provenance": "SOURCED"
+  },
+  "loss_limit": {
+   "value": 2.0,
+   "unit": "percent",
+   "source": "DBP-24 allowable loss per day",
+   "provenance": "SOURCED"
+  },
+  "t_grid_min": {
+   "value": 0.05,
+   "unit": "m",
+   "source": "CALC-08 thickness study",
+   "provenance": "SOURCED"
+  },
+  "t_grid_max": {
+   "value": 0.5,
+   "unit": "m",
+   "source": "CALC-08",
+   "provenance": "SOURCED"
+  },
+  "t_grid_step": {
+   "value": 0.025,
+   "unit": "m",
+   "source": "CALC-08",
+   "provenance": "SOURCED"
+  },
+  "c_heat": {
+   "value": 4.0,
+   "unit": "INR",
+   "source": "A-080 value of lost heat ₹/kWh_th",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "c_ins": {
+   "value": 25000.0,
+   "unit": "INR",
+   "source": "A-081 installed insulation ₹/m³",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "t_op": {
+   "value": 7200.0,
+   "unit": "h",
+   "source": "A-083 hours per year hot",
+   "provenance": "SOURCED"
+  },
+  "disc": {
+   "value": 0.1,
+   "unit": "1",
+   "source": "CALC-08 CRF basis (A-156)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "life": {
+   "value": 25.0,
+   "unit": "1",
+   "source": "A-017 (years)",
+   "provenance": "SOURCED"
+  },
+  "ftb_base": {
+   "value": 0.15,
+   "unit": "1",
+   "source": "A-078",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "ftb_alt": {
+   "value": 0.1,
+   "unit": "1",
+   "source": "A-078",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "T_found": {
+   "value": 0.5,
+   "unit": "m",
+   "source": "A-075 foundation layer",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "k_found": {
+   "value": 0.15,
+   "unit": "W/(m*K)",
+   "source": "A-075",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "k_soil": {
+   "value": 1.0,
+   "unit": "W/(m*K)",
+   "source": "A-076",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "T_ground": {
+   "value": 27.0,
+   "unit": "degC",
+   "source": "CALC-08 foundation: ground at annual mean",
+   "provenance": "SOURCED"
+  },
+  "pipe_t_ins": {
+   "value": 0.075,
+   "unit": "m",
+   "source": "CALC-08 pipe insulation (A-145)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "pipe_OD_ref": {
+   "value": 0.1143,
+   "unit": "m",
+   "source": "NPS 4 OD (CALC-08 tracing basis)",
+   "provenance": "SOURCED"
+  },
+  "T_maint": {
+   "value": 20.0,
+   "unit": "degC",
+   "source": "A-084 oil-line maintain temperature",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "tracing_SF": {
+   "value": 1.2,
+   "unit": "1",
+   "source": "A-084",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "grid_lo": {
+   "value": 60.0,
+   "unit": "degC",
+   "source": "CALC-10 LossModel grid",
+   "provenance": "SOURCED"
+  },
+  "grid_hi": {
+   "value": 330.0,
+   "unit": "degC",
+   "source": "CALC-10 LossModel grid",
+   "provenance": "SOURCED"
+  },
+  "grid_step": {
+   "value": 2.0,
+   "unit": "delta_degC",
+   "source": "CALC-10 LossModel grid",
+   "provenance": "SOURCED"
+  },
+  "cp_water_cool": {
+   "value": 4400.0,
+   "unit": "J/(kg*K)",
+   "source": "CALC-08 cool-down lumped capacity",
+   "provenance": "SOURCED"
+  },
+  "cp_steel_cool": {
+   "value": 500.0,
+   "unit": "J/(kg*K)",
+   "source": "A-070",
+   "provenance": "SOURCED"
+  },
+  "cp_filler_cool": {
+   "value": 957.0,
+   "unit": "J/(kg*K)",
+   "source": "CALC-08",
+   "provenance": "SOURCED"
+  },
+  "cp_oil_cool": {
+   "value": 2300.0,
+   "unit": "J/(kg*K)",
+   "source": "CALC-08",
+   "provenance": "SOURCED"
+  },
+  "m_steel_alt1": {
+   "value": 15.0,
+   "unit": "t",
+   "source": "CALC-08 Alt-1 steel",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "cp_conc_cool": {
+   "value": 1050.0,
+   "unit": "J/(kg*K)",
+   "source": "CALC-08",
+   "provenance": "SOURCED"
+  },
+  "steel_frac_alt2": {
+   "value": 0.006,
+   "unit": "1",
+   "source": "CALC-08 Alt-2 tube steel volume fraction",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "rho_oil_cool": {
+   "value": 900.0,
+   "unit": "kg/m3",
+   "source": "CALC-08",
+   "provenance": "SOURCED"
+  },
+  "surf_alt2_L": {
+   "value": 12.0,
+   "unit": "m",
+   "source": "CALC-08 Alt-2 block = module length",
+   "provenance": "SOURCED"
+  },
+  "surf_alt2_W": {
+   "value": 4.8,
+   "unit": "m",
+   "source": "CALC-08 Alt-2 block = 2 × module width",
+   "provenance": "SOURCED"
+  },
+  "surf_alt2_H": {
+   "value": 4.8,
+   "unit": "m",
+   "source": "CALC-08 Alt-2 block = 2 × module height",
+   "provenance": "SOURCED"
+  }
+ },
+ "hx": {
+  "tube_OD": {
+   "value": 0.01905,
+   "unit": "m",
+   "source": "A-117",
+   "provenance": "SOURCED"
+  },
+  "tube_wall": {
+   "value": 0.00165,
+   "unit": "m",
+   "source": "A-117",
+   "provenance": "SOURCED"
+  },
+  "pitch_ratio": {
+   "value": 1.25,
+   "unit": "1",
+   "source": "A-117 triangular",
+   "provenance": "SOURCED"
+  },
+  "k_wall": {
+   "value": 45.0,
+   "unit": "W/(m*K)",
+   "source": "carbon steel",
+   "provenance": "SOURCED"
+  },
+  "Rf_water": {
+   "value": 0.0002,
+   "unit": "1",
+   "source": "A-116 fouling m²K/W",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "Rf_oil": {
+   "value": 0.0002,
+   "unit": "1",
+   "source": "A-116 fouling m²K/W",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "area_margin": {
+   "value": 0.15,
+   "unit": "1",
+   "source": "A-115",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "dp_storage_max": {
+   "value": 50000.0,
+   "unit": "Pa",
+   "source": "A-119",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "dp_user_max": {
+   "value": 50000.0,
+   "unit": "Pa",
+   "source": "A-119",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "N_max": {
+   "value": 6,
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "L_try": {
+   "value": [
+    2.44,
+    3.66,
+    4.88,
+    6.1
+   ],
+   "unit": "m",
+   "source": "CALC-11 standard lengths",
+   "provenance": "SOURCED"
+  },
+  "baffle_ratios": {
+   "value": [
+    0.3,
+    0.45,
+    0.6,
+    0.8,
+    1.0
+   ],
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "F_min": {
+   "value": 0.8,
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "bundle_fill": {
+   "value": 0.9,
+   "unit": "1",
+   "source": "A-117",
+   "provenance": "SOURCED"
+  },
+  "shell_clearance": {
+   "value": 0.015,
+   "unit": "m",
+   "source": "A-117",
+   "provenance": "SOURCED"
+  },
+  "U_start": {
+   "value": 800.0,
+   "unit": "W/(m2*K)",
+   "source": "CALC-11 iteration start",
+   "provenance": "SOURCED"
+  },
+  "it_max": {
+   "value": 80,
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "tol_U": {
+   "value": 1e-06,
+   "unit": "W/(m2*K)",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "tube_v_min": {
+   "value": 0.5,
+   "unit": "m/s",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "tube_Re_min": {
+   "value": 10000.0,
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "shell_Re_min": {
+   "value": 2000.0,
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "p_storage_oil": {
+   "value": 3.0,
+   "unit": "bar_a",
+   "source": "CALC-11 oil-side pressure",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "storage_side_base": {
+   "value": "tube",
+   "unit": "1",
+   "source": "CALC-11 (water at 23 bar on tube side)",
+   "provenance": "SOURCED"
+  },
+  "storage_side_alt": {
+   "value": "shell",
+   "unit": "1",
+   "source": "CALC-11 (oil on shell side)",
+   "provenance": "SOURCED"
+  },
+  "period_design": {
+   "value": "D2",
+   "unit": "1",
+   "source": "CALC-11 design inputs: D2 period averages of the cycle",
+   "provenance": "SOURCED"
+  }
+ },
+ "aux": {
+  "VC_dT": {
+   "value": 10.0,
+   "unit": "K",
+   "source": "CALC-10 M4: condenser outlet = max T_cold + 10 K",
+   "provenance": "SOURCED"
+  },
+  "M_N2": {
+   "value": 28.0134,
+   "unit": "1",
+   "source": "molar mass g/mol (calc10_report)",
+   "provenance": "SOURCED"
+  },
+  "M_H2O": {
+   "value": 18.01528,
+   "unit": "1",
+   "source": "molar mass g/mol",
+   "provenance": "SOURCED"
+  },
+  "M_T66_VC": {
+   "value": 252.0,
+   "unit": "1",
+   "source": "calc10_report VC (kg/kmol basis)",
+   "provenance": "SOURCED"
+  },
+  "E701_design_factor": {
+   "value": 1.5,
+   "unit": "1",
+   "source": "A-121",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "E701_area_factor_base": {
+   "value": 1.25,
+   "unit": "1",
+   "source": "A-121",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "E701_m_cool": {
+   "value": 1.0,
+   "unit": "kg/s",
+   "source": "A-121",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "E701_U_base": {
+   "value": 500.0,
+   "unit": "W/(m2*K)",
+   "source": "SRC-54 lower bound",
+   "provenance": "SOURCED"
+  },
+  "E701_U_alt": {
+   "value": 20.0,
+   "unit": "W/(m2*K)",
+   "source": "SRC-54 gas-water cooler",
+   "provenance": "SOURCED"
+  },
+  "E701_area_factor_alt": {
+   "value": 1.5,
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "E701_Qmin_alt": {
+   "value": 1000.0,
+   "unit": "W",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "E701_alt_factor": {
+   "value": 3.0,
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "dh_vap_T66_E701": {
+   "value": 221000.0,
+   "unit": "J/kg",
+   "source": "A-112 (CALC-11 E-701 Alt-1)",
+   "provenance": "SOURCED"
+  },
+  "cp_N2_E701": {
+   "value": 1040.0,
+   "unit": "J/(kg*K)",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "dT_cool_alt": {
+   "value": 1.0,
+   "unit": "K",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "p_cool": {
+   "value": 23.2,
+   "unit": "bar_a",
+   "source": "CALC-11 coolant cp pressure",
+   "provenance": "SOURCED"
+  },
+  "PK601_min": {
+   "value": 15.0,
+   "unit": "kg/h",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "PK601_factor": {
+   "value": 1.5,
+   "unit": "1",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "PK601_p_out": {
+   "value": 26.0,
+   "unit": "bar_a",
+   "source": "CALC-11 booster",
+   "provenance": "SOURCED"
+  },
+  "PK601_p_in": {
+   "value": 7.0,
+   "unit": "bar_a",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "PK601_eta": {
+   "value": 0.5,
+   "unit": "1",
+   "source": "CALC-11 booster efficiency",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "PK704_design": {
+   "value": 10.0,
+   "unit": "kg/h",
+   "source": "CALC-11",
+   "provenance": "SOURCED"
+  },
+  "charge_window_VC": {
+   "value": 7.0,
+   "unit": "h",
+   "source": "CALC-11 (vent recovery over the charge window)",
+   "provenance": "SOURCED"
+  }
+ },
+ "hydraulics": {
+  "roughness": {
+   "value": 4.5e-05,
+   "unit": "m",
+   "source": "A-045",
+   "provenance": "SOURCED"
+  },
+  "p_ref_water": {
+   "value": 23.2,
+   "unit": "bar_a",
+   "source": "CALC-09 water property pressure",
+   "provenance": "SOURCED"
+  },
+  "case_min": {
+   "value": 0.3,
+   "unit": "1",
+   "source": "DBP-23 turndown",
+   "provenance": "SOURCED"
+  },
+  "case_max": {
+   "value": 1.25,
+   "unit": "1",
+   "source": "A-087 max-flow margin",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "v_suction_max": {
+   "value": 1.0,
+   "unit": "m/s",
+   "source": "DBP-25",
+   "provenance": "SOURCED"
+  },
+  "v_discharge_max": {
+   "value": 2.5,
+   "unit": "m/s",
+   "source": "DBP-25",
+   "provenance": "SOURCED"
+  },
+  "eta_pump": {
+   "value": 0.6,
+   "unit": "1",
+   "source": "A-094",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "eta_motor": {
+   "value": 0.9,
+   "unit": "1",
+   "source": "A-094",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "SF": {
+   "value": 1.15,
+   "unit": "1",
+   "source": "A-094",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "head_margin": {
+   "value": 1.1,
+   "unit": "1",
+   "source": "A-090",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "NPSH3": {
+   "value": 3.0,
+   "unit": "m",
+   "source": "A-097",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "IEC": {
+   "value": [
+    0.37,
+    0.55,
+    0.75,
+    1.1,
+    1.5,
+    2.2,
+    3.0,
+    4.0,
+    5.5,
+    7.5,
+    11,
+    15,
+    18.5,
+    22,
+    30,
+    37,
+    45,
+    55,
+    75
+   ],
+   "unit": "kW",
+   "source": "A-099 IEC 60072 series",
+   "provenance": "SOURCED"
+  },
+  "eta_dis": {
+   "value": 0.98,
+   "unit": "1",
+   "source": "A-049",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "Q_charge": {
+   "value": 2.406,
+   "unit": "MW",
+   "source": "DBP-08",
+   "provenance": "SOURCED"
+  },
+  "dp_HX_allowance": {
+   "value": 0.5,
+   "unit": "bar",
+   "source": "A-088 (initial value only; replaced by the computed HX-D ΔP)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "dp_strainer": {
+   "value": 0.1,
+   "unit": "bar",
+   "source": "A-093",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "dp_headers_alt2": {
+   "value": 0.2,
+   "unit": "bar",
+   "source": "A-095",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "K_diffuser": {
+   "value": 2.0,
+   "unit": "1",
+   "source": "A-092",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "diffuser_nps_base": {
+   "value": "3",
+   "unit": "1",
+   "source": "CALC-09 nozzle NPS 3",
+   "provenance": "SOURCED"
+  },
+  "diffuser_nps_alt1": {
+   "value": "4",
+   "unit": "1",
+   "source": "CALC-09 NPS 4",
+   "provenance": "SOURCED"
+  },
+  "dp_ergun": {
+   "value": 0.0032240000000000003,
+   "unit": "m",
+   "source": "A-098 Sauter mean × sphericity",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "bed_T": {
+   "value": 230.0,
+   "unit": "degC",
+   "source": "CALC-09 mean bed temperature",
+   "provenance": "SOURCED"
+  },
+  "reg_Ntube": {
+   "value": 1368,
+   "unit": "1",
+   "source": "CALC-09 register tubes (4 modules)",
+   "provenance": "SOURCED"
+  },
+  "reg_L": {
+   "value": 12.0,
+   "unit": "m",
+   "source": "CALC-09",
+   "provenance": "SOURCED"
+  },
+  "reg_D": {
+   "value": 0.014,
+   "unit": "m",
+   "source": "CALC-09 tube ID",
+   "provenance": "SOURCED"
+  },
+  "reg_K": {
+   "value": 1.5,
+   "unit": "1",
+   "source": "CALC-09 entry/exit",
+   "provenance": "SOURCED"
+  },
+  "T_hot_ref": {
+   "value": 300.0,
+   "unit": "degC",
+   "source": "CALC-09 HX-D viscosity reference (oil)",
+   "provenance": "SOURCED"
+  },
+  "z_base_plinth": {
+   "value": 1.0,
+   "unit": "m",
+   "source": "A-086 layout",
+   "provenance": "SOURCED"
+  },
+  "z_nozzle_below_top": {
+   "value": 0.5,
+   "unit": "m",
+   "source": "A-086",
+   "provenance": "SOURCED"
+  },
+  "z_bot_base": {
+   "value": 1.5,
+   "unit": "m",
+   "source": "A-086",
+   "provenance": "SOURCED"
+  },
+  "z_pump": {
+   "value": 0.5,
+   "unit": "m",
+   "source": "A-086",
+   "provenance": "SOURCED"
+  },
+  "z_hx": {
+   "value": 1.0,
+   "unit": "m",
+   "source": "A-086",
+   "provenance": "SOURCED"
+  },
+  "z_alt1_floor": {
+   "value": 0.3,
+   "unit": "m",
+   "source": "A-086",
+   "provenance": "SOURCED"
+  },
+  "z_alt1_bot": {
+   "value": 0.6,
+   "unit": "m",
+   "source": "A-086",
+   "provenance": "SOURCED"
+  },
+  "z_alt1_dist_offset": {
+   "value": 0.25,
+   "unit": "m",
+   "source": "A-086",
+   "provenance": "SOURCED"
+  },
+  "z_alt2_modules": {
+   "value": 2.4,
+   "unit": "m",
+   "source": "A-086",
+   "provenance": "SOURCED"
+  },
+  "z_tk302": {
+   "value": 6.0,
+   "unit": "m",
+   "source": "A-096",
+   "provenance": "SOURCED"
+  },
+  "dp_tk302_conn": {
+   "value": 0.05,
+   "unit": "bar",
+   "source": "CALC-09 connection loss",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "p_S102_g": {
+   "value": 5.0,
+   "unit": "bar_g",
+   "source": "A-086 S-102 interface (Alt-1)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "T_cold_restart": {
+   "value": 60.0,
+   "unit": "degC",
+   "source": "CALC-09 §6 cold restart",
+   "provenance": "SOURCED"
+  },
+  "T_pv_clamp": {
+   "value": 149.0,
+   "unit": "degC",
+   "source": "CALC-09: below 149 °C p_v taken as the 149 °C row (380 Pa, conservative)",
+   "provenance": "SOURCED"
+  },
+  "T_mu_switch": {
+   "value": 149.0,
+   "unit": "degC",
+   "source": "CALC-09: below 149 °C μ from CoolProp INCOMP::T66",
+   "provenance": "SOURCED"
+  },
+  "npsh_nps_base": {
+   "value": "4",
+   "unit": "1",
+   "source": "CALC-09 NPSHa velocity head: pump suction nozzle NPS 4 (Base)",
+   "provenance": "SOURCED"
+  },
+  "npsh_nps_alt": {
+   "value": "5",
+   "unit": "1",
+   "source": "CALC-09 NPSHa velocity head: pump suction nozzle NPS 5 (Alt)",
+   "provenance": "SOURCED"
+  },
+  "p_atm": {
+   "value": 101325.0,
+   "unit": "Pa",
+   "source": "standard atmosphere (blanket and S-102 gauge references)",
+   "provenance": "SOURCED"
+  }
+ }
+}

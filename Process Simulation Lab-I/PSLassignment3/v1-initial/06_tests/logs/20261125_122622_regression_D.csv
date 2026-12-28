@@ -1,0 +1,19 @@
+ID,Quantity,Expected,Model,Unit,Tol_type,Tolerance,Abs_err,Rel_err,Status,Owner
+D-E01,"Nominal stored energy",22.16271124,22.1627112383,MWh_th,rel,0.002,1.65851e-09,7.48333e-11,PASS,energy_balance
+D-E02,"Delivered energy per cycle (heat to user at S-302)",16,16,MWh_th,rel,0.001,2.46914e-13,1.54321e-14,PASS,energy_balance
+D-E03,"Charge energy per cycle",16.33367431,16.3336743133,MWh_th,rel,0.005,3.29918e-09,2.01987e-10,PASS,energy_balance
+D-E04,"Discharged energy at storage boundary",16.03384793,16.0338479327,MWh_th,rel,0.005,2.65951e-09,1.65869e-10,PASS,energy_balance
+D-E05,"Storage efficiency",0.981643666,0.981643666031,–,abs,0.002,3.07627e-11,3.1338e-11,PASS,energy_balance
+D-E06,"Round-trip efficiency",0.9795713869,0.979571386885,–,abs,0.002,1.54057e-11,1.5727e-11,PASS,energy_balance
+D-E07,"Exergy efficiency (KPI)",0.728406861,0.728406866294,–,abs,0.005,5.29388e-09,7.26775e-09,PASS,entropy_exergy
+D-E08,"Exergy destruction per cycle",1853.87897,1853.87893442,kWh,rel,0.01,3.55849e-05,1.91948e-08,PASS,entropy_exergy
+D-E09,"Entropy generation per cycle",22384.58592,22384.5854902,kJ/K,rel,0.01,0.00042983,1.9202e-08,PASS,entropy_exergy
+D-E10,"Gouy–Stodola residual |Ex_D(balance) − T₀S_gen| / Ex_D",5.973343303e-08,5.97336119512e-08,–,abs,0.001,1.78921e-13,2.99533e-06,PASS,entropy_exergy
+D-R-eps_t,"Mass closure residual eps_t",-3.32480092e-15,1.2736828425e-14,% (A§7.12),abs,0.01,1.60616e-14,4.83085,PASS,material_balance
+D-R-eps_o,"Mass closure residual eps_o",-2.360663765e-15,-2.36016893677e-15,% (A§7.12),abs,0.01,4.94828e-19,0.000209614,PASS,material_balance
+D-R-eps_N2,"Mass closure residual eps_N2",0,0,% (A§7.12),abs,0.01,0,0,PASS,material_balance
+D-R-E_res_o,"Energy residual E_res_o",-2.771100786e-05,-2.771165212e-05,kWh per cycle,abs,16.3337,6.4426e-10,2.32492e-05,PASS,energy_balance
+D-E11,"Pumping electricity per cycle",8.601429224,8.60142938523,kWh_e,rel,0.02,1.61229e-07,1.87445e-08,PASS,energy_balance
+D-E12,"Utilisation",0.7219333333,0.721933333333,–,abs,0.003,3.33222e-11,4.61569e-11,PASS,energy_balance
+D-K-vE,"Gross volume per usable MWh",15.95747694,15.9574769397,m³/MWh,rel,0.003,2.93362e-10,1.8384e-11,PASS,energy_balance
+D-K-epump,"Specific pumping energy",0.5375893265,0.537589336577,kWh_e/MWh_th,rel,0.02,1.00768e-08,1.87445e-08,PASS,energy_balance

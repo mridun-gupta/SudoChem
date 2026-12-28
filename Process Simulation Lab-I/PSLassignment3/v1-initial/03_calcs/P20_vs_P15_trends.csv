@@ -1,0 +1,41 @@
+study,case,quantity,unit,P15_preliminary,P20_final,basis_note,note
+S-04,Base,minimum feasible insulation t (CON-09/CON-10),m,0.325,0.325,same,P15 binding: loss ≤ 2 %/day
+S-04,Base,"LCOH-optimal feasible t (charge heat valued at CHEAT, full FCI)",m,0.325,0.325,P15 = TAC optimum at zero heat value (opt_cheat0),P20 optimum = full LCOH incl. charge heat V(9)
+S-04,Base,"heat loss at P15 selected t (case ambient, design wind)",kW,14.87241908831158,14.87241846,,t = 0.325 m
+S-04,Alt-1,minimum feasible insulation t (CON-09/CON-10),m,0.3,0.3,same,P15 binding: surface ≤ 60 °C
+S-04,Alt-1,"LCOH-optimal feasible t (charge heat valued at CHEAT, full FCI)",m,0.3,0.3,P15 = TAC optimum at zero heat value (opt_cheat0),P20 optimum = full LCOH incl. charge heat V(9)
+S-04,Alt-1,"heat loss at P15 selected t (case ambient, design wind)",kW,11.52932488441539,11.529324919999999,,t = 0.375 m
+S-04,Alt-2,minimum feasible insulation t (CON-09/CON-10),m,0.3,0.3,same,P15 binding: surface ≤ 60 °C
+S-04,Alt-2,"LCOH-optimal feasible t (charge heat valued at CHEAT, full FCI)",m,0.3,0.3,P15 = TAC optimum at zero heat value (opt_cheat0),P20 optimum = full LCOH incl. charge heat V(9)
+S-04,Alt-2,"heat loss at P15 selected t (case ambient, design wind)",kW,10.144187362101656,10.14418746,,t = 0.400 m
+S-05,Base,discharge-line NPS optimum,NPS,3,5,P15 = pipe capex + pumping TAC,P20 = full LCOH incl. pump/motor capital (IEC motor steps)
+S-05,Base,P-201 circuit Δp at NPS 3 (normal flow),kPa,91.46543159446314,91.46540987,consistent basis (computed E-201 ΔP),
+S-05,Base,NPS values violating a constraint,-,"NPS 2, 2.5 (CON-07)",2:CON-07; 2.5:CON-07,,
+S-05,Alt-1,discharge-line NPS optimum,NPS,n/a,4,P15 = pipe capex + pumping TAC,P20 = full LCOH incl. pump/motor capital (IEC motor steps)
+S-05,Alt-1,P-201 circuit Δp at NPS 3 (normal flow),kPa,60.893289681456835,60.88868004,consistent basis (computed E-201 ΔP),
+S-05,Alt-1,NPS values violating a constraint,-,"NPS 2, 2.5 (CON-07)",2:CON-07+CON-08; 2.5:CON-07,,
+S-05,Alt-2,discharge-line NPS optimum,NPS,3,3,P15 = pipe capex + pumping TAC,P20 = full LCOH incl. pump/motor capital (IEC motor steps)
+S-05,Alt-2,P-201 circuit Δp at NPS 3 (normal flow),kPa,77.08352551817075,77.07921453,consistent basis (computed E-201 ΔP),
+S-05,Alt-2,NPS values violating a constraint,-,"NPS 2, 2.5 (CON-07)",2:CON-07; 2.5:CON-07,,
+S-07,Base,vessel heat loss at 2 °C / 46 °C ambient,kW,16.15 / 13.78,16.13 / 13.76,P20 at wind 4 m/s,
+S-07,Base,wind effect on heat loss over 0–10 m/s (relative range),%,±1.6 (Base),1.05 (±),,
+S-07,Base,ambient/wind points violating a constraint,-,n/a,0 of 72,,
+S-07,Alt-1,vessel heat loss at 2 °C / 46 °C ambient,kW,12.03 / 11.10,12.02 / 11.08,P20 at wind 4 m/s,
+S-07,Alt-1,wind effect on heat loss over 0–10 m/s (relative range),%,±1.6 (Base),0.66 (±),,
+S-07,Alt-1,ambient/wind points violating a constraint,-,n/a,0 of 72,,
+S-07,Alt-2,vessel heat loss at 2 °C / 46 °C ambient,kW,10.56 / 9.79,10.55 / 9.78,P20 at wind 4 m/s,
+S-07,Alt-2,wind effect on heat loss over 0–10 m/s (relative range),%,±1.6 (Base),0.59 (±),,
+S-07,Alt-2,ambient/wind points violating a constraint,-,n/a,0 of 72,,
+M-1,Base,LCOH P5 / P50 / P95,INR/kWh_th,5.41 / 9.65 / 14.54,5.32 / 9.41 / 14.50,"P15: 14 cost drivers, N 500","P20: 14 cost + 9 technical inputs, N 1000"
+M-1,Base,P(lowest LCOH of the three),1,0.0,0.0,,
+M-1,Alt-1,LCOH P5 / P50 / P95,INR/kWh_th,5.62 / 7.69 / 10.33,5.55 / 7.72 / 10.37,"P15: 14 cost drivers, N 500","P20: 14 cost + 9 technical inputs, N 1000"
+M-1,Alt-1,P(lowest LCOH of the three),1,0.0,0.0,,
+M-1,Alt-2,LCOH P5 / P50 / P95,INR/kWh_th,2.55 / 4.10 / 5.98,2.53 / 4.06 / 5.93,"P15: 14 cost drivers, N 500","P20: 14 cost + 9 technical inputs, N 1000"
+M-1,Alt-2,P(lowest LCOH of the three),1,1.0,1.0,,
+M-1,Base vs Alt-1,P(LCOH Base < Alt-1),1,0.188,0.186,,
+M-1,Base,top-5 PRCC drivers of LCOH,-,"LF +0.99, OS +0.88, DISC +0.87, MAINT +0.84, DE +0.69","LF +0.99, OS +0.88, DISC +0.88, MAINT +0.85, DE +0.69",,
+M-1,Alt-1,top-5 PRCC drivers of LCOH,-,"LF +0.96, OS +0.92, T66L +0.91, DISC +0.90, MAINT +0.88","LF +0.95, OS +0.90, T66L +0.88, DISC +0.87, MAINT +0.84",,
+M-1,Alt-2,top-5 PRCC drivers of LCOH,-,"LF +0.99, OS +0.90, DISC +0.90, MAINT +0.87, DE +0.70","LF +0.99, OS +0.90, DISC +0.89, MAINT +0.86, DE +0.69",,
+M-1,Base,"PRCC convergence N 1000 vs independent N 500 (max |ΔPRCC|, LCOH)",1,not done,0.087 (FAIL vs 0.02),,
+M-1,Alt-1,"PRCC convergence N 1000 vs independent N 500 (max |ΔPRCC|, LCOH)",1,not done,0.132 (FAIL vs 0.02),,
+M-1,Alt-2,"PRCC convergence N 1000 vs independent N 500 (max |ΔPRCC|, LCOH)",1,not done,0.098 (FAIL vs 0.02),,

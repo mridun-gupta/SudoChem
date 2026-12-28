@@ -1,0 +1,9 @@
+{
+  "project": "ENERGY-025",
+  "title": "CSP Thermal Storage - Storage Vessel and Pressure Drop",
+  "schema_version": "1.0",
+  "model_version": "0.20-P20",
+  "config_paths_file": "config/paths.json",
+  "frozen_benchmarks": "../06_tests/Benchmark_Cases",
+  "notes": "Root marker for START_HERE. Root = folder containing this file. P17 layout only - engine not implemented."
+}

@@ -1,0 +1,33 @@
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+ENERGY-025 run_tests('TS-P23-05'): 1 tests on Octave 8.4.0, output /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_122541
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    test_p23>p23_05 at line 84 column 15
+    test_p23>@<anonymous> at line 24 column 37
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    test_p23>p23_05 at line 85 column 15
+    test_p23>@<anonymous> at line 24 column 37
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r).
+warning: called from
+    property_models at line 124 column 5
+    test_p23>p23_05 at line 85 column 15
+    test_p23>@<anonymous> at line 24 column 37
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+PASS     TS-P23-05                
+1 tests: 1 PASS, 0 FAIL, 0 NOT RUN  ->  /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_122541

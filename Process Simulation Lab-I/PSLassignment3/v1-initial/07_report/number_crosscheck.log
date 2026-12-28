@@ -1,0 +1,25 @@
+ENERGY-025 report cross-check — 2026-11-25T13:53:25
+DOCX: /home/claude/ENERGY025/07_report/ENERGY025_Report.docx
+
+A. Report numbers re-read from their source files: 1283 entries (count 62, csv 666, expr 157, json 79, re 36, reg 283)
+   OK 1283, mismatches 0
+
+B. Equations: 21 m:oMath elements (21 display m:oMathPara) in word/document.xml; equation numbers inside OMML: 0.3, 3.7, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.13, 4.14, 4.15, 4.16, 4.17, 4.18, 4.19, 4.20, 4.21
+   expected (4.1)–(4.21): missing none; embedded images 13 (all are figures; no equation is an image)
+   equation numbers referenced in the text: 4.1, 4.2, 4.3, 4.4, 4.6, 4.7, 4.8, 4.10, 4.11, 4.13, 4.14, 4.16, 4.18
+
+C. Figures captioned: 13 (3.1, 3.2, 3.3, 4.1, 5.1, 5.2, 6.1, 8.1, 9.1, 11.1, 11.2, 12.1, 12.2); duplicates none; not referenced in text: none
+   Tables captioned: 60; duplicates none; not referenced in text: none
+   references to figures/tables that do not exist: none
+
+D. SRC: 39 distinct IDs cited; not found in register: none
+D. A (assumption): 48 distinct IDs cited; not found in register: none
+D. U (uncertainty): 5 distinct IDs cited; not found in register: none
+D. EQ: 97 distinct IDs cited; not found in register: none
+D. OI: 17 distinct IDs cited; not found in register: none
+
+E. Decimal literals in the body not produced by the ledger (design-basis inputs, assumption values, IDs such as 4.1, section numbers, CALC narrative values): 64 distinct
+   0.0002, 0.0012, 0.0015, 0.018, 0.045, 0.078, 0.09, 0.13, 0.20, 0.22, 0.23, 0.25, 0.29, 0.30, 0.31, 0.35, 0.58, 0.60, 0.675, 0.69, 0.71, 0.80, 1.1464123, 1.4984432, 1.65, 1.99, 10.1063, 10.1115, 10.3390, 101.325, 11.4, 11.7, 12.4, 12.6, 12.7, 19.05, 2.406, 2.44, 20.5, 21.0, 22.4, 24.5, 298.15, 3.13, 4.10, 4.11, 4.12, 4.14, 4.15, 4.16, 4.17, 4.20, 4.21, 41.46, 532.9, 67.4, 812.8, 84.5, 9.10, 9.80665, 96.5, 98.8, −0.58, −32.5
+   These are not mismatches; they are listed so that a reviewer can spot-check them against the design basis and registers.
+
+RESULT: 1283 ledger numbers checked against sources; mismatches = 0

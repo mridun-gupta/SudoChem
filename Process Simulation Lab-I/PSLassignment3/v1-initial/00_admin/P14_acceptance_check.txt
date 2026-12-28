@@ -1,0 +1,8 @@
+P14 acceptance check — ENERGY-025
+
+PASS  C1 Every cost line, input and quantity has a source/basis
+PASS  C2 Currency, FX/date, year, location factor, escalation, class & accuracy, exclusions stated (Basis sheet + md §1)
+PASS  C3 Formulas live (559 formulas; 0 errors after recalculation; CAPEX/OPEX/Metrics are formulas, not values)
+PASS  C4 Not presented as vendor quotation or investment-grade estimate (md + Basis sheet)
+
+Result: 4/4 PASS

@@ -1,0 +1,35 @@
+ID,Parameter,Symbol,Unit,DB-1 (small SME pilot),DB-2 (medium plant) — RECOMMENDED,DB-3 (large/cluster),Sensitivity range,Justification / source,Provenance (SR-2),Missing-data ref
+DBP-01,Application,—,—,Industrial process heat,Industrial process heat,Industrial process heat,Alt: CSP power block (DR-30),"Matches assignment's Indian manufacturing/process-industry context (A§0.1); MNRE targets CST+TES for industrial heat [SP-01, SP-02]",[USER-DECISION REQUIRED],MD-01
+DBP-02,Site,—,—,"Jodhpur, Rajasthan (26.30°N, 73.02°E, 217 m)","Jodhpur, Rajasthan","Jodhpur, Rajasthan","Alt: Bhuj (Kutch), Gujarat",High-DNI region: Rajasthan DNI 1800–2600 kWh/m²/yr [SP-05]; station normals available [SP-06]; site DNI confirmed in P05,[USER-DECISION REQUIRED],MD-02
+DBP-03,Rated discharge thermal power,Q̇_dis,MW_th,0.5,2.0,10.0,0.25–20,"Scale ladder from SME pilot to cluster; DB-2 near the scale of an operating Indian industrial TES (20 MWh, ≤1.8 MW) [SP-11]",[ASSUMED-ILLUSTRATIVE],MD-03
+DBP-04,Discharge (storage) duration,τ_dis,h,6,8,10,4–16,Evening + early-morning shift coverage of 06:00–22:00 plant when solar heat is unavailable (SC-03),[ASSUMED-ILLUSTRATIVE],MD-05
+DBP-05,Required usable energy,E_use = Q̇_dis·τ_dis,MWh_th,3,16,100,1–320,Derived from DBP-03 × DBP-04,[CALCULATED from assumed],MD-21
+DBP-06,Charge window (effective solar hours),t_ch,h,7,7,7,5–9,Jodhpur clear-season sunshine ~9–10 h/day [SP-07]; 7 h effective for charging after direct-use priority,[ASSUMED-ILLUSTRATIVE],MD-04
+DBP-07,Design storage thermal efficiency (for charge sizing),"η_st,des",–,0.95,0.95,0.95,0.90–0.98,Loss allowance; consistent with ≤2 %/day loss target over a cycle; to be computed in P08,[ASSUMED-ILLUSTRATIVE],MD-23
+DBP-08,Rated charge thermal power,"Q̇_ch = E_use/(η_st,des·t_ch)",MW_th,0.451,2.406,15.04,—,Derived; the heat source must supply Q̇_ch in addition to any direct process load (boundary condition),[CALCULATED from assumed],MD-04
+DBP-09,Solar multiple,SM,–,n/a (outside boundary),n/a,n/a,—,Solar field is outside the storage boundary; enters only via the S-101 charge-power profile (Boundary_Diagram),[USER-DECISION REQUIRED] (confirm),MD-04
+DBP-10,"Minimum delivered temperature (user side, S-302)",T_min,°C,180,180,180,150–250,Typical industrial saturated steam 3–10 bar(g) ≈ 144–184 °C and HTHW 145–180 °C [SP-04]; industrial heat demand up to 250 °C [SP-03],[ASSUMED-ILLUSTRATIVE],MD-08
+DBP-11,User return temperature (S-301),T_ret,°C,140,140,140,100–170,Condensate/hot-water return; depends on user process,[ASSUMED-ILLUSTRATIVE],MD-08
+DBP-12,Discharge HX minimum approach,ΔT_app,K,10,10,10,5–20,Typical liquid–liquid/steam-generator approach; finalised P06/P11,[ASSUMED-ILLUSTRATIVE],MD-25
+DBP-13,Hot storage temperature (PLACEHOLDER),T_hot,°C,300,300,300,250–400,Must be ≥ T_min + ΔT_app; upper end set by medium stability (P03). Trough/LFR CST range 60–400 °C [SP-02],[ASSUMED-ILLUSTRATIVE] — finalised P03,MD-06
+DBP-14,Cold storage temperature (PLACEHOLDER),T_cold,°C,200,200,200,150–240,Must be ≥ T_ret + ΔT_app and ≥ freezing point + margin of the medium (P03),[ASSUMED-ILLUSTRATIVE] — finalised P03,MD-07
+DBP-15,Heat-source supply temperature at S-101,T_S101,°C,310,310,310,260–410,T_hot + 10 K charge approach (zero if direct system),[ASSUMED-ILLUSTRATIVE],MD-19
+DBP-16,Plant operating schedule,—,h/d; d/yr; h/yr,16; 300; 4800,16; 300; 4800,16; 300; 4800,8–24 h/d; 250–350 d/yr,Two-shift Indian SME/medium plant (06:00–22:00),[ASSUMED-ILLUSTRATIVE],MD-15
+DBP-17,Cycles per year,N_cyc,cycles/yr,300,300,300,250–330,One charge/discharge cycle per operating day,[ASSUMED-ILLUSTRATIVE],MD-16
+DBP-18,"Design hold time (charged, idle)",τ_hold,h,16,16,16,8–40,Overnight + non-operating-day hold; 72 h extended outage case for freeze/cool-down (SC-10),[ASSUMED-ILLUSTRATIVE],MD-05
+DBP-19,Cycle time,t_cycle,h,24,24,24,24 (daily),Daily solar cycle,[ASSUMED-ILLUSTRATIVE],MD-14
+DBP-20,Availability target,A,–,0.95,0.95,0.95,0.90–0.98,Screening target; storage availability for process supply,[ASSUMED-ILLUSTRATIVE],MD-17
+DBP-21,Planned downtime,—,d/yr,14,14,14,7–30,Annual inspection/maintenance window,[ASSUMED-ILLUSTRATIVE],MD-18
+DBP-22,Design life,n,yr,25,25,25,20–30,"Common CSP/industrial convention (e.g., 25-yr period in SolarPACES LCOE note [SP-14])",[ASSUMED-ILLUSTRATIVE],MD-16
+DBP-23,Turndown (min/rated discharge flow),r_TD,–,0.30,0.30,0.30,0.20–0.50,Limited by pump minimum flow and HX control (P09/P12),[ASSUMED-ILLUSTRATIVE],MD-20
+DBP-24,Allowable heat loss,f_loss,% of E_nom per day,≤3,≤2,≤1.5,0.5–5,Larger tanks have lower surface/volume; well-insulated large salt tanks ≈1 K/day [SP-08],[ASSUMED-ILLUSTRATIVE],MD-22
+DBP-25,Allowable line velocity,v_max,m/s,≤2.5 (discharge); ≤1.0 (pump suction),same,same,0.5–3.0,Common liquid-line practice; to be sourced in P05 (SR-5),[ASSUMED-ILLUSTRATIVE] — verify P05,MD-28
+DBP-26,"Allowable ΔP per circuit (friction + equipment, excl. static head)",ΔP_allow,bar,3.0,3.0,3.0,1–5,Screening limit for pump-head budgeting; sensitivity in P15,[ASSUMED-ILLUSTRATIVE],MD-28
+DBP-27,Design ambient — minimum,"T_amb,min",°C,2,2,2,−2 to 8,Below mean Jan minimum ≈9 °C [SP-07]; extreme value to be confirmed P05,[ASSUMED-ILLUSTRATIVE] — verify P05,MD-34
+DBP-28,Design ambient — annual mean,"T_amb,mean",°C,27,27,27,24–30,Monthly normals 17.4 °C (Jan) to 34.6 °C (May) [SP-06],[ASSUMED-ILLUSTRATIVE] — verify P05,MD-34
+DBP-29,Design ambient — maximum,"T_amb,max",°C,46,46,46,42–50,Above mean May maximum ≈41 °C [SP-07]; extreme value to be confirmed P05,[ASSUMED-ILLUSTRATIVE] — verify P05,MD-34
+DBP-30,Design wind speed (heat-loss case),u_wind,m/s,5,5,5,1–10,Monthly mean ≈2.0–4.0 m/s (4.4–8.9 mph) [SP-07],[ASSUMED-ILLUSTRATIVE] — verify P05,MD-34
+DBP-31,Dead state,T₀; P₀,K; kPa,298.15; 101.325,298.15; 101.325,298.15; 101.325,T₀ 290–310 K,"Standard reference; site mean (~300 K, ~98.8 kPa at 217 m) as sensitivity",[ASSUMED-ILLUSTRATIVE],MD-35
+DBP-32,Simultaneous charge/discharge,—,—,Allowed at part load,Allowed at part load,Allowed at part load,—,Needed during cloud transients/shift overlap (SC-04); not a rated design point,[ASSUMED-ILLUSTRATIVE],MD-19
+DBP-33,Cost basis,—,—,"INR, 2026","INR, 2026","INR, 2026",—,Indian context; USD rate dated in P14,[ASSUMED-ILLUSTRATIVE],MD-45
+DBP-34,Value of charged heat (C_feed),c_heat,INR/kWh_th,0 (option a),0 (option a),0 (option a),0 to levelised solar-heat cost (option b),TI-28 — user decision; solar field outside boundary,[USER-DECISION REQUIRED],MD-46

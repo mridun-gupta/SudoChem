@@ -1,0 +1,72 @@
+ENERGY-025 run_tests('P18'): 62 tests on Octave 8.4.0, output /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_033442
+PASS     IV-01                    
+PASS     IV-02                    
+PASS     IV-03                    
+PASS     IV-04                    
+PASS     IV-05                    
+PASS     IV-06                    
+PASS     IV-08                    
+PASS     IV-11                    
+PASS     IV-12                    
+PASS     IV-13                    
+PASS     L-01                     
+PASS     L-02                     
+PASS     L-03-input_validation    
+PASS     L-03-property_models     
+PASS     L-03-material_balance    
+PASS     L-03-energy_balance      
+PASS     L-03-entropy_exergy      
+PASS     L-03-equipment_sizing    
+PASS     L-03-utilities_model     
+PASS     L-03-control_logic       
+PASS     L-03-economics           
+PASS     L-03-sensitivity_optimisation 
+PASS     L-03-validation_checks   
+PASS     L-03-reporting_plots     
+PASS     L-03-main                
+PASS     L-06-input_validation    
+PASS     L-06-property_models     
+PASS     L-06-material_balance    
+PASS     L-06-energy_balance      
+PASS     L-06-entropy_exergy      
+PASS     L-06-equipment_sizing    
+PASS     L-06-utilities_model     
+PASS     L-06-control_logic       
+PASS     L-06-economics           
+PASS     L-04-sensitivity_optimisation 
+PASS     L-06-validation_checks   
+PASS     L-04-reporting_plots     
+PASS     L-04-main                
+PASS     L-05                     
+PASS     LT-03                    
+PASS     LT-13                    
+PASS     LT-14                    
+  [run_case A] ................ 67 s, 17 cycles
+  [run_case B] .................... 357 s, 21 cycles
+  [run_case C] .................... 360 s, 21 cycles
+  [run_case D] .............. 255 s, 15 cycles
+PASS     LT-04                    
+PASS     LT-05                    
+PASS     LT-15                    
+PASS     UT-EB-01                 
+PASS     UT-EB-02                 
+PASS     UT-MB-01                 
+    case A: 18/18 rows PASS (cycles 17, gas-iteration non-convergences 17)
+PASS     RG-A-P18                 
+    case B: 18/18 rows PASS (cycles 21, gas-iteration non-convergences 0)
+PASS     RG-B-P18                 
+    case C: 16/16 rows PASS (cycles 21, gas-iteration non-convergences 0)
+PASS     RG-C-P18                 
+    case D: 18/18 rows PASS (cycles 15, gas-iteration non-convergences 0)
+PASS     RG-D-P18                 
+PASS     UT-UN-01                 
+PASS     UT-UN-02                 
+PASS     UT-IO-01                 
+PASS     UT-IO-02                 
+PASS     UT-IO-03                 
+PASS     UT-PR-01                 
+PASS     UT-PR-02                 
+PASS     UT-PR-03                 
+PASS     UT-PR-04                 
+PASS     UT-PR-05                 
+62 tests: 62 PASS, 0 FAIL, 0 NOT RUN  ->  /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_033442

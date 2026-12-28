@@ -1,0 +1,34 @@
+ID,Quantity,Expected,Model,Unit,Tol_type,Tolerance,Abs_err,Rel_err,Status,Owner
+C-E01,"Nominal stored energy",24.12787775,24.1278777521,MWh_th,rel,0.002,2.08606e-09,8.64584e-11,PASS,energy_balance
+C-E02,"Delivered energy per cycle (heat to user at S-302)",16,16,MWh_th,rel,0.001,2.46914e-13,1.54321e-14,PASS,energy_balance
+C-E03,"Charge energy per cycle",16.33393937,16.3339241857,MWh_th,rel,0.005,1.51843e-05,9.29616e-07,PASS,energy_balance
+C-E04,"Discharged energy at storage boundary",16.03605366,16.0360484958,MWh_th,rel,0.005,5.16416e-06,3.22034e-07,PASS,energy_balance
+C-E05,"Storage efficiency",0.9817627759,0.981763372569,–,abs,0.002,5.96669e-07,6.07752e-07,PASS,energy_balance
+C-E06,"Round-trip efficiency",0.9795554908,0.979556401639,–,abs,0.002,9.10839e-07,9.29849e-07,PASS,energy_balance
+C-E07,"Exergy efficiency (KPI)",0.7388910936,0.738890995757,–,abs,0.005,9.7843e-08,1.32419e-07,PASS,entropy_exergy
+C-E08,"Exergy destruction per cycle",1790.728762,1790.72892296,kWh,rel,0.01,0.000160965,8.98879e-08,PASS,entropy_exergy
+C-E09,"Entropy generation per cycle",21622.08131,21622.0832557,kJ/K,rel,0.01,0.00194565,8.99846e-08,PASS,entropy_exergy
+C-E10,"Gouy–Stodola residual |Ex_D(balance) − T₀S_gen| / Ex_D",0.0001202587209,0.000120259381714,–,abs,0.001,6.60814e-10,5.49493e-06,PASS,entropy_exergy
+C-R-eps_t,"Mass closure residual eps_t",7.477097199e-15,4.71096484381e-15,% (A§7.12),abs,0.01,2.76613e-15,0.369947,PASS,material_balance
+C-R-eps_o,"Mass closure residual eps_o",5.440136622e-15,2.57865350763e-14,% (A§7.12),abs,0.01,2.03464e-14,3.74005,PASS,material_balance
+C-R-eps_N2,"Mass closure residual eps_N2",0,0,% (A§7.12),abs,0.01,0,0,PASS,material_balance
+C-R-E_res_o,"Energy residual E_res_o",-1.080000559e-05,-1.08007685343e-05,kWh per cycle,abs,16.3339,7.62944e-10,7.0643e-05,PASS,energy_balance
+C-E11,"Pumping electricity per cycle",58.63447587,58.6408661863,kWh_e,rel,0.02,0.00639032,0.000108986,PASS,energy_balance
+C-E12,"Utilisation",0.6631333333,0.663133333333,–,abs,0.003,3.3323e-11,5.02508e-11,PASS,energy_balance
+C-L01,"Standing heat loss at 2 °C, 5 m/s",12.03406656,12.0340665995,kW,rel,0.01,3.95222e-08,3.2842e-09,PASS,equipment_sizing
+C-L02,"Loss fraction at 2 °C",1.1970286,1.19702860465,% E_nom/day,rel,0.01,4.65448e-09,3.88836e-09,PASS,equipment_sizing
+C-L03,"Max surface temperature at 49 °C calm",57.84735031,57.8473433429,°C,abs,0.5,6.96714e-06,1.2044e-07,PASS,equipment_sizing
+C-L04,"Soil interface temperature at 2 °C (no cooling)",118.7468887,118.746888728,°C,abs,1,2.82986e-08,2.3831e-10,PASS,equipment_sizing
+C-H-P201-dp-Tn,"P-201 Δp at turndown 0.30 (normal temperature)",9.345660937,9.34769838003,kPa,rel,0.005,0.00203744,0.00021801,PASS,equipment_sizing
+C-H-P201-Re-Tn,"Minimum Reynolds number at turndown 0.30",14062.25777,14060.6792001,–,rel,0.01,1.57857,0.000112256,PASS,equipment_sizing
+C-H-P201-cold-dp-Tn,"P-201 Δp at 60 °C oil (min flow) — maximum viscosity",1.834763283,1.83899979748,kPa,rel,0.01,0.00423651,0.00230903,PASS,equipment_sizing
+C-H-P201-cold-Re-Tn,"Minimum Re at 60 °C oil (min flow)",1545.460272,1545.28678612,–,rel,0.02,0.173486,0.000112255,PASS,equipment_sizing
+C-H-P201-cold-dp-N,"P-201 Δp at 60 °C oil (normal flow) — maximum viscosity",87.3027473,87.3610085727,kPa,rel,0.01,0.0582613,0.000667348,PASS,equipment_sizing
+C-H-P201-cold-Re-N,"Minimum Re at 60 °C oil (normal flow)",5151.534241,5150.95595372,–,rel,0.02,0.578287,0.000112255,PASS,equipment_sizing
+C-H-P201-cold-dp-Mx,"P-201 Δp at 60 °C oil (max flow) — maximum viscosity",137.3505881,137.442430199,kPa,rel,0.01,0.0918421,0.000668669,PASS,equipment_sizing
+C-H-P201-cold-Re-Mx,"Minimum Re at 60 °C oil (max flow)",6439.417802,6438.69494215,–,rel,0.02,0.72286,0.000112255,PASS,equipment_sizing
+C-H-P201-cold-NPSH,"P-201 minimum NPSHa at 60 °C oil",7.185812212,7.1749011829,m,rel,0.01,0.010911,0.00151841,PASS,equipment_sizing
+C-H-P201-cold-Ps,"P-201 shaft power at the cold-restart rated point (60 °C, 1.25 × flow, +10 % head)",2.022021529,2.02314645703,kW,rel,0.01,0.00112493,0.000556338,PASS,equipment_sizing
+C-H-P201-cold-mot,"Installed P-201 motor adequate at cold restart (SF × P_shaft ≤ installed 3.0 kW); design-only rule would give 2.2 kW",1,1,1 = yes,exact,0,0,0,PASS,equipment_sizing
+C-H-P101-cold-dp,"P-101 Δp at 60 °C oil (normal flow)",461.5399484,461.542430631,kPa,rel,0.01,0.00248223,5.37815e-06,PASS,equipment_sizing
+C-H-P101-cold-NPSH,"P-101 minimum NPSHa at 60 °C oil",16.56205129,16.5612629022,m,rel,0.01,0.000788388,4.76021e-05,PASS,equipment_sizing

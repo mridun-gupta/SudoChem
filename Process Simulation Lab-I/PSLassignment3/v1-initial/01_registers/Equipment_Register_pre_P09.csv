@@ -1,0 +1,11 @@
+Tag,Service,Type,Case (Base/Alt-1/Alt-2),Datasheet ref,Calc ref,Status
+TK-101A,Pressurised hot-water storage (stratified),"Vertical pressure vessel, D 3.2 m, H 11.17 m, 85.5 m³, 2:1 ellipsoidal heads; shell ≥37.5 mm incl. CA (screening)",Base,P11,CALC-07 CB.4–CB.8,PRELIMINARY
+TK-101B,Pressurised hot-water storage (stratified),"Vertical pressure vessel, D 3.2 m, H 11.17 m, 85.5 m³, 2:1 ellipsoidal heads; shell ≥37.5 mm incl. CA (screening)",Base,P11,CALC-07 CB.4–CB.8,PRELIMINARY
+TK-101C,Pressurised hot-water storage (stratified),"Vertical pressure vessel, D 3.2 m, H 11.17 m, 85.5 m³, 2:1 ellipsoidal heads; shell ≥37.5 mm incl. CA (screening)",Base,P11,CALC-07 CB.4–CB.8,PRELIMINARY
+TK-101D,Pressurised hot-water storage (stratified),"Vertical pressure vessel, D 3.2 m, H 11.17 m, 85.5 m³, 2:1 ellipsoidal heads; shell ≥37.5 mm incl. CA (screening)",Base,P11,CALC-07 CB.4–CB.8,PRELIMINARY
+TK-201,Thermocline storage (T66 + quartzite/sand),"Flat-bottom vertical tank, D 7.0 m, shell H 9.17 m, bed 7.29 m; N₂ blanket",Alt-1,P11,CALC-07 CA1,PRELIMINARY — standard scope gap
+TES-301A,Concrete storage module with T66 tube register,"12.0×2.4×2.4 m (69.1 m³), stacked 2-high",Alt-2,P11,CALC-07 CA2,PRELIMINARY
+TES-301B,Concrete storage module with T66 tube register,"12.0×2.4×2.4 m (69.1 m³), stacked 2-high",Alt-2,P11,CALC-07 CA2,PRELIMINARY
+TES-301C,Concrete storage module with T66 tube register,"12.0×2.4×2.4 m (69.1 m³), stacked 2-high",Alt-2,P11,CALC-07 CA2,PRELIMINARY
+TES-301D,Concrete storage module with T66 tube register,"12.0×2.4×2.4 m (69.1 m³), stacked 2-high",Alt-2,P11,CALC-07 CA2,PRELIMINARY
+TK-302,Therminol 66 expansion tank (Alt-2),"2.6 m³, N₂ blanket, 300 °C",Alt-2,P11,CALC-07 CA2.5,PRELIMINARY — standard scope gap

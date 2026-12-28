@@ -1,0 +1,850 @@
+{
+ "audit": [
+  {
+   "id": "AC-01",
+   "area": "Design basis",
+   "check": "E_use = DBP-03 × DBP-04 (16 MWh_th), mean ambient = DBP-28 and charge supply T_hot…T_hot+10 K (DBP-13/15) in every CALC-10 design run",
+   "status": "CONSISTENT",
+   "detail": "9/9 values agree",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-02",
+   "area": "Design basis",
+   "check": "Ambient min/mean/max and wind in CALC-08 = DBP-27…30",
+   "status": "CONSISTENT",
+   "detail": "AMB {'min': 2.0, 'mean': 27.0, 'max': 46.0}, wind 5.0",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-03",
+   "area": "Design basis",
+   "check": "Dead state T₀/P₀ = DBP-31 in CALC-10 (entropy/exergy)",
+   "status": "CONSISTENT",
+   "detail": "T₀ 298.15 K, P₀ 101.325 kPa",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-04",
+   "area": "Design basis",
+   "check": "Cycles per year 300 (DBP-17) in CALC-13 and CALC-14",
+   "status": "CONSISTENT",
+   "detail": "NCYC = 300 for all cases",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-05",
+   "area": "Properties",
+   "check": "Therminol 66 ρ, cₚ, μ nodes identical in calc07, calc09, calc10_props, calc11 (all SRC-03)",
+   "status": "CONSISTENT",
+   "detail": "40/40 node comparisons equal",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-06",
+   "area": "Properties",
+   "check": "Water properties from CoolProp IAPWS-95 in every engine (no second water library in the calculation engines)",
+   "status": "CONSISTENT",
+   "detail": "CoolProp \"Water\" only (iapws library used only in independent checks, by design)",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-07",
+   "area": "Geometry",
+   "check": "TK-101 D, volume in datasheet and steel mass in CALC-14 trace to CALC-07",
+   "status": "CONSISTENT",
+   "detail": "D 3.2 m; MV 34.73 t/vessel vs steel/4 34.73 t (shell+heads only)",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-08",
+   "area": "Insulation",
+   "check": "Selected thickness (CALC-08) = CALC-10 cycle model = storage-vessel datasheets",
+   "status": "CONSISTENT",
+   "detail": "CALC-10 3/3, datasheets 3/3",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-09",
+   "area": "Hydraulics",
+   "check": "Line NPS identical in Line_List.csv, CALC-09 results and the CALC-09 network",
+   "status": "CONSISTENT",
+   "detail": "all lines",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-10",
+   "area": "Hydraulics / cost",
+   "check": "One pipe-length basis: CALC-10 heat-loss lines = Σ L·n excl. R-401; CALC-13 and CALC-14 quantities = Σ L·n incl. R-401",
+   "status": "FIXED",
+   "detail": "physical [240.0, 146.0, 150.0] m; CALC-10 [225.0, 131.0, 135.0] m",
+   "inc": "INC-04",
+   "resolution": "Before P16: CALC-14 split 180/146/150 m of single-branch lengths by NPS and rescaled to 225/131/135 m (base NPS 2 under-counted by 51 m, Alt totals under-counted); CALC-11 tracing and CALC-13 insulation used 131/135 m. Fixed with pipe_lengths.py; DR-71 closed."
+  },
+  {
+   "id": "AC-11",
+   "area": "Hydraulics",
+   "check": "P-201 Δp: consistent engine (CALC-09 network + CALC-11 HX-D ΔP) = CALC-11 pump_update = CALC-10 cycle model input",
+   "status": "FIXED",
+   "detail": "Base 91.465 kPa; Alt-1 60.893 kPa; Alt-2 77.084 kPa",
+   "inc": "INC-01",
+   "resolution": "Before P16 CALC-10 (and therefore CALC-13 electricity, CALC-14 OPEX, CALC-15 KPIs, DS P-201 energy) used the A-088 0.5 bar HX-D allowance; CALC-11 computed 41.4/27.9/25.7 kPa. CALC-10 rerun with the CALC-11 values; chain CALC-10 → 11 (converged, pump_update unchanged) → 13 → 14 → 15 rerun."
+  },
+  {
+   "id": "AC-12",
+   "area": "Equipment",
+   "check": "P-201 head in datasheets and motor kW in CALC-14 = CALC-11 pump update",
+   "status": "CONSISTENT",
+   "detail": "datasheet heads True, motors True",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-21",
+   "area": "Equipment",
+   "check": "P-201 rated shaft power in CALC-11 = consistent engine; installed motors = IEC ≥ SF × max(design, cold-restart) rated power",
+   "status": "FIXED",
+   "detail": "Base 2.711 kW → motor 4.0 kW; Alt-1 1.460 kW → motor 3.0 kW; Alt-2 1.882 kW → motor 3.0 kW",
+   "inc": "INC-07",
+   "resolution": "CALC-11 scaled the whole normal Δp (incl. static) by 1.25² for the rated point and used ρ(150 °C) for Alt-2 suction; now CALC-09 Δp_max with the HX term replaced and ρ at the CALC-09 suction temperature. Alt motors stay 3.0 kW: the design rule alone gives 2.2 kW, but the 60 °C cold restart needs more (Case C)."
+  },
+  {
+   "id": "AC-13",
+   "area": "Flows",
+   "check": "Design flows CALC-09 = hydraulic engine; FAH-101 11.4 kg/s = 1.25 × base design charge flow",
+   "status": "CONSISTENT",
+   "detail": "base charge 9.098 kg/s (design, with A-087 basis) vs CALC-10 cycle-average 8.864 kg/s — different quantities by definition (design rating vs simulated average), not an inconsistency",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-14",
+   "area": "Control",
+   "check": "Alarm set points consistent with design values (LAH between highest simulated level + deadband and design fill limit; FAL-201 case-specific; TAHH-101 = T_sat at PALL; PAHH below PSV set)",
+   "status": "FIXED",
+   "detail": "7/7; highest simulated level 93.9 %, LAH 95.0 %",
+   "inc": "INC-03",
+   "resolution": "FAL-201/FIC-401 were 2.3 kg/s for all cases (DR-75) → Base 2.3 / Alt 1.9 kg/s (0.30 × design flow); Loop_Register, Alarm register and Control_Philosophy updated. INC-02 (LAH-101, DR-73) reviewed and retracted: CALC-10 peak level 93.9 % < LAH 95 % − deadband."
+  },
+  {
+   "id": "AC-15",
+   "area": "Utilities / cost",
+   "check": "CALC-14 electricity quantities = CALC-13 annual totals",
+   "status": "CONSISTENT",
+   "detail": "live link",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-16",
+   "area": "Inventory / cost",
+   "check": "T66 inventory mass identical in CALC-10 and CALC-14 (volume at T_cold 160 °C)",
+   "status": "FIXED",
+   "detail": "Alt-1 102.020 t, Alt-2 5.768 t",
+   "inc": "INC-05",
+   "resolution": "CALC-14 converted the external 3 m³ (Alt-1) and the Alt-2 loop volume at 1 005 kg/m³ (25 °C) while CALC-10 uses ρ(160 °C) = 914 kg/m³ (+0.27 t / +0.57 t). CALC-14 aligned to the CALC-10 operating-inventory basis."
+  },
+  {
+   "id": "AC-17",
+   "area": "Reporting",
+   "check": "CALC-15 KPI table equals the rerun CALC-10/11/14 values",
+   "status": "CONSISTENT",
+   "detail": "after rerun",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-18",
+   "area": "Tags",
+   "check": "Every equipment tag in the CALC-14 equipment list exists in Equipment_Register.csv",
+   "status": "CONSISTENT",
+   "detail": "0 missing",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-19",
+   "area": "Drawings",
+   "check": "Drawing tags vs registers (P11 check file; drawings not changed since P11)",
+   "status": "CONSISTENT",
+   "detail": "OVERALL: PASS",
+   "inc": "",
+   "resolution": ""
+  },
+  {
+   "id": "AC-20",
+   "area": "Documents",
+   "check": "Handoff records P10–P15 quote pre-P16 pump energy / ΔP / LCOH values",
+   "status": "FIXED",
+   "detail": "Handoffs are dated records and are not rewritten; HANDOFF_P16 and Change_Log list the superseded values",
+   "inc": "INC-06",
+   "resolution": "Superseded values listed in Phase2_Audit §3; CALC-10/11/13/14/15 md regenerated from the rerun results."
+  }
+ ],
+ "n_expected": 222,
+ "n_by_case": {
+  "A": 63,
+  "B": 67,
+  "C": 33,
+  "D": 59
+ },
+ "limiting": [
+  {
+   "ID": "LT-01",
+   "Test": "Zero flow → zero friction and minor loss (static term unchanged)",
+   "Inputs": "Base L-201, ṁ = 1e-12 kg/s",
+   "Expected": "ΔP_f + ΔP_m = 0; ΔP_z = ρgΔz",
+   "Tolerance": "|ΔP_f+ΔP_m| ≤ 1e-6 Pa",
+   "MATLAB_module": "equipment_sizing.m (pipe_dp)",
+   "Python_executed": "yes",
+   "Python_actual": "ΔP_f+ΔP_m = 6.06e-12 Pa; ΔP_z = -89241.1 Pa",
+   "Python_status": "PASS",
+   "Reference": "EQ-A5.6 / CALC-09",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-02a",
+   "Test": "Insulation resistance → ∞ (k_ins → 0) → zero wall/roof/bridge loss (Base)",
+   "Inputs": "Base, t_sel, k_ins × 1e-12, 27 °C",
+   "Expected": "Q_walls+roof+bridges = 0; foundation term unchanged (separate path)",
+   "Tolerance": "≤ 1e-6 kW",
+   "MATLAB_module": "equipment_sizing.m (heat_loss)",
+   "Python_executed": "yes",
+   "Python_actual": "walls/roof/bridges 1.50e-11 kW; foundation 0.000 kW",
+   "Python_status": "PASS",
+   "Reference": "CALC-08 EQ-L01…L09",
+   "Notes": "A thick-but-finite layer is not a valid limit test for cylinders: Q falls only as 1/ln(1+2t/D) (t = 100 m still leaves 0.55 kW for the base)."
+  },
+  {
+   "ID": "LT-02b",
+   "Test": "Insulation resistance → ∞ (k_ins → 0) → zero wall/roof/bridge loss (Alt-1)",
+   "Inputs": "Alt-1, t_sel, k_ins × 1e-12, 27 °C",
+   "Expected": "Q_walls+roof+bridges = 0; foundation term unchanged (separate path)",
+   "Tolerance": "≤ 1e-6 kW",
+   "MATLAB_module": "equipment_sizing.m (heat_loss)",
+   "Python_executed": "yes",
+   "Python_actual": "walls/roof/bridges 1.03e-11 kW; foundation 1.284 kW",
+   "Python_status": "PASS",
+   "Reference": "CALC-08 EQ-L01…L09",
+   "Notes": "A thick-but-finite layer is not a valid limit test for cylinders: Q falls only as 1/ln(1+2t/D) (t = 100 m still leaves 0.55 kW for the base)."
+  },
+  {
+   "ID": "LT-02c",
+   "Test": "Insulation resistance → ∞ (k_ins → 0) → zero wall/roof/bridge loss (Alt-2)",
+   "Inputs": "Alt-2, t_sel, k_ins × 1e-12, 27 °C",
+   "Expected": "Q_walls+roof+bridges = 0; foundation term unchanged (separate path)",
+   "Tolerance": "≤ 1e-6 kW",
+   "MATLAB_module": "equipment_sizing.m (heat_loss)",
+   "Python_executed": "yes",
+   "Python_actual": "walls/roof/bridges 8.45e-12 kW; foundation 1.746 kW",
+   "Python_status": "PASS",
+   "Reference": "CALC-08 EQ-L01…L09",
+   "Notes": "A thick-but-finite layer is not a valid limit test for cylinders: Q falls only as 1/ln(1+2t/D) (t = 100 m still leaves 0.55 kW for the base)."
+  },
+  {
+   "ID": "LT-03",
+   "Test": "T_hot → T_cold → zero stored energy",
+   "Inputs": "Base M_act, T_hot = T_cold = 150 °C",
+   "Expected": "E = 0",
+   "Tolerance": "exact",
+   "MATLAB_module": "energy_balance.m",
+   "Python_executed": "yes",
+   "Python_actual": "0.000e+00 J",
+   "Python_status": "PASS",
+   "Reference": "EQ-S01",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-04",
+   "Test": "Ṡ_gen ≥ 0 for every irreversibility source",
+   "Inputs": "CALC-10 design runs, all cases",
+   "Expected": "min source ≥ 0",
+   "Tolerance": "≥ −1e-9 kWh",
+   "MATLAB_module": "entropy_exergy.m",
+   "Python_executed": "yes",
+   "Python_actual": "Base min 1.75 kWh; Alt-1 min 0.00624 kWh; Alt-2 min 0.000211 kWh",
+   "Python_status": "PASS",
+   "Reference": "V-10.03",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-05",
+   "Test": "Gouy–Stodola: Ex_D(balance) = T₀ S_gen",
+   "Inputs": "CALC-10 design runs",
+   "Expected": "relative difference → 0",
+   "Tolerance": "≤ 1e-3",
+   "MATLAB_module": "entropy_exergy.m",
+   "Python_executed": "yes",
+   "Python_actual": "Base 2.8e-05; Alt-1 1.2e-04; Alt-2 6.0e-08",
+   "Python_status": "PASS",
+   "Reference": "V-10.05",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-06",
+   "Test": "Zero pump Δp → zero hydraulic power",
+   "Inputs": "Δp = 0, Q = 0.01 m³/s, η 0.6",
+   "Expected": "P_hyd = P_shaft = 0",
+   "Tolerance": "exact",
+   "MATLAB_module": "equipment_sizing.m (pump)",
+   "Python_executed": "yes",
+   "Python_actual": "0.0",
+   "Python_status": "PASS",
+   "Reference": "EQ-A5.22",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-07",
+   "Test": "Laminar friction factor f = 64/Re",
+   "Inputs": "Re = 1 000",
+   "Expected": "f = 0.064",
+   "Tolerance": "rel 1e-3",
+   "MATLAB_module": "equipment_sizing.m (friction)",
+   "Python_executed": "yes",
+   "Python_actual": "0.064000",
+   "Python_status": "PASS",
+   "Reference": "Churchill (1977) laminar limit",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-08",
+   "Test": "Turbulent friction factor vs Colebrook (independent iteration)",
+   "Inputs": "Re = 1e5, ε/D = 5.8e-4 (NPS 3)",
+   "Expected": "f = 0.02064 (Colebrook)",
+   "Tolerance": "rel 2 %",
+   "MATLAB_module": "equipment_sizing.m (friction)",
+   "Python_executed": "yes",
+   "Python_actual": "0.02064",
+   "Python_status": "PASS",
+   "Reference": "Churchill vs Colebrook",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-09",
+   "Test": "CRF limit i → 0 gives 1/n",
+   "Inputs": "i = 1e-9, n = 25",
+   "Expected": "0.04",
+   "Tolerance": "rel 1e-5",
+   "MATLAB_module": "economics.m",
+   "Python_executed": "yes",
+   "Python_actual": "0.040000",
+   "Python_status": "PASS",
+   "Reference": "EQ-C08",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-10",
+   "Test": "LMTD with ΔT₁ = ΔT₂ → ΔT (removable singularity)",
+   "Inputs": "ΔT₁ = ΔT₂ = 10 K",
+   "Expected": "LMTD = 10 K (no NaN)",
+   "Tolerance": "rel 1e-9",
+   "MATLAB_module": "equipment_sizing.m (hx)",
+   "Python_executed": "no (specification for MATLAB)",
+   "Python_actual": "—",
+   "Python_status": "NOT RUN",
+   "Reference": "EQ-X01",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-11",
+   "Test": "Internal temperature = ambient → zero loss from walls and bottom; upward surfaces lose only the sky-radiation term (T_sky = T_a − 20 K, A-079)",
+   "Inputs": "Base, T_i = T_a = 27 °C",
+   "Expected": "Q_shell = Q_bottom = 0; Q_top > 0 (sky)",
+   "Tolerance": "|Q_shell|, |Q_bottom| ≤ 1e-9 W; Q_top > 0",
+   "MATLAB_module": "equipment_sizing.m (heat_loss)",
+   "Python_executed": "yes",
+   "Python_actual": "shell/bottom 0.0e+00 W; top 1.63 W/vessel",
+   "Python_status": "PASS",
+   "Reference": "EQ-L01, A-079",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-12",
+   "Test": "Ergun: superficial velocity → 0 gives ΔP → 0",
+   "Inputs": "Alt-1 bed, ṁ = 1e-9 kg/s",
+   "Expected": "ΔP_bed = 0",
+   "Tolerance": "≤ 1e-6 Pa",
+   "MATLAB_module": "equipment_sizing.m (packed_bed)",
+   "Python_executed": "yes",
+   "Python_actual": "7.55e-08 Pa",
+   "Python_status": "PASS",
+   "Reference": "EQ-H11",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-13",
+   "Test": "Physical exergy at the dead state = 0",
+   "Inputs": "water at T₀, P₀",
+   "Expected": "ex = 0",
+   "Tolerance": "exact",
+   "MATLAB_module": "entropy_exergy.m",
+   "Python_executed": "yes",
+   "Python_actual": "0.0e+00 J/kg",
+   "Python_status": "PASS",
+   "Reference": "EQ-X03",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-14",
+   "Test": "Stored energy scales linearly with mass",
+   "Inputs": "M → 2M, same T window",
+   "Expected": "E → 2E",
+   "Tolerance": "rel 1e-12",
+   "MATLAB_module": "energy_balance.m",
+   "Python_executed": "no (specification for MATLAB)",
+   "Python_actual": "—",
+   "Python_status": "NOT RUN",
+   "Reference": "EQ-S01",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-15",
+   "Test": "Hold period with no flows: inventory constant, mass residual 0",
+   "Inputs": "CALC-10 H1/H2 periods",
+   "Expected": "ΔM = 0 (except vent/make-up streams)",
+   "Tolerance": "≤ 1e-6 kg",
+   "MATLAB_module": "material_balance.m",
+   "Python_executed": "no (specification for MATLAB)",
+   "Python_actual": "—",
+   "Python_status": "NOT RUN",
+   "Reference": "EQ-A7.12",
+   "Notes": ""
+  },
+  {
+   "ID": "LT-16",
+   "Test": "Equipment count 0 → zero purchased cost (correlation constant a not applied)",
+   "Inputs": "NV = 0",
+   "Expected": "C_e = 0",
+   "Tolerance": "exact",
+   "MATLAB_module": "economics.m",
+   "Python_executed": "yes",
+   "Python_actual": "Alt-1 vessel line C1 uses NV = 0 → TK-101 cost 0: 0",
+   "Python_status": "PASS",
+   "Reference": "CALC-14 §2",
+   "Notes": ""
+  }
+ ],
+ "hydraulics": {
+  "Base P-201": {
+   "dp": {
+    "min": 11.588647016525163,
+    "normal": 91.46543159446315,
+    "max": 140.71438948432416
+   },
+   "H": {
+    "min": 1.2871952585147837,
+    "normal": 10.159414614882591,
+    "max": 15.629684353207198
+   },
+   "m": {
+    "min": 2.315134975324375,
+    "normal": 7.717116584414583,
+    "max": 9.646395730518229
+   },
+   "fric": {
+    "min": 3.3690775563940614,
+    "normal": 36.12359253029889,
+    "max": 56.24477387920535
+   },
+   "equip": {
+    "min": 4.66044424655273,
+    "normal": 51.78271385058589,
+    "max": 80.91049039154046
+   },
+   "static": {
+    "min": 3.5591252135783726,
+    "normal": 3.5591252135783726,
+    "max": 3.5591252135783726
+   },
+   "vmax_s": {
+    "min": 0.19536319828851245,
+    "normal": 0.6512106609617082,
+    "max": 0.8140133262021352
+   },
+   "vmax_d": {
+    "min": 0.5691294856977773,
+    "normal": 1.8970982856592575,
+    "max": 2.371372857074072
+   },
+   "Re_min": {
+    "min": 125589.48070589034,
+    "normal": 418631.6023529677,
+    "max": 523289.5029412097
+   },
+   "regimes": {
+    "min": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "normal": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "max": [
+     "turbulent Colebrook (Haaland check)"
+    ]
+   },
+   "H_r": 17.19265278852792,
+   "Q_r_m3h": 37.82682996671089,
+   "P_shaft_kW": 2.7106746358251703,
+   "motor_kW": 4.0,
+   "P_in_normal_kW": 1.4238054850846025,
+   "NPSHa": {
+    "min": 214.47642299578018,
+    "normal": 207.54716046148937,
+    "max": 203.27010840719237
+   }
+  },
+  "Alt-1 P-201": {
+   "dp": {
+    "min": 9.345660937373507,
+    "normal": 60.893289681456835,
+    "max": 92.39447536153062
+   },
+   "H": {
+    "min": 1.042661048012502,
+    "normal": 6.793640563429226,
+    "max": 10.308112091437911
+   },
+   "m": {
+    "min": 1.89022815053777,
+    "normal": 6.300760501792567,
+    "max": 7.875950627240709
+   },
+   "fric": {
+    "min": 1.7448931632868891,
+    "normal": 17.23065850089967,
+    "max": 26.527787683820527
+   },
+   "equip": {
+    "min": 3.6763648649275273,
+    "normal": 39.73822827139807,
+    "max": 61.94228476855101
+   },
+   "static": {
+    "min": 3.9244029091590926,
+    "normal": 3.9244029091590926,
+    "max": 3.9244029091590926
+   },
+   "vmax_s": {
+    "min": 0.16021460345814817,
+    "normal": 0.5340486781938272,
+    "max": 0.667560847742284
+   },
+   "vmax_d": {
+    "min": 0.490420405948904,
+    "normal": 1.6347346864963468,
+    "max": 2.0434183581204337
+   },
+   "Re_min": {
+    "min": 14062.257765758668,
+    "normal": 46874.19255252889,
+    "max": 58592.74069066111
+   },
+   "regimes": {
+    "min": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "normal": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "max": [
+     "turbulent Colebrook (Haaland check)"
+    ]
+   },
+   "H_r": 11.338923300581703,
+   "Q_r_m3h": 31.021249735302575,
+   "P_shaft_kW": 1.4596348628645985,
+   "motor_kW": 2.2,
+   "P_in_normal_kW": 0.7773604717747309,
+   "NPSHa": {
+    "min": 18.874256697303895,
+    "normal": 14.196429753522308,
+    "max": 11.31523144404002
+   }
+  },
+  "Alt-1 P-101": {
+   "dp": {
+    "min": 426.7008117448222,
+    "normal": 455.1603705221776,
+    "max": 472.1939213559453
+   },
+   "H": {
+    "min": 47.60544155656871,
+    "normal": 50.78056994819536,
+    "max": 52.68094062103744
+   },
+   "m": {
+    "min": 2.2284655757949983,
+    "normal": 7.428218585983328,
+    "max": 9.28527323247916
+   },
+   "fric": {
+    "min": 2.13106270442759,
+    "normal": 20.27603746319449,
+    "max": 31.036301050574277
+   },
+   "equip": {
+    "min": 1.1495794945991638,
+    "normal": 11.464163513187653,
+    "max": 17.737450759575534
+   },
+   "static": {
+    "min": -71.57983045420455,
+    "normal": -71.57983045420455,
+    "max": -71.57983045420455
+   },
+   "vmax_s": {
+    "min": 0.18888340460094916,
+    "normal": 0.6296113486698306,
+    "max": 0.7870141858372882
+   },
+   "vmax_d": {
+    "min": 0.5112954934419298,
+    "normal": 1.7043183114730993,
+    "max": 2.130397889341374
+   },
+   "Re_min": {
+    "min": 16578.558170363518,
+    "normal": 55261.86056787841,
+    "max": 69077.32570984801
+   },
+   "regimes": {
+    "min": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "normal": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "max": [
+     "turbulent Colebrook (Haaland check)"
+    ]
+   },
+   "H_r": 57.94903468314119,
+   "Q_r_m3h": 36.572192162937604,
+   "P_shaft_kW": 8.794483107870718,
+   "motor_kW": 11,
+   "P_in_normal_kW": 6.85029322456418,
+   "NPSHa": {
+    "min": 19.652184924273445,
+    "normal": 18.478077959190873,
+    "max": 17.764776847139803
+   }
+  },
+  "Alt-2 P-201": {
+   "dp": {
+    "min": 8.5110181740368,
+    "normal": 77.08352551817075,
+    "max": 119.11850245573368
+   },
+   "H": {
+    "min": 0.9495430219929023,
+    "normal": 8.599925681004,
+    "max": 13.289613590783675
+   },
+   "m": {
+    "min": 1.89022815053777,
+    "normal": 6.300760501792567,
+    "max": 7.875950627240709
+   },
+   "fric": {
+    "min": 2.0295659477706325,
+    "normal": 19.84926502707229,
+    "max": 30.520532239904817
+   },
+   "equip": {
+    "min": 5.029889723538896,
+    "normal": 55.78269798837119,
+    "max": 87.14640771310158
+   },
+   "static": {
+    "min": 1.451562502727271,
+    "normal": 1.451562502727271,
+    "max": 1.451562502727271
+   },
+   "vmax_s": {
+    "min": 0.16021460345814817,
+    "normal": 0.5340486781938272,
+    "max": 0.667560847742284
+   },
+   "vmax_d": {
+    "min": 0.490420405948904,
+    "normal": 1.6347346864963468,
+    "max": 2.0434183581204337
+   },
+   "Re_min": {
+    "min": 14062.257765758668,
+    "normal": 46874.19255252889,
+    "max": 58592.74069066111
+   },
+   "regimes": {
+    "min": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "normal": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "max": [
+     "turbulent Colebrook (Haaland check)"
+    ]
+   },
+   "H_r": 14.618574949862044,
+   "Q_r_m3h": 31.021249735302575,
+   "P_shaft_kW": 1.881817265764826,
+   "motor_kW": 2.2,
+   "P_in_normal_kW": 0.9840441545583305,
+   "NPSHa": {
+    "min": 16.64064848714855,
+    "normal": 15.6386277473351,
+    "max": 15.019246795527337
+   }
+  }
+ },
+ "cold": {
+  "P-201": {
+   "dp": {
+    "min": 1.8347632831476366,
+    "normal": 87.30274730423832,
+    "max": 137.3505881426104
+   },
+   "H": {
+    "min": 0.1907524818233959,
+    "normal": 9.076492794053925,
+    "max": 14.279752493825011
+   },
+   "m": {
+    "min": 1.89022815053777,
+    "normal": 6.300760501792567,
+    "max": 7.875950627240709
+   },
+   "fric": {
+    "min": 2.327006119041798,
+    "normal": 22.144903655419476,
+    "max": 33.01523583900541
+   },
+   "equip": {
+    "min": 8.264952366220657,
+    "normal": 73.91503885093367,
+    "max": 113.09254750571982
+   },
+   "static": {
+    "min": -8.757195202114817,
+    "normal": -8.757195202114817,
+    "max": -8.757195202114817
+   },
+   "vmax_s": {
+    "min": 0.1492997660238274,
+    "normal": 0.49766588674609136,
+    "max": 0.6220823584326142
+   },
+   "vmax_d": {
+    "min": 0.40414507405344546,
+    "normal": 1.3471502468448182,
+    "max": 1.6839378085560226
+   },
+   "Re_min": {
+    "min": 1545.4602724161114,
+    "normal": 5151.5342413870385,
+    "max": 6439.417801733798
+   },
+   "regimes": {
+    "min": [
+     "TRANSITIONAL — Churchill (flag)",
+     "laminar 64/Re"
+    ],
+    "normal": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "max": [
+     "turbulent Colebrook (Haaland check)"
+    ]
+   },
+   "H_r": 15.707727743207514,
+   "Q_r_m3h": 28.907884969782046,
+   "P_shaft_kW": 2.022021529080714,
+   "motor_kW": 3.0,
+   "P_in_normal_kW": 1.0385752167147617,
+   "NPSHa": {
+    "min": 18.65119430024015,
+    "normal": 11.521653307719951,
+    "max": 7.185812212273995
+   }
+  },
+  "P-101": {
+   "dp": {
+    "min": 427.7631838387253,
+    "normal": 461.53994839593753,
+    "max": 480.8939668245572
+   },
+   "H": {
+    "min": 44.47270647902354,
+    "normal": 47.98433205297738,
+    "max": 49.99648647225561
+   },
+   "m": {
+    "min": 2.2284655757949983,
+    "normal": 7.428218585983328,
+    "max": 9.28527323247916
+   },
+   "fric": {
+    "min": 3.2589625121012222,
+    "normal": 26.72114305072487,
+    "max": 39.801874232956656
+   },
+   "equip": {
+    "min": 1.1495794945991638,
+    "normal": 11.464163513187653,
+    "max": 17.737450759575534
+   },
+   "static": {
+    "min": -71.64535816797503,
+    "normal": -71.64535816797503,
+    "max": -71.64535816797503
+   },
+   "vmax_s": {
+    "min": 0.17601546615613106,
+    "normal": 0.5867182205204369,
+    "max": 0.7333977756505461
+   },
+   "vmax_d": {
+    "min": 0.4764627936045689,
+    "normal": 1.5882093120152296,
+    "max": 1.985261640019037
+   },
+   "Re_min": {
+    "min": 1822.00493356225,
+    "normal": 6073.349778540834,
+    "max": 7591.6872231760435
+   },
+   "regimes": {
+    "min": [
+     "TRANSITIONAL — Churchill (flag)",
+     "laminar 64/Re"
+    ],
+    "normal": [
+     "turbulent Colebrook (Haaland check)"
+    ],
+    "max": [
+     "turbulent Colebrook (Haaland check)"
+    ]
+   },
+   "H_r": 54.996135119481174,
+   "Q_r_m3h": 34.08066190627484,
+   "P_shaft_kW": 8.346344058206757,
+   "motor_kW": 11,
+   "P_in_normal_kW": 6.4730810442475235,
+   "NPSHa": {
+    "min": 18.339144201234188,
+    "normal": 17.23203604255814,
+    "max": 16.562051294422716
+   }
+  }
+ }
+}

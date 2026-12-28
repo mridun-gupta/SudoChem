@@ -1,0 +1,63 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+IV-01,invalid input,PASS,"",0.056,Octave 8.4.0
+IV-02,invalid input,PASS,"",0.040,Octave 8.4.0
+IV-03,invalid input,PASS,"",0.059,Octave 8.4.0
+IV-04,invalid input,PASS,"",0.085,Octave 8.4.0
+IV-05,invalid input,PASS,"",0.023,Octave 8.4.0
+IV-06,invalid input,PASS,"",0.011,Octave 8.4.0
+IV-08,invalid input,PASS,"",0.059,Octave 8.4.0
+IV-11,invalid input,PASS,"",0.109,Octave 8.4.0
+IV-12,invalid input,PASS,"",0.059,Octave 8.4.0
+IV-13,invalid input,PASS,"",0.024,Octave 8.4.0
+L-01,layout,PASS,"",0.001,Octave 8.4.0
+L-02,layout,PASS,"",0.002,Octave 8.4.0
+L-03-input_validation,layout,PASS,"",0.013,Octave 8.4.0
+L-03-property_models,layout,PASS,"",0.013,Octave 8.4.0
+L-03-material_balance,layout,PASS,"",0.013,Octave 8.4.0
+L-03-energy_balance,layout,PASS,"",0.013,Octave 8.4.0
+L-03-entropy_exergy,layout,PASS,"",0.013,Octave 8.4.0
+L-03-equipment_sizing,layout,PASS,"",0.013,Octave 8.4.0
+L-03-utilities_model,layout,PASS,"",0.016,Octave 8.4.0
+L-03-control_logic,layout,PASS,"",0.016,Octave 8.4.0
+L-03-economics,layout,PASS,"",0.013,Octave 8.4.0
+L-03-sensitivity_optimisation,layout,PASS,"",0.013,Octave 8.4.0
+L-03-validation_checks,layout,PASS,"",0.013,Octave 8.4.0
+L-03-reporting_plots,layout,PASS,"",0.013,Octave 8.4.0
+L-03-main,layout,PASS,"",0.013,Octave 8.4.0
+L-06-input_validation,layout,PASS,"",0.001,Octave 8.4.0
+L-06-property_models,layout,PASS,"",0.001,Octave 8.4.0
+L-06-material_balance,layout,PASS,"",0.001,Octave 8.4.0
+L-06-energy_balance,layout,PASS,"",0.001,Octave 8.4.0
+L-06-entropy_exergy,layout,PASS,"",0.001,Octave 8.4.0
+L-06-equipment_sizing,layout,PASS,"",0.001,Octave 8.4.0
+L-06-utilities_model,layout,PASS,"",0.001,Octave 8.4.0
+L-06-control_logic,layout,PASS,"",0.001,Octave 8.4.0
+L-06-economics,layout,PASS,"",0.001,Octave 8.4.0
+L-04-sensitivity_optimisation,layout,PASS,"",0.000,Octave 8.4.0
+L-06-validation_checks,layout,PASS,"",0.001,Octave 8.4.0
+L-04-reporting_plots,layout,PASS,"",0.000,Octave 8.4.0
+L-04-main,layout,PASS,"",0.000,Octave 8.4.0
+L-05,layout,PASS,"",0.209,Octave 8.4.0
+LT-03,limiting,PASS,"",2.063,Octave 8.4.0
+LT-13,limiting,PASS,"",0.001,Octave 8.4.0
+LT-14,limiting,PASS,"",0.002,Octave 8.4.0
+LT-04,limiting,PASS,"",1039.463,Octave 8.4.0
+LT-05,limiting,PASS,"",0.000,Octave 8.4.0
+LT-15,limiting,PASS,"",0.001,Octave 8.4.0
+UT-EB-01,unit,PASS,"",0.001,Octave 8.4.0
+UT-EB-02,unit,PASS,"",0.001,Octave 8.4.0
+UT-MB-01,unit,PASS,"",0.000,Octave 8.4.0
+RG-A-P18,regression,PASS,"",0.386,Octave 8.4.0
+RG-B-P18,regression,PASS,"",0.382,Octave 8.4.0
+RG-C-P18,regression,PASS,"",0.433,Octave 8.4.0
+RG-D-P18,regression,PASS,"",0.437,Octave 8.4.0
+UT-UN-01,unit,PASS,"",0.001,Octave 8.4.0
+UT-UN-02,unit,PASS,"",0.001,Octave 8.4.0
+UT-IO-01,unit,PASS,"",0.105,Octave 8.4.0
+UT-IO-02,unit,PASS,"",0.006,Octave 8.4.0
+UT-IO-03,unit,PASS,"",0.002,Octave 8.4.0
+UT-PR-01,unit,PASS,"",2.028,Octave 8.4.0
+UT-PR-02,unit,PASS,"",0.091,Octave 8.4.0
+UT-PR-03,unit,PASS,"",0.001,Octave 8.4.0
+UT-PR-04,unit,PASS,"",0.281,Octave 8.4.0
+UT-PR-05,unit,PASS,"",0.003,Octave 8.4.0

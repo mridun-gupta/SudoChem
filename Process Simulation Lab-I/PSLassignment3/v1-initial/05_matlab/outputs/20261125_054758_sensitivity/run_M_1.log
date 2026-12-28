@@ -1,0 +1,15 @@
+P20 sensitivity plan block M-1 on Octave 8.4.0, 2026-11-25 05:52:30
+anchors:
+  A /home/claude/ENERGY025/05_matlab/outputs/20261125_050949_A_379e86d7
+  B /home/claude/ENERGY025/05_matlab/outputs/20261125_050949_B_ac4a08d5
+  D /home/claude/ENERGY025/05_matlab/outputs/20261125_051307_D_71d347d0
+anchor LCOH (Towler) A 12.2013, B 8.0065, D 4.9198 INR/kWh_th
+[sensitivity_optimisation] M-1 ...
+  M-1 main case A: N = 1000  226 s
+  M-1 main case B: N = 1000  409 s
+  M-1 main case D: N = 1000  388 s
+  M-1 check case A: N = 500  198 s
+  M-1 check case B: N = 500  297 s
+  M-1 check case D: N = 500  179 s
+[sensitivity_optimisation] M-1 done in 1746 s
+block M-1 done in 1752 s; folder /home/claude/ENERGY025/05_matlab/outputs/20261125_054758_sensitivity

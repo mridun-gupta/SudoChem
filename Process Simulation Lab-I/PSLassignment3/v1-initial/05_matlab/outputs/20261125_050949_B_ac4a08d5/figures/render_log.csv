@@ -1,0 +1,8 @@
+file,kind,status
+fig_cooldown_mean.png,line,"RENDERED (matplotlib, off-engine)"
+fig_cooldown_min.png,line,"RENDERED (matplotlib, off-engine)"
+fig_grassmann_exergy.png,waterfall,"RENDERED (matplotlib, off-engine)"
+fig_heatloss_surfaces.png,bar,"RENDERED (matplotlib, off-engine)"
+fig_sankey_energy.png,sankey,"RENDERED (matplotlib, off-engine)"
+fig_syscurve_P101.png,line,"RENDERED (matplotlib, off-engine)"
+fig_syscurve_P201.png,line,"RENDERED (matplotlib, off-engine)"

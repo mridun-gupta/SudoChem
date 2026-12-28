@@ -1,0 +1,43 @@
+%% ENERGY-025 — §19 Process flowchart (operation of the storage system, Base case; Alt cases identical in logic, tags per Equipment_Register)
+%% PRELIMINARY (P11; P24: N₂-loss exception text updated to the P23b EQ-V09 result). Inputs → calculations → decisions → convergence/closure checks → alarms/interlocks → exception handling → outputs.
+flowchart TD
+  IN1[/"INPUTS: design basis DB-2, set points (P12), tariffs<br/>live: T_S101, ṁ_ch avail, user demand Q̇_dem, T_S301<br/>states: TT-101x profiles, LT-101x, PT-601"/]
+  CALC1["CALC: state of charge SOC = Σ M_i h(T_i) − E_min (profile integration);<br/>usable energy E_use(t); heat-loss estimate; HX-D duty QI-301"]
+  PERM{"Start-up permissives OK?<br/>PT-601 in band, LT in band,<br/>no active trip, N₂ available"}
+  ALM0["ALARM: permissive missing → operator guidance;<br/>remain in SAFE HOLD"]
+  MODE{"Mode request<br/>(schedule + demand)"}
+  CHQ{"Charge available?<br/>T_S101 ≥ T_hot,set − 5 K<br/>AND SOC < SOC_max"}
+  DIV["XV-102 divert to cold header<br/>(off-spec charge, SC-08)"]
+  CHG["CHARGE: open XV-101/103, hot in N1, cold out N2;<br/>PIC-601 vents via E-701 as inventory heats"]
+  DSQ{"Discharge demand Q̇_dem > 0<br/>AND SOC > SOC_min?"}
+  DSG["DISCHARGE: start duty pump P-201A/B, VFD speed from TIC-302;<br/>FIC-401 opens FV-401 below 30 % flow"]
+  TQ{"T_S302 ≥ T_min (180 °C)?"}
+  OFF["ALARM off-spec delivery → user backup boiler (outside boundary);<br/>if SOC low → stop discharge (SC-09)"]
+  HOLD["HOLD / STANDBY: pumps off, XVs open on gas header only;<br/>PIC-601 admits N₂ on cool-down"]
+  CLOS{"End-of-cycle closure check:<br/>|ε_m| inventory vs metered flows ≤ tol;<br/>energy residual (FT/TT) ≤ tol"}
+  RECON["Reconcile / flag instrument drift (FT-101, FT-201, LT, TT strings);<br/>maintenance notification"]
+  IL{"Interlock condition?<br/>LSHH/LSLL-101x, PT-601 HH/LL,<br/>TSHH > 215 °C, P-201A/B low suction / low flow,<br/>VT high, PSV lift"}
+  TRIP["INTERLOCK ACTION: close XV-101/103 (charge), trip P-201A/B,<br/>FV-401 fails open, PV-601A/B fail closed → SAFE STATE"]
+  EXC{"Exception?<br/>utility loss (power, N₂, instrument air),<br/>sensor failure (bad PV), comms loss"}
+  EXH["EXCEPTION HANDLING: on power loss all XV/PV fail to safe position;<br/>sensor fault → hold last good value + alarm, inhibit auto mode;<br/>N₂ loss → alarm; prolonged cool-down can pull vacuum<br/>(EQ-V09: 0.62 bar(a) at 2 °C, OI-86 open)"]
+  OUT[/"OUTPUTS: delivered heat (QI-301, MWh/day), SOC trend,<br/>KPIs η_st, η_rt, e_pump, N₂ and make-up use,<br/>alarm/event log, daily report"/]
+  IN1 --> CALC1 --> PERM
+  PERM -- no --> ALM0 --> PERM
+  PERM -- yes --> MODE
+  MODE -- charge window --> CHQ
+  CHQ -- "T low" --> DIV --> HOLD
+  CHQ -- yes --> CHG --> IL
+  CHQ -- "SOC max" --> HOLD
+  MODE -- demand --> DSQ
+  DSQ -- yes --> DSG --> TQ
+  TQ -- yes --> IL
+  TQ -- no --> OFF --> HOLD
+  DSQ -- no --> HOLD
+  MODE -- idle --> HOLD --> IL
+  IL -- yes --> TRIP --> EXC
+  IL -- no --> EXC
+  EXC -- yes --> EXH --> PERM
+  EXC -- no --> CLOS
+  CLOS -- "within tolerance" --> OUT
+  CLOS -- "not converged / residual high" --> RECON --> OUT
+  OUT --> CALC1

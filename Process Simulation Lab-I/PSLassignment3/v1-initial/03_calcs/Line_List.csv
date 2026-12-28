@@ -1,0 +1,22 @@
+Case,Line tag,Circuit,From,To,Fluid,T_nom °C,T range °C,NPS (Sch 40),ID mm,Length m,Δz m,Fittings/valves,Service,Flow share,Label
+Base,L-101,Charge (field-driven),S-101 interface,Hot header,water,210,200–215,4,102.3,40,11.67,elbow90×6; gate×1; check×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Base,L-102,Charge (field-driven),Hot header,TK-101A…D top diffuser (each),water,210,200–215,2,52.5,10,0.00,tee_branch×1; elbow90×2; gate×1,discharge,0.250,ASSUMED-ILLUSTRATIVE
+Base,L-103,Charge (field-driven),TK-101 bottom diffuser (each),Cold header,water,150,140–160,2,52.5,10,-1.00,elbow90×2; gate×1; tee_run×1,discharge,0.250,ASSUMED-ILLUSTRATIVE
+Base,L-104,Charge (field-driven),Cold header,S-102 interface,water,150,140–160,4,102.3,40,0.00,elbow90×6; gate×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Base,L-201,Discharge P-201,TK-101 top port (each) → hot header,HX-D inlet,water,210,190–215,3,77.9,30,-10.67,tee_branch×1; elbow90×6; gate×2,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Base,L-202,Discharge P-201,HX-D outlet,P-201 suction,water,150,145–160,5,128.2,5,-0.50,elbow90×2; gate×1,suction,1.000,ASSUMED-ILLUSTRATIVE
+Base,L-203,Discharge P-201,P-201 discharge,Cold header → TK-101 bottom (each),water,150,145–160,3,77.9,30,1.00,check×1; gate×2; elbow90×6; tee_branch×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Base,R-401,Min-flow recirculation,P-201 discharge,P-201 suction (via cooler-free orifice to TK-101 bottom),water,150,145–160,2,52.5,15,0.00,elbow90×3; gate×1,discharge,0.300,ASSUMED-ILLUSTRATIVE
+Alt-1,L-101,Charge (field-driven in),S-101 interface,TK-201 top distributor,Therminol 66,300,250–305,3,77.9,40,8.34,elbow90×6; gate×1; check×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Alt-1,L-102,Charge P-101,TK-201 bottom nozzle,P-101 suction,Therminol 66,160,155–200,5,128.2,6,-0.10,entrance×1; elbow90×2; gate×1,suction,1.000,ASSUMED-ILLUSTRATIVE
+Alt-1,L-103,Charge P-101,P-101 discharge,S-102 interface,Therminol 66,160,155–200,3,77.9,40,0.00,check×1; gate×2; elbow90×6,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Alt-1,L-201,Discharge P-201,TK-201 top nozzle,HX-D inlet,Therminol 66,300,250–305,3,77.9,20,-7.34,entrance×1; elbow90×4; gate×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Alt-1,L-202,Discharge P-201,HX-D outlet,P-201 suction,Therminol 66,160,155–200,5,128.2,5,-0.50,elbow90×2; gate×1,suction,1.000,ASSUMED-ILLUSTRATIVE
+Alt-1,L-203,Discharge P-201,P-201 discharge,TK-201 bottom distributor,Therminol 66,160,155–200,3,77.9,20,0.10,check×1; gate×2; elbow90×4; exit×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Alt-1,R-401,Min-flow recirculation,P-201 discharge,TK-201 bottom,Therminol 66,160,155–200,2,52.5,15,0.00,elbow90×3; gate×1; exit×1,discharge,0.300,ASSUMED-ILLUSTRATIVE
+Alt-2,L-101,Charge (field-driven),S-101 interface,TES-301 supply headers,Therminol 66,300,250–305,3,77.9,40,2.40,elbow90×6; gate×1; check×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Alt-2,L-102,Charge (field-driven),TES-301 return headers,S-102 interface,Therminol 66,160,155–220,3,77.9,40,-2.40,elbow90×6; gate×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Alt-2,L-201,Discharge P-201,TES-301 outlet headers,HX-D inlet,Therminol 66,300,250–305,3,77.9,25,-1.40,elbow90×6; gate×1,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Alt-2,L-202,Discharge P-201,HX-D outlet (TK-302 tie-in),P-201 suction,Therminol 66,160,155–200,5,128.2,5,-0.50,elbow90×2; gate×1; tee_run×1,suction,1.000,ASSUMED-ILLUSTRATIVE
+Alt-2,L-203,Discharge P-201,P-201 discharge,TES-301 inlet headers,Therminol 66,160,155–200,3,77.9,25,1.90,check×1; gate×2; elbow90×6,discharge,1.000,ASSUMED-ILLUSTRATIVE
+Alt-2,R-401,Min-flow recirculation,P-201 discharge,TK-302,Therminol 66,160,155–200,2,52.5,15,5.50,elbow90×3; gate×1; exit×1,discharge,0.300,ASSUMED-ILLUSTRATIVE

@@ -1,0 +1,9 @@
+statistic,value
+-,1
+n,1000
+p_first_A,0
+p_first_B,0
+p_first_D,1
+p_A_lt_B,0.186
+p_A_lt_D,0
+p_B_lt_D,0

@@ -1,0 +1,157 @@
+quantity,value,unit,T_K,P_Pa,source_id,data_type,validity_min,validity_max,note
+water_rho,999.303,kg/m3,293.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4176.62,J/(kg*K),293.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.00100087,Pa*s,293.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.59942,W/(m*K),293.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,86262.1,J/kg,293.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,295.962,J/(kg*K),293.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,996.716,kg/m3,303.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4173.35,J/(kg*K),303.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.00079718,Pa*s,303.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.61571,W/(m*K),303.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,128008,J/kg,303.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,435.992,J/(kg*K),303.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,993.266,kg/m3,313.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4173.55,J/(kg*K),313.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000653033,Pa*s,313.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.629756,W/(m*K),313.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,169741,J/kg,313.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,571.433,J/(kg*K),313.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,989.079,kg/m3,323.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4175.84,J/(kg*K),323.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000547001,Pa*s,323.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.641872,W/(m*K),323.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,211486,J/kg,323.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,702.657,J/(kg*K),323.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,984.242,kg/m3,333.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4179.66,J/(kg*K),333.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000466613,Pa*s,333.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.652252,W/(m*K),333.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,253262,J/kg,333.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,829.975,J/(kg*K),333.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,978.821,kg/m3,343.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4184.86,J/(kg*K),343.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000404172,Pa*s,343.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.661024,W/(m*K),343.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,295084,J/kg,343.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,953.661,J/(kg*K),343.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,972.863,kg/m3,353.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4191.54,J/(kg*K),353.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000354695,Pa*s,353.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.668285,W/(m*K),353.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,336965,J/kg,353.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1073.96,J/(kg*K),353.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,966.404,kg/m3,363.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4199.89,J/(kg*K),363.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000314826,Pa*s,363.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.674112,W/(m*K),363.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,378920,J/kg,363.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1191.12,J/(kg*K),363.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,959.472,kg/m3,373.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4210.18,J/(kg*K),373.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000282231,Pa*s,373.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.678572,W/(m*K),373.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,420969,J/kg,373.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1305.34,J/(kg*K),373.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,952.085,kg/m3,383.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4222.67,J/(kg*K),383.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000255242,Pa*s,383.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.681729,W/(m*K),383.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,463131,J/kg,383.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1416.84,J/(kg*K),383.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,944.255,kg/m3,393.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4237.66,J/(kg*K),393.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000232643,Pa*s,393.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.683638,W/(m*K),393.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,505431,J/kg,393.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1525.82,J/(kg*K),393.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,935.99,kg/m3,403.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4255.42,J/(kg*K),403.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000213523,Pa*s,403.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.684353,W/(m*K),403.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,547894,J/kg,403.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1632.48,J/(kg*K),403.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,927.291,kg/m3,413.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4276.27,J/(kg*K),413.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000197195,Pa*s,413.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.683923,W/(m*K),413.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,590549,J/kg,413.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1736.99,J/(kg*K),413.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,918.154,kg/m3,423.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4300.55,J/(kg*K),423.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000183128,Pa*s,423.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.682391,W/(m*K),423.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,633430,J/kg,423.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1839.55,J/(kg*K),423.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,908.571,kg/m3,433.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4328.65,J/(kg*K),433.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000170907,Pa*s,433.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.680003,W/(m*K),433.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,676573,J/kg,433.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,1940.31,J/(kg*K),433.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,898.525,kg/m3,443.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4361.04,J/(kg*K),443.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000160204,Pa*s,443.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.676751,W/(m*K),443.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,720018,J/kg,443.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,2039.47,J/(kg*K),443.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,887.998,kg/m3,453.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4398.28,J/(kg*K),453.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000150759,Pa*s,453.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.672409,W/(m*K),453.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,763810,J/kg,453.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,2137.19,J/(kg*K),453.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,876.961,kg/m3,463.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4441.08,J/(kg*K),463.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000142357,Pa*s,463.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.667082,W/(m*K),463.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,808002,J/kg,463.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,2233.65,J/(kg*K),463.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,865.378,kg/m3,473.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4490.34,J/(kg*K),473.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000134825,Pa*s,473.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.660802,W/(m*K),473.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,852653,J/kg,473.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,2329.03,J/(kg*K),473.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,853.203,kg/m3,483.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4547.2,J/(kg*K),483.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000128018,Pa*s,483.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.653583,W/(m*K),483.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,897834,J/kg,483.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,2423.52,J/(kg*K),483.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,840.379,kg/m3,493.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4613.2,J/(kg*K),493.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000121816,Pa*s,493.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.64543,W/(m*K),493.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,943627,J/kg,493.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,2517.33,J/(kg*K),493.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_rho,836.395,kg/m3,496.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_cp,4635.06,J/(kg*K),496.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_mu,0.000120057,Pa*s,496.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_k,0.642802,W/(m*K),496.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_h,957499,J/kg,496.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_s,2545.38,J/(kg*K),496.15,2.5e6,SRC-01/SRC-05,evaluated (IAPWS-95 EOS; IAPWS-2008 mu; IAPWS-2011 k),273.16 K,1273 K,compressed liquid at 25 bar; phase check: Tsat(25 bar)=497.10 K
+water_psat,2339.32,Pa,293.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,4246.97,Pa,303.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,7384.94,Pa,313.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,12351.9,Pa,323.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,19946.4,Pa,333.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,31200.9,Pa,343.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,47414.5,Pa,353.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,70181.8,Pa,363.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,101418,Pa,373.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,143379,Pa,383.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,198674,Pa,393.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,270280,Pa,403.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,361539,Pa,413.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,476165,Pa,423.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,618235,Pa,433.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,792187,Pa,443.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,1.00281e+06,Pa,453.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,1.25524e+06,Pa,463.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,1.55493e+06,Pa,473.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,1.90767e+06,Pa,483.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,2.31959e+06,Pa,493.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,2.79709e+06,Pa,503.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,3.34693e+06,Pa,513.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation
+water_psat,3.97617e+06,Pa,523.15,,SRC-01/SRC-05,evaluated (IAPWS-95),273.16 K,647.096 K,saturation

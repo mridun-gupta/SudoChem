@@ -1,0 +1,5 @@
+Category,Tests,PASS,FAIL,NOT_RUN,Elapsed_s
+gui,1,0,0,1,0.0
+gui-model,12,12,0,0,125.6
+layout,29,29,0,0,0.4
+TOTAL,42,41,0,1,126.0

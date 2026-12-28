@@ -1,0 +1,64 @@
+ID,Quantity,Expected,Model,Unit,Tol_type,Tolerance,Abs_err,Rel_err,Status,Owner
+A-E01,"Nominal stored energy",18.41338039,18.4133803897,MWh_th,rel,0.002,2.50115e-10,1.35833e-11,PASS,energy_balance
+A-E02,"Usable energy per cycle",16,16,MWh_th,rel,0.001,2.46914e-13,1.54321e-14,PASS,energy_balance
+A-E03,"Charge energy per cycle",16.62438123,16.6243799625,MWh_th,rel,0.005,1.26751e-06,7.62441e-08,PASS,energy_balance
+A-E04,"Discharged energy at storage boundary",16.027271,16.027270962,MWh_th,rel,0.005,3.80288e-08,2.37276e-09,PASS,energy_balance
+A-E05,"Storage efficiency",0.9640822586,0.964082329575,–,abs,0.002,7.09747e-08,7.3619e-08,PASS,energy_balance
+A-E06,"Round-trip efficiency",0.9624418367,0.96244190978,–,abs,0.002,7.30796e-08,7.59315e-08,PASS,energy_balance
+A-E07,"Exergy efficiency (KPI)",0.8764255985,0.876425660802,–,abs,0.005,6.2302e-08,7.10864e-08,PASS,entropy_exergy
+A-E08,"Exergy destruction per cycle",676.8944011,676.895255612,kWh,rel,0.01,0.000854512,1.2624e-06,PASS,entropy_exergy
+A-E09,"Entropy generation per cycle",8173.133805,8173.14412277,kJ/K,rel,0.01,0.0103178,1.2624e-06,PASS,entropy_exergy
+A-E10,"Gouy–Stodola residual |Ex_D(balance) − T₀S_gen| / Ex_D",2.827600406e-05,2.65971864238e-05,–,abs,0.001,1.67882e-06,0.0593725,PASS,entropy_exergy
+A-R-eps_t,"Mass closure residual eps_t",-1.564361561e-09,-1.5677040762e-09,% (A§7.12),abs,0.01,3.34252e-12,0.00213666,PASS,material_balance
+A-R-eps_o,"Mass closure residual eps_o",-1.25758176e-09,-1.26025812893e-09,% (A§7.12),abs,0.01,2.67637e-12,0.00212819,PASS,material_balance
+A-R-eps_N2,"Mass closure residual eps_N2",-2.625053357e-06,-2.63079183932e-06,% (A§7.12),abs,0.01,5.73848e-09,0.00218604,PASS,material_balance
+A-R-E_res_o,"Energy residual E_res_o",-0.000255887875,-0.000256453128391,kWh per cycle,abs,16.6244,5.65253e-07,0.00220899,PASS,energy_balance
+A-E11,"Pumping electricity per cycle",12.14041077,12.1404036418,kWh_e,rel,0.02,7.12818e-06,5.87145e-07,PASS,energy_balance
+A-E12,"Utilisation",0.8689333333,0.868933333333,–,abs,0.003,3.332e-11,3.83459e-11,PASS,energy_balance
+A-K-vE,"Gross volume per usable MWh",21.38146914,21.3814678836,m³/MWh,rel,0.003,1.25641e-06,5.87617e-08,PASS,energy_balance
+A-K-epump,"Specific pumping energy",0.7587756729,0.758775227614,kWh_e/MWh_th,rel,0.02,4.45286e-07,5.86848e-07,PASS,energy_balance
+A-V-N,"Vessel/inventory N",4,4,–,exact,0,0,0,PASS,equipment_sizing
+A-V-D,"Vessel/inventory D",3.2,3.2,m,exact,0,0,0,PASS,equipment_sizing
+A-V-L_shell,"Vessel/inventory L_shell",9.567603658,9.56760303406,m,rel,0.002,6.23936e-07,6.52134e-08,PASS,equipment_sizing
+A-V-H,"Vessel/inventory H",11.16760366,11.1676030341,m,rel,0.002,6.25936e-07,5.60493e-08,PASS,equipment_sizing
+A-V-V_each,"Vessel/inventory V_each",85.52587655,85.5258715344,m³,rel,0.002,5.01565e-06,5.86448e-08,PASS,equipment_sizing
+A-V-V_gross,"Vessel/inventory V_gross",342.1035062,342.103486137,m³,rel,0.002,2.00626e-05,5.86448e-08,PASS,equipment_sizing
+A-V-t_shell_mm,"Vessel/inventory t_shell_mm",37.45022586,37.4502257288,mm,rel,0.005,1.31188e-07,3.503e-09,PASS,equipment_sizing
+A-V-M_tot_t,"Vessel/inventory M_tot_t",279.8007806,279.800743548,t,rel,0.002,3.7052e-05,1.32423e-07,PASS,equipment_sizing
+A-V-M_act_t,"Vessel/inventory M_act_t",250.6612304,250.66119699,t,rel,0.002,3.341e-05,1.33287e-07,PASS,equipment_sizing
+A-V-p_op_bar,"Vessel/inventory p_op_bar",23.1958617,23.1958862825,bar(a),rel,0.001,2.45825e-05,1.05978e-06,PASS,equipment_sizing
+A-V-dV,"Vessel/inventory dV",23.22188205,23.2218926221,m³,rel,0.005,1.05721e-05,4.55264e-07,PASS,equipment_sizing
+A-V-phi_min,"Vessel/inventory phi_min",0.8821203038,0.882120268974,–,rel,0.002,3.48261e-08,3.948e-08,PASS,equipment_sizing
+A-V-steel_t,"Vessel/inventory steel_t",138.9341498,138.934141924,t,rel,0.005,7.87566e-06,5.66863e-08,PASS,equipment_sizing
+A-L01,"Standing heat loss at 27 °C, 5 m/s",14.87241909,14.8724184603,kW,rel,0.01,6.2967e-07,4.23381e-08,PASS,equipment_sizing
+A-L02,"Loss fraction",1.938471104,1.93847102212,% E_nom/day,rel,0.01,8.18806e-08,4.22398e-08,PASS,equipment_sizing
+A-L03,"Max surface temperature at 46 °C",48.10951343,48.1095091269,°C,abs,0.5,4.30311e-06,8.94441e-08,PASS,equipment_sizing
+A-L05,"Insulation thickness selected",0.325,0.325,m,abs,1e-06,0,0,PASS,equipment_sizing
+A-H-P201-dp-N,"P-201 circuit Δp (normal)",91.46543159,91.4653892327,kPa,rel,0.005,4.23573e-05,4.63096e-07,PASS,equipment_sizing
+A-H-P201-dp-Tn,"P-201 circuit Δp (min)",11.58864702,11.5886446076,kPa,rel,0.005,2.41241e-06,2.0817e-07,PASS,equipment_sizing
+A-H-P201-dp-Mx,"P-201 circuit Δp (max)",140.7143895,140.714322408,kPa,rel,0.005,6.70924e-05,4.76798e-07,PASS,equipment_sizing
+A-H-P201-fric,"P-201 circuit line friction + minor (normal)",36.12359253,36.1235851488,kPa,rel,0.005,7.3812e-06,2.04332e-07,PASS,equipment_sizing
+A-H-P201-eq,"P-201 circuit equipment ΔP (normal)",51.78271385,51.78267734,kPa,rel,0.005,3.651e-05,7.05061e-07,PASS,equipment_sizing
+A-H-P201-st,"P-201 circuit static (normal)",3.559125214,3.55912674387,kPa,abs,0.05,1.52987e-06,4.29844e-07,PASS,equipment_sizing
+A-H-P201-H,"P-201 head (normal)",10.15941461,10.1594102825,m,rel,0.005,4.32749e-06,4.25958e-07,PASS,equipment_sizing
+A-H-P201-Hr,"P-201 rated head (1.10 × H at 1.25 × flow)",17.19265279,17.1926452241,m,rel,0.005,7.56591e-06,4.40066e-07,PASS,equipment_sizing
+A-H-P201-Ps,"P-201 shaft power at rated point",2.710674636,2.71067308176,kW,rel,0.005,1.55424e-06,5.73377e-07,PASS,equipment_sizing
+A-H-P201-mot-rule,"P-201 minimum IEC motor at design rated point (SF 1.15)",4,4,kW,exact,0,0,0,PASS,equipment_sizing
+A-H-P201-mot,"P-201 selected motor = IEC ≥ SF × max(design rated, cold-restart rated) shaft power",4,4,kW,exact,0,0,0,PASS,equipment_sizing
+A-H-P201-Pin,"P-201 electrical input at normal flow",1.423805485,1.42380468808,kW,rel,0.005,7.9692e-07,5.59711e-07,PASS,equipment_sizing
+A-H-P201-NPSH,"P-201 minimum NPSHa (min/normal/max)",203.2701084,203.270280283,m,rel,0.01,0.000171883,8.45589e-07,PASS,equipment_sizing
+A-H-P201-vs,"Max suction velocity at 1.25 × flow",0.8140133262,0.814013247548,m/s,rel,0.005,7.86521e-08,9.66227e-08,PASS,equipment_sizing
+A-H-P201-vd,"Max discharge velocity at 1.25 × flow",2.371372857,2.37137272235,m/s,rel,0.005,1.34653e-07,5.67828e-08,PASS,equipment_sizing
+A-H-CH-dp,"Charge circuit ΔP (normal; field-driven or P-101 duty)",21.58980602,21.589799818,kPa,rel,0.005,6.20199e-06,2.87265e-07,PASS,equipment_sizing
+A-U01,"Annual electricity (all TES loads)",25.53100305,25.5309395158,MWh_e/yr,rel,0.01,6.35342e-05,2.48851e-06,PASS,utilities_model
+A-U02,"Annual N₂",22.50159799,22.5014071417,t/yr,rel,0.01,0.000190848,8.48154e-06,PASS,utilities_model
+A-U03,"Annual thermal loss",172.329625,172.329612201,MWh_th/yr,rel,0.01,1.27992e-05,7.42719e-08,PASS,utilities_model
+A-U04,"Grid CO₂",17.23342706,17.2333841731,t/yr,rel,0.01,4.28869e-05,2.48859e-06,PASS,utilities_model
+A-C-FCI-T,"Fixed capital investment (LF 1.02)",40.9178948,40.9178919845,₹ Cr,rel,0.001,2.8155e-06,6.88086e-08,PASS,economics
+A-C-OPEX-T,"Annual OPEX (LF 1.02)",105.5938419,105.593830313,₹ lakh/yr,rel,0.001,1.15873e-05,1.09734e-07,PASS,economics
+A-C-LCOH-T,"Levelised cost of delivered heat (LF 1.02)",12.20128072,12.2012797832,₹/kWh_th,rel,0.001,9.36801e-07,7.67789e-08,PASS,economics
+A-C-FCI-L,"Fixed capital investment (LF LF_cal)",14.65734515,14.6573443097,₹ Cr,rel,0.001,8.40254e-07,5.73265e-08,PASS,economics
+A-C-OPEX-L,"Annual OPEX (LF LF_cal)",42.56852272,42.5685158933,₹ lakh/yr,rel,0.001,6.82669e-06,1.60369e-07,PASS,economics
+A-C-LCOH-L,"Levelised cost of delivered heat (LF LF_cal)",4.474685714,4.47468536176,₹/kWh_th,rel,0.001,3.52238e-07,7.8718e-08,PASS,economics
+A-C-SPEC,"Specific CAPEX per usable kWh (LF 1.02)",25573.68425,25573.6824903,₹/kWh_th,rel,0.001,0.00175969,6.88086e-08,PASS,economics
+A-C-CRF,"Capital recovery factor (10 %, 25 yr)",0.1101680722,0.11016807219,–,rel,1e-06,9.97918e-12,9.05815e-11,PASS,economics

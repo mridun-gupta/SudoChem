@@ -1,0 +1,223 @@
+ID,results_path,unit_SI,unit_expected,conversion,owner_module,note
+A-E01,eb.capacity.E_nom,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+A-E02,eb.E_use,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+A-E03,eb.E_ch,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+A-E04,eb.E_dis,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+A-E05,eb.eta_st,1,–,1,energy_balance,P18
+A-E06,eb.eta_rt,1,–,1,energy_balance,P18
+A-E07,ex.eta_ex_KPI,1,–,1,entropy_exergy,P18
+A-E08,ex.XD_total,J,kWh,2.7777777777777776e-07,entropy_exergy,P18
+A-E09,ex.Sgen_total,J/K,kJ/K,0.001,entropy_exergy,P18
+A-E10,ex.gs_residual,1,–,1,entropy_exergy,P18
+A-R-eps_t,mb.cycle.eps_t,%,% (A§7.12),1,material_balance,P18
+A-R-eps_o,mb.cycle.eps_o,%,% (A§7.12),1,material_balance,P18
+A-R-eps_N2,mb.cycle.eps_N2,%,% (A§7.12),1,material_balance,P18
+A-R-E_res_o,eb.closure.res_o,J,kWh per cycle,2.7777777777777776e-07,energy_balance,P18
+A-E11,eb.W_el,J,kWh_e,2.7777777777777776e-07,energy_balance,P18
+A-E12,eb.f_util,1,–,1,energy_balance,P18
+A-K-vE,eb.kpi.v_E,m3/J,m³/MWh,3600000000.0,energy_balance,P18
+A-K-epump,eb.kpi.e_pump,1,kWh_e/MWh_th,1000.0,energy_balance,P18
+B-E01,eb.capacity.E_nom,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+B-E02,eb.E_use,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+B-E03,eb.E_ch,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+B-E04,eb.E_dis,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+B-E05,eb.eta_st,1,–,1,energy_balance,P18
+B-E06,eb.eta_rt,1,–,1,energy_balance,P18
+B-E07,ex.eta_ex_KPI,1,–,1,entropy_exergy,P18
+B-E08,ex.XD_total,J,kWh,2.7777777777777776e-07,entropy_exergy,P18
+B-E09,ex.Sgen_total,J/K,kJ/K,0.001,entropy_exergy,P18
+B-E10,ex.gs_residual,1,–,1,entropy_exergy,P18
+B-R-eps_t,mb.cycle.eps_t,%,% (A§7.12),1,material_balance,P18
+B-R-eps_o,mb.cycle.eps_o,%,% (A§7.12),1,material_balance,P18
+B-R-eps_N2,mb.cycle.eps_N2,%,% (A§7.12),1,material_balance,P18
+B-R-E_res_o,eb.closure.res_o,J,kWh per cycle,2.7777777777777776e-07,energy_balance,P18
+B-E11,eb.W_el,J,kWh_e,2.7777777777777776e-07,energy_balance,P18
+B-E12,eb.f_util,1,–,1,energy_balance,P18
+B-K-vE,eb.kpi.v_E,m3/J,m³/MWh,3600000000.0,energy_balance,P18
+B-K-epump,eb.kpi.e_pump,1,kWh_e/MWh_th,1000.0,energy_balance,P18
+D-E01,eb.capacity.E_nom,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+D-E02,eb.E_use,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+D-E03,eb.E_ch,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+D-E04,eb.E_dis,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+D-E05,eb.eta_st,1,–,1,energy_balance,P18
+D-E06,eb.eta_rt,1,–,1,energy_balance,P18
+D-E07,ex.eta_ex_KPI,1,–,1,entropy_exergy,P18
+D-E08,ex.XD_total,J,kWh,2.7777777777777776e-07,entropy_exergy,P18
+D-E09,ex.Sgen_total,J/K,kJ/K,0.001,entropy_exergy,P18
+D-E10,ex.gs_residual,1,–,1,entropy_exergy,P18
+D-R-eps_t,mb.cycle.eps_t,%,% (A§7.12),1,material_balance,P18
+D-R-eps_o,mb.cycle.eps_o,%,% (A§7.12),1,material_balance,P18
+D-R-eps_N2,mb.cycle.eps_N2,%,% (A§7.12),1,material_balance,P18
+D-R-E_res_o,eb.closure.res_o,J,kWh per cycle,2.7777777777777776e-07,energy_balance,P18
+D-E11,eb.W_el,J,kWh_e,2.7777777777777776e-07,energy_balance,P18
+D-E12,eb.f_util,1,–,1,energy_balance,P18
+D-K-vE,eb.kpi.v_E,m3/J,m³/MWh,3600000000.0,energy_balance,P18
+D-K-epump,eb.kpi.e_pump,1,kWh_e/MWh_th,1000.0,energy_balance,P18
+C-E01,eb.capacity.E_nom,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+C-E02,eb.E_use,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+C-E03,eb.E_ch,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+C-E04,eb.E_dis,J,MWh_th,2.7777777777777777e-10,energy_balance,P18
+C-E05,eb.eta_st,1,–,1,energy_balance,P18
+C-E06,eb.eta_rt,1,–,1,energy_balance,P18
+C-E07,ex.eta_ex_KPI,1,–,1,entropy_exergy,P18
+C-E08,ex.XD_total,J,kWh,2.7777777777777776e-07,entropy_exergy,P18
+C-E09,ex.Sgen_total,J/K,kJ/K,0.001,entropy_exergy,P18
+C-E10,ex.gs_residual,1,–,1,entropy_exergy,P18
+C-R-eps_t,mb.cycle.eps_t,%,% (A§7.12),1,material_balance,P18
+C-R-eps_o,mb.cycle.eps_o,%,% (A§7.12),1,material_balance,P18
+C-R-eps_N2,mb.cycle.eps_N2,%,% (A§7.12),1,material_balance,P18
+C-R-E_res_o,eb.closure.res_o,J,kWh per cycle,2.7777777777777776e-07,energy_balance,P18
+C-E11,eb.W_el,J,kWh_e,2.7777777777777776e-07,energy_balance,P18
+C-E12,eb.f_util,1,–,1,energy_balance,P18
+A-V-N,sz.vessel.N,1,–,1.0,equipment_sizing,P19
+A-V-D,sz.vessel.D,m,m,1.0,equipment_sizing,P19
+A-V-L_shell,sz.vessel.L_shell,m,m,1.0,equipment_sizing,P19
+A-V-H,sz.vessel.H,m,m,1.0,equipment_sizing,P19
+A-V-V_each,sz.vessel.V_each,m3,m³,1.0,equipment_sizing,P19
+A-V-V_gross,sz.vessel.V_gross,m3,m³,1.0,equipment_sizing,P19
+A-V-t_shell_mm,sz.vessel.t_shell,m,mm,1000.0,equipment_sizing,P19
+A-V-M_tot_t,sz.vessel.M_tot,kg,t,0.001,equipment_sizing,P19
+A-V-M_act_t,sz.vessel.M_act,kg,t,0.001,equipment_sizing,P19
+A-V-p_op_bar,sz.vessel.p_op,Pa,bar(a),1e-05,equipment_sizing,P19
+A-V-dV,sz.vessel.dV,m3,m³,1.0,equipment_sizing,P19
+A-V-phi_min,sz.vessel.phi_min,1,–,1.0,equipment_sizing,P19
+A-V-steel_t,sz.vessel.steel,kg,t,0.001,equipment_sizing,P19
+A-L01,sz.thermal.ambient.mean.Qtot,W,kW,0.001,equipment_sizing,P19
+A-L02,sz.thermal.ambient.mean.loss_frac_day,1,% E_nom/day,100.0,equipment_sizing,P19
+A-L03,sz.thermal.ambient.max.Ts_max_C,degC,°C,1.0,equipment_sizing,P19
+A-L05,sz.thermal.t_ins,m,m,1.0,equipment_sizing,P19
+A-H-P201-dp-N,sz.pumps.P201.dp.normal,Pa,kPa,0.001,equipment_sizing,P19
+A-H-P201-dp-Tn,sz.pumps.P201.dp.min,Pa,kPa,0.001,equipment_sizing,P19
+A-H-P201-dp-Mx,sz.pumps.P201.dp.max,Pa,kPa,0.001,equipment_sizing,P19
+A-H-P201-fric,sz.pumps.P201.fric.normal,Pa,kPa,0.001,equipment_sizing,P19
+A-H-P201-eq,sz.pumps.P201.equip.normal,Pa,kPa,0.001,equipment_sizing,P19
+A-H-P201-st,sz.pumps.P201.static.normal,Pa,kPa,0.001,equipment_sizing,P19
+A-H-P201-H,sz.pumps.P201.H.normal,m,m,1.0,equipment_sizing,P19
+A-H-P201-Hr,sz.pumps.P201.H_r,m,m,1.0,equipment_sizing,P19
+A-H-P201-Ps,sz.pumps.P201.P_shaft,W,kW,0.001,equipment_sizing,P19
+A-H-P201-mot-rule,sz.pumps.P201.motor_min_kW,kW,kW,1.0,equipment_sizing,P19
+A-H-P201-mot,sz.pumps.P201.motor_installed_kW,kW,kW,1.0,equipment_sizing,P19
+A-H-P201-Pin,sz.pumps.P201.P_in_normal,W,kW,0.001,equipment_sizing,P19
+A-H-P201-NPSH,sz.pumps.P201.NPSHa_min,m,m,1.0,equipment_sizing,P19
+A-H-P201-vs,sz.pumps.P201.vmax_s.max,m/s,m/s,1.0,equipment_sizing,P19
+A-H-P201-vd,sz.pumps.P201.vmax_d.max,m/s,m/s,1.0,equipment_sizing,P19
+A-H-CH-dp,sz.charge.total,Pa,kPa,0.001,equipment_sizing,P19
+A-U01,ut.annual.electricity_MWh.total,MWh,MWh_e/yr,1.0,utilities_model,P19
+A-U02,ut.annual.N2_t,t,t/yr,1.0,utilities_model,P19
+A-U03,ut.env.thermal_loss_annual_MWh,MWh,MWh_th/yr,1.0,utilities_model,P19
+A-U04,ut.env.CO2_t,t,t/yr,1.0,utilities_model,P19
+A-C-FCI-T,ec.towler.FCI,INR,₹ Cr,1e-07,economics,P19
+A-C-OPEX-T,ec.towler.OPEX,INR/yr,₹ lakh/yr,1e-05,economics,P19
+A-C-LCOH-T,ec.towler.LCOH,INR/kWh,₹/kWh_th,1.0,economics,P19
+A-C-FCI-L,ec.calibrated.FCI,INR,₹ Cr,1e-07,economics,P19
+A-C-OPEX-L,ec.calibrated.OPEX,INR/yr,₹ lakh/yr,1e-05,economics,P19
+A-C-LCOH-L,ec.calibrated.LCOH,INR/kWh,₹/kWh_th,1.0,economics,P19
+A-C-SPEC,ec.towler.SPEC_USE,INR/kWh,₹/kWh_th,1.0,economics,P19
+A-C-CRF,ec.towler.CRF,1,–,1.0,economics,P19
+B-V-D,sz.vessel.D,m,m,1.0,equipment_sizing,P19
+B-V-H_bed,sz.vessel.H_bed,m,m,1.0,equipment_sizing,P19
+B-V-H_shell,sz.vessel.H_shell,m,m,1.0,equipment_sizing,P19
+B-V-V_bed,sz.vessel.V_bed,m3,m³,1.0,equipment_sizing,P19
+B-V-filler_t,sz.vessel.filler,kg,t,0.001,equipment_sizing,P19
+B-V-oil_t,sz.vessel.oil,kg,t,0.001,equipment_sizing,P19
+B-V-dV_oil,sz.vessel.dV_oil,m3,m³,1.0,equipment_sizing,P19
+B-V-bearing_kPa,sz.vessel.bearing,Pa,kPa,0.001,equipment_sizing,P19
+B-V-e_v_kWh_m3,sz.vessel.e_v,J/m3,kWh/m³,2.7777777777777776e-07,equipment_sizing,P19
+B-L01,sz.thermal.ambient.mean.Qtot,W,kW,0.001,equipment_sizing,P19
+B-L02,sz.thermal.ambient.mean.loss_frac_day,1,% E_nom/day,100.0,equipment_sizing,P19
+B-L03,sz.thermal.ambient.max.Ts_max_C,degC,°C,1.0,equipment_sizing,P19
+B-L04,sz.thermal.ambient.mean.T_if_C,degC,°C,1.0,equipment_sizing,P19
+B-L05,sz.thermal.t_ins,m,m,1.0,equipment_sizing,P19
+B-H-P201-dp-N,sz.pumps.P201.dp.normal,Pa,kPa,0.001,equipment_sizing,P19
+B-H-P201-dp-Tn,sz.pumps.P201.dp.min,Pa,kPa,0.001,equipment_sizing,P19
+B-H-P201-dp-Mx,sz.pumps.P201.dp.max,Pa,kPa,0.001,equipment_sizing,P19
+B-H-P201-fric,sz.pumps.P201.fric.normal,Pa,kPa,0.001,equipment_sizing,P19
+B-H-P201-eq,sz.pumps.P201.equip.normal,Pa,kPa,0.001,equipment_sizing,P19
+B-H-P201-st,sz.pumps.P201.static.normal,Pa,kPa,0.001,equipment_sizing,P19
+B-H-P201-H,sz.pumps.P201.H.normal,m,m,1.0,equipment_sizing,P19
+B-H-P201-Hr,sz.pumps.P201.H_r,m,m,1.0,equipment_sizing,P19
+B-H-P201-Ps,sz.pumps.P201.P_shaft,W,kW,0.001,equipment_sizing,P19
+B-H-P201-mot-rule,sz.pumps.P201.motor_min_kW,kW,kW,1.0,equipment_sizing,P19
+B-H-P201-mot,sz.pumps.P201.motor_installed_kW,kW,kW,1.0,equipment_sizing,P19
+B-H-P201-Pin,sz.pumps.P201.P_in_normal,W,kW,0.001,equipment_sizing,P19
+B-H-P201-NPSH,sz.pumps.P201.NPSHa_min,m,m,1.0,equipment_sizing,P19
+B-H-P201-vs,sz.pumps.P201.vmax_s.max,m/s,m/s,1.0,equipment_sizing,P19
+B-H-P201-vd,sz.pumps.P201.vmax_d.max,m/s,m/s,1.0,equipment_sizing,P19
+B-H-CH-dp,sz.charge.total,Pa,kPa,0.001,equipment_sizing,P19
+B-H-P101-dp,sz.pumps.P101.dp.normal,Pa,kPa,0.001,equipment_sizing,P19
+B-H-P101-H_r,sz.pumps.P101.H_r,m,m,1.0,equipment_sizing,P19
+B-H-P101-P_shaft_kW,sz.pumps.P101.P_shaft,W,kW,0.001,equipment_sizing,P19
+B-H-P101-motor_kW,sz.pumps.P101.motor_min_kW,kW,kW,1.0,equipment_sizing,P19
+B-H-P101-P_in_normal_kW,sz.pumps.P101.P_in_normal,W,kW,0.001,equipment_sizing,P19
+B-H-P101-mot,sz.pumps.P101.motor_installed_kW,kW,kW,1.0,equipment_sizing,P19
+B-H-P101-NPSH,sz.pumps.P101.NPSHa_min,m,m,1.0,equipment_sizing,P19
+B-U01,ut.annual.electricity_MWh.total,MWh,MWh_e/yr,1.0,utilities_model,P19
+B-U02,ut.annual.N2_t,t,t/yr,1.0,utilities_model,P19
+B-U03,ut.env.thermal_loss_annual_MWh,MWh,MWh_th/yr,1.0,utilities_model,P19
+B-U04,ut.env.CO2_t,t,t/yr,1.0,utilities_model,P19
+B-C-FCI-T,ec.towler.FCI,INR,₹ Cr,1e-07,economics,P19
+B-C-OPEX-T,ec.towler.OPEX,INR/yr,₹ lakh/yr,1e-05,economics,P19
+B-C-LCOH-T,ec.towler.LCOH,INR/kWh,₹/kWh_th,1.0,economics,P19
+B-C-FCI-L,ec.calibrated.FCI,INR,₹ Cr,1e-07,economics,P19
+B-C-OPEX-L,ec.calibrated.OPEX,INR/yr,₹ lakh/yr,1e-05,economics,P19
+B-C-LCOH-L,ec.calibrated.LCOH,INR/kWh,₹/kWh_th,1.0,economics,P19
+B-C-SPEC,ec.towler.SPEC_USE,INR/kWh,₹/kWh_th,1.0,economics,P19
+B-C-CRF,ec.towler.CRF,1,–,1.0,economics,P19
+D-V-N_modules,sz.vessel.N_modules,1,–,1.0,equipment_sizing,P19
+D-V-V_module,sz.vessel.V_module,m3,m³,1.0,equipment_sizing,P19
+D-V-V_storage,sz.vessel.V_storage,m3,m³,1.0,equipment_sizing,P19
+D-V-concrete_t,sz.vessel.concrete,kg,t,0.001,equipment_sizing,P19
+D-V-tube_km,sz.vessel.tube_length,m,km,0.001,equipment_sizing,P19
+D-V-oil_inventory,sz.vessel.oil_inventory,m3,m³,1.0,equipment_sizing,P19
+D-V-V_exp_tank,sz.vessel.V_exp_tank,m3,m³,1.0,equipment_sizing,P19
+D-V-e_v_kWh_m3,sz.vessel.e_v,J/m3,kWh/m³,2.7777777777777776e-07,equipment_sizing,P19
+D-L01,sz.thermal.ambient.mean.Qtot,W,kW,0.001,equipment_sizing,P19
+D-L02,sz.thermal.ambient.mean.loss_frac_day,1,% E_nom/day,100.0,equipment_sizing,P19
+D-L03,sz.thermal.ambient.max.Ts_max_C,degC,°C,1.0,equipment_sizing,P19
+D-L04,sz.thermal.ambient.mean.T_if_C,degC,°C,1.0,equipment_sizing,P19
+D-L05,sz.thermal.t_ins,m,m,1.0,equipment_sizing,P19
+D-H-P201-dp-N,sz.pumps.P201.dp.normal,Pa,kPa,0.001,equipment_sizing,P19
+D-H-P201-dp-Tn,sz.pumps.P201.dp.min,Pa,kPa,0.001,equipment_sizing,P19
+D-H-P201-dp-Mx,sz.pumps.P201.dp.max,Pa,kPa,0.001,equipment_sizing,P19
+D-H-P201-fric,sz.pumps.P201.fric.normal,Pa,kPa,0.001,equipment_sizing,P19
+D-H-P201-eq,sz.pumps.P201.equip.normal,Pa,kPa,0.001,equipment_sizing,P19
+D-H-P201-st,sz.pumps.P201.static.normal,Pa,kPa,0.001,equipment_sizing,P19
+D-H-P201-H,sz.pumps.P201.H.normal,m,m,1.0,equipment_sizing,P19
+D-H-P201-Hr,sz.pumps.P201.H_r,m,m,1.0,equipment_sizing,P19
+D-H-P201-Ps,sz.pumps.P201.P_shaft,W,kW,0.001,equipment_sizing,P19
+D-H-P201-mot-rule,sz.pumps.P201.motor_min_kW,kW,kW,1.0,equipment_sizing,P19
+D-H-P201-mot,sz.pumps.P201.motor_installed_kW,kW,kW,1.0,equipment_sizing,P19
+D-H-P201-Pin,sz.pumps.P201.P_in_normal,W,kW,0.001,equipment_sizing,P19
+D-H-P201-NPSH,sz.pumps.P201.NPSHa_min,m,m,1.0,equipment_sizing,P19
+D-H-P201-vs,sz.pumps.P201.vmax_s.max,m/s,m/s,1.0,equipment_sizing,P19
+D-H-P201-vd,sz.pumps.P201.vmax_d.max,m/s,m/s,1.0,equipment_sizing,P19
+D-H-CH-dp,sz.charge.total,Pa,kPa,0.001,equipment_sizing,P19
+D-U01,ut.annual.electricity_MWh.total,MWh,MWh_e/yr,1.0,utilities_model,P19
+D-U02,ut.annual.N2_t,t,t/yr,1.0,utilities_model,P19
+D-U03,ut.env.thermal_loss_annual_MWh,MWh,MWh_th/yr,1.0,utilities_model,P19
+D-U04,ut.env.CO2_t,t,t/yr,1.0,utilities_model,P19
+D-C-FCI-T,ec.towler.FCI,INR,₹ Cr,1e-07,economics,P19
+D-C-OPEX-T,ec.towler.OPEX,INR/yr,₹ lakh/yr,1e-05,economics,P19
+D-C-LCOH-T,ec.towler.LCOH,INR/kWh,₹/kWh_th,1.0,economics,P19
+D-C-FCI-L,ec.calibrated.FCI,INR,₹ Cr,1e-07,economics,P19
+D-C-OPEX-L,ec.calibrated.OPEX,INR/yr,₹ lakh/yr,1e-05,economics,P19
+D-C-LCOH-L,ec.calibrated.LCOH,INR/kWh,₹/kWh_th,1.0,economics,P19
+D-C-SPEC,ec.towler.SPEC_USE,INR/kWh,₹/kWh_th,1.0,economics,P19
+D-C-CRF,ec.towler.CRF,1,–,1.0,economics,P19
+C-L01,sz.thermal.ambient.case_ambient.Qtot,W,kW,0.001,equipment_sizing,P19
+C-L02,sz.thermal.ambient.case_ambient.loss_frac_day,1,% E_nom/day,100.0,equipment_sizing,P19
+C-L03,sz.thermal.ambient.pp.Ts_max_C,degC,°C,1.0,equipment_sizing,P19
+C-L04,sz.thermal.ambient.case_ambient.T_if_C,degC,°C,1.0,equipment_sizing,P19
+C-H-P201-dp-Tn,sz.pumps.P201.dp.min,Pa,kPa,0.001,equipment_sizing,P19
+C-H-P201-Re-Tn,sz.pumps.P201.Re_min.min,1,–,1.0,equipment_sizing,P19
+C-H-P201-cold-dp-Tn,sz.pumps_cold.P201.dp.min,Pa,kPa,0.001,equipment_sizing,P19
+C-H-P201-cold-Re-Tn,sz.pumps_cold.P201.Re_min.min,1,–,1.0,equipment_sizing,P19
+C-H-P201-cold-dp-N,sz.pumps_cold.P201.dp.normal,Pa,kPa,0.001,equipment_sizing,P19
+C-H-P201-cold-Re-N,sz.pumps_cold.P201.Re_min.normal,1,–,1.0,equipment_sizing,P19
+C-H-P201-cold-dp-Mx,sz.pumps_cold.P201.dp.max,Pa,kPa,0.001,equipment_sizing,P19
+C-H-P201-cold-Re-Mx,sz.pumps_cold.P201.Re_min.max,1,–,1.0,equipment_sizing,P19
+C-H-P201-cold-NPSH,sz.pumps_cold.P201.NPSHa_min,m,m,1.0,equipment_sizing,P19
+C-H-P201-cold-Ps,sz.pumps_cold.P201.P_shaft,W,kW,0.001,equipment_sizing,P19
+C-H-P201-cold-mot,sz.pumps_cold.P201.motor_ok,1,1 = yes,1.0,equipment_sizing,P19
+C-H-P101-cold-dp,sz.pumps_cold.P101.dp.normal,Pa,kPa,0.001,equipment_sizing,P19
+C-H-P101-cold-NPSH,sz.pumps_cold.P101.NPSHa_min,m,m,1.0,equipment_sizing,P19

@@ -1,0 +1,83 @@
+# STATUS (P23b, 2026-11-25): SUPERSEDED — applied by hand with adaptations; see patches/P23b_applied.diff (actual diff) and Change_Log P23b rows.
+# ENERGY-025 P23 code fixes for D22-04, D22-06, D22-08.
+# STATUS: PREPARED, NOT APPLIED, NOT TESTED. The project copy of 05_matlab/ is incomplete (D22-01).
+# Applying these edits to engine files that cannot be run would put untested changes into the
+# P18-P21 tested chain. Hunk anchors are statement-based (line numbers unknown), so apply BY HAND once the full tree is
+# present, then run run_tests('all') (test IDs below).
+#
+# New tests to add (tests/test_p23.m):
+#   TS-P23-01  main('A','Passes',1,'HxTol',1) -> meta.convergence.hx_converged == false and status
+#              'COMPLETE_NOT_CONVERGED'; main('A') -> hx_converged true, passes used <= MaxPasses.
+#   TS-P23-02  equipment_sizing hydraulics with hy.IEC = [0.37 0.55] -> error id
+#              ENERGY025:equipment_sizing:motorRange.
+#   TS-P23-03  Case A: sz.vessel.T_sat_op equals T_sat(p_op) within 1e-6 K and EQ-V06 margin = 10 K.
+#   Regression: RG-A..D must be unchanged (Case A converges at pass 2 in the P20 logs: |ΔΔP| reported
+#   under 100 Pa), so default results must stay bit-identical.
+
+--- a/src/main.m
++++ b/src/main.m
+@@ (options)
+-op = struct('Ctx', [], 'Stages', {{'economics', 'validation', 'outputs'}}, 'Write', true, 'Render', false, ...
+-            'LogLevel', 'INFO', 'Strict', false, 'Refs', '', 'Studies', {{}}, 'Passes', 2, 'OutRoot', '', 'Stamp', '');
++op = struct('Ctx', [], 'Stages', {{'economics', 'validation', 'outputs'}}, 'Write', true, 'Render', false, ...
++            'LogLevel', 'INFO', 'Strict', false, 'Refs', '', 'Studies', {{}}, 'Passes', 2, 'MaxPasses', 6, ...
++            'HxTol', 100, 'OutRoot', '', 'Stamp', '');
++% D22-04: 'Passes' is the MINIMUM number of cycle passes; iteration continues until the E-201 storage-side
++% dP changes by less than HxTol [Pa] between passes, up to MaxPasses.
+@@ (cycle passes)
+-    for k = 1:op.Passes
++    k = 0; hx_conv = false;
++    while true
++        k = k + 1;
+         stage = 'cycle'; t = tic;
+@@
+-        if k < op.Passes, sz = equipment_sizing(cfg, props, 'hydraulics', sz); end
++        if k >= 2, hx_conv = abs(hxh(end).dP_storage - hxh(end - 1).dP_storage) < op.HxTol; end
++        if (k >= op.Passes && hx_conv) || k >= op.MaxPasses, break; end
++        sz = equipment_sizing(cfg, props, 'hydraulics', sz);
+         meta.stage_s.(sprintf('cycle_%d', k)) = tc;
+     end
++    % NOTE: when the loop exits after the final hx stage, sz.hydraulics was computed with the previous
++    % pass's E-201 dP; the recorded change |ΔΔP| < HxTol bounds that inconsistency.
+@@ (convergence record)
+     if numel(hxh) > 1
+         d = abs(hxh(end).dP_storage - hxh(end - 1).dP_storage);
+         meta.convergence.hx_dP_change_Pa = d;
+-        L = logm(L, ternary(d > 100, 'WARN', 'INFO'), 'main', sprintf('E-201 ΔP fixed point: |Δ| between passes %.1f Pa (tolerance 100 Pa)', d));
++        meta.convergence.hx_converged = hx_conv; meta.convergence.hx_passes = k;
++        L = logm(L, ternary(hx_conv, 'INFO', 'WARN'), 'main', sprintf('E-201 ΔP fixed point: |Δ| %.1f Pa after %d passes (tolerance %g Pa) — %s', ...
++                 d, k, op.HxTol, ternary(hx_conv, 'converged', 'NOT CONVERGED')));
++    else
++        meta.convergence.hx_converged = false; meta.convergence.hx_passes = k;
+     end
+@@ (status)
+-    if isempty(L.warn), meta.status = 'COMPLETE'; else, meta.status = 'COMPLETE_WITH_WARNINGS'; end
++    if ~meta.convergence.hx_converged, meta.status = 'COMPLETE_NOT_CONVERGED';
++    elseif isempty(L.warn), meta.status = 'COMPLETE'; else, meta.status = 'COMPLETE_WITH_WARNINGS'; end
++    if op.Strict && ~meta.convergence.hx_converged
++        error('ENERGY025:main:notConverged', 'E-201 ΔP fixed point not converged after %d passes.', k);
++    end
+@@ (header ERROR HANDLING)
++%   ENERGY025:main:notConverged  (Strict only) E-201 ΔP fixed point not within HxTol after MaxPasses
+
+--- a/src/equipment_sizing.m
++++ b/src/equipment_sizing.m
+@@ function sz = st_hydraulics(cfg, props, sz)
+     k = find(hy.IEC >= hy.SF * Ps * (1 - 1e-12), 1);
++    if isempty(k)                                                       % D22-06
++        error('ENERGY025:equipment_sizing:motorRange', ...
++              '%s needs %.2f kW (SF x shaft power), above the largest IEC rating %.2f kW in the basis.', ...
++              pn{i}, hy.SF * Ps / 1e3, max(hy.IEC) / 1e3);
++    end
+     P.(pn{i}).motor_installed = hy.IEC(k);
+@@ function sz = st_storage(cfg, props, ctx)
+-    sz.vessel.T_sat_op = EB.vessel_base.T_hot + EB.vessel_base.dT_sub;
++    % D22-08: compute T_sat at the operating ullage pressure from the property layer, then check EQ-V06
++    sz.vessel.T_sat_op = props.water.Tsat(st.p_op);                    % property_models handle; name to confirm
++    sz.vessel.subcooling_K = sz.vessel.T_sat_op - EB.vessel_base.T_hot;
++    if sz.vessel.subcooling_K < EB.vessel_base.dT_sub - 1e-6
++        sz.flags{end + 1} = sprintf('storage: subcooling %.3f K < required %.1f K (EQ-V06)', ...
++                                    sz.vessel.subcooling_K, EB.vessel_base.dT_sub);
++    end
++# The saturation-temperature accessor of property_models (props.water.Tsat above) could not be confirmed
++# because the +ptab/water_sat table code is not in the project. Confirm the handle name before applying.

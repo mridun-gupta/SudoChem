@@ -1,0 +1,13 @@
+term,description,value
+-,-,MWh per cycle or 1
+E_ch,charge heat (S-101 − S-102),16.30499845
+E_use,heat delivered to user,16
+E_dis,storage discharge,16.03330741
+W_el,pump electricity,0.05858100508
+Q_tank,vessel heat loss,0.1893914951
+Q_line,line heat loss,0.1414813058
+Q_hx,E-201 casing loss,0.024
+Q_drive,drive losses,0.008494245736
+eta_rt,round-trip efficiency E_use/E_ch,0.9812941748
+eta_st,storage efficiency,0.9833369478
+closure_max_rel,energy-balance closure (max relative residual),4.447544383e-10

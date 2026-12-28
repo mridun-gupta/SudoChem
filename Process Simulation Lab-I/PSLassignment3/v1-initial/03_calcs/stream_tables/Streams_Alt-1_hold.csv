@@ -1,0 +1,11 @@
+Stream ID,Description,Phase / state,Composition / material,Mass flow kg/s,T K,T °C,P Pa(a),ρ kg/m³,"Energy flow W (rel. T0,P0)","Entropy flow W/K (rel. T0,P0)",Exergy flow W
+R-401,Min-flow recirculation (0 at rated flow),no flow at rated duty (opens at < 30 % flow),,0,,,,,0,0,0
+U-601,N₂ make-up to gas space,gas,N₂,2.83479e-06,298.150,25.00,106325,1.20,-3.17107e-05,-4.0625e-05,0.0120806
+M-704,Medium make-up,liquid,Therminol 66,0.000185144,298.150,25.00,106325,1004.34,-1.30237e-16,-3.54575e-19,-2.45204e-17
+W-703,Drain: sampling / degraded medium,liquid,Therminol 66,3.93596e-05,435.684,162.53,101325,912.16,9.81947,0.0268574,1.81193
+E-501,Pump electricity (P-201; Alt-1 also P-101),electricity,—,0,,,,,0,0,0
+E-502,Heat-tracing electricity,electricity — 0 at mean ambient (thermostat off; lines stay ≥ 20 °C),—,0,,,,,0,0,0
+L-701a,Heat loss — storage vessel(s),heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,7318.38,24.3824,48.7648
+L-701b,Heat loss — piping (flowing + idle-line restart),heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,0,0,0
+L-701c,Heat loss — HX-D casing,heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,0,0,0
+L-701d,Heat loss — motors and VFDs,heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,0,0,0

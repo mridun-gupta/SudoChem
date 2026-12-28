@@ -1,0 +1,5 @@
+PASS every P&ID instrument tag appears in Loop/Alarm/C&E registers (36 tags; missing: none)
+PASS every state has entry conditions, entry actions, exit/transitions, timeout, abort, restart and safe state defined (12 states; 'n/a' entries carry a reason)
+PASS every failure scenario has initial state, fault, detection, action, final safe state and pass criteria (25 test cases; machine-readable JSON for control_logic.m)
+NOTE No SIL assigned; SIF-1…SIF-5 and ESD-1 are candidates for future formal risk assessment (IEC 61511, VERIFY)
+NOTE loops 26, alarms 50, interlocks 16, states 12, transitions 29

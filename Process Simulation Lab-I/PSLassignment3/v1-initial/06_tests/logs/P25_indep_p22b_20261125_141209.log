@@ -1,0 +1,75 @@
+
+== Part 1: E-201 (Case A) tube-side rating from datasheet geometry
+X22-HX-Re                  E-201 tube Re (storage side)                         indep=89986         exp=89648.3       PASS datasheet value
+X22-HX-f                   Smooth-tube friction: Colebrook vs Petukhov          indep=0.0183923     exp=0.01840121    PASS two smooth-tube laws
+X22-HX-dP                  E-201 storage-side ΔP (tube, 3 shells × 4 passes)    indep=41457.9       exp=41412.5       PASS independent route; engine value is the Case A hydraulic input (closes P22a gap)
+X22-HX-hi                  Tube-side h (Gnielinski)                             indep=8660.55       exp=None          INFO info
+X22-HX-A                   Installed area N·Nt·π·DO·L                           indep=120.911       exp=120.911       PASS datasheet
+X22-HX-Q                   Q = U·(A_inst/1.16)·F·LMTD from datasheet values     indep=2.0064e+06    exp=2002000.0     PASS datasheet margin 16 % (rounded)
+
+== Part 2: Alt-1 capacity, bed and tank (CALC-07 §1 definitions)
+B-E01                      Nominal stored energy E_nom                          indep=24.1279       exp=24.1278777    PASS 
+B-V-e_v_kWh_m3             Bed energy density                                   indep=90.3058       exp=90.3057525    PASS 
+B-V-V_bed                  Bed volume incl. margin                              indep=280.539       exp=280.538846    PASS 
+C-E01                      Nominal stored energy E_nom                          indep=24.1279       exp=24.1278777    PASS 
+C-V-e_v_kWh_m3             Bed energy density                                   indep=90.3058       exp=None          INFO 
+C-V-V_bed                  Bed volume incl. margin                              indep=280.539       exp=None          INFO 
+B-V-D                      Tank diameter (H/D closest to 1 within limits)       indep=7             exp=7.0           PASS 
+B-V-H_bed                  Bed height                                           indep=7.28966       exp=7.28965618    PASS 
+B-V-H_shell                Shell height                                         indep=9.16904       exp=9.16904291    PASS 
+B-V-filler_t               Filler mass                                          indep=526.01        exp=526.010337    PASS 
+B-V-oil_t                  Oil in tank (bed + plenums, cold)                    indep=99.278        exp=99.2779685    PASS 
+B-V-dV_oil                 Oil thermal expansion                                indep=14.6005       exp=14.6005122    PASS 
+B-V-bearing_kPa            Foundation bearing pressure                          indep=164.336       exp=164.336407    PASS 
+C-V-D                      Tank diameter (H/D closest to 1 within limits)       indep=7             exp=None          INFO 
+C-V-H_bed                  Bed height                                           indep=7.28966       exp=None          INFO 
+C-V-H_shell                Shell height                                         indep=9.16904       exp=None          INFO 
+C-V-filler_t               Filler mass                                          indep=526.01        exp=None          INFO 
+C-V-oil_t                  Oil in tank (bed + plenums, cold)                    indep=99.278        exp=None          INFO 
+C-V-dV_oil                 Oil thermal expansion                                indep=14.6005       exp=None          INFO 
+C-V-bearing_kPa            Foundation bearing pressure                          indep=164.336       exp=None          INFO 
+
+== Part 3: Alt-1 P-201 discharge circuit (Case B)
+X22-B-mdot                 Alt-1 discharge oil flow                             indep=6.30005       exp=None          INFO info
+B-H-P201-fric              Line friction + fittings (normal)                    indep=17.2269       exp=17.2306585    PASS NPS {'L-201': '3', 'L-202': '5', 'L-203': '3'}
+B-H-P201-st                Static: lines + vessel column (normal)               indep=3.92391       exp=3.92440290    PASS 
+X22-B-bed                  Ergun bed ΔP at normal flow (230 °C)                 indep=0.481671      exp=None          INFO Ergun outside validated range for bimodal bed (OI-28)
+X22-B-hx-implied           Implied E-201 oil-side ΔP = eq − (bed+distributors+strainer) indep=27.8848       exp=None          INFO compare with engine E201_dp_storage_kPa (Part 4)
+B-H-P201-dp-N              Circuit Δp normal (eq term from benchmark)           indep=60.8891       exp=60.8932896    PASS 
+B-H-P201-vs                Max suction velocity at 1.25×                        indep=0.667486      exp=0.66756084    PASS 
+B-H-P201-vd                Max discharge velocity at 1.25×                      indep=2.04319       exp=2.04341835    PASS 
+B-H-P201-dp-Mx             Circuit Δp max (E-201 ΔP scaled Q²)                  indep=92.3882       exp=92.3944753    PASS Ergun recomputed at 1.25× (not Q²)
+B-H-P201-H                 Head normal                                          indep=6.79317       exp=6.79364056    PASS 
+B-H-P201-Hr                Rated head 1.10·H(max)                               indep=11.3382       exp=11.3389233    PASS 
+B-H-P201-Ps                Shaft power at rated point                           indep=1.45937       exp=1.45963486    PASS 
+B-H-P201-mot-rule          Min IEC motor ≥ SF·P_shaft                           indep=2.2           exp=2.2           PASS 
+TR22-ERG                   Ergun ΔP ∝ Qⁿ, n in [1, 2]                           indep=1.00817       exp=1.5           PASS 
+
+== Part 4: closure/consistency arithmetic on engine outputs
+A-X22-mass                 Storage CV: (Σin − Σout)/Σin over a cyclic-steady cycle indep=3.35692e-10   exp=0.0           PASS from stream_table.csv (dM = 0 at CSS assumed)
+A-X22-XDsum                Σ Ė_D by source = total (Gouy–Stodola table)         indep=0.676895      exp=0.67689525    PASS 
+A-X22-XDsign               Every Ė_D source ≥ 0                                 indep=1             exp=1.0           PASS 
+A-X22-eta_rt               η_rt = E_use/E_ch (arithmetic)                       indep=0.962442      exp=0.96244190    PASS 
+A-E06                      η_rt vs frozen benchmark                             indep=0.962442      exp=0.96244183    PASS 
+A-X22-closure              Engine energy closure (max rel.)                     indep=1.54125e-08   exp=0.0           PASS 
+A-X22-LCOH                 LCOH = (FCI·CRF + OPEX)/(E_del·N·A)                  indep=12.2013       exp=12.2012797    PASS 
+A-X22-E201dp               E-201 storage-side ΔP (engine KPI)                   indep=41.4125       exp=None          INFO info
+B-X22-mass                 Storage CV: (Σin − Σout)/Σin over a cyclic-steady cycle indep=-2.37726e-11  exp=0.0           PASS from stream_table.csv (dM = 0 at CSS assumed)
+B-X22-XDsum                Σ Ė_D by source = total (Gouy–Stodola table)         indep=1.74511       exp=1.74510795    PASS 
+B-X22-XDsign               Every Ė_D source ≥ 0                                 indep=1             exp=1.0           PASS 
+B-X22-eta_rt               η_rt = E_use/E_ch (arithmetic)                       indep=0.981294      exp=0.98129417    PASS 
+B-E06                      η_rt vs frozen benchmark                             indep=0.981294      exp=0.98129350    PASS 
+B-X22-closure              Engine energy closure (max rel.)                     indep=4.44754e-10   exp=0.0           PASS 
+B-X22-LCOH                 LCOH = (FCI·CRF + OPEX)/(E_del·N·A)                  indep=8.00645       exp=8.00645010    PASS 
+B-X22-E201dp               Implied E-201 oil-side ΔP (Part 3) vs engine KPI     indep=27.8848       exp=27.8843991    PASS closes the circuit: independent bed/distributors/strainer + engine E-201 = benchmark equipment term
+C-X22-mass                 Storage CV: (Σin − Σout)/Σin over a cyclic-steady cycle indep=-2.71815e-11  exp=0.0           PASS from stream_table.csv (dM = 0 at CSS assumed)
+C-X22-XDsum                Σ Ė_D by source = total (Gouy–Stodola table)         indep=1.79073       exp=1.79072892    PASS 
+C-X22-XDsign               Every Ė_D source ≥ 0                                 indep=1             exp=1.0           PASS 
+C-X22-eta_rt               η_rt = E_use/E_ch (arithmetic)                       indep=0.979556      exp=0.97955640    PASS 
+C-E06                      η_rt vs frozen benchmark                             indep=0.979556      exp=0.97955549    PASS 
+C-X22-closure              Engine energy closure (max rel.)                     indep=4.13674e-10   exp=0.0           PASS 
+C-X22-LCOH                 LCOH = (FCI·CRF + OPEX)/(E_del·N·A)                  indep=8.00649       exp=8.00648527    PASS 
+C-X22-E201dp               E-201 storage-side ΔP (engine KPI)                   indep=27.9171       exp=None          INFO info
+
+Run 2026-11-25T14:12:25 | Python 3.13.18 | CoolProp 8.0.0 | numpy 2.5.3
+SUMMARY: 64 checks, 49 PASS, 0 FAIL, 15 INFO -> /home/claude/ENERGY025/06_tests/independent/indep_p22b_results.csv

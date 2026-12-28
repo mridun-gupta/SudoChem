@@ -1,0 +1,11 @@
+{
+  "config":     ["config"],
+  "data_src":   ["data/src"],
+  "tables":     ["data/tables"],
+  "benchmarks": ["../06_tests/Benchmark_Cases"],
+  "tests_spec": ["../06_tests"],
+  "registers":  ["../01_registers"],
+  "fixtures":   ["tests/fixtures"],
+  "outputs":    "outputs",
+  "logs":       "logs"
+}

@@ -1,0 +1,61 @@
+ID,Quantity,Unit,Independent,Expected,Tol_type,Tol,Deviation,Status,Note
+A-E01,Nominal stored energy E_nom,MWh,18.413380389749886,18.41338039,rel,0.002,-1.3583306834690014e-11,PASS,
+A-V-p_op_bar,Ullage pressure p_sat(T_hot+10K),bar(a),23.19586170199737,23.1958617,rel,0.001,8.610894405179307e-11,PASS,
+X-dh,Simpson int cp dT vs EOS h-difference (rel dev),-,2.407075931196297e-12,0.0,abs,0.0001,2.407075931196297e-12,PASS,
+A-V-M_act_t,Active water mass M_act,t,250.6612304104568,250.6612304,rel,0.002,4.171686873997137e-11,PASS,
+X-cpmid,Const-cp(T_mean) mass error vs integral,%,0.19268853550695741,0.19,abs,0.05,0.0026885355069574124,PASS,CALC-07 states 0.19 %
+A-V-M_tot_t,Total water inventory,t,279.8007805831836,279.8007806,rel,0.002,-6.010128516962709e-11,PASS,
+A-V-dV,Thermal expansion of inventory,m3,23.221882053369292,23.22188205,rel,0.005,1.4509119532271975e-10,PASS,
+A-V-V_gross,Gross vessel volume,m3,342.10350619619794,342.1035062,rel,0.002,-1.1113846214484853e-11,PASS,
+A-V-phi_min,Min fill fraction (all cold),-,0.8821203038473056,0.8821203038,rel,0.002,5.362715683424649e-11,PASS,
+A-V-L_shell,Shell length (closed form),m,9.567603657589924,9.567603658,rel,0.002,-4.286083994985933e-11,PASS,
+A-V-H,Overall height,m,11.167603657589924,11.16760366,rel,0.002,-2.1580956559215575e-10,PASS,
+A-V-t_shell_mm,Shell thickness UG-27(c)(1) form incl CA,mm,37.450225856992134,37.45022586,rel,0.005,-8.031645844444197e-11,PASS,"screening form, VERIFY (SR-6)"
+X-hydro,Hydrostatic share of bottom design pressure,-,0.038661997390621136,0.039,abs,0.002,-0.0003380026093788638,PASS,"vessel pressure, SR-4; CALC-07 3.9 %"
+X-A56b,EQ-A5.6b V_working = Q_v*tau (check only),m3,260.5375116739697,260.5,rel,0.005,0.00014399874844405,PASS,CALC-07 CB.4 check
+A-E12,Utilisation f_use(eff) = 16 MWh / E_nom,-,0.8689333333333333,0.8689333333,abs,0.003,3.33333360913457e-11,PASS,
+X-mdot,Discharge storage-side mass flow,kg/s,7.717116584414583,7.717,rel,0.002,1.5107478888638117e-05,PASS,CALC-09 7.717
+X-L-201-K,L-201 sum K (3-K) at normal,-,4.392097111684616,4.39,abs,0.01,0.0020971116846162374,PASS,CALC-09 §3
+X-L-202-K,L-202 sum K (3-K) at normal,-,0.7602608198709991,0.76,abs,0.01,0.0002608198709991294,PASS,CALC-09 §3
+X-L-203-K,L-203 sum K (3-K) at normal,-,6.171273296612277,6.17,abs,0.01,0.0012732966122772638,PASS,CALC-09 §3
+A-H-P201-fric,P-201 line friction + minor (normal),kPa,36.16707827923882,36.12359253,rel,0.005,0.0012038046659590914,PASS,Colebrook here vs Churchill in engine
+A-H-P201-eq,P-201 equipment dP (normal),kPa,51.78309427945935,51.78271385,rel,0.005,7.346649703410794e-06,PASS,"E-201 dP is an input, not recomputed"
+A-H-P201-st,P-201 static (thermosiphon) term,kPa,3.5598946964966225,3.559125214,abs,0.05,0.0007694824966226754,PASS,
+A-H-P201-dp-N,P-201 circuit dp normal,kPa,91.51006725519478,91.46543159,rel,0.005,0.0004880058446000873,PASS,
+A-H-P201-dp-Tn,P-201 circuit dp min (0.30),kPa,11.593472428488141,11.58864702,rel,0.005,0.0004163910143965531,PASS,
+A-H-P201-dp-Mx,P-201 circuit dp max (1.25),kPa,140.783527976663,140.7143895,rel,0.005,0.0004913390656681876,PASS,
+A-H-P201-H,P-201 head normal,m,10.164375054863992,10.15941461,rel,0.005,0.00048826089439335296,PASS,
+A-H-P201-Hr,P-201 rated head 1.10*H(max),m,17.20110458997131,17.19265279,rel,0.005,0.0004915937100891922,PASS,
+A-H-P201-Ps,P-201 shaft power at rated point,kW,2.7120071866584494,2.710674636,rel,0.005,0.0004915937312255192,PASS,
+A-H-P201-mot,P-201 IEC motor >= SF*P_shaft,kW,4.0,4.0,abs,0.0,0.0,PASS,
+A-H-P201-Pin,P-201 electrical input at normal,kW,1.4245006729395802,1.423805485,rel,0.005,0.0004882604730099301,PASS,
+A-H-P201-vs,Max suction velocity (L-202 at 1.25x),m/s,0.8140135333633062,0.8140133262,rel,0.005,2.5449620971598993e-07,PASS,
+A-H-P201-vd,Max discharge-side velocity (1.25x),m/s,2.3725916057600998,2.371372857,rel,0.005,0.0005139422746204874,PASS,
+A-H-P201-NPSH,P-201 minimum NPSHa,m,203.21903140595415,203.2701084,rel,0.01,-0.0002512764638533695,PASS,strainer assumed on suction; velocity head added
+X-SR4,Vessel internal p (bar a) is NOT pump duty: ratio dp_pump/p_op,-,0.03945103158091124,,,,,INFO,"SR-4 separation: 0.039 -> pressure drop is 4 % of vessel pressure, not additive"
+X-L-shell,"Shell loss per vessel, 27 C, 5 m/s",kW,2.661292877680133,2.66,rel,0.03,0.0004860442406514528,PASS,CALC-08 §3 table 2.66 kW
+X-L-Ts,Shell surface T at 27 C,C,29.06904969695279,29.11,abs,0.5,-0.04095030304721092,PASS,
+A-L01,"Standing loss, 4 vessels, 27 C, 5 m/s",kW,15.432205167904192,14.87241909,rel,0.05,0.03763920815548995,PASS,"screening head model; tolerance widened to 5 % (independent geometry, shared k)"
+A-L02,Daily loss fraction of E_nom,%/day,2.0114336215846325,1.938471104,rel,0.05,0.037639208257515745,PASS,
+TR-INS,Loss decreases monotonically with insulation (0.10..0.60 m),bool,1.0,1.0,abs,0.0,0.0,PASS,"shell loss W: 7914, 4150, 2661, 1991, 1552"
+LC-INS,Limiting case: t_ins -> 50 m gives loss -> small,W,141.21059591859762,0.0,abs,150.0,141.21059591859762,PASS,
+TR-COOL,Initial cool-down rate higher at low ambient (2 > 27 > 46 C),bool,1.0,1.0,abs,0.0,0.0,PASS,"K/h: 2C:0.0490, 27C:0.0431, 46C:0.0386"
+X-tau,Lumped cool-down time constant (UA fixed),h,4243.355784625158,,,,,INFO,EQ-L11 analytic check; info
+TR-DPV2,"Line friction dP ~ Q^n, turbulent (n in 1.75..2.0)",-,1.972611265915042,1.875,abs,0.125,0.0976112659150421,PASS,
+LC-Q0,Limiting case: Q -> 1e-6 x normal gives friction -> 0,Pa,0.00011428658458704575,0.0,abs,0.001,0.00011428658458704575,PASS,
+LC-DT0,Limiting case: T_hot -> T_cold gives stored energy -> 0,J/kg,0.004301126580685377,0.0,abs,0.1,0.004301126580685377,PASS,
+LC-SUB,Phase check: T_hot <= T_sat(p_op) - 10 K,K,10.00000000000017,10.0,abs,1e-06,1.7053025658242404e-13,PASS,
+A-E05,eta_st = E_dis/E_ch (arithmetic consistency),-,0.9640822583566316,0.9640822586,abs,0.002,-2.433683254920993e-10,PASS,
+A-K-epump,e_pump = W_el/E_use,kWh_e/MWh,0.758775673125,0.7587756729,rel,0.02,2.96530353637519e-10,PASS,
+A-K-vE,v_E = V_gross/E_use,m3/MWh,21.38146913726237,21.38146914,rel,0.003,-1.280374502052583e-10,PASS,
+A-E10,Gouy-Stodola: XD - T0*Sgen (frozen pair),rel,3.0785219338729337e-13,0.0,abs,0.001,3.0785219338729337e-13,PASS,
+A-E08-scr,"Exergy destruction per cycle, screening (HX+losses+friction)",kWh,641.0133237167071,676.8944011,rel,0.15,-0.05300838258520633,PASS,"HX 478, tank 124, lines 31, friction 8.0 kWh; mixing omitted"
+X-Sgen-pos,All screening entropy sources >= 0,bool,1.0,1.0,abs,0.0,0.0,PASS,
+A-E07-scr,"Exergy efficiency, Carnot-factor screening",-,0.8761808472802897,0.8764255985,abs,0.03,-0.0002447512197103485,PASS,heat-exergy approximation of stream exergy
+X-C1,C1 TK-101A-D purchased (Towler PV vertical CS),INR,151065699.06945583,151065699,rel,0.0001,4.597723553575567e-10,PASS,
+A-C-FCI-T,FCI from CALC-14 line items (LF 1.02),INR Cr,40.917894737,40.9178948,rel,0.001,-1.5396686942928867e-09,PASS,
+A-C-CRF,"CRF(10 %, 25 yr)",-,0.11016807219002081,0.1101680722,rel,1e-06,-9.058145383152116e-11,PASS,
+A-C-LCOH-T,LCOH EQ-C10,INR/kWh,12.20128070230151,12.20128072,rel,0.001,-1.4505436102148986e-09,PASS,
+A-C-OPEX-T,OPEX from CALC-14 lines (VAR + FIX),INR lakh/yr,105.59383736880001,105.5938419,rel,0.001,-4.2911593230136006e-08,PASS,
+A-C-SPEC,Specific CAPEX per usable kWh,INR/kWh,25573.684210625,25573.68425,rel,0.001,-1.5396685703756376e-09,PASS,
+LC-CRF,Limiting case CRF(n -> 1000) -> i,-,0.1,0.1,abs,1e-09,0.0,PASS,

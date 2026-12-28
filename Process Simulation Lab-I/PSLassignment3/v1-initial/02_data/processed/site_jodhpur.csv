@@ -1,0 +1,11 @@
+quantity,value,unit,T_K,P_Pa,source_id,data_type,validity_min,validity_max,note
+T_amb_mean_daily_max_annual,307.15,K,,,SRC-25,measured (normals 1991-2020),,,34.0 C
+T_amb_mean_daily_min_annual,293.55,K,,,SRC-25,measured (normals),,,20.4 C
+T_amb_mean_annual_derived,300.35,K,,,derived,calculated,,,(34.0+20.4)/2=27.2 C
+T_amb_lowest_recorded,274.95,K,,,SRC-25,measured,,,1.8 C 21 Jan 1978
+T_amb_record_max,321.95,K,,,SRC-30,measured (secondary; IMD confirm pending),,,48.8 C May 2016
+T_amb_ISHRAE_99pc_heating,282.95,K,,,SRC-31,evaluated (snippet),,,9.8 C
+T_amb_ISHRAE_1pc_cooling,314.55,K,,,SRC-31,evaluated (snippet),,,41.4 C
+GHI_annual,2020,kWh/(m2*yr),,,SRC-26,secondary (Global Solar Atlas),,,
+DNI_annual,,kWh/(m2*yr),,,,NOT OBTAINED,,,outside boundary (S-101 profile); OI-16
+wind_design,5,m/s,,,A-030b,assumed,,,unverified; sensitivity 1-10 m/s

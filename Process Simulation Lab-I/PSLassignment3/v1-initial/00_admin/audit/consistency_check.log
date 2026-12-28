@@ -1,0 +1,29 @@
+ENERGY-025 P26 consistency audit — 2026-11-25T14:27:14
+OK     Loop register count = report 'the 26 loops' — 26 rows
+OK     Alarm register count = report 'holds 50 alarms' — 50 rows
+OK     Interlock IDs in report = Cause_Effect_Matrix — 16 IDs; IL-06 never assigned (numbering gap since P12, CA-02)
+OK     every loop ID appears in the report
+OK     PFD_Base line tags exist in Line_List — 7 line tags
+OK     PFD_Base stream IDs exist in Stream_Register — 13 IDs
+OK     Report S-xxx stream IDs exist in Stream_Register — 8 IDs
+OK     Engine stream table IDs exist in Stream_Register — 12 IDs
+OK     Every tag on the P&ID sketch exists in a register — 33 tags
+OK     Tag consistency check from P11 
+OK     Equipment tags in the report exist in Equipment_Register 
+OK     P-201 rated head: P11 datasheet = engine (CA-01 fix) — engine 17.1926 m
+OK     TK-101 gross volume: datasheet = report 
+OK     TK-101 vacuum finding 0.62 bar(a): datasheet = report 
+OK     E-201 installed area 120.9 m²: datasheet = report 
+OK     Report numbers vs result files (07_report/number_crosscheck.log) 
+OK     Deck numbers vs report (08_presentation/deck_crosscheck.log) 
+OK     Fresh Case A run (P25) KPIs = reference run — 21 KPIs
+OK     Report keeps vessel pressure (bar(a)) and pump Δp (kPa) separate (§6.8 present) 
+OK     No non-SI units in the report body (References excluded: SRC-47 title quotes 140 °F) 
+OK     Solver_Flowchart.svg not older than its source 
+OK     Process_Flowchart.svg not older than its source 
+OK     Automation_State_Diagram.svg not older than its source 
+OK     PFD_Base.svg not older than its source 
+OK     PID_Sketch_Base.svg not older than its source 
+OK     PFD_Alt1.svg not older than its source 
+OK     PFD_Alt2.svg not older than its source 
+RESULT: 0 issues: none

@@ -1,0 +1,497 @@
+{
+ "meta": {
+  "case": "C",
+  "title": "Boundary case — Alt-1 at design-minimum ambient (2 °C), turndown 0.30 and maximum viscosity (cold restart 60 °C oil)",
+  "configuration": "Alt-1",
+  "frozen_ref": "06_tests/Benchmark_Cases/Case_C_inputs.json (P16)",
+  "created_by": "tools/make_configs.py",
+  "sz_fixture": "tests/fixtures/sz_case_C.json",
+  "note": "Equipment quantities come from the sz fixture until equipment_sizing.m exists (P19)."
+ },
+ "design_basis": {
+  "Q_dis": {
+   "value": 2000000.0,
+   "unit": "W",
+   "source": "DBP-03",
+   "provenance": "SOURCED"
+  },
+  "tau_dis": {
+   "value": 8.0,
+   "unit": "h",
+   "source": "DBP-04",
+   "provenance": "SOURCED"
+  },
+  "E_use_target": {
+   "value": 16.0,
+   "unit": "MWh",
+   "source": "DBP-05",
+   "provenance": "SOURCED"
+  },
+  "eta_dis": {
+   "value": 0.98,
+   "unit": "1",
+   "source": "A-049",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "f_use": {
+   "value": 0.69,
+   "unit": "1",
+   "source": "SRC-06 (A-061)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "f_loss_day": {
+   "value": 0.02,
+   "unit": "1",
+   "source": "DBP-24",
+   "provenance": "SOURCED"
+  },
+  "t_hold": {
+   "value": 16,
+   "unit": "h",
+   "source": "DBP-18",
+   "provenance": "SOURCED"
+  },
+  "T0": {
+   "value": 298.15,
+   "unit": "K",
+   "source": "DBP-31",
+   "provenance": "SOURCED"
+  },
+  "P0": {
+   "value": 101325.0,
+   "unit": "Pa",
+   "source": "DBP-31",
+   "provenance": "SOURCED"
+  },
+  "T_amb": {
+   "value": 2.0,
+   "unit": "degC",
+   "source": "DBP-27 design minimum 2 °C (Case C boundary)",
+   "provenance": "SOURCED"
+  },
+  "cycles_per_yr": {
+   "value": 300,
+   "unit": "1",
+   "source": "DBP-17",
+   "provenance": "SOURCED"
+  }
+ },
+ "storage": {
+  "medium": {
+   "value": "T66+quartzite",
+   "unit": "1",
+   "source": "Selection_Rationale / OI-02",
+   "provenance": "SOURCED"
+  },
+  "T_charge_in": {
+   "value": 573.15,
+   "unit": "K",
+   "source": "CALC-10 S-101 (DBP-15)",
+   "provenance": "SOURCED"
+  },
+  "T_return_hx": {
+   "value": 433.15,
+   "unit": "K",
+   "source": "CALC-10 HX-D return (DBP-14)",
+   "provenance": "SOURCED"
+  },
+  "dT_internal": {
+   "value": 3.0,
+   "unit": "delta_degC",
+   "source": "A-108",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "gas_location": {
+   "value": "hot",
+   "unit": "1",
+   "source": "A-107 (hot zone / TK-302)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "T_gas_tank": {
+   "value": 0.0,
+   "unit": "K",
+   "source": "A-107 (TK-302 at 150 °C, Alt-2 only)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "p_gas": {
+   "value": 106325.0,
+   "unit": "Pa",
+   "source": "CALC-07 CB.6 p_op (base) / blanket P0 + 5 kPa (Alt)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "p_return": {
+   "value": 601325.0,
+   "unit": "Pa",
+   "source": "CALC-10 S-102 return pressure",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "dead_fraction": {
+   "value": 0.0,
+   "unit": "1",
+   "source": "A-052 (diffuser dead zone 5 % of vessel water)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "cp_steel": {
+   "value": 500.0,
+   "unit": "J/(kg*K)",
+   "source": "A-070",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "rho_steel": {
+   "value": 7850.0,
+   "unit": "kg/m3",
+   "source": "CALC-08/10 carbon-steel density (pipe wall heat capacity)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "tk_inventory_fraction": {
+   "value": 0.0,
+   "unit": "1",
+   "source": "CALC-10 gas_volume(): cold oil held in TK-302 = 0.2 x oil inventory (Alt-2)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "T_oil_ref": {
+   "value": 433.15,
+   "unit": "K",
+   "source": "CALC-10 gas_volume(): reference temperature of the cold register oil (Alt-2)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "trouton_J_molK": {
+   "value": 88.0,
+   "unit": "J/(mol*K)",
+   "source": "A-112 (Trouton rule for T66 vapour enthalpy)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  }
+ },
+ "user": {
+  "Q_user": {
+   "value": 2000000.0,
+   "unit": "W",
+   "source": "DBP-03",
+   "provenance": "SOURCED"
+  },
+  "T_supply_in": {
+   "value": 413.15,
+   "unit": "K",
+   "source": "DBP-11 (S-301, 140 °C)",
+   "provenance": "SOURCED"
+  },
+  "T_supply_out": {
+   "value": 453.15,
+   "unit": "K",
+   "source": "CALC-07 common basis (S-302, 180 °C)",
+   "provenance": "SOURCED"
+  },
+  "p_user": {
+   "value": 15.0,
+   "unit": "bar_a",
+   "source": "A-103",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "dp_user": {
+   "value": 0.3,
+   "unit": "bar",
+   "source": "A-103",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "Q_hx_shell": {
+   "value": 3.0,
+   "unit": "kW",
+   "source": "A-104",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  }
+ },
+ "operation": {
+  "schedule_names": {
+   "value": [
+    "D1",
+    "C",
+    "H1",
+    "D2",
+    "H2"
+   ],
+   "unit": "1",
+   "source": "DBP-16/DBP-19; A-106 daily cycle D1/C/H1/D2/H2",
+   "provenance": "SOURCED"
+  },
+  "schedule_start": {
+   "value": [
+    0,
+    2,
+    9,
+    10,
+    16
+   ],
+   "unit": "h",
+   "source": "DBP-16/DBP-19",
+   "provenance": "SOURCED"
+  },
+  "schedule_end": {
+   "value": [
+    2,
+    9,
+    10,
+    16,
+    24
+   ],
+   "unit": "h",
+   "source": "DBP-16/DBP-19",
+   "provenance": "SOURCED"
+  },
+  "schedule_mode": {
+   "value": [
+    "dis",
+    "ch",
+    "hold",
+    "dis",
+    "hold"
+   ],
+   "unit": "1",
+   "source": "DBP-16/DBP-19",
+   "provenance": "SOURCED"
+  },
+  "idle_before_D1": {
+   "value": 8.0,
+   "unit": "h",
+   "source": "CALC-10 §2",
+   "provenance": "SOURCED"
+  },
+  "idle_before_D2": {
+   "value": 8.0,
+   "unit": "h",
+   "source": "CALC-10 §2",
+   "provenance": "SOURCED"
+  },
+  "idle_before_C": {
+   "value": 17.0,
+   "unit": "h",
+   "source": "CALC-10 §2",
+   "provenance": "SOURCED"
+  },
+  "T_makeup": {
+   "value": 298.15,
+   "unit": "K",
+   "source": "A-110",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "water_sample": {
+   "value": 10.0,
+   "unit": "kg",
+   "source": "A-111",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "oil_degr_frac_yr": {
+   "value": 0.01,
+   "unit": "1",
+   "source": "A-111",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "f_mix": {
+   "value": 1.0,
+   "unit": "1",
+   "source": "A-113",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "reserve_share": {
+   "value": 0.5,
+   "unit": "1",
+   "source": "CALC-10 shift_to_reserve(): minimum hot inventory = 0.5 x (heel + unusable share)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "vfd": {
+   "value": true,
+   "unit": "1",
+   "source": "CALC-09 recommendation (VFD)",
+   "provenance": "SOURCED"
+  },
+  "dp_cv_throttle": {
+   "value": 50.0,
+   "unit": "kPa",
+   "source": "A-089 (throttling variant only; not used with VFD)",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  }
+ },
+ "drives": {
+  "eta_pump": {
+   "value": 0.6,
+   "unit": "1",
+   "source": "A-094",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "eta_motor": {
+   "value": 0.9,
+   "unit": "1",
+   "source": "A-094",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "eta_vfd": {
+   "value": 0.95,
+   "unit": "1",
+   "source": "A-101",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  }
+ },
+ "circuits": {
+  "ch_hot": {
+   "value": [
+    "L-101"
+   ],
+   "unit": "1",
+   "source": "PFD / Line_List (P11)",
+   "provenance": "SOURCED"
+  },
+  "ch_cold": {
+   "value": [
+    "L-102",
+    "L-103"
+   ],
+   "unit": "1",
+   "source": "PFD / Line_List (P11)",
+   "provenance": "SOURCED"
+  },
+  "dis_hot": {
+   "value": [
+    "L-201"
+   ],
+   "unit": "1",
+   "source": "PFD / Line_List (P11)",
+   "provenance": "SOURCED"
+  },
+  "dis_cold": {
+   "value": [
+    "L-202",
+    "L-203"
+   ],
+   "unit": "1",
+   "source": "PFD / Line_List (P11)",
+   "provenance": "SOURCED"
+  }
+ },
+ "numerics": {
+  "dt": {
+   "value": 60.0,
+   "unit": "s",
+   "source": "CALC-10 §2",
+   "provenance": "SOURCED"
+  },
+  "max_cycles": {
+   "value": 60,
+   "unit": "1",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "max_cycles_refine": {
+   "value": 40,
+   "unit": "1",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "tol_dM_rel": {
+   "value": 1e-07,
+   "unit": "1",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "tol_dT": {
+   "value": 0.0001,
+   "unit": "K",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "tol_dM_rel_refine": {
+   "value": 1e-08,
+   "unit": "1",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "tol_dT_refine": {
+   "value": 1e-05,
+   "unit": "K",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "tol_makeup_rel": {
+   "value": 1e-06,
+   "unit": "1",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "gas_iter_max": {
+   "value": 30,
+   "unit": "1",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "tol_gas_M": {
+   "value": 1e-08,
+   "unit": "kg",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "tol_gas_T": {
+   "value": 1e-09,
+   "unit": "K",
+   "source": "CALC-10",
+   "provenance": "SOURCED"
+  },
+  "eps_floor": {
+   "value": 1.0,
+   "unit": "kg",
+   "source": "A-114 / DR-10",
+   "provenance": "SOURCED"
+  },
+  "shift_tol": {
+   "value": 1.0,
+   "unit": "kg",
+   "source": "CALC-10 shift_to_reserve",
+   "provenance": "SOURCED"
+  },
+  "record_every": {
+   "value": 10,
+   "unit": "1",
+   "source": "CALC-10 (log every 10 steps)",
+   "provenance": "SOURCED"
+  },
+  "shift_iter": {
+   "value": 3,
+   "unit": "1",
+   "source": "CALC-10 shift_to_reserve",
+   "provenance": "SOURCED"
+  },
+  "disch_flow_iter": {
+   "value": 4,
+   "unit": "1",
+   "source": "CALC-10 discharge flow fixed point",
+   "provenance": "SOURCED"
+  },
+  "init_hot_fraction": {
+   "value": 0.3,
+   "unit": "1",
+   "source": "CALC-10 periodic(): initial hot-zone share (start value only)",
+   "provenance": "SOURCED"
+  },
+  "init_charge_factor": {
+   "value": 0.95,
+   "unit": "1",
+   "source": "CALC-10 periodic(): initial charge flow / nominal (start value only)",
+   "provenance": "SOURCED"
+  },
+  "T_gas_table_lo": {
+   "value": 422.15,
+   "unit": "K",
+   "source": "gas-space table lower bound (Alt: lowest SRC-03 p_v row)",
+   "provenance": "SOURCED"
+  },
+  "T_gas_table_hi": {
+   "value": 590.0,
+   "unit": "K",
+   "source": "CALC-10 GasTab upper bound",
+   "provenance": "SOURCED"
+  },
+  "dT_gas_table": {
+   "value": 0.05,
+   "unit": "K",
+   "source": "CALC-10 GasTab step",
+   "provenance": "SOURCED"
+  }
+ }
+}

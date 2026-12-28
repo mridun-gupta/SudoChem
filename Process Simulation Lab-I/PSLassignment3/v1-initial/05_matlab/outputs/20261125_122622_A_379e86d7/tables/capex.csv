@@ -1,0 +1,56 @@
+LF_basis,line,description,cost,cost_crore
+-,-,-,INR,INR crore
+towler,C01,storage equipment,151065692.1,15.10656921
+towler,C02,process equipment,24946387.49,2.494638749
+towler,C03,erection,52803623.88,5.280362388
+towler,C04,electrical,4989277.499,0.4989277499
+towler,C05,C&I,7483916.248,0.7483916248
+towler,C06,structures,4989277.499,0.4989277499
+towler,C07,foundations,1271700,0.12717
+towler,C08,piping,711878.75,0.071187875
+towler,C09,valves,3300000,0.33
+towler,C10,instruments + PLC,6760000,0.676
+towler,C11,insulation,2194231.852,0.2194231852
+towler,C12,heat tracing,60000,0.006
+towler,C13,storage media,58758.15615,0.005875815615
+towler,C14,ISBL subtotal,260634743.5,26.06347435
+towler,C15,OSBL,26063474.35,2.606347435
+towler,C16,design & engineering,85991837.91,8.599183791
+towler,C17,contingency,28669821.78,2.866982178
+towler,C18,commissioning + first heat-up,7819042.305,0.7819042305
+towler,FCI,fixed capital investment,409178919.8,40.91789198
+towler,item,TK-101A–D storage vessels,151065692.1,15.10656921
+towler,item,E-201 shells,14314332.9,1.43143329
+towler,item,P-201A/B pumps,2928657.248,0.2928657248
+towler,item,P-201A/B motors,1091665.283,0.1091665283
+towler,item,E-701 vent condenser,1166909.328,0.1166909328
+towler,item,SC-701 sample cooler,644822.737,0.0644822737
+towler,item,PK-601 N₂ package,4000000,0.4
+towler,item,PK-704 make-up package,800000,0.08
+calibrated,C01,storage equipment,44304906.67,4.430490667
+calibrated,C02,process equipment,10708580.6,1.07085806
+calibrated,C03,erection,16504046.18,1.650404618
+calibrated,C04,electrical,2141716.12,0.214171612
+calibrated,C05,C&I,3212574.18,0.321257418
+calibrated,C06,structures,2141716.12,0.214171612
+calibrated,C07,foundations,1271700,0.12717
+calibrated,C08,piping,711878.75,0.071187875
+calibrated,C09,valves,3300000,0.33
+calibrated,C10,instruments + PLC,6760000,0.676
+calibrated,C11,insulation,2194231.852,0.2194231852
+calibrated,C12,heat tracing,60000,0.006
+calibrated,C13,storage media,58758.15615,0.005875815615
+calibrated,C14,ISBL subtotal,93370108.63,9.337010863
+calibrated,C15,OSBL,9337010.863,0.9337010863
+calibrated,C16,design & engineering,30794508.4,3.07945084
+calibrated,C17,contingency,10270711.95,1.027071195
+calibrated,C18,commissioning + first heat-up,2801103.259,0.2801103259
+calibrated,FCI,fixed capital investment,146573443.1,14.65734431
+calibrated,item,TK-101A–D storage vessels,44304906.67,4.430490667
+calibrated,item,E-201 shells,4198141.71,0.419814171
+calibrated,item,P-201A/B pumps,858923.5863,0.08589235863
+calibrated,item,P-201A/B motors,320166.1991,0.03201661991
+calibrated,item,E-701 vent condenser,342233.9523,0.03422339523
+calibrated,item,SC-701 sample cooler,189115.151,0.0189115151
+calibrated,item,PK-601 N₂ package,4000000,0.4
+calibrated,item,PK-704 make-up package,800000,0.08

@@ -1,0 +1,22 @@
+P20 acceptance check — 2026-11-25 — GNU Octave 8.4.0 (MATLAB NOT RUN)
+
+Deliverables
+  [PASS] sensitivity_optimisation.m, reporting_plots.m, main.m, START_HERE.m (+ package +sens): implemented, L-06 header test PASS (run 20261125_071555)
+  [PASS] run_tests.m runs the full suite and writes summary.csv + summary_by_category.csv (run 20261125_054845, 144 tests)
+  [PASS] run outputs Cases A–D: outputs/20261125_050949_A_379e86d7, _B_ac4a08d5, 20261125_052233_C_19f65f83, 20261125_051307_D_71d347d0
+  [PASS] sensitivity outputs: outputs/20261125_054758_sensitivity (sweeps, tables, plotdata, figures, so_FINAL.mat)
+  [PASS] logs: 06_tests/logs/P20_START_HERE_A_console_*, P20_main_{B,C,D}_console_*, P20_console_run_tests_*, 20261125_054845_*, 20261125_071555_*
+  [PASS] HANDOFF_P20.md; Operating_Window_Final.md; 06_tests/P20_Manual_vs_MATLAB.md; 03_calcs/P20_vs_P15_trends.csv
+
+Acceptance criteria
+  [PASS] Single-command launch works: START_HERE from /tmp ran main('A') and printed the output folder; copied-folder run MA-05 PASS
+  [PASS] Outputs reproducible with fixed seeds: TS-RNG-01 (check value 399268537), TS-LHS-01, TS-M1-01 PASS; main bit-identical to the P19 chain (MA-04)
+  [PASS] Constraint enforcement shown: CON-01…16 margins on every point (sweeps/*.csv m_* columns); TS-CON-01/02, TS-OAT-01, TS-OPT-01 PASS; optimiser rejected 352/203/76 infeasible candidates (A/B/D)
+  [PASS] Operating window final: Operating_Window_Final.md (supersedes the draft); tables/operating_window.csv
+  [PASS] Comparison with P15 trends and explanation: HANDOFF_P20 §3, P20_vs_P15_trends.csv
+
+Findings recorded (not acceptance blockers, but not PASS)
+  [FAIL] V-20.06 M-1 PRCC convergence criterion 0.02 (0.09–0.13; ranking stable) — OI-81
+  [FAIL] V-20.04 tier-2: 5/6 points within tolerance (Base T_hot 200 °C, DR-103)
+  [FAIL] V-20.09 run_tests('all') 136/144: CT-09 (OI-72) + 7 test-order failures (DR-104, fixed; P20 set re-run 47/47 PASS); full suite not re-run
+  [NOT RUN] MATLAB execution (V-20.10); engine figure rendering and XLSX under Octave (DR-101; figures drawn off-engine)

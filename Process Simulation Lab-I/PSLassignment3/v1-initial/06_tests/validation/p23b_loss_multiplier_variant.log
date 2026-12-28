@@ -1,0 +1,3 @@
+U-30 [1,3] (register)              daily loss P5/P50/P95 = 2.24 / 4.13 / 6.47 %/day ; P(>2 %/day) = 0.978
+Sandia-implied [2.1,3.5] (P23b)    daily loss P5/P50/P95 = 4.19 / 5.76 / 7.83 %/day ; P(>2 %/day) = 1.000
+deterministic engine Case A 1.938 %/day x [2.1, 3.5] = 4.07 - 6.78 %/day

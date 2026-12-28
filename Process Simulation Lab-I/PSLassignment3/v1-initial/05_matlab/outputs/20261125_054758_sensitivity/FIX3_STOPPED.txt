@@ -1,0 +1,1 @@
+STOPPED: FIX3 block interrupted on purpose (superseded by FIX4 after the Alt-2 register-count defect DR-102 was found). Partial sweeps of FIX3 are in sweeps/superseded_FIX3/.

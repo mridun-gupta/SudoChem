@@ -1,0 +1,11 @@
+item,value,unit,note
+-,-,-,-
+Type / shells / passes,"1-1, N = 2, Np = 1",-,search CALC-11
+Duty,2.003e+06,W,Q_user + casing loss
+Tubes per shell / length,[101 6.1],- / m,
+Shell ID,0.279886,m,
+Installed area,73.7439,m2,margin 15 %
+U service / clean,[583.719 786.628],W/(m2*K),fouling A-116
+LMTD / F,[53.5937 1],K / -,
+Storage-side ΔP,27884.4,Pa,budget 50 kPa (A-119)
+Tube / shell Re,[54095.7 8462.72],-,Gnielinski / Kern ranges

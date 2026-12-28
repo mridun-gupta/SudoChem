@@ -1,0 +1,8 @@
+P18 acceptance check (tools/p18_accept.py, 2026-11-23)
+PASS  AC-1 All functions documented: 5 modules with full P17 header: 5/5; 15 package functions with help block: True
+PASS  AC-2 Tests written: unit, limiting, invalid-input and benchmark-comparison test files present: test_invalid_input.m, test_layout.m, test_limiting.m, test_regression.m, test_unit_io_units.m, test_unit_props.m
+PASS  AC-3 Results match benchmarks within tolerance, with evidence: 62/62 tests PASS; 70/70 benchmark rows PASS; platform {'Octave 8.4.0'}; logs in 06_tests/logs; MATLAB NOT RUN (stated)
+PASS  AC-4 RTM updated: A§20.1–20.5 IN PROGRESS with run evidence (PASS deferred to the MATLAB run / P22)
+PASS  AC-5 Deliverables present: manual-vs-MATLAB comparison table, HANDOFF_P18.md
+PASS  AC-6 No MATLAB execution claimed (SR-1): no claim of a tested MATLAB release in code or handoff
+RESULT: 6/6 PASS

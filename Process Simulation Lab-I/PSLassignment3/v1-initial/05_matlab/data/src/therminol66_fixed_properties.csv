@@ -1,0 +1,12 @@
+quantity,value,unit,T_K,P_Pa,source_id,data_type,validity_min,validity_max,note
+T66_flash_point_open_cup,457.15,K,,,SRC-03,manufacturer,,,184 C ASTM D-92
+T66_flash_point_closed_cup,443.15,K,,,SRC-04,manufacturer (snippet; not independent),,,170 C DIN EN 22719
+T66_fire_point,485.15,K,,,SRC-03,manufacturer,,,212 C
+T66_autoignition,647.15,K,,,SRC-03,manufacturer,,,"374 C ASTM E-659 (399 C DIN 51794, SRC-04)"
+T66_max_bulk_T,618.15,K,,,SRC-03,manufacturer,,,345 C
+T66_max_film_T,648.15,K,,,SRC-03,manufacturer,,,375 C
+T66_normal_boiling_point,632.15,K,,,SRC-03,manufacturer,,,359 C
+T66_pour_point,241.15,K,,,SRC-03,manufacturer,,,-32 C
+T66_pumpability_300cSt,284.15,K,,,SRC-03,manufacturer,,,11 C: below this nu > 300 mm2/s
+T66_thermal_expansion_coeff_200C,8.19e-4,1/K,473.15,,SRC-03,manufacturer,,,
+T66_molar_mass,0.252,kg/mol,,,SRC-03,manufacturer,,,

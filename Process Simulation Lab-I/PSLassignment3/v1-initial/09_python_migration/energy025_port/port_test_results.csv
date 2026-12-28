@@ -1,0 +1,13 @@
+ID,Quantity,Python,Engine,Unit,Rel_err,Status
+PT-01,"P-201 line friction + minor (normal)",36.1235851443,36.12358515,kPa,1.565e-10,PASS
+PT-02,"P-201 equipment ΔP (normal)",51.7826979753,51.78267734,kPa,3.985e-07,PASS
+PT-03,"P-201 static (normal)",3.5591269426,3.559126744,kPa,5.580e-08,PASS
+PT-04,"P-201 circuit Δp (normal)",91.4654100622,91.46538923,kPa,2.278e-07,PASS
+PT-05,"P-201 circuit Δp (min flow, 0.30x)",11.5886466631,11.5886446076,kPa,1.774e-07,PASS
+PT-06,"P-201 circuit Δp (max flow, 1.25x)",140.714354842,140.714322408,kPa,2.305e-07,PASS
+PT-07,"Max suction velocity at 1.25x",0.814013247497,0.814013247548,m/s,6.232e-11,PASS
+PT-08,"Max discharge velocity at 1.25x",2.3713727222,2.37137272235,m/s,6.353e-11,PASS
+PT-09,"L-201 sized velocity at max flow (NPS 3; engine NPS 3)",2.3713727222,2.371372722,m/s,8.406e-11,PASS
+PT-10,"L-202 sized velocity at max flow (NPS 5; engine NPS 5)",0.814013247497,0.8140132475,m/s,3.358e-12,PASS
+PT-11,"L-203 sized velocity at max flow (NPS 3; engine NPS 3)",2.20348265072,2.203482651,m/s,1.264e-10,PASS
+PT-12,"R-401 sized velocity at max flow (NPS 2; engine NPS 2)",1.16581895476,1.165818955,m/s,2.023e-10,PASS

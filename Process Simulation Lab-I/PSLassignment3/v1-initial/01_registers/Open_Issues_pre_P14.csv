@@ -1,0 +1,54 @@
+ID,Issue,Reference,Owner,Due,Priority,Status
+OI-01,"Approve application (a) process heat, DB-2 scale, Jodhpur site","DR-30, MD-01/02/03, DBP-01/02/44",User,Phase 1 gate,High,OPEN
+OI-02,Approve base C8 / Alt-1 C5 / Alt-2 C7 (or swap base↔Alt-1; C3 for C7),"DR-48, Selection_Rationale §7",User,Phase 1 gate,High,OPEN
+OI-03,Confirm user return temperature T_ret (drives salt exclusion),"DR-47, R-10",User,Phase 1 gate,High,OPEN
+OI-04,Approve NOT APPLICABLE template items and core template readings,"TI table, DR-45",User,Phase 1 gate,Medium,OPEN
+OI-05,Approve 13-tab GUI union,DR-01,User,Phase 1 gate,Low,OPEN
+OI-06,Decide algorithm-order reconciliation,DR-06,User,Before P06,Medium,OPEN
+OI-07,Decide accumulation-term treatment for exergy/entropy,"DR-07, DR-22",User,Before P06,Medium,OPEN
+OI-08,Decide εₘ closure-metric treatment and ε value,"DR-10, MD-49",User → P06,P06,Medium,"PROVISIONALLY CLOSED — ε_floor = 1 kg/period (A-114), CALC-10 §5; user to confirm"
+OI-09,Approve extended CAPEX/OPEX equations,"DR-12, DR-13",User → P14,Before P14,Medium,OPEN
+OI-10,Confirm boundary (HX-D inside) and solar multiple outside boundary,"DR-18, DR-46",User,Phase 1 gate,Medium,OPEN
+OI-11,Choose value of charged heat (TI-28 a/b/c),"MD-46, DBP-34",User → P14,Before P14,Low,OPEN
+OI-12,Verify Indian statutory applicability for pressurised hot-water vessels (Factories Act/state rules; IBR scope),"DR-49, R-01",P05,P05,High,PARTLY ADDRESSED P05 (Boilers Act 2025 s.2(c); SMPV(U) 2016 definitions) — written determination from CIB Rajasthan/PESO still needed; P13: RC-01/RC-02/RC-05 listed VERIFY → OI-46
+OI-13,Verify atmospheric-tank standard scope at 300 °C for Alt-1 (API 650 high-temperature annex limit; API 620/other),R-15,P05,P05,High,"CLOSED — P05 — scope gap CONFIRMED: API 650 Annex M ≤260 °C, API 620 ≤121 °C; 300 °C outside both (DR-55)"
+OI-14,"Source unsourced properties: quartzite/sand, porosity, concrete, PCM latent heat, oil price","R-08, U-09/U-10",P05,P05,High,"PARTLY CLOSED P05 — quartzite cₚ measured (SRC-28), porosity measured (SRC-06); quartzite k, concrete k/cₚ remain secondary; oil and filler prices NOT OBTAINED"
+OI-15,Verify all preliminary sources SP-01…SP-29 (open primary documents),Source_Register.csv,P05,P05,High,PARTLY CLOSED P05 — 7 SP sources confirmed/corrected; rest marked NOT ACCESSED and barred as design inputs
+OI-16,Confirm site DNI and design climate from authoritative database,"MD-34, DBP-27…30",P05,P05,Medium,PARTLY CLOSED P05 — temperatures from IMD; DNI and wind NOT OBTAINED
+OI-17,Check MATLAB/Octave availability and decide GUI approach,"DR-02, DR-40",P17 (user decision),P17,Medium,OPEN
+OI-18,Upload RTM.csv to the Project (too large to write from session),R-13,User,Before P05,Medium,OPEN
+OI-19,Remaining OPEN missing-data items (23) — each with owning phase,Missing_Data_List P02 disposition,P05–P14,Per item,Medium,OPEN
+OI-20,Base-case cold-end margin T_cold = T_ret + ΔT_app exactly,Design_Basis_v1 checks,P15,P15,Low,OPEN
+OI-21,Obtain allowable stresses (SA-516 Gr 70 / IS 2062 / SA-106 B) at 230 °C and 330 °C,"A-047, PR-S01",P07,P07,High,PARTLY ADDRESSED P07 — secondary SA-516 Gr 70 values used (SRC-43/44); primary ASME II-D still to open
+OI-22,Obtain current Eastman TF8695 to refresh T66 table,PR-T01…T06,P07 (before Alt freeze),P16,Medium,OPEN
+OI-23,Obtain insulation k(T) manufacturer data and cladding emissivity,"A-042, A-043",P08,P08,Medium,PARTLY CLOSED P08 — mineral-wool k(T) sourced (SRC-45/46); cladding emissivity still assumed
+OI-24,Obtain RERC tariff order (demand charge conflict ₹300 vs ₹380/kVA·month) and absolute CEPCI,"SRC-23, SRC-24",P14,P14,Medium,OPEN
+OI-25,Obtain primary pipe-roughness and K-value sources (Crane TP-410 / Hooper 2-K / Darby 3-K),A-045,P09,P09,Medium,PARTLY CLOSED P09 — 3-K coefficients sourced (SRC-48/49); B36.10M dimensions and pipe roughness still from standard values not opened
+OI-26,Alt-1/Alt-2 tank design basis at 300 °C (no API tank scope) — decide route,"DR-55, R-15",User → P07,P07,High,OPEN — P07 found option (b) also has a scope question (DR-58)
+OI-27,"Obtain cost inputs not found in P05: T66 price, quartzite/sand and concrete prices (India), operator labour rates, base CEPCI of chosen correlations (Turton/Seider/Peters–Timmerhaus/Couper)","U-16, U-17, SRC-24",P14,P14,High,OPEN
+OI-28,Open Ergun (1952) and a packed-bed ΔP review to establish Re_p/φ validity for a bimodal rock+sand bed; obtain any measured thermocline bed ΔP,"EQ-H11, W-05",P07/P09,P09,Medium,"PARTLY ADDRESSED P09 — Ergun bed ΔP < 1 kPa (≈1 % of pump Δp), so its validity uncertainty is immaterial for pumping; still relevant for flow distribution (P11)"
+OI-29,"Base pressurisation concept. CALC-10 (DR-61): the cushion gas is ≈82 mol % steam; venting loses ≈217 kg steam + 73 kg N₂ per cycle (≈166 kWh/cycle, ≈68 t/yr water). Options: B + vent condenser (M4, recommended), B with cold-side cushion vessel (M3), D steam pad","CALC-07 CB.6, CALC-10 §6/§9, DR-57, DR-61, RG-01",User → P08/P13,P08,High,OPEN — B provisional; M4 recommended
+OI-30,ASME VIII-1 scope at ≤15 psig for Alt-1/TK-302 (route (b) of DR-55),DR-58,P11 (VERIFY),P11,Medium,OPEN
+OI-31,"Replace assumed f_use (base 0.90, Alt-2 0.75) by L2 simulation","A-051, A-068",P08,P08,High,OPEN — P08 provided lumped cool-down only; stratified f_use simulation moved to P15/P18 (L2 model)
+OI-32,Alt-1/Alt-2 foundation: soil interface 119–129 °C > 90 °C criterion → design foundation cooling or thicker foundation insulation; source the criterion,"CALC-08 §3, A-075…A-077",P11/P13,P11,Medium,IN PROGRESS — air cooling selected (A-138); sizing → OI-52
+OI-33,"Heat-loss model under-predicts published tank data (Sandia, 26–43 %); obtain a second tank-loss dataset (e.g., Prieto 2024, Andasol)","CALC-08 §6, U-30",P23,P23,Medium,OPEN
+OI-34,"Replace assumed HX-D ΔP (0.5 bar, ≈50 % of base head) by the P11 exchanger design and re-run CALC-09","A-088, U-32",P11,P11,Medium,"CLOSED (P11) — E-201 designed within 50 kPa storage-side budget; computed 41 kPa base, 28/26 kPa Alt (CALC-11 §2–3)"
+OI-35,Low bed ΔP (<1 kPa) in Alt-1 gives little flow-equalising resistance → distributor design must provide uniform flow (channelling risk),CALC-09 §4,P11,P11,Medium,OPEN
+OI-36,"Replace two-zone + EQ-E05 add-on by a 1-D thermocline/stratification model (f_use, outlet-temperature degradation, Alt-1 δ)","CALC-10 §3, §8.4, A-108, A-113",P17 (MATLAB),P17,High,OPEN
+OI-37,"Quantify maintenance waste (strainer debris, filter elements, filler fines, insulation/cladding) and the periodic full drain for inspection",CALC-10 §1,P13,P13,Low,CLOSED (screening quantities in CALC-13 §5; refine with vendor data)
+OI-38,"Vent condensers: base cushion vent (water/heat recovery) and Alt-1 blanket vent (flammable T66 vapour, ≈3.8 t/yr) — size in P11","CALC-10 §9 M4, DR-61, DR-63",P11,P11,High,IN PROGRESS — E-701 sized (CALC-11 §4); vendor/mechanical detail open
+OI-39,"Piping idle-loss mitigation (drain-back, shorter hot headers, keep-warm) — 59–63 % of piping loss is idle cool-down","CALC-10 §6, DR-62",P15,P15,Medium,OPEN
+OI-40,Base E-201 temperature cross needs 3 shells in series; evaluate a counterflow plate-type exchanger (vendor P/T rating at 27 bar(g)/230 °C to VERIFY) or a relaxed cold-end approach,CALC-11 §2,P15/vendor,P15,Medium,OPEN
+OI-41,"Relief-device sizing (PSV-101A–D, PSV-301 incl. tube rupture, PSV-601, PVRV/emergency vents for Alt) — NOT RUN","Datasheets PSV-Base, VLV/PSV-Alt",P14,P14,High,OPEN
+OI-42,Ratings/line class: ASME B16.34 class and flange ratings at 230 °C (base) / 330 °C (Alt) to verify; no P-T values assumed,Datasheets VLV,P14/detail,P14,Medium,OPEN
+OI-43,"Interface agreement with heat-source plant (remote SP, heartbeat, divert on trip) and with user plant (backup boiler signal)",Control_Philosophy §1; A-130,User/P13,P13,High,OPEN
+OI-44,Formal risk assessment (HAZOP → LOPA) to decide whether SIF-1…SIF-5/ESD-1 need SIL-rated implementation — no SIL assigned now,Control_Philosophy §8,P14 / beyond,P14,High,OPEN
+OI-45,Alarm rationalisation (EEMUA 191 / ISA-18.2 style) and HMI detailed design,"Alarm register, HMI_Spec",Detailed design,—,Low,OPEN
+OI-46,Obtain regulatory determinations: Boilers Act 2025 status of the gas-cushioned store (RC-01); SMPV(U) for high-pressure gas cushion (RC-02); PESO on T66 (RC-03); OSH Code/Rajasthan rules (RC-05),Regulatory_Checklist; R-26; DR-57/66,User / authorities,Before detailed design,High,OPEN
+OI-47,N₂ supply mode and PSA energy data (base); bottled vs small generator for Alt blankets,CALC-13 §4; A-133; U-39,P14/P15,P15,Medium,OPEN
+OI-48,"Controls/instrument/panel-cooling electrical load — largest base/Alt-2 electricity use, assumed",A-132; U-38,Detailed design,P15,Low,OPEN
+OI-49,"Fire-protection philosophy for oil cases: detection/gas tags, foam/water, separation, NOC (RC-13)",Hazard_Screening HZ-11; R-25,P14,P14,High,OPEN
+OI-50,"Base inspection-drain plan: temporary storage and reuse (≈69 t/yr), discharge temperature limit (RC-08)",CALC-13 RR-3,P14,P14,Low,OPEN
+OI-51,Alt-1 E-701 oil condensate quality before return (low boilers),CALC-13 RR-2; HZ-08,P15 / operation,P15,Low,OPEN
+OI-52,"Size Alt foundation air-cooling (ducts, fans, essential bus) for 75 °C and 90 °C soil limits",HZ-15; DR-67; A-138,P14/P15,P15,Medium,OPEN
+OI-53,"Formal HAZOP (then LOPA, OI-44) using Hazard_Screening as input",Hazard_Screening,Beyond P27,—,High,OPEN

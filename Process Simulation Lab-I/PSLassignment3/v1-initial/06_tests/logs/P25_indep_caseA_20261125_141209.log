@@ -1,0 +1,63 @@
+A-E01                  Nominal stored energy E_nom                      indep=18.4134        exp=18.41338039    PASS 
+A-V-p_op_bar           Ullage pressure p_sat(T_hot+10K)                 indep=23.1959        exp=23.1958617     PASS 
+X-dh                   Simpson int cp dT vs EOS h-difference (rel dev)  indep=2.40708e-12    exp=0.0            PASS 
+A-V-M_act_t            Active water mass M_act                          indep=250.661        exp=250.6612304    PASS 
+X-cpmid                Const-cp(T_mean) mass error vs integral          indep=0.192689       exp=0.19           PASS CALC-07 states 0.19 %
+A-V-M_tot_t            Total water inventory                            indep=279.801        exp=279.8007806    PASS 
+A-V-dV                 Thermal expansion of inventory                   indep=23.2219        exp=23.22188205    PASS 
+A-V-V_gross            Gross vessel volume                              indep=342.104        exp=342.1035062    PASS 
+A-V-phi_min            Min fill fraction (all cold)                     indep=0.88212        exp=0.8821203038   PASS 
+A-V-L_shell            Shell length (closed form)                       indep=9.5676         exp=9.567603658    PASS 
+A-V-H                  Overall height                                   indep=11.1676        exp=11.16760366    PASS 
+A-V-t_shell_mm         Shell thickness UG-27(c)(1) form incl CA         indep=37.4502        exp=37.45022586    PASS screening form, VERIFY (SR-6)
+X-hydro                Hydrostatic share of bottom design pressure      indep=0.038662       exp=0.039          PASS vessel pressure, SR-4; CALC-07 3.9 %
+X-A56b                 EQ-A5.6b V_working = Q_v*tau (check only)        indep=260.538        exp=260.5          PASS CALC-07 CB.4 check
+A-E12                  Utilisation f_use(eff) = 16 MWh / E_nom          indep=0.868933       exp=0.8689333333   PASS 
+X-mdot                 Discharge storage-side mass flow                 indep=7.71712        exp=7.717          PASS CALC-09 7.717
+X-L-201-K              L-201 sum K (3-K) at normal                      indep=4.3921         exp=4.39           PASS CALC-09 §3
+X-L-202-K              L-202 sum K (3-K) at normal                      indep=0.760261       exp=0.76           PASS CALC-09 §3
+X-L-203-K              L-203 sum K (3-K) at normal                      indep=6.17127        exp=6.17           PASS CALC-09 §3
+A-H-P201-fric          P-201 line friction + minor (normal)             indep=36.1671        exp=36.12359253    PASS Colebrook here vs Churchill in engine
+A-H-P201-eq            P-201 equipment dP (normal)                      indep=51.7831        exp=51.78271385    PASS E-201 dP is an input, not recomputed
+A-H-P201-st            P-201 static (thermosiphon) term                 indep=3.55989        exp=3.559125214    PASS 
+A-H-P201-dp-N          P-201 circuit dp normal                          indep=91.5101        exp=91.46543159    PASS 
+A-H-P201-dp-Tn         P-201 circuit dp min (0.30)                      indep=11.5935        exp=11.58864702    PASS 
+A-H-P201-dp-Mx         P-201 circuit dp max (1.25)                      indep=140.784        exp=140.7143895    PASS 
+A-H-P201-H             P-201 head normal                                indep=10.1644        exp=10.15941461    PASS 
+A-H-P201-Hr            P-201 rated head 1.10*H(max)                     indep=17.2011        exp=17.19265279    PASS 
+A-H-P201-Ps            P-201 shaft power at rated point                 indep=2.71201        exp=2.710674636    PASS 
+A-H-P201-mot           P-201 IEC motor >= SF*P_shaft                    indep=4              exp=4.0            PASS 
+A-H-P201-Pin           P-201 electrical input at normal                 indep=1.4245         exp=1.423805485    PASS 
+A-H-P201-vs            Max suction velocity (L-202 at 1.25x)            indep=0.814014       exp=0.8140133262   PASS 
+A-H-P201-vd            Max discharge-side velocity (1.25x)              indep=2.37259        exp=2.371372857    PASS 
+A-H-P201-NPSH          P-201 minimum NPSHa                              indep=203.219        exp=203.2701084    PASS strainer assumed on suction; velocity head added
+X-SR4                  Vessel internal p (bar a) is NOT pump duty: ratio dp_pump/p_op indep=0.039451       exp=None           INFO SR-4 separation: 0.039 -> pressure drop is 4 % of vessel pressure, not additive
+X-L-shell              Shell loss per vessel, 27 C, 5 m/s               indep=2.66129        exp=2.66           PASS CALC-08 §3 table 2.66 kW
+X-L-Ts                 Shell surface T at 27 C                          indep=29.069         exp=29.11          PASS 
+A-L01                  Standing loss, 4 vessels, 27 C, 5 m/s            indep=15.4322        exp=14.87241909    PASS screening head model; tolerance widened to 5 % (independent geometry, shared k)
+A-L02                  Daily loss fraction of E_nom                     indep=2.01143        exp=1.938471104    PASS 
+TR-INS                 Loss decreases monotonically with insulation (0.10..0.60 m) indep=1              exp=1.0            PASS shell loss W: 7914, 4150, 2661, 1991, 1552
+LC-INS                 Limiting case: t_ins -> 50 m gives loss -> small indep=141.211        exp=0.0            PASS 
+TR-COOL                Initial cool-down rate higher at low ambient (2 > 27 > 46 C) indep=1              exp=1.0            PASS K/h: 2C:0.0490, 27C:0.0431, 46C:0.0386
+X-tau                  Lumped cool-down time constant (UA fixed)        indep=4243.36        exp=None           INFO EQ-L11 analytic check; info
+TR-DPV2                Line friction dP ~ Q^n, turbulent (n in 1.75..2.0) indep=1.97261        exp=1.875          PASS 
+LC-Q0                  Limiting case: Q -> 1e-6 x normal gives friction -> 0 indep=0.000114287    exp=0.0            PASS 
+LC-DT0                 Limiting case: T_hot -> T_cold gives stored energy -> 0 indep=0.00430113     exp=0.0            PASS 
+LC-SUB                 Phase check: T_hot <= T_sat(p_op) - 10 K         indep=10             exp=10.0           PASS 
+A-E05                  eta_st = E_dis/E_ch (arithmetic consistency)     indep=0.964082       exp=0.9640822586   PASS 
+A-K-epump              e_pump = W_el/E_use                              indep=0.758776       exp=0.7587756729   PASS 
+A-K-vE                 v_E = V_gross/E_use                              indep=21.3815        exp=21.38146914    PASS 
+A-E10                  Gouy-Stodola: XD - T0*Sgen (frozen pair)         indep=3.07852e-13    exp=0.0            PASS 
+A-E08-scr              Exergy destruction per cycle, screening (HX+losses+friction) indep=641.013        exp=676.8944011    PASS HX 478, tank 124, lines 31, friction 8.0 kWh; mixing omitted
+X-Sgen-pos             All screening entropy sources >= 0               indep=1              exp=1.0            PASS 
+A-E07-scr              Exergy efficiency, Carnot-factor screening       indep=0.876181       exp=0.8764255985   PASS heat-exergy approximation of stream exergy
+X-C1                   C1 TK-101A-D purchased (Towler PV vertical CS)   indep=1.51066e+08    exp=151065699      PASS 
+A-C-FCI-T              FCI from CALC-14 line items (LF 1.02)            indep=40.9179        exp=40.9178948     PASS 
+A-C-CRF                CRF(10 %, 25 yr)                                 indep=0.110168       exp=0.1101680722   PASS 
+A-C-LCOH-T             LCOH EQ-C10                                      indep=12.2013        exp=12.20128072    PASS 
+A-C-OPEX-T             OPEX from CALC-14 lines (VAR + FIX)              indep=105.594        exp=105.5938419    PASS 
+A-C-SPEC               Specific CAPEX per usable kWh                    indep=25573.7        exp=25573.68425    PASS 
+LC-CRF                 Limiting case CRF(n -> 1000) -> i                indep=0.1            exp=0.1            PASS 
+
+Run 2026-11-25T14:12:11 | Python 3.13.18 | CoolProp 8.0.0 | numpy 2.5.3
+SUMMARY: 60 checks, 58 PASS, 0 FAIL, 2 INFO -> /home/claude/ENERGY025/06_tests/independent/indep_caseA_results.csv

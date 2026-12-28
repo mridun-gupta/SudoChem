@@ -1,0 +1,18 @@
+P19 acceptance check — 2026-11-25 (GNU Octave 8.4.0; MATLAB NOT RUN)
+
+[PASS] Five modules implemented with helper packages, P17 header template (L-06 PASS x10):
+       equipment_sizing.m, utilities_model.m, economics.m, control_logic.m, validation_checks.m
+       (+vessel +thermal +hydraulics +hx +auxeq +cost +ctl, io.read_model, io.read_text_csv). No GUI code.
+[PASS] Benchmarks reproduced within tolerance (run): 222/222 rows, Cases A-D, computed equipment interface
+       (06_tests/logs/20261125_035209_regression_p19_*.csv)
+[PASS] Every control test case implemented with expected vs actual: 25/25 implemented and run;
+       24 PASS, CT-09 FAIL reported as a control-design finding (OI-72, OI-73, DR-90)
+       (06_tests/logs/20261125_035209_control_results.csv, _control_events.csv)
+[PASS] Validation report produced: validation_checks verdict PASS for A-D; corrupted-result test detects failures
+       (06_tests/logs/20261125_035209_validation_*.csv)
+[PASS] Tests for each module, logs saved: P19 set 92/93 PASS (run 20261125_035209); P18 set re-run 62/62 PASS (run 20261125_033442)
+[PASS] Comparison tables: 06_tests/P19_Manual_vs_MATLAB.md (16/16 independent hand checks PASS)
+[PASS] HANDOFF_P19.md written; registers updated (pre_P19 copies kept)
+[NOT RUN] Same tests in MATLAB (V-19.09, OI-70)
+SR-1: execution claims only for the logged Octave runs. SR-4: vessel pressure kept in sz.vessel, line ΔP in sz.pumps/charge.
+SR-5: correlation ranges flagged/checked (validation_checks group "correlation range"). SR-6: thickness PRELIMINARY; no compliance, no SIL.

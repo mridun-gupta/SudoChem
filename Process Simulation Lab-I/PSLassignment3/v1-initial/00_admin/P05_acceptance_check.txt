@@ -1,0 +1,20 @@
+PASS every property row has a source, a registered assumption or an OPEN issue (24 rows)
+NOTE open property items: ['PR-S01'] (allowable stress — OI-21, A-047 parametric)
+PASS processed file water_IAPWS95_25bar.csv
+PASS   required columns in water_IAPWS95_25bar.csv
+PASS processed file therminol66_manufacturer.csv
+PASS   required columns in therminol66_manufacturer.csv
+PASS processed file thermocline_filler.csv
+PASS   required columns in thermocline_filler.csv
+PASS processed file concrete_screening.csv
+PASS   required columns in concrete_screening.csv
+PASS processed file air_1atm.csv
+PASS   required columns in air_1atm.csv
+PASS processed file site_jodhpur.csv
+PASS   required columns in site_jodhpur.csv
+PASS processed file economic_screening.csv
+PASS   required columns in economic_screening.csv
+PASS property comparison plots (5)
+PASS standards register with applicability and VERIFY status
+PASS validity ranges compared with operating window (Property_Comparison §4; exceptions A-041, U-10r registered)
+PARTIAL cost inputs for P14 (equipment correlations, medium prices, labour) not obtained in P05 — owned by P14 under OI-24/OI-27; P07–P13 engineering inputs covered (allowable stress parametric, OI-21)

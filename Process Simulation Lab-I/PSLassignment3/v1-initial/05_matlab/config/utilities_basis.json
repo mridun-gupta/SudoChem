@@ -1,0 +1,360 @@
+{
+ "meta": {
+  "title": "Utilities basis (CALC-13)",
+  "source": "calc13_engine.A (A-131…A-148)"
+ },
+ "N_cyc": {
+  "value": 300,
+  "unit": "1",
+  "source": "A-131 / DBP-17",
+  "provenance": "SOURCED"
+ },
+ "N_idle": {
+  "value": 65,
+  "unit": "1",
+  "source": "A-131 standby days",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "P_ctrl": {
+  "value": 1.5,
+  "unit": "kW",
+  "source": "A-132",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "e_N2": {
+  "value": 0.32,
+  "unit": "1",
+  "source": "A-133 kWh/Nm³ PSA",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "e_air": {
+  "value": 0.11,
+  "unit": "1",
+  "source": "A-134 kWh/Nm³",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "IA_bleed": {
+  "value": 0.3,
+  "unit": "1",
+  "source": "A-135 Nm³/h per modulating positioner",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "IA_leak": {
+  "value": 0.2,
+  "unit": "1",
+  "source": "A-135",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "stroke_L": {
+  "value": 10.0,
+  "unit": "L",
+  "source": "A-135",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "strokes_day": {
+  "value": 2,
+  "unit": "1",
+  "source": "A-135",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "rho_N2_n": {
+  "value": 1.2506,
+  "unit": "kg/m3",
+  "source": "N2 at 0 °C, 1 atm (ideal gas)",
+  "provenance": "SOURCED"
+ },
+ "idle_N2_frac_alt": {
+  "value": 0.5,
+  "unit": "1",
+  "source": "A-136",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "HT_days": {
+  "value": 15,
+  "unit": "1",
+  "source": "A-137",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "HT_duty": {
+  "value": 0.6,
+  "unit": "1",
+  "source": "A-137",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "HT_base": {
+  "value": 0.3,
+  "unit": "kW",
+  "source": "A-137",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "HT_base_h": {
+  "value": 200,
+  "unit": "h",
+  "source": "A-137",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "fan_avg": {
+  "value": 0.1,
+  "unit": "kW",
+  "source": "A-138",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "fan_rated": {
+  "value": 0.25,
+  "unit": "kW",
+  "source": "A-138",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "CW_m3h": {
+  "value": 0.5,
+  "unit": "1",
+  "source": "A-139 m³/h",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "samp_h_day": {
+  "value": 0.25,
+  "unit": "h",
+  "source": "A-139",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "raw_per_DM": {
+  "value": 1.25,
+  "unit": "1",
+  "source": "A-140",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "chem_kg_yr": {
+  "value": 10.0,
+  "unit": "kg",
+  "source": "A-141",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "ins_repl": {
+  "value": 0.02,
+  "unit": "1",
+  "source": "A-142",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "rho_ins": {
+  "value": 128.0,
+  "unit": "kg/m3",
+  "source": "A-142",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "clad_t": {
+  "value": 0.0007,
+  "unit": "m",
+  "source": "A-142",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "rho_al": {
+  "value": 2700.0,
+  "unit": "kg/m3",
+  "source": "A-142",
+  "provenance": "SOURCED"
+ },
+ "maint": {
+  "columns": [
+   "case",
+   "strainer",
+   "filters",
+   "gaskets",
+   "absorbents",
+   "fines"
+  ],
+  "units": [
+   "1",
+   "kg",
+   "kg",
+   "kg",
+   "kg",
+   "kg"
+  ],
+  "rows": [
+   [
+    "Base",
+    2,
+    10,
+    10,
+    5,
+    0
+   ],
+   [
+    "Alt-1",
+    4,
+    5,
+    10,
+    20,
+    20
+   ],
+   [
+    "Alt-2",
+    2,
+    5,
+    10,
+    20,
+    0
+   ]
+  ],
+  "source": "A-143 [ASSUMED-ILLUSTRATIVE]"
+ },
+ "insp_vessel_per_yr": {
+  "value": 1.0,
+  "unit": "1",
+  "source": "A-144",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "pipe_ins_t": {
+  "value": 0.075,
+  "unit": "m",
+  "source": "A-145",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "pipe_OD": {
+  "value": 0.1143,
+  "unit": "m",
+  "source": "A-145",
+  "provenance": "SOURCED"
+ },
+ "EF": {
+  "value": 0.675,
+  "unit": "1",
+  "source": "A-147 tCO2/MWh (SRC-21 CEA v22.0)",
+  "provenance": "SOURCED"
+ },
+ "EF_sens": {
+  "value": 0.71,
+  "unit": "1",
+  "source": "A-147 sensitivity",
+  "provenance": "SOURCED"
+ },
+ "cyl_Nm3": {
+  "value": 7.0,
+  "unit": "1",
+  "source": "A-148",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "P704": {
+  "value": 0.1,
+  "unit": "kW",
+  "source": "CALC-13",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "P704_kgh": {
+  "value": 10.0,
+  "unit": "1",
+  "source": "CALC-13 kg/h",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "P703": {
+  "value": 1.5,
+  "unit": "kW",
+  "source": "CALC-13",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "P703_h": {
+  "value": 10.0,
+  "unit": "h",
+  "source": "CALC-13",
+  "provenance": "ASSUMED-ILLUSTRATIVE"
+ },
+ "n_mod": {
+  "columns": [
+   "case",
+   "n"
+  ],
+  "units": [
+   "1",
+   "1"
+  ],
+  "rows": [
+   [
+    "Base",
+    4
+   ],
+   [
+    "Alt-1",
+    4
+   ],
+   [
+    "Alt-2",
+    3
+   ]
+  ],
+  "source": "CALC-13 modulating valves (FV-401, PV-601A/B or blanket PVs, TV-701)"
+ },
+ "n_xv": {
+  "columns": [
+   "case",
+   "n"
+  ],
+  "units": [
+   "1",
+   "1"
+  ],
+  "rows": [
+   [
+    "Base",
+    12
+   ],
+   [
+    "Alt-1",
+    8
+   ],
+   [
+    "Alt-2",
+    8
+   ]
+  ],
+  "source": "CALC-13 on/off valves"
+ },
+ "vent_noM4": {
+  "value": 166.0,
+  "unit": "kWh",
+  "source": "CALC-13: CALC-10 base vent energy without M4 (HANDOFF_P10)",
+  "provenance": "CALCULATED"
+ },
+ "N2_hours_alt": {
+  "value": 17.0,
+  "unit": "h",
+  "source": "CALC-13: Alt N2 spread over non-charge hours",
+  "provenance": "SOURCED"
+ },
+ "motor_rating_P201": {
+  "columns": [
+   "case",
+   "kW"
+  ],
+  "units": [
+   "1",
+   "kW"
+  ],
+  "rows": [
+   [
+    "Base",
+    4.0
+   ],
+   [
+    "Alt-1",
+    3.0
+   ],
+   [
+    "Alt-2",
+    3.0
+   ]
+  ],
+  "source": "CALC-13 connected load (installed motors)"
+ },
+ "motor_rating_P101": {
+  "value": 11.0,
+  "unit": "kW",
+  "source": "CALC-13 connected load",
+  "provenance": "SOURCED"
+ },
+ "motor_PK601_conn": {
+  "value": 1.006,
+  "unit": "kW",
+  "source": "CALC-13 connected load PK-601 booster",
+  "provenance": "SOURCED"
+ }
+}

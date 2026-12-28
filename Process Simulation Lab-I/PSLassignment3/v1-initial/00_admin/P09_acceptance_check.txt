@@ -1,0 +1,7 @@
+PASS every segment has v, Re, f, ΔP for min/normal/max flow (63 segment-cases, CALC-09 §3)
+PASS regime and correlation range verified (all turbulent at design T; Colebrook 4e3–1e8; Haaland within 1.41 %; cold-restart laminar/transitional flagged §7; Ergun Re_p ≈1 flagged OI-28)
+PASS pump head/power/motor/NPSH margin reported for 4 pumps (all NPSH PASS vs ANSI/HI 9.6.1 ratio 1.3, min 1.0 m)
+PASS worst-case temperature identified per pump (§7)
+PASS SR-4 table present (§8)
+PASS independent check base discharge circuit +0.13 % (tolerance 3 %)
+NOTE RTM rows owned by P09 updated: 29

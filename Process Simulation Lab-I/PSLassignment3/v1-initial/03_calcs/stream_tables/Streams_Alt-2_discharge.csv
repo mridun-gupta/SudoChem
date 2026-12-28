@@ -1,0 +1,15 @@
+Stream ID,Description,Phase / state,Composition / material,Mass flow kg/s,T K,T °C,P Pa(a),ρ kg/m³,"Energy flow W (rel. T0,P0)","Entropy flow W/K (rel. T0,P0)",Exergy flow W
+S-201,Hot medium to HX-D (discharge),liquid (p_v = 23.9 kPa),Therminol 66,6.38041,561.705,288.55,118652,817.48,3.43282e+06,8049.83,1.03276e+06
+S-202,Cooled medium from HX-D returned to storage (after P-201),liquid (p_v = 0.4 kPa),Therminol 66,6.38041,423.065,149.91,126325,920.42,1.4291e+06,3974.79,244017
+S-301,User return to HX-D (pressurised hot water),"liquid, subcooled 58.3 K",water (IAPWS-95),11.5337,413.150,140.00,1500000,926.75,5.59362e+06,15810.8,879634
+S-302,PRODUCT — user heat at ≥ T_min,"liquid, subcooled 17.3 K",water (IAPWS-95),11.5337,453.150,180.00,1470000,887.33,7.59324e+06,20430.4,1.50191e+06
+R-401,Min-flow recirculation (0 at rated flow),no flow at rated duty (opens at < 30 % flow),,0,,,,,0,0,0
+U-601,N₂ make-up to gas space,gas,N₂,6.12453e-06,298.150,25.00,106325,1.20,-6.85104e-05,-8.77696e-05,0.0261
+M-704,Medium make-up,liquid,Therminol 66,2.29414e-06,298.150,25.00,106325,1004.34,-1.61379e-18,-4.39359e-21,-3.03836e-19
+W-703,Drain: sampling / degraded medium,liquid,Therminol 66,2.22532e-06,432.360,159.21,101325,914.50,0.541865,0.00148781,0.0982739
+E-501,Pump electricity (P-201; Alt-1 also P-101),electricity,—,0,,,,,1068.18,0,1068.18
+E-502,Heat-tracing electricity,electricity — 0 at mean ambient (thermostat off; lines stay ≥ 20 °C),—,0,,,,,0,0,0
+L-701a,Heat loss — storage vessel(s),heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,7832.82,26.0964,52.1927
+L-701b,Heat loss — piping (flowing + idle-line restart),heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,6283.48,20.9345,41.8689
+L-701c,Heat loss — HX-D casing,heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,3000,9.995,19.99
+L-701d,Heat loss — motors and VFDs,heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,154.886,0.516029,1.03206

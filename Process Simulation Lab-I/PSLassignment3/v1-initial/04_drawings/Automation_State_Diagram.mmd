@@ -1,0 +1,52 @@
+%% ENERGY-025 — Automation state diagram (§19, P12). Editable Mermaid source. States per 00_admin/State_Table.csv
+stateDiagram-v2
+  direction LR
+  state "S0 OFF / DE-ENERGISED" as S0
+  state "S1 MAINTENANCE" as S1
+  state "S2 MANUAL" as S2
+  state "S3 FIRST FILL / START-UP" as S3
+  state "S4 AUTO – HOLD / STANDBY" as S4
+  state "S5 CHARGING" as S5
+  state "S6 DISCHARGING" as S6
+  state "S6b DISCHARGING – TURNDOWN" as S6b
+  state "S7 SIMULTANEOUS CHARGE + DISCHARGE" as S7
+  state "S9 NORMAL SHUTDOWN" as S9
+  state "S10 DRAIN-DOWN / REFILL" as S10
+  state "S11 EMERGENCY / SAFE STATE" as S11
+  [*] --> S0
+  S0 --> S2 : power restored + ESD reset
+  S2 --> S4 : AUTO + permissives
+  S2 --> S1 : maintenance permit
+  S1 --> S2 : permit closed
+  S2 --> S3 : commissioning permit
+  S3 --> S4 : filled, pressurised, heated
+  S4 --> S5 : charge permissive
+  S5 --> S4 : SOC max / source lost / IL
+  S4 --> S6 : demand + SOC > min
+  S6 --> S4 : SOC min / demand 0 / IL
+  S6 --> S6b : demand < 30 %
+  S6b --> S6 : demand > 35 %
+  S5 --> S7 : demand during charge
+  S6 --> S7 : charge permissive
+  S7 --> S5 : demand 0
+  S7 --> S6 : source lost
+  S4 --> S9 : stop request
+  S9 --> S4 : short stop
+  S9 --> S2 : long stop
+  S4 --> S10 : drain permit
+  S10 --> S3 : refill + heat-up
+  S3 --> S11 : trip
+  S4 --> S11 : ESD / major trip
+  S5 --> S11 : ESD
+  S6 --> S11 : ESD
+  S7 --> S11 : ESD
+  S10 --> S11 : ESD
+  S11 --> S2 : reset + walk-down
+  S11 --> S0 : power loss
+  note right of S11
+    First-out + consequential-alarm suppression
+    Manual reset only (no auto-restart)
+  end note
+  note left of S5
+    Timeouts: valve 30 s, flow 120 s, on-spec 15 min
+  end note

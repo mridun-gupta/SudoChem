@@ -1,0 +1,9 @@
+source,target,value
+-,-,J/cycle
+charge heat E_ch,storage,5.984776786e+10
+pump work W_el,storage,43705453.11
+storage,user E_use,5.76e+10
+storage,vessel loss Q_tank,990306405.3
+storage,line loss Q_line,645696296.9
+storage,E-201 casing Q_hx,57600000
+storage,"other (inventory change, drains, vent; balance residual)",597870615.9

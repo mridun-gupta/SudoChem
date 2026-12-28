@@ -1,0 +1,65 @@
+ID,Quantity,Unit,Independent,Expected,Tol_type,Tol,Deviation,Status,Note
+X22-HX-Re,E-201 tube Re (storage side),-,89986.03286721456,89648.3,rel,0.01,0.0037673092207498884,PASS,datasheet value
+X22-HX-f,Smooth-tube friction: Colebrook vs Petukhov,-,0.01839230898120896,0.018401218596039794,rel,0.03,-0.000484186130626748,PASS,two smooth-tube laws
+X22-HX-dP,"E-201 storage-side ΔP (tube, 3 shells × 4 passes)",Pa,41457.907381088095,41412.5,rel,0.03,0.0010964655861900284,PASS,independent route; engine value is the Case A hydraulic input (closes P22a gap)
+X22-HX-hi,Tube-side h (Gnielinski),W/m2K,8660.546972651431,,,,,INFO,info
+X22-HX-A,Installed area N·Nt·π·DO·L,m2,120.91077805160513,120.911,rel,0.001,-1.8356344324870747e-06,PASS,datasheet
+X22-HX-Q,Q = U·(A_inst/1.16)·F·LMTD from datasheet values,W,2006403.4525937797,2002000.0,rel,0.01,0.0021995267701197087,PASS,datasheet margin 16 % (rounded)
+B-E01,Nominal stored energy E_nom,MWh,24.127877752086057,24.12787775,rel,0.002,8.645839350385164e-11,PASS,
+B-V-e_v_kWh_m3,Bed energy density,kWh/m3,90.30575252525253,90.30575253,rel,0.003,-5.257114796257591e-11,PASS,
+B-V-V_bed,Bed volume incl. margin,m3,280.5388464329119,280.5388464,rel,0.002,1.1731667537454075e-10,PASS,
+C-E01,Nominal stored energy E_nom,MWh,24.127877752086057,24.12787775,rel,0.002,8.645839350385164e-11,PASS,
+C-V-e_v_kWh_m3,Bed energy density,kWh/m3,90.30575252525253,,rel,0.003,,INFO,
+C-V-V_bed,Bed volume incl. margin,m3,280.5388464329119,,rel,0.002,,INFO,
+B-V-D,Tank diameter (H/D closest to 1 within limits),m,7.0,7.0,abs,0,0.0,PASS,
+B-V-H_bed,Bed height,m,7.289656185974867,7.289656186,rel,0.002,-3.4477325268814047e-12,PASS,
+B-V-H_shell,Shell height,m,9.169042912839497,9.169042913,rel,0.002,-1.7504850151420558e-11,PASS,
+B-V-filler_t,Filler mass,t,526.0103370617098,526.0103371,rel,0.003,-7.279359166797478e-11,PASS,
+B-V-oil_t,"Oil in tank (bed + plenums, cold)",t,99.27796855583848,99.27796856,rel,0.003,-4.1917869251518754e-11,PASS,
+B-V-dV_oil,Oil thermal expansion,m3,14.600512286345687,14.60051229,rel,0.01,-2.502865882817594e-10,PASS,
+B-V-bearing_kPa,Foundation bearing pressure,kPa,164.33640732992654,164.3364073,rel,0.005,1.8210543951459264e-10,PASS,
+C-V-D,Tank diameter (H/D closest to 1 within limits),m,7.0,,abs,0,,INFO,
+C-V-H_bed,Bed height,m,7.289656185974867,,rel,0.002,,INFO,
+C-V-H_shell,Shell height,m,9.169042912839497,,rel,0.002,,INFO,
+C-V-filler_t,Filler mass,t,526.0103370617098,,rel,0.003,,INFO,
+C-V-oil_t,"Oil in tank (bed + plenums, cold)",t,99.27796855583848,,rel,0.003,,INFO,
+C-V-dV_oil,Oil thermal expansion,m3,14.600512286345687,,rel,0.01,,INFO,
+C-V-bearing_kPa,Foundation bearing pressure,kPa,164.33640732992654,,rel,0.005,,INFO,
+X22-B-mdot,Alt-1 discharge oil flow,kg/s,6.300053206812992,,,,,INFO,info
+B-H-P201-fric,Line friction + fittings (normal),kPa,17.226926956523524,17.2306585,rel,0.005,-0.00021656418276042193,PASS,"NPS {'L-201': '3', 'L-202': '5', 'L-203': '3'}"
+B-H-P201-st,Static: lines + vessel column (normal),kPa,3.923906740646955,3.924402909,abs,0.05,-0.0004961683530448902,PASS,
+X22-B-bed,Ergun bed ΔP at normal flow (230 °C),kPa,0.48167085240620267,,,,,INFO,Ergun outside validated range for bimodal bed (OI-28)
+X22-B-hx-implied,Implied E-201 oil-side ΔP = eq − (bed+distributors+strainer),kPa,27.88478103368242,,,,,INFO,compare with engine E201_dp_storage_kPa (Part 4)
+B-H-P201-dp-N,Circuit Δp normal (eq term from benchmark),kPa,60.88906196717048,60.89328968,rel,0.005,-6.94282219230135e-05,PASS,
+B-H-P201-vs,Max suction velocity at 1.25×,m/s,0.6674859103698771,0.6675608477,rel,0.005,-0.0001122554301694866,PASS,
+B-H-P201-vd,Max discharge velocity at 1.25×,m/s,2.0431889731842086,2.043418358,rel,0.005,-0.00011225543457277046,PASS,
+B-H-P201-dp-Mx,Circuit Δp max (E-201 ΔP scaled Q²),kPa,92.38822483528082,92.39447536,rel,0.01,-6.765041627027833e-05,PASS,Ergun recomputed at 1.25× (not Q²)
+B-H-P201-H,Head normal,m,6.793168892882,6.793640563,rel,0.005,-6.942818266970938e-05,PASS,
+B-H-P201-Hr,Rated head 1.10·H(max),m,11.338156217512532,11.3389233,rel,0.01,-6.765038153730727e-05,PASS,
+B-H-P201-Ps,Shaft power at rated point,kW,1.4593722769871396,1.459634863,rel,0.01,-0.00017989842495317544,PASS,
+B-H-P201-mot-rule,Min IEC motor ≥ SF·P_shaft,kW,2.2,2.2,abs,0,0.0,PASS,
+TR22-ERG,"Ergun ΔP ∝ Qⁿ, n in [1, 2]",-,1.0081684334793601,1.5,abs,0.5,-0.49183156652063986,PASS,
+A-X22-mass,Storage CV: (Σin − Σout)/Σin over a cyclic-steady cycle,%,3.35692389642908e-10,0.0,abs,0.01,3.35692389642908e-10,PASS,from stream_table.csv (dM = 0 at CSS assumed)
+A-X22-XDsum,Σ Ė_D by source = total (Gouy–Stodola table),MWh,0.6768952556010001,0.6768952556,rel,1e-06,1.4774647810108555e-12,PASS,
+A-X22-XDsign,Every Ė_D source ≥ 0,bool,1.0,1.0,abs,0,0.0,PASS,
+A-X22-eta_rt,η_rt = E_use/E_ch (arithmetic),-,0.9624419099237191,0.9624419098,rel,1e-06,1.2854713077150365e-10,PASS,
+A-E06,η_rt vs frozen benchmark,-,0.9624419098,0.9624418367,abs,0.002,7.309999994209448e-08,PASS,
+A-X22-closure,Engine energy closure (max rel.),-,1.541250705e-08,0.0,abs,0.001,1.541250705e-08,PASS,
+A-X22-LCOH,LCOH = (FCI·CRF + OPEX)/(E_del·N·A),INR/kWh,12.20127978319867,12.20127978319867,rel,0.0001,0.0,PASS,
+A-X22-E201dp,E-201 storage-side ΔP (engine KPI),kPa,41.412516563261796,,,,,INFO,info
+B-X22-mass,Storage CV: (Σin − Σout)/Σin over a cyclic-steady cycle,%,-2.377264773593072e-11,0.0,abs,0.01,-2.377264773593072e-11,PASS,from stream_table.csv (dM = 0 at CSS assumed)
+B-X22-XDsum,Σ Ė_D by source = total (Gouy–Stodola table),MWh,1.745107952261089,1.745107952,rel,1e-06,1.496120340294305e-10,PASS,
+B-X22-XDsign,Every Ė_D source ≥ 0,bool,1.0,1.0,abs,0,0.0,PASS,
+B-X22-eta_rt,η_rt = E_use/E_ch (arithmetic),-,0.9812941748547054,0.9812941748,rel,1e-06,5.574816682381155e-11,PASS,
+B-E06,η_rt vs frozen benchmark,-,0.9812941748,0.9812935024,abs,0.002,6.724000000124519e-07,PASS,
+B-X22-closure,Engine energy closure (max rel.),-,4.447544383e-10,0.0,abs,0.001,4.447544383e-10,PASS,
+B-X22-LCOH,LCOH = (FCI·CRF + OPEX)/(E_del·N·A),INR/kWh,8.006450104371776,8.006450104371774,rel,0.0001,2.218657227914658e-16,PASS,
+B-X22-E201dp,Implied E-201 oil-side ΔP (Part 3) vs engine KPI,kPa,27.88478103368242,27.88439910880502,rel,0.005,1.3696722526039004e-05,PASS,closes the circuit: independent bed/distributors/strainer + engine E-201 = benchmark equipment term
+C-X22-mass,Storage CV: (Σin − Σout)/Σin over a cyclic-steady cycle,%,-2.718146389869509e-11,0.0,abs,0.01,-2.718146389869509e-11,PASS,from stream_table.csv (dM = 0 at CSS assumed)
+C-X22-XDsum,Σ Ė_D by source = total (Gouy–Stodola table),MWh,1.790728922639525,1.790728923,rel,1e-06,-2.013006985962823e-10,PASS,
+C-X22-XDsign,Every Ė_D source ≥ 0,bool,1.0,1.0,abs,0,0.0,PASS,
+C-X22-eta_rt,η_rt = E_use/E_ch (arithmetic),-,0.9795564013818285,0.9795564016,rel,1e-06,-2.2272477677136748e-10,PASS,
+C-E06,η_rt vs frozen benchmark,-,0.9795564016,0.9795554908,abs,0.002,9.107999999757865e-07,PASS,
+C-X22-closure,Engine energy closure (max rel.),-,4.136738345e-10,0.0,abs,0.001,4.136738345e-10,PASS,
+C-X22-LCOH,LCOH = (FCI·CRF + OPEX)/(E_del·N·A),INR/kWh,8.006485274193125,8.006485274193125,rel,0.0001,0.0,PASS,
+C-X22-E201dp,E-201 storage-side ΔP (engine KPI),kPa,27.917134033523624,,,,,INFO,info

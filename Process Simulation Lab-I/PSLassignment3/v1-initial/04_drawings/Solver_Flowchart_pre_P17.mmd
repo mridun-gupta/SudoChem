@@ -1,0 +1,33 @@
+%% ENERGY-025 — Numerical solver / calculation flowchart (A§19; P06 v0.1 draft)
+flowchart TD
+  IN[/"Inputs: Design_Basis_v1, case (Base/Alt-1/Alt-2),<br/>processed property data, scenario schedule"/] --> V1{"input_validation.m<br/>units, bounds, case matrix"}
+  V1 -- fail --> X1[["ERR_INPUT: list fields; stop"]]
+  V1 -- ok --> PH{"Base? phase check EQ-V06<br/>T_hot ≤ T_sat(p_g) − ΔT_sub"}
+  PH -- violated --> X2[["ERR_PHASE: report T_sat, margin; stop"]]
+  PH -- ok / n.a. --> PR["property_models.m<br/>range guards (A-041 allowed list)"]
+  PR -- out of range --> X3[["ERR_PROPERTY_RANGE"]]
+  PR --> ST["Stream conditions S-101…S-302<br/>ṁ from ∫cₚdT (EQ-A5.2a / S01)"]
+  ST --> CAP["Capacity & inventory<br/>EQ-S01…S07, EQ-V01…V04"]
+  CAP --> VES["Vessel count/geometry loop 4.7<br/>EQ-V05, V07, V09, V10 (parametric S_a)"]
+  VES --> HYD["Hydraulics: DN loop 4.3<br/>EQ-H01…H13"]
+  HYD --> FIX{"Fixed point 4.1<br/>μ(T) ↔ ΔP ↔ ṁ converged?<br/>|ΔP rel| < 1e-6, ≤ 50 it"}
+  FIX -- no, relax --> HYD
+  FIX -- fail --> X4[["ERR HYD_NOT_CONVERGED"]]
+  FIX -- yes --> PMP["Pump head/power/NPSH<br/>EQ-H14, H15; op. point 4.5"]
+  PMP --> NP{"NPSH_a ≥ NPSH_r + margin?"}
+  NP -- no --> HYD
+  NP -- yes --> HL["Heat loss EQ-L01…L10<br/>surface-T secant 4.4"]
+  HL --> SIM["L2 daily-cycle simulation<br/>ode15s; events E1–E6; periodicity 4.8"]
+  SIM --> EV{"Terminal event?<br/>(E1 level, E5 overtemp, E6 vacuum)"}
+  EV -- yes --> X5[["ERR_OPERATING_LIMIT: report time, state"]]
+  EV -- no --> HX["HX-D / HX-C sizing EQ-X01…X04<br/>segmented ε-NTU"]
+  HX --> BAL["Balances: mass EQ-A5.1/A7.12, energy EQ-A8.15,<br/>entropy EQ-A5.4/E01…E05, exergy EQ-A5.5/E06…E09/X10"]
+  BAL --> CL{"Closures within limits?<br/>|εₘ|, energy, Ṡ_gen ≥ 0, Gouy–Stodola"}
+  CL -- no --> X6[["WARN/ERR_CLOSURE: residual table"]]
+  CL -- yes --> UT["utilities_model.m"]
+  UT --> EC["economics.m EQ-C01…C06, A16.17, A17.12"]
+  EC --> SEN{"Scenario / sensitivity run?"}
+  SEN -- yes --> SO["sensitivity_optimisation.m<br/>loop over cases → back to inputs"]
+  SO --> IN
+  SEN -- no --> VC["validation_checks.m<br/>limiting cases, trends, benchmarks A–D"]
+  VC --> OUT[/"reporting_plots.m: tables, datasheets, plots,<br/>status & warning log (WARN_CORRELATION_VALIDITY etc.)"/]

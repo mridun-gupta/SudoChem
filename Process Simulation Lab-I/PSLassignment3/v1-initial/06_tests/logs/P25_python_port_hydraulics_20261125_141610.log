@@ -1,0 +1,23 @@
+ENERGY-025 P25 — Python port of +hydraulics vs MATLAB/Octave engine (Case A, Base, P-201)
+Engine run: 20261125_122622_A_379e86d7 ; regression: outputs/test_runs/20261125_122622/regression_p19_A.csv
+Python 3.13.18 ; NumPy 2.5.3 ; tolerance rel 1e-06
+Inputs taken from the run: {"flow_dis": 7.717115555, "dp_hx_n": 41412.51656326179, "p_op": 2319590.0, "N": 4, "z_top_b": 11.6676036576155}
+
+ID       Quantity                                                                 Python           Engine Unit     rel err Status
+PT-01    P-201 line friction + minor (normal)                                 36.1235851       36.1235851 kPa     1.57e-10 PASS
+PT-02    P-201 equipment ΔP (normal)                                           51.782698       51.7826773 kPa     3.98e-07 PASS
+PT-03    P-201 static (normal)                                                3.55912694       3.55912674 kPa     5.58e-08 PASS
+PT-04    P-201 circuit Δp (normal)                                            91.4654101       91.4653892 kPa     2.28e-07 PASS
+PT-05    P-201 circuit Δp (min flow, 0.30x)                                   11.5886467       11.5886446 kPa     1.77e-07 PASS
+PT-06    P-201 circuit Δp (max flow, 1.25x)                                   140.714355       140.714322 kPa     2.30e-07 PASS
+PT-07    Max suction velocity at 1.25x                                       0.814013247      0.814013248 m/s     6.23e-11 PASS
+PT-08    Max discharge velocity at 1.25x                                      2.37137272       2.37137272 m/s     6.35e-11 PASS
+PT-09    L-201 sized velocity at max flow (NPS 3; engine NPS 3)               2.37137272       2.37137272 m/s     8.41e-11 PASS
+PT-10    L-202 sized velocity at max flow (NPS 5; engine NPS 5)              0.814013247      0.814013248 m/s     3.36e-12 PASS
+PT-11    L-203 sized velocity at max flow (NPS 3; engine NPS 3)               2.20348265       2.20348265 m/s     1.26e-10 PASS
+PT-12    R-401 sized velocity at max flow (NPS 2; engine NPS 2)               1.16581895       1.16581895 m/s     2.02e-10 PASS
+
+Info (not compared): P-201 hydraulic power at normal flow = 0.7689 kW
+Line regimes (normal): L-201 Re=985374 turbulent Colebrook (Haaland check); L-202 Re=418631 turbulent Colebrook (Haaland check); L-203 Re=688765 turbulent Colebrook (Haaland check)
+
+RESULT: 12 checks, 12 PASS, 0 FAIL

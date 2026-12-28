@@ -1,0 +1,23 @@
+kpi,value,unit
+-,-,-
+E_nom_MWh,24.12787775,MWh_th
+E_use_MWh,16,MWh_th per cycle
+V_gross_m3,352.8661237,m3
+t_ins_m,0.375,m
+Q_loss_case_kW,11.52932492,kW
+loss_frac_day,0.0114682195,1/day
+dp_P201_kPa,60.8886773,kPa
+P201_P_in_kW,0.777214334,kW
+P201_motor_kW,3,kW
+NPSH_margin_m,8.314702057,m
+E201_area_m2,73.74389241,m2
+E201_dp_storage_kPa,27.88439911,kPa
+eta_rt,0.9812941748,1
+eta_ex_KPI,0.7400337778,1
+E_el_annual_MWh,33.49097497,MWh/yr
+N2_t_yr,1.286994842,t/yr
+FCI_towler_crore,25.97654184,INR crore
+FCI_LFcal_crore,17.11255623,INR crore
+OPEX_towler_lakh,78.91557104,INR lakh/yr
+LCOH_towler,8.006450104,INR/kWh_th
+LCOH_LFcal,5.398415321,INR/kWh_th

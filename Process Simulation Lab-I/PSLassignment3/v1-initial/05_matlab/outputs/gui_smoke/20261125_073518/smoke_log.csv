@@ -1,0 +1,13 @@
+step,status,detail,platform
+"GS-01 launch (Visible off)",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-02 13 tabs present in the order of guictl.tabs",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-03 load Case A, input_validation OK, ASSUMED badges shown",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-04 invalid edit rejected, value unchanged",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-05 valid unit-aware edit accepted (USER), Reset restores the file value",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-06 Run: status not FAILED, run folder with manifest/run.log/tables/kpi.csv",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-07 GUI LCOH equals main LCOH (engine reused)",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-08 every results tab rendered ≥ 1 table",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-09 automation replay CT-01 returns expected-vs-actual rows",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-10 sensitivity point t_ins = 0.40 m returns constraint margins",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-11 report export writes files",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0
+"GS-12 close deletes the figure",NOT RUN,"uifigure unavailable (GNU Octave / no MATLAB) — run in MATLAB R2020b+",Octave 8.4.0

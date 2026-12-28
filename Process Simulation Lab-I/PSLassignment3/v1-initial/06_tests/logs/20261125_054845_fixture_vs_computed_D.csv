@@ -1,0 +1,19 @@
+Item,Max_rel_dev
+storage.V_tk,1.70178e-16
+storage.V_inv,2.81481e-16
+storage.V_reg_oil_cold,0
+storage.M_oil,1.57678e-16
+storage.V_gross,1.11318e-16
+loss.long sides (2),1.55067e-08
+loss.ends (2),1.88683e-08
+loss.top,7.1585e-08
+loss.foundation,1.82931e-16
+loss.pipe,2.63041e-08
+loss.t_ins,1.38778e-16
+lines.L_m,0
+lines.ID_m,0.000256739
+hydraulics.dp_field_a,0.000130039
+hydraulics.dp_field_b,1.60714e-05
+hydraulics.mdot_field_n,0.000112255
+hydraulics.pump_dis.dp_n,5.5945e-05
+hydraulics.pump_dis.mdot_n,0.000112255

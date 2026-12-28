@@ -1,0 +1,1871 @@
+{
+ "meta": {
+  "title": "Cost model (CALC-14)",
+  "source": "calc14_model.py (P, XC, CORR, EQ, Q); single source of inputs",
+  "currency": "INR 2026",
+  "basis": "Towler & Sinnott Table 7.2 (USGC Jan 2010, CEPCI 532.9) → CEPCI 812.8; AACE 18R-97 Class 4 (−30 %/+50 %)",
+  "status": "screening estimate — NOT a vendor quotation and NOT investment grade"
+ },
+ "inputs": [
+  {
+   "id": "FX",
+   "name": "Exchange rate",
+   "unit": "INR/USD",
+   "low": 94.1997,
+   "base": 94.1997,
+   "high": 94.1997,
+   "source": "SRC-22 FBIL reference rate 13 Nov 2026"
+  },
+  {
+   "id": "CEPCI10",
+   "name": "CEPCI of correlation basis (Jan 2010, USGC)",
+   "unit": "–",
+   "low": 532.9,
+   "base": 532.9,
+   "high": 532.9,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  },
+  {
+   "id": "CEPCI26",
+   "name": "CEPCI used for 2026 (latest annual = 2025)",
+   "unit": "–",
+   "low": 800.0,
+   "base": 812.8,
+   "high": 830.0,
+   "source": "SRC-65: 2024 monthly values ≈800; SRC-24: 2025 annual = 2024 × 1.016 → 812.8 (2026 annual not yet published). Low = 2024 level; high +2 % for 2026 monthly rises [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "LF",
+   "name": "Location factor, India vs USGC",
+   "unit": "–",
+   "low": null,
+   "base": 1.02,
+   "high": 1.02,
+   "source": "Base/high: SRC-64 Table 7.7 India 1.02 (2003 data). Low: market-calibrated factor from Crosscheck sheet (Indian fabricated vessel cost ÷ correlation cost) [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "FER",
+   "name": "Equipment erection factor f_er",
+   "unit": "–",
+   "low": 0.3,
+   "base": 0.3,
+   "high": 0.3,
+   "source": "SRC-64 Table 7.5 (fluids)"
+  },
+  {
+   "id": "FEL",
+   "name": "Electrical factor f_el (process equipment)",
+   "unit": "–",
+   "low": 0.2,
+   "base": 0.2,
+   "high": 0.2,
+   "source": "SRC-64 Table 7.5 (fluids)"
+  },
+  {
+   "id": "FC",
+   "name": "Civil factor f_c (process equipment)",
+   "unit": "–",
+   "low": 0.3,
+   "base": 0.3,
+   "high": 0.3,
+   "source": "SRC-64 Table 7.5 (fluids)"
+  },
+  {
+   "id": "FS",
+   "name": "Structures & buildings factor f_s (process equipment)",
+   "unit": "–",
+   "low": 0.2,
+   "base": 0.2,
+   "high": 0.2,
+   "source": "SRC-64 Table 7.5 (fluids)"
+  },
+  {
+   "id": "OS",
+   "name": "Offsites fraction of direct cost",
+   "unit": "–",
+   "low": 0.0,
+   "base": 0.1,
+   "high": 0.3,
+   "source": "SRC-64 Table 7.5 gives 0.3 (greenfield); base 0.1 for a brownfield add-on in a host plant [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "DE",
+   "name": "Design & engineering fraction",
+   "unit": "–",
+   "low": 0.2,
+   "base": 0.3,
+   "high": 0.4,
+   "source": "SRC-64 Table 7.5 = 0.3; range [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "X",
+   "name": "Contingency fraction",
+   "unit": "–",
+   "low": 0.1,
+   "base": 0.1,
+   "high": 0.25,
+   "source": "SRC-64 Table 7.5 = 0.1; high [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "COMM",
+   "name": "Commissioning & start-up, fraction of direct cost",
+   "unit": "–",
+   "low": 0.02,
+   "base": 0.03,
+   "high": 0.05,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "TK201CF",
+   "name": "Thermocline tank complexity factor on cone-roof correlation (distributors, 300 °C, internals)",
+   "unit": "–",
+   "low": 1.1,
+   "base": 1.3,
+   "high": 1.6,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "REGCF",
+   "name": "Concrete-module tube register factor on U-tube S&T correlation (no shell)",
+   "unit": "–",
+   "low": 0.6,
+   "base": 0.8,
+   "high": 1.0,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "T66L",
+   "name": "Therminol 66 price",
+   "unit": "INR/L",
+   "low": 650,
+   "base": 850,
+   "high": 1050,
+   "source": "SRC-67 IndiaMart listings ₹650/L and ₹1,050/L (210 L drums, excl. taxes); base = midpoint"
+  },
+  {
+   "id": "RHOT66",
+   "name": "T66 density at 25 °C",
+   "unit": "kg/L",
+   "low": 1.005,
+   "base": 1.005,
+   "high": 1.005,
+   "source": "SRC-03 / SRC-05 (CoolProp 1005 kg/m³)"
+  },
+  {
+   "id": "QZ",
+   "name": "Quartzite filler price (proxy: 20 mm coarse aggregate, Jaipur)",
+   "unit": "INR/t",
+   "low": 1062,
+   "base": 1298,
+   "high": 1534,
+   "source": "SRC-68 InfraLens Jaipur May 2026"
+  },
+  {
+   "id": "QZF",
+   "name": "Filler grading/washing premium on aggregate price",
+   "unit": "–",
+   "low": 1.2,
+   "base": 1.5,
+   "high": 2.0,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "SAND",
+   "name": "Silica sand price (proxy: M-sand, Jaipur)",
+   "unit": "INR/t",
+   "low": 1652,
+   "base": 2006,
+   "high": 2360,
+   "source": "SRC-68 InfraLens Jaipur May 2026"
+  },
+  {
+   "id": "CONC",
+   "name": "Ready-mix concrete M30, delivered",
+   "unit": "INR/m3",
+   "low": 5600,
+   "base": 6500,
+   "high": 7700,
+   "source": "SRC-69 M25 ₹5,200–7,000/m³ + ₹400–700 for M30 (June 2026)"
+  },
+  {
+   "id": "CONCHT",
+   "name": "High-temperature concrete mix premium (Alt-2 storage concrete)",
+   "unit": "–",
+   "low": 1.2,
+   "base": 1.5,
+   "high": 2.0,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "CONCPL",
+   "name": "Concrete placing, formwork and curing (storage modules)",
+   "unit": "INR/m3",
+   "low": 1500,
+   "base": 2000,
+   "high": 3000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "REBAR",
+   "name": "Reinforcement steel (TMT Fe500D)",
+   "unit": "INR/kg",
+   "low": 59,
+   "base": 62,
+   "high": 65,
+   "source": "SRC-68 InfraLens Delhi dealer range"
+  },
+  {
+   "id": "REBARQ",
+   "name": "Reinforcement quantity in foundations",
+   "unit": "kg/m3",
+   "low": 80,
+   "base": 100,
+   "high": 120,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "FORM",
+   "name": "Foundation formwork, labour and excavation",
+   "unit": "INR/m3",
+   "low": 2000,
+   "base": 3000,
+   "high": 4500,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "FDNINS",
+   "name": "Insulating foundation layer (foam-glass/insulating concrete)",
+   "unit": "INR/m3",
+   "low": 15000,
+   "base": 25000,
+   "high": 40000,
+   "source": "[ASSUMED-ILLUSTRATIVE] (order of A-081)"
+  },
+  {
+   "id": "INSMAT",
+   "name": "Mineral wool (LRB) material",
+   "unit": "INR/m3",
+   "low": 6420,
+   "base": 7500,
+   "high": 8573,
+   "source": "SRC-70 IndiaMart: ₹321/m² (50 mm, 100 kg/m³) → ₹6,420/m³; ₹643/m² (75 mm, 150 kg/m³) → ₹8,573/m³"
+  },
+  {
+   "id": "INSCLAD",
+   "name": "Insulation application + aluminium cladding",
+   "unit": "INR/m2",
+   "low": 861,
+   "base": 1100,
+   "high": 1400,
+   "source": "SRC-70 IndiaMart service rates ₹80/ft² (₹861/m²) and ₹1,400/m²"
+  },
+  {
+   "id": "PIPE",
+   "name": "CS seamless pipe material",
+   "unit": "INR/kg",
+   "low": 90,
+   "base": 110,
+   "high": 130,
+   "source": "[ASSUMED-ILLUSTRATIVE] anchored to MS plate ₹65–72/kg (SRC-68) + seamless premium"
+  },
+  {
+   "id": "PIPEM",
+   "name": "Installed-piping multiplier on pipe material (fittings, supports, fabrication, erection, NDT)",
+   "unit": "–",
+   "low": 2.0,
+   "base": 2.5,
+   "high": 3.5,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "XV",
+   "name": "Actuated on/off valve, installed",
+   "unit": "INR/each",
+   "low": 100000,
+   "base": 150000,
+   "high": 250000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "CV",
+   "name": "Control valve, installed",
+   "unit": "INR/each",
+   "low": 150000,
+   "base": 250000,
+   "high": 400000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "PSV",
+   "name": "Relief valve / PVRV, installed (sizing NOT RUN, OI-41)",
+   "unit": "INR/each",
+   "low": 80000,
+   "base": 120000,
+   "high": 200000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "NRV",
+   "name": "Check valve, installed",
+   "unit": "INR/each",
+   "low": 40000,
+   "base": 60000,
+   "high": 100000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "OILV",
+   "name": "Fire-safe premium on valves in hot-oil service",
+   "unit": "–",
+   "low": 1.2,
+   "base": 1.3,
+   "high": 1.5,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "INST",
+   "name": "Field instrument incl. cabling and loop check",
+   "unit": "INR/tag",
+   "low": 40000,
+   "base": 60000,
+   "high": 90000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "PLC",
+   "name": "PLC/HMI/UPS system (lump)",
+   "unit": "INR",
+   "low": 1500000,
+   "base": 2500000,
+   "high": 4000000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "HT",
+   "name": "Electric heat tracing incl. controllers, installed",
+   "unit": "INR/m",
+   "low": 1000,
+   "base": 1500,
+   "high": 2500,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "PK601",
+   "name": "PK-601 N₂ PSA + booster + receiver package (lump)",
+   "unit": "INR",
+   "low": 2500000,
+   "base": 4000000,
+   "high": 6000000,
+   "source": "[ASSUMED-ILLUSTRATIVE] — no vendor data (SR-2, OI-47)"
+  },
+  {
+   "id": "PK704",
+   "name": "PK-704 make-up water package (lump)",
+   "unit": "INR",
+   "low": 500000,
+   "base": 800000,
+   "high": 1200000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "FA701",
+   "name": "Flame arrester FA-701 (lump)",
+   "unit": "INR",
+   "low": 100000,
+   "base": 200000,
+   "high": 300000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "IAPK",
+   "name": "Instrument-air package for Alt cases (lump)",
+   "unit": "INR",
+   "low": 300000,
+   "base": 500000,
+   "high": 800000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "N2ALT",
+   "name": "Small N₂ supply for Alt blanket (lump, D-13.2)",
+   "unit": "INR",
+   "low": 600000,
+   "base": 1000000,
+   "high": 1500000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "ELEC",
+   "name": "Electricity energy charge (Rajasthan large industry)",
+   "unit": "INR/kWh",
+   "low": 5.2,
+   "base": 6.5,
+   "high": 7.8,
+   "source": "SRC-23 ₹6.50/kWh; ±20 % (U-17)"
+  },
+  {
+   "id": "DEMAND",
+   "name": "Demand charge",
+   "unit": "INR/kVA/month",
+   "low": 300,
+   "base": 300,
+   "high": 380,
+   "source": "SRC-23 ₹300 (conflicting source ₹380)"
+  },
+  {
+   "id": "PF",
+   "name": "Power factor for demand",
+   "unit": "–",
+   "low": 0.9,
+   "base": 0.9,
+   "high": 0.9,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "DMW",
+   "name": "Demineralised water",
+   "unit": "INR/m3",
+   "low": 150,
+   "base": 210,
+   "high": 300,
+   "source": "SRC-74 raw water $0.6–0.8/m³ (≈₹57–75) × ≈3 for DM treatment [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "CWP",
+   "name": "Cooling water",
+   "unit": "INR/m3",
+   "low": 5,
+   "base": 10,
+   "high": 20,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "CHEM",
+   "name": "Water-conditioning chemicals",
+   "unit": "INR/kg",
+   "low": 200,
+   "base": 300,
+   "high": 500,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "ETP",
+   "name": "Wastewater treatment at host ETP",
+   "unit": "INR/m3",
+   "low": 20,
+   "base": 30,
+   "high": 50,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "HAZ",
+   "name": "Hazardous waste (used oil, oil-wet solids) handling/disposal",
+   "unit": "INR/t",
+   "low": 8000,
+   "base": 12000,
+   "high": 20000,
+   "source": "[ASSUMED-ILLUSTRATIVE]; used-oil credit taken as 0"
+  },
+  {
+   "id": "NONHAZ",
+   "name": "Non-hazardous solid waste disposal",
+   "unit": "INR/t",
+   "low": 1000,
+   "base": 2000,
+   "high": 3000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "FTE",
+   "name": "Operator time attributable to TES",
+   "unit": "FTE",
+   "low": 0.15,
+   "base": 0.25,
+   "high": 0.5,
+   "source": "[ASSUMED-ILLUSTRATIVE] (automated; host-plant operators)"
+  },
+  {
+   "id": "WAGE",
+   "name": "Loaded cost per operator FTE",
+   "unit": "INR/yr",
+   "low": 400000,
+   "base": 600000,
+   "high": 900000,
+   "source": "[ASSUMED-ILLUSTRATIVE]; legal floor: Rajasthan highly-skilled minimum wage ₹395/day (SRC-73)"
+  },
+  {
+   "id": "OVH",
+   "name": "Supervision and overhead on labour",
+   "unit": "–",
+   "low": 0.25,
+   "base": 0.5,
+   "high": 0.65,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "MAINT",
+   "name": "Maintenance and repairs",
+   "unit": "fraction of FCI/yr",
+   "low": 0.01,
+   "base": 0.02,
+   "high": 0.04,
+   "source": "SRC-72 (2 % of FCI); range [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "INSUR",
+   "name": "Insurance",
+   "unit": "fraction of FCI/yr",
+   "low": 0.004,
+   "base": 0.004,
+   "high": 0.01,
+   "source": "SRC-72 (0.4 % of FCI); high [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "QTW",
+   "name": "Water-chemistry laboratory analysis",
+   "unit": "INR/sample",
+   "low": 2000,
+   "base": 3000,
+   "high": 5000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "QTO",
+   "name": "Heat-transfer-oil laboratory analysis (flash point, viscosity, acidity, boilers)",
+   "unit": "INR/sample",
+   "low": 10000,
+   "base": 15000,
+   "high": 25000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "INSPV",
+   "name": "Statutory/periodic inspection per item",
+   "unit": "INR/item/yr",
+   "low": 30000,
+   "base": 50000,
+   "high": 100000,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "CHEAT",
+   "name": "Value of charged heat (C_feed)",
+   "unit": "INR/kWh_th",
+   "low": 0.0,
+   "base": 0.0,
+   "high": 4.0,
+   "source": "U-20 / OI-11: base 0 (solar heat outside boundary); high = A-080 ₹4/kWh_th"
+  },
+  {
+   "id": "AVAIL",
+   "name": "Storage availability",
+   "unit": "–",
+   "low": 0.98,
+   "base": 0.95,
+   "high": 0.9,
+   "source": "A-015 target 0.95"
+  },
+  {
+   "id": "DISC",
+   "name": "Discount rate (real)",
+   "unit": "–",
+   "low": 0.08,
+   "base": 0.1,
+   "high": 0.12,
+   "source": "[ASSUMED-ILLUSTRATIVE]; CERC discounts at post-tax WACC, normative RoE 14 % (SRC-75)"
+  },
+  {
+   "id": "LIFE",
+   "name": "Economic life",
+   "unit": "yr",
+   "low": 30,
+   "base": 25,
+   "high": 20,
+   "source": "A-017 (25 yr)"
+  },
+  {
+   "id": "BACKUP",
+   "name": "Backup heat cost during storage downtime (memo)",
+   "unit": "INR/kWh_th",
+   "low": 4.0,
+   "base": 4.0,
+   "high": 4.0,
+   "source": "A-080"
+  },
+  {
+   "id": "ACCL",
+   "name": "Expected accuracy, low",
+   "unit": "–",
+   "low": -0.3,
+   "base": -0.3,
+   "high": -0.3,
+   "source": "SRC-66 AACE 18R-97 Class 4: L −15 % to −30 % (wide end)"
+  },
+  {
+   "id": "ACCH",
+   "name": "Expected accuracy, high",
+   "unit": "–",
+   "low": 0.5,
+   "base": 0.5,
+   "high": 0.5,
+   "source": "SRC-66 AACE 18R-97 Class 4: H +20 % to +50 % (wide end)"
+  }
+ ],
+ "crosscheck": [
+  {
+   "id": "PLATE",
+   "item": "SA-516 Gr 70 plate price",
+   "unit": "INR/kg",
+   "value": 67,
+   "source": "SRC-71 IndiaMart (dishindia)"
+  },
+  {
+   "id": "WAST",
+   "item": "Plate wastage/cutting allowance",
+   "unit": "–",
+   "value": 1.1,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "ENDS",
+   "item": "Pressed dished ends, supplied",
+   "unit": "INR/kg",
+   "value": 120,
+   "source": "SRC-71 IndiaMart ₹110–120/kg"
+  },
+  {
+   "id": "FAB",
+   "item": "Heavy MS fabrication rate",
+   "unit": "INR/kg",
+   "value": 78,
+   "source": "SRC-71 IndiaMart ₹78,000/t"
+  },
+  {
+   "id": "PVF",
+   "item": "Pressure-vessel fabrication multiplier (WPS/PQR, RT, PWHT)",
+   "unit": "–",
+   "value": 1.5,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "OH",
+   "item": "Nozzles, skirt, NDT, hydrotest, TPI, design, overhead & profit",
+   "unit": "–",
+   "value": 1.6,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  }
+ ],
+ "correlations": [
+  {
+   "name": "PV vertical CS",
+   "a": 11600,
+   "b": 34,
+   "n": 0.85,
+   "S_unit": "kg shell",
+   "S_min": 160,
+   "S_max": 250000,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  },
+  {
+   "name": "PV horizontal CS",
+   "a": 10200,
+   "b": 31,
+   "n": 0.85,
+   "S_unit": "kg shell",
+   "S_min": 160,
+   "S_max": 50000,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  },
+  {
+   "name": "Tank cone roof",
+   "a": 5800,
+   "b": 1600,
+   "n": 0.7,
+   "S_unit": "m3",
+   "S_min": 10,
+   "S_max": 4000,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  },
+  {
+   "name": "Pump centrifugal 1-stage",
+   "a": 8000,
+   "b": 240,
+   "n": 0.9,
+   "S_unit": "L/s",
+   "S_min": 0.2,
+   "S_max": 126,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  },
+  {
+   "name": "Motor explosion-proof",
+   "a": -1100,
+   "b": 2100,
+   "n": 0.6,
+   "S_unit": "kW",
+   "S_min": 1.0,
+   "S_max": 2500,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  },
+  {
+   "name": "HX U-tube S&T",
+   "a": 28000,
+   "b": 54,
+   "n": 1.2,
+   "S_unit": "m2",
+   "S_min": 10,
+   "S_max": 1000,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  },
+  {
+   "name": "HX double pipe",
+   "a": 1900,
+   "b": 2500,
+   "n": 1.0,
+   "S_unit": "m2",
+   "S_min": 1.0,
+   "S_max": 80,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  },
+  {
+   "name": "Blower",
+   "a": 4450,
+   "b": 57,
+   "n": 0.8,
+   "S_unit": "m3/h",
+   "S_min": 200,
+   "S_max": 5000,
+   "source": "SRC-64 Towler & Sinnott Table 7.2"
+  }
+ ],
+ "equipment": [
+  {
+   "case": "Base",
+   "tag": "TK-101A–D storage vessels",
+   "corr": "PV vertical CS",
+   "size_q": "MV",
+   "count": "NV",
+   "factor": 1.0,
+   "cls": "Storage",
+   "lump": null,
+   "note": "S = shell+heads mass (correlation excludes heads/nozzles — note 4)"
+  },
+  {
+   "case": "Base",
+   "tag": "E-201 shells",
+   "corr": "HX U-tube S&T",
+   "size_q": "ASH",
+   "count": "NSH",
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": "Fixed-tubesheet 1-4 shells costed as U-tube"
+  },
+  {
+   "case": "Base",
+   "tag": "P-201A/B pumps",
+   "corr": "Pump centrifugal 1-stage",
+   "size_q": "QP201",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Base",
+   "tag": "P-201A/B motors",
+   "corr": "Motor explosion-proof",
+   "size_q": "KWP201",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": "Explosion-proof correlation conservative for safe-area water service"
+  },
+  {
+   "case": "Base",
+   "tag": "E-701 vent condenser",
+   "corr": "HX double pipe",
+   "size_q": "AE701",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Base",
+   "tag": "SC-701 sample cooler",
+   "corr": "HX double pipe",
+   "size_q": "ASC701",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Base",
+   "tag": "PK-601 N₂ package",
+   "corr": "LUMP",
+   "size_q": null,
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": "PK601",
+   "note": "No correlation in range (compressor <75 kW)"
+  },
+  {
+   "case": "Base",
+   "tag": "PK-704 make-up package",
+   "corr": "LUMP",
+   "size_q": null,
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": "PK704",
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "TK-201 thermocline tank",
+   "corr": "Tank cone roof",
+   "size_q": "VTK201",
+   "count": 1,
+   "factor": "TK201CF",
+   "cls": "Storage",
+   "lump": null,
+   "note": "Complexity factor for distributors/300 °C"
+  },
+  {
+   "case": "Alt-1",
+   "tag": "E-201 shells",
+   "corr": "HX U-tube S&T",
+   "size_q": "ASH",
+   "count": "NSH",
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "P-101A/B pumps",
+   "corr": "Pump centrifugal 1-stage",
+   "size_q": "QP101",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "P-101A/B motors",
+   "corr": "Motor explosion-proof",
+   "size_q": "KWP101",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "P-201A/B pumps",
+   "corr": "Pump centrifugal 1-stage",
+   "size_q": "QP201",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "P-201A/B motors",
+   "corr": "Motor explosion-proof",
+   "size_q": "KWP201",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "E-701 vent condenser",
+   "corr": "HX double pipe",
+   "size_q": "AE701",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "V-701 knock-out pot",
+   "corr": "PV horizontal CS",
+   "size_q": "MV701",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "TK-703 drain/first-fill tank",
+   "corr": "Tank cone roof",
+   "size_q": "VTK703",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": "At correlation lower bound"
+  },
+  {
+   "case": "Alt-1",
+   "tag": "P-703 transfer pump",
+   "corr": "Pump centrifugal 1-stage",
+   "size_q": "QP703",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": "Gear pump costed as centrifugal"
+  },
+  {
+   "case": "Alt-1",
+   "tag": "P-703 motor",
+   "corr": "Motor explosion-proof",
+   "size_q": "KWP703",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "FC-201 foundation fans",
+   "corr": "Blower",
+   "size_q": "QFAN",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "FA-701 flame arrester",
+   "corr": "LUMP",
+   "size_q": null,
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": "FA701",
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "Instrument-air package",
+   "corr": "LUMP",
+   "size_q": null,
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": "IAPK",
+   "note": ""
+  },
+  {
+   "case": "Alt-1",
+   "tag": "N₂ blanket supply",
+   "corr": "LUMP",
+   "size_q": null,
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": "N2ALT",
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "TES-301A–D tube registers",
+   "corr": "HX U-tube S&T",
+   "size_q": "AREG",
+   "count": "NMOD",
+   "factor": "REGCF",
+   "cls": "Storage",
+   "lump": null,
+   "note": "Proxy correlation; concrete costed separately"
+  },
+  {
+   "case": "Alt-2",
+   "tag": "TK-302 expansion tank",
+   "corr": "PV horizontal CS",
+   "size_q": "MTK302",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "E-201 shells",
+   "corr": "HX U-tube S&T",
+   "size_q": "ASH",
+   "count": "NSH",
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "P-201A/B pumps",
+   "corr": "Pump centrifugal 1-stage",
+   "size_q": "QP201",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "P-201A/B motors",
+   "corr": "Motor explosion-proof",
+   "size_q": "KWP201",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "TK-703 drain/first-fill tank",
+   "corr": "Tank cone roof",
+   "size_q": "VTK703",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "P-703 transfer pump",
+   "corr": "Pump centrifugal 1-stage",
+   "size_q": "QP703",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "P-703 motor",
+   "corr": "Motor explosion-proof",
+   "size_q": "KWP703",
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "FC-301 foundation fans",
+   "corr": "Blower",
+   "size_q": "QFAN",
+   "count": 2,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": null,
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "Instrument-air package",
+   "corr": "LUMP",
+   "size_q": null,
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": "IAPK",
+   "note": ""
+  },
+  {
+   "case": "Alt-2",
+   "tag": "N₂ blanket supply",
+   "corr": "LUMP",
+   "size_q": null,
+   "count": 1,
+   "factor": 1.0,
+   "cls": "Process",
+   "lump": "N2ALT",
+   "note": ""
+  }
+ ],
+ "quantities_static": [
+  {
+   "id": "NCYC",
+   "description": "Cycles per year",
+   "unit": "cycles/yr",
+   "Base": 300,
+   "Alt1": 300,
+   "Alt2": 300,
+   "source": "A-012 / A-131"
+  },
+  {
+   "id": "CHEMQ",
+   "description": "Water chemicals",
+   "unit": "kg/yr",
+   "Base": 10.0,
+   "Alt1": 0,
+   "Alt2": 0,
+   "source": "CALC-13 (A-141)"
+  },
+  {
+   "id": "NINSP",
+   "description": "Items under periodic inspection",
+   "unit": "items",
+   "Base": 5,
+   "Alt1": 3,
+   "Alt2": 3,
+   "source": "[ASSUMED-ILLUSTRATIVE] (Base: 4 vessels + V-601; Alt: storage + TK-703 + TK-302/V-701)"
+  },
+  {
+   "id": "NQTW",
+   "description": "Water-chemistry samples (monthly)",
+   "unit": "samples/yr",
+   "Base": 12,
+   "Alt1": 0,
+   "Alt2": 0,
+   "source": "[ASSUMED-ILLUSTRATIVE] (water-chemistry spec A-141)"
+  },
+  {
+   "id": "NQTO",
+   "description": "Oil analysis samples (quarterly, HZ-08)",
+   "unit": "samples/yr",
+   "Base": 0,
+   "Alt1": 4,
+   "Alt2": 4,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "NV",
+   "description": "Storage pressure vessels TK-101 (count)",
+   "unit": "–",
+   "Base": 4,
+   "Alt1": 0,
+   "Alt2": 0,
+   "source": "CALC-07"
+  },
+  {
+   "id": "VTK201",
+   "description": "TK-201 gross volume",
+   "unit": "m3",
+   "Base": 0,
+   "Alt1": 352.9,
+   "Alt2": 0,
+   "source": "CALC-07"
+  },
+  {
+   "id": "QP201",
+   "description": "P-201 rated flow (each of 2)",
+   "unit": "L/s",
+   "Base": 10.499999999999998,
+   "Alt1": 8.61111111111111,
+   "Alt2": 8.61111111111111,
+   "source": "CALC-09"
+  },
+  {
+   "id": "KWP201",
+   "description": "P-201 motor (each of 2)",
+   "unit": "kW",
+   "Base": 4.0,
+   "Alt1": 3.0,
+   "Alt2": 3.0,
+   "source": "CALC-09/11"
+  },
+  {
+   "id": "QP101",
+   "description": "P-101 rated flow (each of 2)",
+   "unit": "L/s",
+   "Base": 0,
+   "Alt1": 10.166666666666666,
+   "Alt2": 0,
+   "source": "CALC-09"
+  },
+  {
+   "id": "KWP101",
+   "description": "P-101 motor (each of 2)",
+   "unit": "kW",
+   "Base": 0,
+   "Alt1": 11.0,
+   "Alt2": 0,
+   "source": "CALC-09"
+  },
+  {
+   "id": "AE701",
+   "description": "E-701 installed area",
+   "unit": "m2",
+   "Base": 2.425,
+   "Alt1": 1.582,
+   "Alt2": 0,
+   "source": "CALC-11 §4"
+  },
+  {
+   "id": "ASC701",
+   "description": "SC-701 sample cooler area",
+   "unit": "m2",
+   "Base": 1.0,
+   "Alt1": 0,
+   "Alt2": 0,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "MV701",
+   "description": "V-701 knock-out pot mass",
+   "unit": "kg",
+   "Base": 0,
+   "Alt1": 200,
+   "Alt2": 0,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "MTK302",
+   "description": "TK-302 mass (D 1.2 m × L 2.3 m × 6 mm)",
+   "unit": "kg",
+   "Base": 0,
+   "Alt1": 0,
+   "Alt2": 515,
+   "source": "CALC-07 volume; mass [ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "VTK703",
+   "description": "TK-703 volume",
+   "unit": "m3",
+   "Base": 0,
+   "Alt1": 10,
+   "Alt2": 10,
+   "source": "A-126"
+  },
+  {
+   "id": "QP703",
+   "description": "P-703 transfer pump flow",
+   "unit": "L/s",
+   "Base": 0,
+   "Alt1": 2.0,
+   "Alt2": 2.0,
+   "source": "[ASSUMED-ILLUSTRATIVE]"
+  },
+  {
+   "id": "KWP703",
+   "description": "P-703 motor",
+   "unit": "kW",
+   "Base": 0,
+   "Alt1": 1.5,
+   "Alt2": 1.5,
+   "source": "CALC-11"
+  },
+  {
+   "id": "QFAN",
+   "description": "Foundation cooling fan flow (each of 2)",
+   "unit": "m3/h",
+   "Base": 0,
+   "Alt1": 240,
+   "Alt2": 360,
+   "source": "CALC-13 §4.4"
+  },
+  {
+   "id": "W2",
+   "description": "NPS 2 Sch 40 mass",
+   "unit": "kg/m",
+   "Base": 5.44,
+   "Alt1": 5.44,
+   "Alt2": 5.44,
+   "source": "ASME B36.10M standard value (NOT ACCESSED)"
+  },
+  {
+   "id": "W3",
+   "description": "NPS 3 Sch 40 mass",
+   "unit": "kg/m",
+   "Base": 11.29,
+   "Alt1": 11.29,
+   "Alt2": 11.29,
+   "source": "ASME B36.10M standard value (NOT ACCESSED)"
+  },
+  {
+   "id": "W4",
+   "description": "NPS 4 Sch 40 mass",
+   "unit": "kg/m",
+   "Base": 16.07,
+   "Alt1": 16.07,
+   "Alt2": 16.07,
+   "source": "ASME B36.10M standard value (NOT ACCESSED)"
+  },
+  {
+   "id": "W5",
+   "description": "NPS 5 Sch 40 mass",
+   "unit": "kg/m",
+   "Base": 21.77,
+   "Alt1": 21.77,
+   "Alt2": 21.77,
+   "source": "ASME B36.10M standard value (NOT ACCESSED)"
+  },
+  {
+   "id": "NXV",
+   "description": "Actuated on/off valves",
+   "unit": "count",
+   "Base": 11,
+   "Alt1": 4,
+   "Alt2": 4,
+   "source": "Equipment_Register / VLV datasheets"
+  },
+  {
+   "id": "NCV",
+   "description": "Control valves",
+   "unit": "count",
+   "Base": 3,
+   "Alt1": 2,
+   "Alt2": 2,
+   "source": "VLV datasheets"
+  },
+  {
+   "id": "NPSV",
+   "description": "Relief valves / PVRV",
+   "unit": "count",
+   "Base": 6,
+   "Alt1": 3,
+   "Alt2": 3,
+   "source": "PSV/VLV datasheets"
+  },
+  {
+   "id": "NNRV",
+   "description": "Check valves",
+   "unit": "count",
+   "Base": 3,
+   "Alt1": 4,
+   "Alt2": 2,
+   "source": "VLV datasheets"
+  },
+  {
+   "id": "OILSVC",
+   "description": "Hot-oil service flag",
+   "unit": "–",
+   "Base": 0,
+   "Alt1": 1,
+   "Alt2": 1,
+   "source": "—"
+  },
+  {
+   "id": "NINST",
+   "description": "Instrument tags",
+   "unit": "count",
+   "Base": 71,
+   "Alt1": 42,
+   "Alt2": 35,
+   "source": "Instrument_Index.csv"
+  },
+  {
+   "id": "LHT",
+   "description": "Heat-traced length",
+   "unit": "m",
+   "Base": 40,
+   "Alt1": 146.0,
+   "Alt2": 150.0,
+   "source": "A-125; all oil lines incl. R-401 (pipe_lengths.py)"
+  },
+  {
+   "id": "VRCC",
+   "description": "Storage foundation RCC volume",
+   "unit": "m3",
+   "Base": 81,
+   "Alt1": 121,
+   "Alt2": 78,
+   "source": "[ASSUMED-ILLUSTRATIVE] Base 4 pads 4.5×4.5×1 m; Alt-1 11×11×1 m; Alt-2 13×6×1 m"
+  },
+  {
+   "id": "NMOD",
+   "description": "Concrete storage modules TES-301 (count; P20 linked to N_modules in sensitivity runs)",
+   "unit": "–",
+   "Base": 0,
+   "Alt1": 0,
+   "Alt2": 4,
+   "source": "CALC-07 (N_modules); P20 DR-102"
+  }
+ ],
+ "quantities_dynamic": [
+  {
+   "id": "EUSE",
+   "description": "Usable energy per cycle",
+   "unit": "MWh_th",
+   "source": "CALC-10 E_use",
+   "python_reference": {
+    "Base": 15.999999999999694,
+    "Alt1": 15.999999999999694,
+    "Alt2": 15.999999999999694
+   }
+  },
+  {
+   "id": "ENOM",
+   "description": "Nominal stored energy",
+   "unit": "MWh_th",
+   "source": "CALC-07",
+   "python_reference": {
+    "Base": 18.413380389749886,
+    "Alt1": 24.127877752086057,
+    "Alt2": 22.162711238341494
+   }
+  },
+  {
+   "id": "ECH",
+   "description": "Charged energy per cycle",
+   "unit": "MWh_th",
+   "source": "CALC-10 E_ch",
+   "python_reference": {
+    "Base": 16.624381225017803,
+    "Alt1": 16.305009623724498,
+    "Alt2": 16.333674313559936
+   }
+  },
+  {
+   "id": "ELMWH",
+   "description": "Electricity excl. heat tracing",
+   "unit": "MWh/yr",
+   "source": "CALC-13 Table 4.1",
+   "python_reference": {
+    "Base": 25.471003053398643,
+    "Alt1": 33.3292078811206,
+    "Alt2": 17.67489211362509
+   }
+  },
+  {
+   "id": "HTMWH",
+   "description": "Heat-tracing electricity",
+   "unit": "MWh/yr",
+   "source": "CALC-13 Table 4.1",
+   "python_reference": {
+    "Base": 0.06,
+    "Alt1": 0.16106803609766782,
+    "Alt2": 0.1654808590044532
+   }
+  },
+  {
+   "id": "PEAK",
+   "description": "Coincident peak electrical demand",
+   "unit": "kW",
+   "source": "CALC-13 §3",
+   "python_reference": {
+    "Base": 9.831443164207101,
+    "Alt1": 12.940345469263082,
+    "Alt2": 4.836750954375188
+   }
+  },
+  {
+   "id": "DM",
+   "description": "DM water",
+   "unit": "m3/yr",
+   "source": "CALC-13 Table 4.2",
+   "python_reference": {
+    "Base": 77.31284957641077,
+    "Alt1": 0,
+    "Alt2": 0
+   }
+  },
+  {
+   "id": "CW",
+   "description": "Cooling water",
+   "unit": "m3/yr",
+   "source": "CALC-13 Table 4.2",
+   "python_reference": {
+    "Base": 37.5,
+    "Alt1": 0,
+    "Alt2": 0
+   }
+  },
+  {
+   "id": "OILMU",
+   "description": "T66 make-up",
+   "unit": "t/yr",
+   "source": "CALC-13 Table 4.2",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 1.1104829209136104,
+    "Alt2": 0.0594641670331255
+   }
+  },
+  {
+   "id": "SPENT",
+   "description": "Used (degraded) oil to recycler",
+   "unit": "t/yr",
+   "source": "CALC-13 Table 5.3",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 1.0201996855583708,
+    "Alt2": 0.05768035238534341
+   }
+  },
+  {
+   "id": "HAZSOL",
+   "description": "Oil-wet maintenance solids (hazardous)",
+   "unit": "t/yr",
+   "source": "CALC-13 Table 5.3",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 0.059,
+    "Alt2": 0.037
+   }
+  },
+  {
+   "id": "NHSOL",
+   "description": "Non-hazardous solids (insulation repl. + base maintenance waste)",
+   "unit": "t/yr",
+   "source": "CALC-13 Table 5.3",
+   "python_reference": {
+    "Base": 0.5167977604646105,
+    "Alt1": 0.28571420525997354,
+    "Alt2": 0.2783102203529563
+   }
+  },
+  {
+   "id": "WW",
+   "description": "Wastewater to host ETP",
+   "unit": "m3/yr",
+   "source": "CALC-13 Table 5.3 (no reuse; RR-3 would remove 69 m³)",
+   "python_reference": {
+    "Base": 72.26165577147722,
+    "Alt1": 0,
+    "Alt2": 0
+   }
+  },
+  {
+   "id": "INSPHEAT",
+   "description": "Heat to re-heat inspection drain refill",
+   "unit": "MWh_th/yr",
+   "source": "CALC-13 A-144; Δh 25→150 °C (CoolProp)",
+   "python_reference": {
+    "Base": 10.12655429685942,
+    "Alt1": 0,
+    "Alt2": 0
+   }
+  },
+  {
+   "id": "MV",
+   "description": "Mass per TK-101 vessel (shell + heads)",
+   "unit": "kg",
+   "source": "CALC-07 (no nozzles, skirts, internals)",
+   "python_reference": {
+    "Base": 34733.53744259135,
+    "Alt1": 0,
+    "Alt2": 0
+   }
+  },
+  {
+   "id": "AREG",
+   "description": "TES-301 register area per module (4 modules)",
+   "unit": "m2",
+   "source": "CALC-07 tube 15.0 km × π × 18 mm / 4",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 0,
+    "Alt2": 212.21271320064386
+   }
+  },
+  {
+   "id": "NSH",
+   "description": "E-201 shells (count)",
+   "unit": "–",
+   "source": "CALC-11",
+   "python_reference": {
+    "Base": 3,
+    "Alt1": 2,
+    "Alt2": 2
+   }
+  },
+  {
+   "id": "ASH",
+   "description": "E-201 area per shell",
+   "unit": "m2",
+   "source": "CALC-11",
+   "python_reference": {
+    "Base": 40.303666666666665,
+    "Alt1": 36.872,
+    "Alt2": 60.4555
+   }
+  },
+  {
+   "id": "L2",
+   "description": "Pipe NPS 2 length",
+   "unit": "m",
+   "source": "Line_List × parallel branches (pipe_lengths.py, P16 INC-04)",
+   "python_reference": {
+    "Base": 95.0,
+    "Alt1": 15.0,
+    "Alt2": 15.0
+   }
+  },
+  {
+   "id": "L3",
+   "description": "Pipe NPS 3 length",
+   "unit": "m",
+   "source": "Line_List × parallel branches (pipe_lengths.py, P16 INC-04)",
+   "python_reference": {
+    "Base": 60.0,
+    "Alt1": 120.0,
+    "Alt2": 130.0
+   }
+  },
+  {
+   "id": "L4",
+   "description": "Pipe NPS 4 length",
+   "unit": "m",
+   "source": "Line_List × parallel branches (pipe_lengths.py, P16 INC-04)",
+   "python_reference": {
+    "Base": 80.0,
+    "Alt1": 0.0,
+    "Alt2": 0.0
+   }
+  },
+  {
+   "id": "L5",
+   "description": "Pipe NPS 5 length",
+   "unit": "m",
+   "source": "Line_List × parallel branches (pipe_lengths.py, P16 INC-04)",
+   "python_reference": {
+    "Base": 5.0,
+    "Alt1": 11.0,
+    "Alt2": 5.0
+   }
+  },
+  {
+   "id": "VINS",
+   "description": "Insulation volume (vessels + pipe)",
+   "unit": "m3",
+   "source": "CALC-13 / CALC-08 thicknesses",
+   "python_reference": {
+    "Base": 179.99430155795352,
+    "Alt1": 105.56244989331768,
+    "Alt2": 102.99761425490117
+   }
+  },
+  {
+   "id": "AINS",
+   "description": "Cladded surface area",
+   "unit": "m2",
+   "source": "Geometry (CALC-07/08), ×1.2 outer growth on vessels",
+   "python_reference": {
+    "Base": 767.5224464616236,
+    "Alt1": 409.37390299154157,
+    "Alt2": 387.20444075156735
+   }
+  },
+  {
+   "id": "VFINS",
+   "description": "Insulating foundation layer volume",
+   "unit": "m3",
+   "source": "A-075 (0.5 m) × floor area",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 19.24225500323748,
+    "Alt2": 28.799999999999997
+   }
+  },
+  {
+   "id": "MWAT",
+   "description": "Water inventory",
+   "unit": "t",
+   "source": "CALC-07",
+   "python_reference": {
+    "Base": 279.80078058385044,
+    "Alt1": 0,
+    "Alt2": 0
+   }
+  },
+  {
+   "id": "MOIL",
+   "description": "T66 inventory",
+   "unit": "t",
+   "source": "CALC-07 (+3 m³ external, A-054); volumes at T_cold 160 °C as CALC-10 (P16 INC-05)",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 102.01996855583849,
+    "Alt2": 5.76803523853423
+   }
+  },
+  {
+   "id": "MQZ",
+   "description": "Quartzite filler",
+   "unit": "t",
+   "source": "CALC-07 (2:1 quartzite:sand)",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 350.67355804113987,
+    "Alt2": 0
+   }
+  },
+  {
+   "id": "MSAND",
+   "description": "Silica sand filler",
+   "unit": "t",
+   "source": "CALC-07",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 175.33677902056994,
+    "Alt2": 0
+   }
+  },
+  {
+   "id": "VCONC",
+   "description": "Storage concrete volume",
+   "unit": "m3",
+   "source": "CALC-07 (ρ 2250 kg/m³)",
+   "python_reference": {
+    "Base": 0,
+    "Alt1": 0,
+    "Alt2": 248.89025191678562
+   }
+  },
+  {
+   "id": "HEATUP",
+   "description": "First heat-up energy (25 °C → cold-end temperature)",
+   "unit": "MWh_th",
+   "source": "CoolProp water/T66; quartzite cp PR-F01/A-041; concrete cp 950 J/kgK [ASSUMED-ILLUSTRATIVE]",
+   "python_reference": {
+    "Base": 40.908900962832185,
+    "Alt1": 24.19296984634535,
+    "Alt2": 20.60320430364909
+   }
+  }
+ ],
+ "constants": {
+  "cp_concrete_heatup": {
+   "value": 950.0,
+   "unit": "J/(kg*K)",
+   "source": "CALC-14 HEATUP",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "m_steel_reg_heatup": {
+   "value": 11.84,
+   "unit": "t",
+   "source": "CALC-14 HEATUP register steel",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "dT_heatup_solid": {
+   "value": 135.0,
+   "unit": "K",
+   "source": "CALC-14 HEATUP 25 → 160 °C",
+   "provenance": "SOURCED"
+  },
+  "T_heatup_from": {
+   "value": 298.15,
+   "unit": "K",
+   "source": "CALC-14",
+   "provenance": "SOURCED"
+  },
+  "LHT_base": {
+   "value": 40.0,
+   "unit": "m",
+   "source": "A-125 base traced dead legs",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "found_ins_t": {
+   "value": 0.5,
+   "unit": "m",
+   "source": "A-075",
+   "provenance": "ASSUMED-ILLUSTRATIVE"
+  },
+  "clad_growth": {
+   "value": 1.2,
+   "unit": "1",
+   "source": "CALC-14 ×1.2 outer growth on vessels",
+   "provenance": "SOURCED"
+  },
+  "sand_share": {
+   "value": 0.3333333333333333,
+   "unit": "1",
+   "source": "CALC-14 2:1 quartzite:sand",
+   "provenance": "SOURCED"
+  },
+  "rho_concrete_t": {
+   "value": 2.25,
+   "unit": "1",
+   "source": "CALC-14 t/m³",
+   "provenance": "SOURCED"
+  },
+  "rho_oil_ref_T": {
+   "value": 433.15,
+   "unit": "K",
+   "source": "P16 INC-05 T66 inventory volume at T_cold",
+   "provenance": "SOURCED"
+  },
+  "rho_oil_heatup": {
+   "value": 1005.0,
+   "unit": "kg/m3",
+   "source": "CALC-14 HEATUP T66 density at 25 °C (CoolProp INCOMP)",
+   "provenance": "SOURCED"
+  },
+  "cp_fill_a": {
+   "value": 830.0,
+   "unit": "J/(kg*K)",
+   "source": "PR-F01 quartzite (CALC-14 HEATUP)",
+   "provenance": "SOURCED"
+  },
+  "cp_fill_b": {
+   "value": 0.55,
+   "unit": "J/(kg*K)",
+   "source": "PR-F01 slope per °C",
+   "provenance": "SOURCED"
+  },
+  "T_fill_end": {
+   "value": 160.0,
+   "unit": "degC",
+   "source": "CALC-14 HEATUP fill end temperature",
+   "provenance": "SOURCED"
+  },
+  "ref_vessel_D": {
+   "value": 3.2,
+   "unit": "m",
+   "source": "Crosscheck reference vessel = CALC-07 Base TK-101 (used for LF_cal in every case)",
+   "provenance": "SOURCED"
+  },
+  "ref_vessel_L": {
+   "value": 9.5676036576155,
+   "unit": "m",
+   "source": "CALC-07 Base shell length",
+   "provenance": "SOURCED"
+  },
+  "ref_vessel_t_shell": {
+   "value": 0.03745022585699537,
+   "unit": "m",
+   "source": "CALC-07 Base shell thickness",
+   "provenance": "SOURCED"
+  },
+  "ref_vessel_t_head": {
+   "value": 0.037050831969894796,
+   "unit": "m",
+   "source": "CALC-07 Base head thickness",
+   "provenance": "SOURCED"
+  },
+  "rho_steel": {
+   "value": 7850.0,
+   "unit": "kg/m3",
+   "source": "A-171",
+   "provenance": "SOURCED"
+  },
+  "head_area_factor": {
+   "value": 1.084,
+   "unit": "1",
+   "source": "2:1 head surface factor",
+   "provenance": "SOURCED"
+  }
+ }
+}

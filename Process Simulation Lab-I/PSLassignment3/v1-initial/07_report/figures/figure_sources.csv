@@ -1,0 +1,16 @@
+figure_file,source
+PFD_Base.png,04_drawings/PFD_Base.dot
+PFD_Base_rot.png,04_drawings/PFD_Base.dot (rotated 90°)
+PID_Sketch_Base.png,04_drawings/PID_Sketch_Base.dot
+PID_Sketch_Base_rot.png,04_drawings/PID_Sketch_Base.dot (rotated 90°)
+Process_Flowchart.png,04_drawings/Process_Flowchart.mmd
+Solver_Flowchart.png,04_drawings/Solver_Flowchart.mmd
+Automation_State_Diagram.png,04_drawings/Automation_State_Diagram.mmd
+fig_system_curve.png,05_matlab/outputs/20261125_122622_A_379e86d7/plotdata/fig_syscurve_P201*.csv
+fig_insulation.png,05_matlab/outputs/20261125_054758_sensitivity/plotdata/fig_oat_S-04_[ABD]_t_ins.csv
+fig_cooldown.png,05_matlab/outputs/20261125_122622_A_379e86d7/plotdata/fig_cooldown_*.csv
+fig_exergy.png,"05_matlab/outputs/<P23b runs A,B,D>/tables/exergy_by_source.csv"
+fig_sandia_validation.png,"06_tests/validation/p23_sandia_engine.csv; SRC-06 (20 kW measured, 12 kW predicted)"
+fig_loss_uncertainty.png,06_tests/independent/p23_uq_samples.csv; 06_tests/validation/p23b_loss_multiplier_variant.log
+fig_lcoh.png,06_tests/validation/p23b_M1_summary.csv; 05_matlab/outputs/<P23b runs>/tables/kpi.csv
+fig_tornado_base.png,05_matlab/outputs/20261125_054758_sensitivity/tables/tornado_all.csv

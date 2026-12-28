@@ -1,0 +1,7 @@
+PASS closure residuals reported for every balance: mass (per tank, component, overall; 5 periods + cycle × 3 cases), energy (tank + overall), entropy (balance vs constructive), exergy (balance vs Gouy–Stodola) — CALC-10 §5–§8
+PASS Ṡ_gen ≥ 0 for every source, period and case (min source term 0 for inactive sources) — CALC-10 §7
+PASS exergy destruction ranked (7 sources × 3 cases + EQ-E05 add-on) — CALC-10 §8.1, figures/P10_exergy_ranking.png, P10_grassmann.png
+PASS ≥ 2 improvement measures quantified: M1, M2, M3 re-simulated; M4, M5 screening — CALC-10 §9, figures/P10_measures.png
+NOTE independent check 9/11 PASS; 2 first-pass hand estimates FAIL (hand method incomplete), revised method PASS; recorded in Change_Log
+NOTE validation against measured data NOT RUN (none available)
+NOTE RTM rows owned by P10 updated: 43

@@ -1,0 +1,10 @@
+segment,circuit,service,fluid,T,L,NPS,ID,v_at_1.25x,velocity_ok,dz
+-,-,-,-,degC,m,-,m,m/s,-,m
+L-101,Charge (field-driven),discharge,water,210,40,4,0.10226,1.623221678,1,11.66760303
+L-102,Charge (field-driven),discharge,water,210,10,2,0.05248,1.540784024,1,0
+L-103,Charge (field-driven),discharge,water,150,10,2,0.05248,1.43169854,1,-1
+L-104,Charge (field-driven),discharge,water,150,40,4,0.10226,1.508299717,1,0
+L-201,Discharge P-201,discharge,water,210,30,3,0.07792,2.371372722,1,-10.66760303
+L-202,Discharge P-201,suction,water,150,5,5,0.1282,0.8140132475,1,-0.5
+L-203,Discharge P-201,discharge,water,150,30,3,0.07792,2.203482651,1,1
+R-401,Min-flow recirculation,discharge,water,150,15,2,0.05248,1.165818955,1,0

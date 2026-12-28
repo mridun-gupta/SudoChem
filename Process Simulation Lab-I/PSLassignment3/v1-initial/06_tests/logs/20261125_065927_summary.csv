@@ -1,0 +1,48 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+L-01,layout,PASS,"",0.001,Octave 8.4.0
+L-02,layout,PASS,"",0.002,Octave 8.4.0
+L-03-input_validation,layout,PASS,"",0.010,Octave 8.4.0
+L-03-property_models,layout,PASS,"",0.009,Octave 8.4.0
+L-03-material_balance,layout,PASS,"",0.009,Octave 8.4.0
+L-03-energy_balance,layout,PASS,"",0.009,Octave 8.4.0
+L-03-entropy_exergy,layout,PASS,"",0.010,Octave 8.4.0
+L-03-equipment_sizing,layout,PASS,"",0.009,Octave 8.4.0
+L-03-utilities_model,layout,PASS,"",0.011,Octave 8.4.0
+L-03-control_logic,layout,PASS,"",0.009,Octave 8.4.0
+L-03-economics,layout,PASS,"",0.010,Octave 8.4.0
+L-03-sensitivity_optimisation,layout,PASS,"",0.010,Octave 8.4.0
+L-03-validation_checks,layout,PASS,"",0.019,Octave 8.4.0
+L-03-reporting_plots,layout,PASS,"",0.014,Octave 8.4.0
+L-03-main,layout,PASS,"",0.012,Octave 8.4.0
+L-06-input_validation,layout,PASS,"",0.001,Octave 8.4.0
+L-06-property_models,layout,PASS,"",0.001,Octave 8.4.0
+L-06-material_balance,layout,PASS,"",0.001,Octave 8.4.0
+L-06-energy_balance,layout,PASS,"",0.001,Octave 8.4.0
+L-06-entropy_exergy,layout,PASS,"",0.001,Octave 8.4.0
+L-06-equipment_sizing,layout,PASS,"",0.001,Octave 8.4.0
+L-06-utilities_model,layout,PASS,"",0.001,Octave 8.4.0
+L-06-control_logic,layout,PASS,"",0.001,Octave 8.4.0
+L-06-economics,layout,PASS,"",0.001,Octave 8.4.0
+L-06-sensitivity_optimisation,layout,PASS,"",0.001,Octave 8.4.0
+L-06-validation_checks,layout,PASS,"",0.001,Octave 8.4.0
+L-06-reporting_plots,layout,PASS,"",0.001,Octave 8.4.0
+L-06-main,layout,PASS,"",0.001,Octave 8.4.0
+L-05,layout,PASS,"",0.162,Octave 8.4.0
+TS-RNG-01,p20-unit,PASS,"",0.032,Octave 8.4.0
+TS-LHS-01,p20-unit,PASS,"",0.006,Octave 8.4.0
+TS-RK-01,p20-unit,PASS,"",0.000,Octave 8.4.0
+TS-PRCC-01,p20-unit,PASS,"",0.010,Octave 8.4.0
+MA-03,p20-unit,PASS,"",0.004,Octave 8.4.0
+MA-01,p20-integration,PASS,"",111.213,Octave 8.4.0
+MA-02,p20-integration,PASS,"",53.966,Octave 8.4.0
+MA-04,p20-integration,PASS,"",0.007,Octave 8.4.0
+MA-05,p20-integration,PASS,"",55.415,Octave 8.4.0
+TS-EV-01,p20-integration,FAIL,"ENERGY025:tf:notClose: TS-EV-01 LCOH_T: model NaN vs expected 12.2012797832 (rel tol 1e-12)",0.038,Octave 8.4.0
+TS-EV-02,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-EV-02 t_ins ↑ must lower heat loss",0.008,Octave 8.4.0
+TS-EV-03,p20-integration,PASS,"",0.001,Octave 8.4.0
+TS-CON-01,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-CON-01 anchor not feasible",0.007,Octave 8.4.0
+TS-CON-02,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-CON-02 24 bar: ",0.007,Octave 8.4.0
+TS-OAT-01,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-OAT-01 sweep should contain feasible and infeasible points",0.209,Octave 8.4.0
+TS-M1-01,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-M1-01 fixed-seed M-1 not reproducible",0.964,Octave 8.4.0
+TS-OPT-01,p20-integration,FAIL,"Octave:index-out-of-bounds: y(1): out of bound 0 (dimensions are 1x0)",4.486,Octave 8.4.0
+TS-REP-01,p20-integration,PASS,"",0.008,Octave 8.4.0

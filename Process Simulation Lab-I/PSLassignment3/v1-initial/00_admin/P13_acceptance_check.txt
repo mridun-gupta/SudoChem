@@ -1,0 +1,9 @@
+P13 acceptance check — ENERGY-025
+
+PASS  C1 All utilities quantified with basis (electricity end uses ×7, N₂, IA, water, CW, oil, steam, fuel, solvents; peak and average)
+PASS  C2 Environmental outputs quantified (thermal loss, CO₂, off-gas, wastewater, degraded/spilled medium, insulation and maintenance waste, reuse)
+PASS  C3 Every hazard (21) links to a safeguard or recommendation; all linked tags exist; all 14 prompt hazards covered
+PASS  C4 Regulatory items marked VERIFY (26 rows)
+PASS  C5 No compliance claim, completed HAZOP/QRA or SIL assignment (SR-6)
+
+Result: 5/5 PASS

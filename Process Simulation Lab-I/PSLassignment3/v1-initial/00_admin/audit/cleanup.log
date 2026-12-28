@@ -1,0 +1,29 @@
+ENERGY-025 P26 clean-up — 2026-11-25T14:23:24Z
+Removed (clearly redundant generated files; SHA-256 recorded before removal):
+d5c4154f96f2e704aafd947160486961e5aaf241dc880f44d9446d6d0f7c9cff  07_report/src/-
+14c858c117909c3e16f9ff180922532aa49d480ef4d19fd601e24fff47b58206  05_matlab/outputs/20261125_053446_sensitivity_tier2/run.log
+ac71d146dd305caf5dae346b3cc4b25a9025489d64c5ecfc21b0f7bb228d6ab5  05_matlab/outputs/20261125_053446_sensitivity_tier2/ABORTED.txt
+bcd21cfedbcecf6bdf0c4a5b523e3b1f8273fee92b42ada63904ee3149ad1353  05_matlab/outputs/20261125_053522_sensitivity_tier2/run.log
+ac71d146dd305caf5dae346b3cc4b25a9025489d64c5ecfc21b0f7bb228d6ab5  05_matlab/outputs/20261125_053522_sensitivity_tier2/ABORTED.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  05_matlab/outputs/20261125_053628_sensitivity_tier2/run.log
+ac71d146dd305caf5dae346b3cc4b25a9025489d64c5ecfc21b0f7bb228d6ab5  05_matlab/outputs/20261125_053628_sensitivity_tier2/ABORTED.txt
+36ef3a31300817834b86404ae39fa687d3324b03614700b69133992418b020d0  07_report/src/__pycache__/rpt_text_a.cpython-313.pyc
+343305e52089070108114e5404cca8cb4452009309315516cd85103e43ce5f21  07_report/src/__pycache__/rpt_lib.cpython-313.pyc
+e4ecdf16ee3372dcc664a5328d4c3d15fd226772ae18cf07df578298a2014b2c  07_report/src/__pycache__/rpt_app.cpython-313.pyc
+db0aff551617678f3988456ab3533111231d500996a8491308e49372f34033d0  07_report/src/__pycache__/rpt_text_b.cpython-313.pyc
+d6eae8541cfc1e98cf597a7eb085ddc099605feaa36ad1a3b60f6bff27ec5863  07_report/src/__pycache__/rpt_text_c.cpython-313.pyc
+b000867abca9c453ef97f1ce558d6ce4a4c8aa6ec88c1882704b4b9764019852  08_presentation/__pycache__/deck_content.cpython-313.pyc
+
+Not removed: 03_calcs/stream_tables/ (holds 12 stream tables; an earlier listing was misread as empty — rmdir refused, nothing lost).
+
+Renamed as superseded (kept as the record, SR-8 — not removed):
+  00_admin/Final_Audit.md            -> 00_admin/Final_Audit_P26a_superseded.md   (written 10:51 UTC, before P23b/P24/P25)
+  00_admin/Package_Note_P26b.md      -> 00_admin/Package_Note_P26b_superseded.md
+  01_registers/RTM_Final_P26.csv     -> 01_registers/RTM_Final_P26a_superseded.csv (section-level only, 27 rows)
+  make_submission.py                 -> 00_admin/audit/make_submission_P26a_superseded.py
+  00_admin/Deliverables_Checklist.md -> copy kept as 00_admin/Deliverables_Checklist_pre_P26.md before rewrite
+
+Kept although superseded (each is marked superseded in its own header or by a newer version): pre_Pxx register copies,
+08_presentation/make_deck.py, 07_report/src/headline_sources.csv, 04_drawings/*_pre_P17/_pre_P24.mmd, 06_tests/archive_P22a,
+05_matlab/patches/P23_fixes.patch. Raw data (02_data/raw) and all sources kept.
+Regenerated (not removed): 04_drawings/Solver_Flowchart.svg/.pdf and Process_Flowchart.svg/.pdf re-exported from the P24 .mmd sources.

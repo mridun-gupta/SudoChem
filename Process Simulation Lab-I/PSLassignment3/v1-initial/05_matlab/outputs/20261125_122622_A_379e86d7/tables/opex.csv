@@ -1,0 +1,38 @@
+LF_basis,class,item,cost_per_yr,cost_lakh_per_yr
+-,-,-,INR/yr,INR lakh/yr
+towler,variable,electricity,165561.1069,1.655611069
+towler,variable,heat-tracing electricity,390,0.0039
+towler,variable,demand charge,39325.71219,0.3932571219
+towler,variable,DM water,16235.69109,0.1623569109
+towler,variable,cooling water,375,0.00375
+towler,variable,chemicals,3000,0.03
+towler,variable,oil make-up,0,0
+towler,variable,waste,3201.444869,0.03201444869
+towler,variable,charge heat,0,0
+towler,fixed,labour,150000,1.5
+towler,fixed,overhead,75000,0.75
+towler,fixed,maintenance,8183578.397,81.83578397
+towler,fixed,insurance,1636715.679,16.36715679
+towler,fixed,inspection,250000,2.5
+towler,fixed,quality tests,36000,0.36
+towler,total,OPEX,10559383.03,105.5938303
+towler,total,annualised capital (CRF × FCI),45078452.78,450.7845278
+towler,result,LCOH (INR/kWh_th),12.20127978,
+calibrated,variable,electricity,165561.1069,1.655611069
+calibrated,variable,heat-tracing electricity,390,0.0039
+calibrated,variable,demand charge,39325.71219,0.3932571219
+calibrated,variable,DM water,16235.69109,0.1623569109
+calibrated,variable,cooling water,375,0.00375
+calibrated,variable,chemicals,3000,0.03
+calibrated,variable,oil make-up,0,0
+calibrated,variable,waste,3201.444869,0.03201444869
+calibrated,variable,charge heat,0,0
+calibrated,fixed,labour,150000,1.5
+calibrated,fixed,overhead,75000,0.75
+calibrated,fixed,maintenance,2931468.862,29.31468862
+calibrated,fixed,insurance,586293.7724,5.862937724
+calibrated,fixed,inspection,250000,2.5
+calibrated,fixed,quality tests,36000,0.36
+calibrated,total,OPEX,4256851.589,42.56851589
+calibrated,total,annualised capital (CRF × FCI),16147713.66,161.4771366
+calibrated,result,LCOH (INR/kWh_th),4.474685362,

@@ -1,0 +1,8 @@
+TE-DPV2      Engine P-201 dynamic Δp ∝ ṁⁿ (0.3–1.3 ×), turbulent n in [1.75, 2.0] 1.9894                       PASS 
+TE-DP0       Engine dynamic Δp → 0 as flow → 0 (first point/normal)         0.01047                      PASS 
+TE-STAT      Engine static term constant with flow                          0.0                          PASS 
+TE-COOL      Engine cool-down over 16 h faster at 2 °C than at 27 °C (K/h)  0.04502 > 0.04145            PASS 
+TE-COOLMON   Engine cool-down monotonic and bounded below by ambient        True                         PASS 
+TE-INS       Engine loss decreases monotonically with insulation 0.05–0.50 m 86757 → 10056 W              PASS 
+TE-INSLIM    Engine loss ~ 1/t at thick insulation (log-log slope)          -0.904                       PASS conduction-dominated limit (cylinder: slower than 1/t)
+SUMMARY: 7 checks, 7 PASS

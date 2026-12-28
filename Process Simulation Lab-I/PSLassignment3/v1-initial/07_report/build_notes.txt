@@ -1,0 +1,4 @@
+sources cited: 39 (SRC-01, SRC-02, SRC-03, SRC-05, SRC-06, SRC-07, SRC-09, SRC-10, SRC-11, SRC-12, SRC-14, SRC-15, SRC-16, SRC-17, SRC-19, SRC-20, SRC-21, SRC-22, SRC-24, SRC-25, SRC-28, SRC-29, SRC-36, SRC-41, SRC-43, SRC-45, SRC-47, SRC-52, SRC-53, SRC-54, SRC-55, SRC-58, SRC-62, SRC-63, SRC-64, SRC-65, SRC-66, SRC-67, SRC-71)
+SRC IDs cited but not in Source_Register: []
+assumption IDs cited but not in Assumptions.csv: []
+ledger entries: 1283

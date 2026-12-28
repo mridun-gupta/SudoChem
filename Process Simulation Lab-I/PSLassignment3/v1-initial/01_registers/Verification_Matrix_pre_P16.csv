@@ -1,0 +1,37 @@
+Ver ID,Requirement ID,Test,Method,Expected,Actual,Status (PASS/FAIL/BLOCKED/NOT RUN/NOT APPLICABLE),Evidence path
+V-10.01,"A§7.12, P§9",Mass closure per tank/period/case,Engine bookkeeping vs zone + gas states,|εₘ| ≤ 0.01 %,"max 1.9e-4 % (N₂, base charge)",PASS,03_calcs/CALC-10_Balances.md §11; independent_checks/CALC10_independent_results.md
+V-10.02,"A§8.15, P§9",Energy closure per CV/period/case,ΣE_in − ΣE_out − ΔE_cv,≤ 0.1 % of E_ch,max 2.6e-4 kWh (1.5e-8 rel.),PASS,03_calcs/CALC-10_Balances.md §11; independent_checks/CALC10_independent_results.md
+V-10.03,"A§5.4, P§7",Ṡ_gen ≥ 0 every source and period,Constructive source terms,≥ 0,min 0 (inactive sources),PASS,03_calcs/CALC-10_Balances.md §11; independent_checks/CALC10_independent_results.md
+V-10.04,A§5.4,Constructive vs balance S_gen,Independent per-step source sum vs state balance,≤ 1 %,≤ 0.43 %/period; ≤ 0.11 %/cycle,PASS,03_calcs/CALC-10_Balances.md §11; independent_checks/CALC10_independent_results.md
+V-10.05,A§5.5,Gouy–Stodola consistency,Exergy-balance Ex_D vs T₀S_gen,≤ 1e-6 rel. (identity); constructive ≤ 0.1 %,identity to rounding; constructive ≤ 0.013 %,PASS,03_calcs/CALC-10_Balances.md §11; independent_checks/CALC10_independent_results.md
+V-10.06,P§9,Independent hand check of base discharge and daily cycle,CALC10_independent.py (no engine import),per-item tolerance,"9/11 PASS; 2 first-pass vent items FAIL (hand method incomplete), revised method PASS",PASS (FAIL recorded),03_calcs/CALC-10_Balances.md §11; independent_checks/CALC10_independent_results.md
+V-10.07,P§7 (2nd law),Alt-1 thermocline δ = 0 feasibility,Composite-curve pinch + entropic mean temperatures,S_gen ≥ 0,δ = 0 infeasible (−1.7 K pinch); δ ≥ 1.7 K,PASS (finding DR-64),03_calcs/CALC-10_Balances.md §11; independent_checks/CALC10_independent_results.md
+V-10.08,A§21,Validation of balances against measured plant data,—,—,no data,NOT RUN,03_calcs/CALC-10_Balances.md §11; independent_checks/CALC10_independent_results.md
+V-11.01,"A§11.28–42, P§10",Every major item has a datasheet with all 25 union fields,calc11_datasheets.py asserts every field present,"28 datasheets, 0 missing fields",28/28,PASS,03_calcs/CALC-11_Equipment_Design.md; 04_drawings/Tag_Consistency_Check.txt
+V-11.02,A§11.16,HX-D U within sourced typical range,Film-based U vs SRC-54,Base 800–1500; oil 350–700,1284; 584; 558 W/m²K,PASS,03_calcs/CALC-11_Equipment_Design.md; 04_drawings/Tag_Consistency_Check.txt
+V-11.03,P§6.5,HX-D storage-side ΔP within pump budget (A-088),Computed ΔP vs 50 kPa,≤ 50 kPa,41.4 / 27.9 / 25.7 kPa,PASS,03_calcs/CALC-11_Equipment_Design.md; 04_drawings/Tag_Consistency_Check.txt
+V-11.04,"A§12, P§11.2",Drawing tags and streams match registers; datasheet instrument tags in Instrument_Index,p11_drawings.py automatic check,no unknown tags,0 unknown (Tag_Consistency_Check.txt),PASS,03_calcs/CALC-11_Equipment_Design.md; 04_drawings/Tag_Consistency_Check.txt
+V-11.05,A§11.47,Normal/upset rating checks for E-201,ε-NTU rating at fixed area,duty met at design; cases reported,4 cases × 3 configs reported,PASS,03_calcs/CALC-11_Equipment_Design.md; 04_drawings/Tag_Consistency_Check.txt
+V-11.06,A§11,Relief sizing,—,—,not performed (P14),NOT RUN,03_calcs/CALC-11_Equipment_Design.md; 04_drawings/Tag_Consistency_Check.txt
+V-12.01,"A§13, P§12",Every P&ID instrument tag in Loop/Alarm/C&E registers,p12_build.py automatic check,0 missing,36/36 covered,PASS,00_admin/P12_acceptance_check.txt; 06_tests/Control_Test_Cases.csv
+V-12.02,"A§14, P§13",Every state has entry/exit/timeout/abort/restart/safe state,p12_build.py check on State_Table,complete,12/12,PASS,00_admin/P12_acceptance_check.txt; 06_tests/Control_Test_Cases.csv
+V-12.03,P§13,"Failure scenarios test-ready (initial state, fault, detection, action, final state, pass criteria, max time)",p12_build.py check,complete,25/25,PASS,00_admin/P12_acceptance_check.txt; 06_tests/Control_Test_Cases.csv
+V-12.04,A§21,Control test cases executed in control_logic.m,MATLAB unit tests (P19/P22),all pass,not yet implemented,NOT RUN,00_admin/P12_acceptance_check.txt; 06_tests/Control_Test_Cases.csv
+V-13.01,A§15,Independent recompute of 7 CALC-13 figures,Hand literals + IAPWS-IF97,≤1 %,7/7 within tolerance,PASS,03_calcs/independent_checks/CALC13_independent_results.md
+V-13.02,P§14.2,Every hazard links to safeguard/recommendation; tags exist in P12 registers,Script,all,21/21; 0 missing tags,PASS,00_admin/P13_acceptance_check.txt
+V-13.03,A§15.16,Regulatory items all VERIFY,Script,all,26/26,PASS,00_admin/P13_acceptance_check.txt
+V-13.04,P§14.3,No compliance/HAZOP/SIL claims,Regex scan,none,none found,PASS,00_admin/P13_acceptance_check.txt
+V-13.05,A§15,utilities_model.m reproduces CALC-13,MATLAB (P19/P22),≤0.1 %,not implemented,NOT RUN,—
+V-14.01,"A§16, A§17",Workbook (LibreOffice recalc) equals Python model line by line,CALC14_workbook_vs_model.py,≤1e-9 rel.,144/144 agree,PASS,03_calcs/independent_checks/CALC14_independent_results.md
+V-14.02,A§16,"Hand recomputation of vessel, HX, oil inventory, CRF, LCOH from literals","Same script, literals",≤0.1 %,5/5 within 3e-6,PASS,03_calcs/independent_checks/CALC14_independent_results.md
+V-14.03,P§16,Global low/high selector reproduces model scenarios,Recalc copies with Inputs!C3 = 1 and 3,equal,equal to 4 d.p.,PASS,00_admin/P14_acceptance_check.txt
+V-14.04,A§16.16,Formula errors in workbook,recalc.py,0,0 of 559,PASS,00_admin/P14_acceptance_check.txt
+V-14.05,A§21,economics.m reproduces CALC-14,MATLAB (P19/P22),≤0.1 %,not implemented,NOT RUN,—
+V-14.06,A§21 (validation),Cost validated against quotations or as-built Indian TES data,—,—,no data,NOT RUN,OI-54
+V-15.01,P§23.2,Python OAT reproduces CALC-09 P-201 normal ΔP at selected NPS,calc15_prelim discharge sweep at NPS 3,equal,Base 100.053 vs 100.053 kPa; Alt-2 101.347 vs 101.347 kPa,PASS,03_calcs/CALC-15_prelim.json
+V-15.02,P§23.2,Python OAT reproduces CALC-08 t_PP and t_loss,calc15_prelim insulation sweep,equal,Base 325/325 mm; Alt-1 300/200 mm; Alt-2 300/200 mm,PASS,03_calcs/CALC-15_prelim.json
+V-15.03,A§2.9,"KPI table values equal CALC-07…14 sources (spot: η_rt, ΔP)",Compare JSON fields,equal,equal,PASS,03_calcs/CALC-15_prelim.json
+V-15.04,A§21 (trends),"Expected monotonic trends (21 checks: loss↓ and Ts↓ with t_ins; loss↓ and Ts↑ with ambient; loss↑ with wind; ΔP↓, v↓, pipe cost↑ with NPS)",Programmatic monotonicity,all monotonic,21/21,PASS,05_matlab/p15_registers.py
+V-15.05,A§21 (reproducibility),Seeded LHS reproduces identical statistics on rerun,Rerun calc15_prelim.py,identical,identical,PASS,03_calcs/CALC-15_prelim.json
+V-15.06,P§16,No reported optimum violates a constraint,Check ok-flag at each reported optimum,all feasible,all feasible,PASS,03_calcs/CALC-15_prelim.json
+V-15.07,A§18,sensitivity_optimisation.m reproduces preliminary OAT/LHS,MATLAB (P20),within P16 tolerances,not implemented,NOT RUN,—

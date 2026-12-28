@@ -1,0 +1,59 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-25T14:04:28Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "ENERGY-025 CSP thermal storage — results and recommendations",
+ "order": [
+  "cover",
+  "boundary",
+  "technology",
+  "basis",
+  "vessel",
+  "hydraulics",
+  "balances",
+  "control",
+  "economics",
+  "sensitivity",
+  "vv",
+  "recommend"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Problem, options and design basis",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Storage vessel, pressure drop and balances",
+   "start": "vessel"
+  },
+  "s3": {
+   "description": "Control, cost, sensitivity and operating window",
+   "start": "control"
+  },
+  "s4": {
+   "description": "Verification, limitations and recommendations",
+   "start": "vv"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

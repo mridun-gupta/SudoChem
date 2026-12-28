@@ -1,0 +1,31 @@
+%% ENERGY-025 — Numerical solver / calculation flowchart, v1.1 (P24, as built after P23b)
+%% Closes DR-P24-01: order follows main.m lines 116–230 (hydraulics → cycle → E-201 → hydraulics, iterated).
+%% sensitivity_optimisation.m calls main repeatedly; control_logic.m runs CT-01…25 on the sizing result (not drawn).
+%% Friction: Colebrook (Re ≥ 4000), Churchill flagged (2300–4000), 64/Re (laminar). Previous version: Solver_Flowchart_pre_P24.mmd.
+flowchart TD
+  IN[/"config/case_X.json + data/tables + manifest"/] --> V1{"input_validation.m<br/>schema, units → SI, bounds, provenance hashes"}
+  V1 -- fail --> X1[["ENERGY025:input_validation:* — stop"]]
+  V1 -- ok --> PR["property_models.m<br/>water IAPWS tables, T66 (SRC-03), N₂, air, solids"]
+  PR -- out of range --> X3[["ENERGY025:property_models:outOfRange — stop"]]
+  PR --> ST["equipment_sizing 'storage'<br/>inventory, geometry, t_shell, E_nom, subcooling T_sat(p_op),<br/>EQ-V09 vacuum check → warning"]
+  ST --> HL["equipment_sizing 'heatloss'<br/>EQ-L01…L10; surface T by fzero"]
+  HL --> HYD["equipment_sizing 'hydraulics'<br/>EQ-H01…H15; E-201 ΔP from previous pass<br/>(allowance on pass 1); regime flags"]
+  HYD --> NP{"NPSH margin and velocity limits met?"}
+  NP -- no --> W1[["warning equipment_sizing:infeasible (recorded, not clipped)"]]
+  NP -- yes --> SIM
+  W1 --> SIM["energy_balance → +cycle: Δt = 60 s,<br/>D1-C-H1-D2-H2; gas fixed point ≤ 30 iterations"]
+  SIM --> UNC{"steps at gas-iteration cap?"}
+  UNC -- "yes" --> W2[["WARN: n_unconv, Σ|ΔT| logged"]]
+  UNC -- "no" --> PER
+  W2 --> PER{"Cyclic steady state?<br/>|ΔT_end| < 1e-4 K, |ΔM|/M < 1e-7, ≤ 60 cycles"}
+  PER -- limit --> X4[["ENERGY025:cycle:notConverged — stop"]]
+  PER -- yes --> HX["equipment_sizing 'hx'<br/>E-201 ε-NTU design, Kern/Gnielinski → ΔP_storage"]
+  HX --> FP{"k ≥ 2 and |ΔP_k − ΔP_k−1| < 100 Pa?"}
+  FP -- "no, k < 6" --> HYD
+  FP -- "no, k = 6" --> NC[["status COMPLETE_NOT_CONVERGED<br/>(Strict: error main:notConverged)"]]
+  FP -- yes --> POST
+  NC --> POST
+  subgraph POST["post-processing (sequential, left to right)"]
+    direction LR
+    AUX["equipment_sizing 'aux' + 'datasheets'<br/>E-701, PK-601, PK-704, tracing;<br/>motor range guard"] --> MB["material_balance<br/>EQ-A5.1, A7.12"] --> EX["entropy_exergy<br/>EQ-A5.4, A5.5, E01…E09"] --> UT["utilities_model<br/>EQ-B03, U01…U04"] --> EC["economics<br/>EQ-C01…C10"] --> VC["validation_checks<br/>closures, CON-01…16,<br/>benchmarks A–D"] --> OUT[/"reporting_plots → outputs/stamp_case_hash/"/]
+  end

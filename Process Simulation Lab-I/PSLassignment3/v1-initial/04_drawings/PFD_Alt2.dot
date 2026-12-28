@@ -1,0 +1,28 @@
+digraph PFD_Alt2 {
+  graph [fontname="Helvetica", fontsize=10, rankdir=LR, splines=true, nodesep=0.45, ranksep=0.7, pad=0.3, newrank=true];
+  node  [fontname="Helvetica", fontsize=9, shape=box, style="rounded"];
+  edge  [fontname="Helvetica", fontsize=8, color="#333333"];
+
+  label="ENERGY-025 — PFD, Alt-2 (concrete modules + T66 tube register). PRELIMINARY / ILLUSTRATIVE (P11, Rev A)"; labelloc=t;
+  HS [label="HEAT SOURCE\n(outside boundary)", shape=box3d, style=filled, fillcolor="#f1f0ec"]; USER [label="USER PROCESS\nHTHW 140→180 °C", shape=box3d, style=filled, fillcolor="#f1f0ec"];
+  N2S [label="N₂ supply\n(PCV-601)", shape=component]; ATM [label="ATMOSPHERE", shape=plaintext]; AMB [label="AMBIENT", shape=plaintext]; MCC [label="MCC / VFDs", shape=component];
+  subgraph cluster_B { label="SYSTEM BOUNDARY"; style=dashed; color="#2a78d6"; fontcolor="#2a78d6";
+    XV101 [label="XV-101"]; XV102 [label="XV-102\ndivert", shape=diamond]; XV103 [label="XV-103"];
+    TK [label="TES-301A–D\nconcrete modules\n4 × 69 m³, tube register\n(atmospheric solid)", shape=box3d, style=filled, fillcolor="#e6f6f0"];
+    TK302 [label="TK-302\nexpansion tank\nN₂ blanket", shape=cylinder];
+    E201 [label="E-201 HX-D\n2 shells (1-4), 121 m²", style=filled, fillcolor="#e8f0fb"];
+    P201 [label="P-201A/B\n+ S-201A/B", shape=circle, width=0.9]; FV401 [label="FV-401", shape=circle, width=0.6]; TK703 [label="TK-703 / P-703\ndrain & first fill", shape=cylinder];
+    PSV [label="PSV-201/301\nPVRV", shape=invtriangle]; HT [label="HT-101…104\nheat tracing", shape=note]; FC [label="FC-301\nfoundation cooling", shape=note]; }
+  HS -> XV101 [label="S-101\n7.07 kg/s 310 °C", color="#d62728", penwidth=2]; XV101 -> XV102 [color="#d62728", penwidth=2];
+  XV102 -> TK [label="S-103\n7.07 kg/s 310 °C", color="#d62728", penwidth=2]; XV102 -> XV103 [label="off-spec bypass", style=dashed];
+  TK -> XV103 [label="S-104\n7.07 kg/s 169 °C", color="#1f77b4", penwidth=2];
+  XV103 -> HS [label="S-102\n7.07 kg/s 169 °C", color="#1f77b4", penwidth=2];
+  TK -> E201 [label="S-201\n6.38 kg/s 289 °C", color="#d62728", penwidth=2]; E201 -> P201 [label="L-202", color="#1f77b4", penwidth=2]; P201 -> TK [label="S-202\n6.38 kg/s 150 °C", color="#1f77b4", penwidth=2];
+  P201 -> FV401 [label="R-401", style=dashed]; FV401 -> TK [style=dashed];
+  USER -> E201 [label="S-301\n11.53 kg/s 140 °C", color="#2ca02c", penwidth=2]; E201 -> USER [label="S-302\n11.53 kg/s 180 °C PRODUCT", color="#2ca02c", penwidth=2];
+  N2S -> TK302 [label="U-601", style=dashed]; TK302 -> ATM [label="V-702", style=dashed]; P201 -> TK302 [dir=both, style=dotted, label="expansion"];
+  TK703 -> TK [label="M-704 (make-up)", style=dashed]; TK -> TK703 [label="W-703 drain", style=dotted]; MCC -> P201 [label="E-501", style=dashed, color="#eda100"];
+  MCC -> HT [label="E-502", style=dashed, color="#eda100"]; TK -> PSV [style=dotted]; TK -> AMB [label="L-701a–d", style=dotted, color="#888888"];
+  SUM [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3"><TR><TD COLSPAN="7"><B>STREAM SUMMARY — Alt-2 (CALC-10, period averages; Ė, Ẋ relative to T₀ 298.15 K, P₀)</B></TD></TR><TR><TD><B>Stream</B></TD><TD><B>ṁ kg/s</B></TD><TD><B>T °C</B></TD><TD><B>P bar(a)</B></TD><TD><B>Ė kW</B></TD><TD><B>Ẋ kW</B></TD><TD><B>Scenario</B></TD></TR><TR><TD>S-101</TD><TD>7.07</TD><TD>310.0</TD><TD>3.55</TD><TD>4196.0</TD><TD>1332.1</TD><TD>charge</TD></TR><TR><TD>S-103</TD><TD>7.07</TD><TD>309.6</TD><TD>3.36</TD><TD>4187.2</TD><TD>1327.6</TD><TD>charge</TD></TR><TR><TD>S-104</TD><TD>7.07</TD><TD>169.4</TD><TD>3.19</TD><TD>1866.4</TD><TD>358.2</TD><TD>charge</TD></TR><TR><TD>S-102</TD><TD>7.07</TD><TD>169.1</TD><TD>3.00</TD><TD>1862.9</TD><TD>357.1</TD><TD>charge</TD></TR><TR><TD>S-201</TD><TD>6.38</TD><TD>288.6</TD><TD>1.19</TD><TD>3432.8</TD><TD>1032.8</TD><TD>discharge</TD></TR><TR><TD>S-202</TD><TD>6.38</TD><TD>149.9</TD><TD>1.26</TD><TD>1429.4</TD><TD>244.1</TD><TD>discharge</TD></TR><TR><TD>S-301</TD><TD>11.5</TD><TD>140.0</TD><TD>15.00</TD><TD>5593.6</TD><TD>879.6</TD><TD>discharge</TD></TR><TR><TD>S-302</TD><TD>11.5</TD><TD>180.0</TD><TD>14.70</TD><TD>7593.2</TD><TD>1501.9</TD><TD>discharge</TD></TR><TR><TD>U-601</TD><TD>6.12e-06</TD><TD>25.0</TD><TD>1.06</TD><TD>-0.0</TD><TD>0.0</TD><TD>discharge</TD></TR><TR><TD>V-702</TD><TD>7.26e-06</TD><TD>150.0</TD><TD>1.01</TD><TD>0.0</TD><TD>0.0</TD><TD>charge</TD></TR><TR><TD>M-704</TD><TD>2.29e-06</TD><TD>25.0</TD><TD>1.06</TD><TD>-0.0</TD><TD>-0.0</TD><TD>charge</TD></TR><TR><TD>W-703</TD><TD>2.23e-06</TD><TD>159.5</TD><TD>1.01</TD><TD>0.0</TD><TD>0.0</TD><TD>charge</TD></TR><TR><TD>E-501</TD><TD>0</TD><TD>—</TD><TD>—</TD><TD>1.4</TD><TD>1.4</TD><TD>discharge</TD></TR></TABLE>>];
+  {rank=sink; SUM}
+}

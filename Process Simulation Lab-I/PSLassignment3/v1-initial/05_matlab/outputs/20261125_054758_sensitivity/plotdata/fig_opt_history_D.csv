@@ -1,0 +1,130 @@
+evaluation,LCOH_T,status,violated,stage
+-,INR/kWh_th,-,-,-
+1,4.919766332,OK,,start
+2,4.894660739,INFEASIBLE,CON-09+CON-10,sweep 1 block t_ins
+3,4.896752872,INFEASIBLE,CON-09+CON-10,sweep 1 block t_ins
+4,4.898845005,INFEASIBLE,CON-09+CON-10,sweep 1 block t_ins
+5,4.900937138,INFEASIBLE,CON-09+CON-10,sweep 1 block t_ins
+6,4.90302927,INFEASIBLE,CON-09,sweep 1 block t_ins
+7,4.905121403,INFEASIBLE,CON-09,sweep 1 block t_ins
+8,4.907213536,INFEASIBLE,CON-09,sweep 1 block t_ins
+9,4.909305669,INFEASIBLE,CON-09,sweep 1 block t_ins
+10,4.911397801,OK,,sweep 1 block t_ins
+11,4.913489934,OK,,sweep 1 block t_ins
+12,4.915582067,OK,,sweep 1 block t_ins
+13,4.9176742,OK,,sweep 1 block t_ins
+14,4.921858465,OK,,sweep 1 block t_ins
+15,4.923950598,OK,,sweep 1 block t_ins
+16,4.926042731,OK,,sweep 1 block t_ins
+17,4.928134863,OK,,sweep 1 block t_ins
+18,4.930226996,OK,,sweep 1 block t_ins
+19,4.932319129,OK,,sweep 1 block t_ins
+20,4.934411262,OK,,sweep 1 block t_ins
+21,4.936503394,OK,,sweep 1 block t_ins
+22,4.913406302,OK,,sweep 1 block nps_dis
+23,4.916769951,OK,,sweep 1 block nps_dis
+24,4.911068918,INFEASIBLE,CON-06,sweep 1 block nps_suc
+25,,OK,,sweep 1 block nps_suc
+26,,INFEASIBLE,CON-07+CON-11,sweep 1 block T_hot×T_cold
+27,,INFEASIBLE,CON-11,sweep 1 block T_hot×T_cold
+28,,INFEASIBLE,CON-11,sweep 1 block T_hot×T_cold
+29,,INFEASIBLE,CON-11,sweep 1 block T_hot×T_cold
+30,,INFEASIBLE,CON-11,sweep 1 block T_hot×T_cold
+31,,INFEASIBLE,CON-11,sweep 1 block T_hot×T_cold
+32,,INFEASIBLE,CON-11,sweep 1 block T_hot×T_cold
+33,,INFEASIBLE,CON-11,sweep 1 block T_hot×T_cold
+34,,INFEASIBLE,CON-11,sweep 1 block T_hot×T_cold
+35,,INFEASIBLE,CON-09+CON-11,sweep 1 block T_hot×T_cold
+36,,INFEASIBLE,CON-09+CON-11,sweep 1 block T_hot×T_cold
+37,,INFEASIBLE,CON-09+CON-11,sweep 1 block T_hot×T_cold
+38,,INFEASIBLE,CON-09+CON-11,sweep 1 block T_hot×T_cold
+39,5.782394731,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+40,5.671598847,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+41,5.544266418,OK,,sweep 1 block T_hot×T_cold
+42,5.453879849,OK,,sweep 1 block T_hot×T_cold
+43,5.369246687,OK,,sweep 1 block T_hot×T_cold
+44,5.142400613,OK,,sweep 1 block T_hot×T_cold
+45,5.071499421,OK,,sweep 1 block T_hot×T_cold
+46,4.983129675,OK,,sweep 1 block T_hot×T_cold
+47,4.922928403,OK,,sweep 1 block T_hot×T_cold
+48,4.867254621,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+49,4.815648222,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+50,4.767669436,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+51,4.72296194,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+52,5.931626867,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+53,5.669715776,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+54,5.567265778,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+55,5.44719649,OK,,sweep 1 block T_hot×T_cold
+56,5.36318521,OK,,sweep 1 block T_hot×T_cold
+57,5.284190531,OK,,sweep 1 block T_hot×T_cold
+58,5.062165474,OK,,sweep 1 block T_hot×T_cold
+59,4.972601486,OK,,sweep 1 block T_hot×T_cold
+60,4.854888658,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+61,4.802589768,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+62,4.754037033,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+63,4.708856418,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+64,5.983732388,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+65,5.865122779,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+66,5.607875153,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+67,5.509680667,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+68,5.393352755,OK,,sweep 1 block T_hot×T_cold
+69,5.312655387,OK,,sweep 1 block T_hot×T_cold
+70,5.23661549,OK,,sweep 1 block T_hot×T_cold
+71,5.017010142,OK,,sweep 1 block T_hot×T_cold
+72,4.929807065,OK,,sweep 1 block T_hot×T_cold
+73,4.870796892,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+74,4.816304154,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+75,4.765817678,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+76,4.718927224,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+77,6.096684153,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+78,5.935167305,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+79,5.820101041,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+80,5.565742087,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+81,5.470279232,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+82,5.356372538,OK,,sweep 1 block T_hot×T_cold
+83,5.277835381,OK,,sweep 1 block T_hot×T_cold
+84,5.2036966,OK,,sweep 1 block T_hot×T_cold
+85,4.985600976,OK,,sweep 1 block T_hot×T_cold
+86,4.900014599,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+87,4.842498642,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+88,4.7893384,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+89,4.740074513,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+90,6.348696168,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+91,6.057480159,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+92,5.898833985,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+93,5.786272009,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+94,5.533915053,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+95,5.440416479,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+96,5.32826226,OK,,sweep 1 block T_hot×T_cold
+97,5.251255247,OK,,sweep 1 block T_hot×T_cold
+98,5.178486526,OK,,sweep 1 block T_hot×T_cold
+99,4.961506462,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+100,4.877147005,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+101,4.820715422,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+102,4.768550056,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+103,6.470874912,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+104,6.315268695,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+105,6.026329032,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+106,5.86985294,INFEASIBLE,CON-06+CON-07,sweep 1 block T_hot×T_cold
+107,5.759198011,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+108,5.508330205,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+109,5.416348534,INFEASIBLE,CON-07,sweep 1 block T_hot×T_cold
+110,5.305506347,OK,,sweep 1 block T_hot×T_cold
+111,5.227241603,OK,,sweep 1 block T_hot×T_cold
+112,5.158039762,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+113,4.941929351,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+114,4.858508824,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+115,4.802938231,INFEASIBLE,CON-09,sweep 1 block T_hot×T_cold
+116,4.882586761,OK,,compass
+117,4.888937853,OK,,compass
+118,4.882790797,OK,,compass
+119,4.868599718,INFEASIBLE,CON-09,compass
+120,4.896850137,OK,,compass
+121,4.885112011,OK,,compass
+122,4.881662006,OK,,compass
+123,4.867778749,INFEASIBLE,CON-09,compass
+124,4.895817857,OK,,compass
+125,4.874686779,INFEASIBLE,CON-09,compass
+126,4.888705376,OK,,compass
+127,4.881900307,OK,,compass
+128,4.881933242,OK,,compass

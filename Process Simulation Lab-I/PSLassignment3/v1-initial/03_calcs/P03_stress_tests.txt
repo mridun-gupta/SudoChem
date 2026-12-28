@@ -1,0 +1,7 @@
+Heineken check: 800 m3 water filled cold (120 C, rho=944) heated to 210 C at 25 bar -> 82.3 MWh_th theoretical vs 68 MWh reported -> implied usable fraction 0.83
+Base: C8(78.0) > C5(74.8) > C7(70.4) > C3(66.2) > C9(63.8) > C6(62.2) > C4(61.0) > C2(53.4)
+S1 pessimistic C8: safety 2, cost 2, complexity 3, vessel 1: C5(74.8) > C8(72.4) > C7(70.4) > C3(66.2) > C9(63.8) > C6(62.2) > C4(61.0) > C2(53.4)
+S2 C8 maturity 3 (no credit for Heineken): C5(74.8) > C8(74.4) > C7(70.4) > C3(66.2) > C9(63.8) > C6(62.2) > C4(61.0) > C2(53.4)
+S3 C5 ratcheting/oil-fire pessimism: safety 2, stability 2: C8(78.0) > C5(72.0) > C7(70.4) > C3(66.2) > C9(63.8) > C6(62.2) > C4(61.0) > C2(53.4)
+S4 C3 cost 3 (Indian thermic-fluid supply chain): C8(78.0) > C5(74.8) > C7(70.4) > C3(69.0) > C9(63.8) > C6(62.2) > C4(61.0) > C2(53.4)
+S5 all of S1+S2: C5(74.8) > C7(70.4) > C8(68.8) > C3(66.2) > C9(63.8) > C6(62.2) > C4(61.0) > C2(53.4)

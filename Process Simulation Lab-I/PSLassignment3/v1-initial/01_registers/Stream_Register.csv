@@ -1,0 +1,58 @@
+Stream ID,Description,Type,Phase,Mass flow kg/s,Composition,T K,P Pa,ρ kg/m³,Energy flow W,Entropy flow W/K,Exergy flow W,Case,Source calc
+S-101,Hot medium from heat source (charge supply),boundary in,"liquid, subcooled 10.5 K",8.8643,water (IAPWS-95),483.15,2341176,853.1,7.0283e+06,18231,1.5928e+06,Base — charge scenario (period-average rate),CALC-10
+S-102,Cold medium returned to heat source,boundary out,"liquid, subcooled 70.8 K",8.8643,water (IAPWS-95),422.35,2319586,918.8,4.6533e+06,12981,7.831e+05,Base — charge scenario (period-average rate),CALC-10
+S-103,Hot medium entering storage (charge),internal,"liquid, subcooled 10.3 K",8.8643,water (IAPWS-95),482.89,2319586,853.4,7.0174e+06,18209,1.5885e+06,Base — charge scenario (period-average rate),CALC-10
+S-104,Cold medium leaving storage (charge return),internal,"liquid, subcooled 70.6 K",8.8643,water (IAPWS-95),422.52,2319586,918.6,4.66e+06,12997,7.8505e+05,Base — charge scenario (period-average rate),CALC-10
+S-201,Hot medium to HX-D (discharge),internal,"liquid, subcooled 10.7 K",7.7129,water (IAPWS-95),482.06,2302915,854.4,6.0771e+06,15784,1.3712e+06,Base — discharge scenario (period-average rate),CALC-10
+S-202,Cooled medium from HX-D returned to storage (after P-201),internal,"liquid, subcooled 70.0 K",7.7129,water (IAPWS-95),423.12,2319586,918.1,4.0743e+06,11355,6.8887e+05,Base — discharge scenario (period-average rate),CALC-10
+S-301,User return to HX-D (pressurised hot water),boundary in,"liquid, subcooled 58.3 K",11.534,water (IAPWS-95),413.15,1500000,926.8,5.5936e+06,15811,8.7963e+05,Base — discharge scenario (period-average rate),CALC-10
+S-302,PRODUCT — user heat at ≥ T_min,boundary out,"liquid, subcooled 17.3 K",11.534,water (IAPWS-95),453.15,1470000,887.3,7.5932e+06,20430,1.5019e+06,Base — discharge scenario (period-average rate),CALC-10
+R-401,Min-flow recirculation (0 at rated flow),internal,no flow in normal daily cycle,0,,,,,0,0,0,Base,CALC-10
+E-501,Pump electricity (P-201; Alt-1 also P-101),utility in,electricity,0,—,,,,1496.3,0,1496.3,Base — discharge scenario (period-average rate),CALC-10
+E-502,Heat-tracing electricity,utility in,electricity — 0 at mean ambient (thermostat off; lines stay ≥ 20 °C),0,—,,,,0,0,0,Base — discharge scenario (period-average rate),CALC-10
+U-601,N₂ make-up to gas space,utility in,gas,0.0022323,N₂,298.15,2319586,26.3,-10.835,-2.1082,617.73,Base — discharge scenario (period-average rate),CALC-10
+L-701a,Heat loss — storage vessel(s),energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,12209,40.678,81.356,Base — discharge scenario (period-average rate),CALC-10
+L-701b,Heat loss — piping (flowing + idle-line restart),energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,5658.2,18.851,37.703,Base — discharge scenario (period-average rate),CALC-10
+L-701c,Heat loss — HX-D casing,energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,2000,6.6633,13.327,Base — discharge scenario (period-average rate),CALC-10
+L-701d,Heat loss — motors and VFDs,energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,216.96,0.72285,1.4457,Base — discharge scenario (period-average rate),CALC-10
+V-702,Vent gas after vent valve (N₂ + vapour),out,"gas, y_vap = 0.822 (mole)",0.01149,N₂ 72.82 kg + H₂O vapour 216.72 kg,440.24,101325,,23705,66.4,3907.7,Base — charge scenario (period-average rate),CALC-10
+W-703,Drain: sampling / degraded medium,out,liquid,0.00011574,water (IAPWS-95),422.64,101325,918.5,60.845,0.1697,10.25,Base — charge scenario (period-average rate),CALC-10
+M-704,Medium make-up,in,liquid,0.0026241,water (IAPWS-95),298.15,2319586,998.0,5.3854,-0.0015085,5.8352,Base — charge scenario (period-average rate),CALC-10
+S-101,Hot medium from heat source (charge supply),boundary in,liquid (p_v = 31.0 kPa),7.4735,Therminol 66,573.15,213265,808.3,4.2397e+06,9812.8,1.3141e+06,Alt-1 — charge scenario (period-average rate),CALC-10
+S-102,Cold medium returned to heat source,boundary out,liquid (p_v = 0.7 kPa),7.4735,Therminol 66,438.30,601325,910.3,1.9105e+06,5195.5,3.6142e+05,Alt-1 — charge scenario (period-average rate),CALC-10
+S-103,Hot medium entering storage (charge),internal,liquid (p_v = 30.8 kPa),7.4735,Therminol 66,572.77,106325,808.6,4.2314e+06,9799.9,1.3095e+06,Alt-1 — charge scenario (period-average rate),CALC-10
+S-104,Cold medium leaving storage (charge return),internal,liquid (p_v = 0.7 kPa),7.4735,Therminol 66,438.44,106325,910.2,1.9085e+06,5200.3,3.5802e+05,Alt-1 — charge scenario (period-average rate),CALC-10
+S-201,Hot medium to HX-D (discharge),internal,liquid (p_v = 26.3 kPa),6.5905,Therminol 66,565.78,98667,814.3,3.6138e+06,8435.4,1.0988e+06,Alt-1 — discharge scenario (period-average rate),CALC-10
+S-202,Cooled medium from HX-D returned to storage (after P-201),internal,liquid (p_v = 0.6 kPa),6.5905,Therminol 66,433.07,106325,914.1,1.6101e+06,4418.6,2.9271e+05,Alt-1 — discharge scenario (period-average rate),CALC-10
+S-301,User return to HX-D (pressurised hot water),boundary in,"liquid, subcooled 58.3 K",11.534,water (IAPWS-95),413.15,1500000,926.8,5.5936e+06,15811,8.7963e+05,Alt-1 — discharge scenario (period-average rate),CALC-10
+S-302,PRODUCT — user heat at ≥ T_min,boundary out,"liquid, subcooled 17.3 K",11.534,water (IAPWS-95),453.15,1470000,887.3,7.5932e+06,20430,1.5019e+06,Alt-1 — discharge scenario (period-average rate),CALC-10
+R-401,Min-flow recirculation (0 at rated flow),internal,no flow in normal daily cycle,0,,,,,0,0,0,Alt-1,CALC-10
+E-501,Pump electricity (P-201; Alt-1 also P-101),utility in,electricity,0,—,,,,936.42,0,936.42,Alt-1 — discharge scenario (period-average rate),CALC-10
+E-502,Heat-tracing electricity,utility in,electricity — 0 at mean ambient (thermostat off; lines stay ≥ 20 °C),0,—,,,,0,0,0,Alt-1 — discharge scenario (period-average rate),CALC-10
+U-601,N₂ make-up to gas space,utility in,gas,0.00013076,N₂,298.15,106325,1.2,-0.0014627,-0.0018738,0.55722,Alt-1 — discharge scenario (period-average rate),CALC-10
+L-701a,Heat loss — storage vessel(s),energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,8470.6,28.221,56.442,Alt-1 — discharge scenario (period-average rate),CALC-10
+L-701b,Heat loss — piping (flowing + idle-line restart),energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,5294.8,17.641,35.281,Alt-1 — discharge scenario (period-average rate),CALC-10
+L-701c,Heat loss — HX-D casing,energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,3000,9.995,19.99,Alt-1 — discharge scenario (period-average rate),CALC-10
+L-701d,Heat loss — motors and VFDs,energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,135.78,0.45238,0.90476,Alt-1 — discharge scenario (period-average rate),CALC-10
+V-702,Vent gas after vent valve (N₂ + vapour),out,"gas, y_vap = 0.266 (mole)",0.00065343,N₂ 3.87 kg + T66 vapour 12.60 kg,568.95,101325,,432.13,0.95978,145.98,Alt-1 — charge scenario (period-average rate),CALC-10
+W-703,Drain: sampling / degraded medium,out,liquid,3.936e-05,Therminol 66,435.53,101325,912.3,9.8074,0.02683,1.8081,Alt-1 — charge scenario (period-average rate),CALC-10
+M-704,Medium make-up,in,liquid,0.00018514,Therminol 66,298.15,106325,1004.3,-1.3024e-16,-3.5458e-19,-2.452e-17,Alt-1 — charge scenario (period-average rate),CALC-10
+S-101,Hot medium from heat source (charge supply),boundary in,liquid (p_v = 38.4 kPa),7.074,Therminol 66,583.15,355300,800.2,4.196e+06,9605.4,1.3321e+06,Alt-2 — charge scenario (period-average rate),CALC-10
+S-102,Cold medium returned to heat source,boundary out,liquid (p_v = 0.8 kPa),7.074,Therminol 66,442.26,300000,907.4,1.8626e+06,5049.8,3.5702e+05,Alt-2 — charge scenario (period-average rate),CALC-10
+S-103,Hot medium entering storage (charge),internal,liquid (p_v = 38.0 kPa),7.074,Therminol 66,582.70,336400,800.5,4.1872e+06,9591.1,1.3276e+06,Alt-2 — charge scenario (period-average rate),CALC-10
+S-104,Cold medium leaving storage (charge return),internal,liquid (p_v = 0.8 kPa),7.074,Therminol 66,442.50,318900,907.2,1.8661e+06,5057.6,3.5814e+05,Alt-2 — charge scenario (period-average rate),CALC-10
+S-201,Hot medium to HX-D (discharge),internal,liquid (p_v = 23.9 kPa),6.3804,Therminol 66,561.70,118652,817.5,3.4328e+06,8049.8,1.0328e+06,Alt-2 — discharge scenario (period-average rate),CALC-10
+S-202,Cooled medium from HX-D returned to storage (after P-201),internal,liquid (p_v = 0.4 kPa),6.3804,Therminol 66,423.06,126325,920.4,1.4291e+06,3974.8,2.4402e+05,Alt-2 — discharge scenario (period-average rate),CALC-10
+S-301,User return to HX-D (pressurised hot water),boundary in,"liquid, subcooled 58.3 K",11.534,water (IAPWS-95),413.15,1500000,926.8,5.5936e+06,15811,8.7963e+05,Alt-2 — discharge scenario (period-average rate),CALC-10
+S-302,PRODUCT — user heat at ≥ T_min,boundary out,"liquid, subcooled 17.3 K",11.534,water (IAPWS-95),453.15,1470000,887.3,7.5932e+06,20430,1.5019e+06,Alt-2 — discharge scenario (period-average rate),CALC-10
+R-401,Min-flow recirculation (0 at rated flow),internal,no flow in normal daily cycle,0,,,,,0,0,0,Alt-2,CALC-10
+E-501,Pump electricity (P-201; Alt-1 also P-101),utility in,electricity,0,—,,,,1068.2,0,1068.2,Alt-2 — discharge scenario (period-average rate),CALC-10
+E-502,Heat-tracing electricity,utility in,electricity — 0 at mean ambient (thermostat off; lines stay ≥ 20 °C),0,—,,,,0,0,0,Alt-2 — discharge scenario (period-average rate),CALC-10
+U-601,N₂ make-up to gas space,utility in,gas,6.1245e-06,N₂,298.15,106325,1.2,-6.851e-05,-8.777e-05,0.0261,Alt-2 — discharge scenario (period-average rate),CALC-10
+L-701a,Heat loss — storage vessel(s),energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,7832.8,26.096,52.193,Alt-2 — discharge scenario (period-average rate),CALC-10
+L-701b,Heat loss — piping (flowing + idle-line restart),energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,6283.5,20.934,41.869,Alt-2 — discharge scenario (period-average rate),CALC-10
+L-701c,Heat loss — HX-D casing,energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,3000,9.995,19.99,Alt-2 — discharge scenario (period-average rate),CALC-10
+L-701d,Heat loss — motors and VFDs,energy out,heat to ambient at T_b = 27 °C,0,—,300.15,,,154.89,0.51603,1.0321,Alt-2 — discharge scenario (period-average rate),CALC-10
+V-702,Vent gas after vent valve (N₂ + vapour),out,"gas, y_vap = 0.004 (mole)",7.2633e-06,N₂ 0.18 kg + T66 vapour 0.01 kg,423.15,101325,,1.0213,0.0028446,0.17318,Alt-2 — charge scenario (period-average rate),CALC-10
+W-703,Drain: sampling / degraded medium,out,liquid,2.2253e-06,Therminol 66,432.59,101325,914.4,0.54106,0.0014859,0.098023,Alt-2 — charge scenario (period-average rate),CALC-10
+M-704,Medium make-up,in,liquid,2.2941e-06,Therminol 66,298.15,106325,1004.3,-1.6138e-18,-4.3936e-21,-3.0384e-19,Alt-2 — charge scenario (period-average rate),CALC-10

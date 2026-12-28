@@ -1,0 +1,136 @@
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src
+Model version   : 0.20-P20
+Running main('A') — full engine chain (Case A ≈ 2.5 min, B/C ≈ 12 min under Octave 8.4) ...
+2026-11-25T14:06:14 | INFO  | main | ENERGY-025 main: case A, config /home/claude/ENERGY025/05_matlab/config/case_A.json (sha256 379e86d7b969), Octave 8.4.0
+2026-11-25T14:06:14 | INFO  | main | run folder /home/claude/ENERGY025/05_matlab/outputs/20261125_140614_A_379e86d7
+2026-11-25T14:06:14 | INFO  | input_validation | Base: 22 assumed-data items, 0 warnings
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    main at line 122 column 11
+    START_HERE at line 164 column 13
+
+2026-11-25T14:06:16 | WARN  | property_models | T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference). (ENERGY025:property_models:extrapolated)
+2026-11-25T14:06:16 | INFO  | equipment_sizing | storage: E_nom 18.413 MWh, V_gross 342.1 m3
+2026-11-25T14:06:20 | INFO  | equipment_sizing | heat loss: t_ins 0.325 m (personnel protection, loss limit), Q 14.87 kW at case ambient
+2026-11-25T14:07:09 | INFO  | energy_balance | cycle pass 1: 45 s, converged yes, steps not converged 17, E_use 16.000 MWh, closure 1.54e-08
+2026-11-25T14:07:09 | INFO  | equipment_sizing | E-201 pass 1: A 120.91 m2, storage-side ΔP 41.412 kPa
+2026-11-25T14:07:09 | WARN  | energy_balance | cycle pass 1: 17 time steps reached the gas-iteration limit (summed |dT| 0 K)
+2026-11-25T14:07:57 | INFO  | energy_balance | cycle pass 2: 43 s, converged yes, steps not converged 17, E_use 16.000 MWh, closure 1.54e-08
+2026-11-25T14:07:57 | INFO  | equipment_sizing | E-201 pass 2: A 120.91 m2, storage-side ΔP 41.413 kPa
+2026-11-25T14:07:57 | WARN  | energy_balance | cycle pass 2: 17 time steps reached the gas-iteration limit (summed |dT| 0 K)
+2026-11-25T14:07:57 | INFO  | main | E-201 ΔP fixed point: |Δ| 0.0206 Pa after 2 passes (tolerance 100 Pa) — converged
+2026-11-25T14:07:57 | WARN  | equipment_sizing | storage: EQ-V09 closed cool-down to 2.0 °C gives 0.624 bar(a) gas pressure (0.389 bar below atmosphere): needs N2 make-up reliability, vacuum relief or an external-pressure rating (VERIFY)
+2026-11-25T14:07:57 | INFO  | economics | FCI 40.92 INR crore, OPEX 105.59 INR lakh/yr, LCOH 12.201 INR/kWh_th (Towler LF), 4.475 (LF_cal)
+2026-11-25T14:07:57 | INFO  | main | scenarios/sensitivity: no studies requested (run sensitivity_optimisation('all', ...) for the plan)
+2026-11-25T14:07:58 | INFO  | validation_checks | validation: n=60, n_pass=60, n_fail_error=0, n_fail_warning=0, n_not_run=0, verdict=PASS
+2026-11-25T14:07:59 | INFO  | reporting_plots | 26 files written; figures: NOT RUN (Render false)
+2026-11-25T14:07:59 | INFO  | main | status COMPLETE_WITH_WARNINGS; outputs in /home/claude/ENERGY025/05_matlab/outputs/20261125_140614_A_379e86d7
+
+Status          : COMPLETE_WITH_WARNINGS
+Outputs written : /home/claude/ENERGY025/05_matlab/outputs/20261125_140614_A_379e86d7
+  tables/ datasheets/ plotdata/ figures/ results.json manifest.json run.log anchor.mat
+Figures         : NOT RUN (Render false)
+Next            : so = sensitivity_optimisation('S-04', sens.anchor('/home/claude/ENERGY025/05_matlab/outputs/20261125_140614_A_379e86d7', ctx));
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+warning: rmpath: can't remove "." from path
+warning: called from
+    run_tests at line 34 column 1
+
+ENERGY-025 run_tests('p23-unit'): 5 tests on Octave 8.4.0, output /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_140759
+PASS     TS-P23-02                
+PASS     TS-P23-03                
+PASS     TS-P23-04                
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    test_p23>p23_05 at line 84 column 15
+    test_p23>@<anonymous> at line 24 column 37
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    test_p23>p23_05 at line 85 column 15
+    test_p23>@<anonymous> at line 24 column 37
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r).
+warning: called from
+    property_models at line 124 column 5
+    test_p23>p23_05 at line 85 column 15
+    test_p23>@<anonymous> at line 24 column 37
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+PASS     TS-P23-05                
+PASS     TS-P23-06                
+5 tests: 5 PASS, 0 FAIL, 0 NOT RUN  ->  /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_140759
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+warning: rmpath: can't remove "." from path
+warning: called from
+    run_tests at line 34 column 1
+
+ENERGY-025 run_tests('P20-fast'): 34 tests on Octave 8.4.0, output /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_140816
+PASS     L-01                     
+FAIL     L-02                     ENERGY025:tf:assertFailed: uncontrolled folder on path: /home/claude/ENERGY025/05_matlab
+PASS     L-03-input_validation    
+PASS     L-03-property_models     
+PASS     L-03-material_balance    
+PASS     L-03-energy_balance      
+PASS     L-03-entropy_exergy      
+PASS     L-03-equipment_sizing    
+PASS     L-03-utilities_model     
+PASS     L-03-control_logic       
+PASS     L-03-economics           
+PASS     L-03-sensitivity_optimisation 
+PASS     L-03-validation_checks   
+PASS     L-03-reporting_plots     
+PASS     L-03-main                
+PASS     L-06-input_validation    
+PASS     L-06-property_models     
+PASS     L-06-material_balance    
+PASS     L-06-energy_balance      
+PASS     L-06-entropy_exergy      
+PASS     L-06-equipment_sizing    
+PASS     L-06-utilities_model     
+PASS     L-06-control_logic       
+PASS     L-06-economics           
+PASS     L-06-sensitivity_optimisation 
+PASS     L-06-validation_checks   
+PASS     L-06-reporting_plots     
+PASS     L-06-main                
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+PASS     L-05                     
+PASS     TS-RNG-01                
+PASS     TS-LHS-01                
+PASS     TS-RK-01                 
+PASS     TS-PRCC-01               
+PASS     MA-03                    
+34 tests: 33 PASS, 1 FAIL, 0 NOT RUN  ->  /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_140816
+EXIT 0

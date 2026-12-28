@@ -1,0 +1,5 @@
+Category,Tests,PASS,FAIL,NOT_RUN,Elapsed_s
+layout,29,29,0,0,0.3
+p20-integration,13,6,7,0,226.3
+p20-unit,5,5,0,0,0.1
+TOTAL,47,40,7,0,226.7

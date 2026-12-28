@@ -1,0 +1,11 @@
+P15 acceptance check (05_matlab/p15_registers.py, run 2026-11-22)
+
+[PASS] A1 ≥ 6 parameters with full 10-item records (16 of 16 OAT studies complete; 10 items each)
+[PASS] A2 ≥ 1 multivariable method specified with sample size and seed (M-1 LHS N = 1 000, seed 20261122; M-2 response surfaces)
+[PASS] A3 Optimisation fully formulated: decision variables, objective, constraints CON-01…CON-16, method
+[PASS] A4 Operating window with binding constraint per limit (20 rows, each with min/max binding-constraint columns)
+[PASS] A5 Preliminary runs labelled PRELIMINARY (md and every figure title)
+[PASS] A6 No reported optimum violates a constraint (V-15.06)
+[PASS] A7 Verification V-15.01…05 PASS
+
+Result: 7/7 PASS

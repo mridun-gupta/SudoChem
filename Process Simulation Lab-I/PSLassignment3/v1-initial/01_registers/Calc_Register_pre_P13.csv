@@ -1,0 +1,28 @@
+Calc ID,Calculation,RTM IDs,MATLAB module,Owning prompt,Status,Evidence
+CALC-06,"Equation register, dimensional checks, model formulation","A§5, A§22, P§7, P§17",all,P06,NOT STARTED,
+CALC-07.1,Usable vs nominal stored energy (∫c_p dT; latent if any),"P§6.2.1–6.2.13, A§8.1",energy_balance.m,P07,DONE (draft) — independent check PASS,03_calcs/CALC-07_Storage_Capacity_and_Vessel.md; independent_checks/CALC07_independent_results.md (12/12 within tolerance)
+CALC-07.2,"Storage inventory, working/gross volume, fill levels, expansion","P§6.3, A§5.6b, A§11.7–11.9",equipment_sizing.m,P07,DONE (draft) — independent check PASS,03_calcs/CALC-07_Storage_Capacity_and_Vessel.md; independent_checks/CALC07_independent_results.md (12/12 within tolerance)
+CALC-07.3,"Vessel geometry and arrangement (count, D, H)","P§6.3.11–12, A§11.11",equipment_sizing.m,P07,DONE (draft) — independent check PASS,03_calcs/CALC-07_Storage_Capacity_and_Vessel.md; independent_checks/CALC07_independent_results.md (12/12 within tolerance)
+CALC-07.4,"Pressure classification, design P/T, preliminary shell thickness","P§6.4, A§4.18–4.20",equipment_sizing.m,P07,DONE (draft) — independent check PASS,03_calcs/CALC-07_Storage_Capacity_and_Vessel.md; independent_checks/CALC07_independent_results.md (12/12 within tolerance)
+CALC-07.5,Thermocline bed definition (Alt-1),P§6.3.19,equipment_sizing.m,P07,DONE (draft) — independent check PASS,03_calcs/CALC-07_Storage_Capacity_and_Vessel.md; independent_checks/CALC07_independent_results.md (12/12 within tolerance)
+CALC-08.1,"Vessel heat loss (conduction, convection, radiation, bridges)","P§6.7.1–6.7.6, A§8.5",equipment_sizing.m,P08,DONE (draft) — independent check PASS (+0.95 %),03_calcs/CALC-08_Heat_Loss_Insulation.md; independent_checks/CALC08_independent_results.md; figures/P08_*.png
+CALC-08.2,Cool-down / hold-time temperature decay,P§6.7.7–6.7.8,energy_balance.m,P08,DONE (draft) — independent check PASS (+0.95 %),03_calcs/CALC-08_Heat_Loss_Insulation.md; independent_checks/CALC08_independent_results.md; figures/P08_*.png
+CALC-08.3,Insulation thickness study; piping losses,P§6.7.10,equipment_sizing.m,P08,DONE (draft) — independent check PASS (+0.95 %),03_calcs/CALC-08_Heat_Loss_Insulation.md; independent_checks/CALC08_independent_results.md; figures/P08_*.png
+CALC-09.1,Line list and flow rates (normal/min/max),"P§6.5.1, A§11.13",material_balance.m,P09,DONE (draft) — independent check PASS (+0.13 %),03_calcs/CALC-09_Hydraulics_Pumping.md; Line_List.csv; figures/P09_*.png; independent_checks/CALC09_independent_results.md
+CALC-09.2,"Segment ΔP: Re, f, major/minor/equipment/bed (Ergun)",P§6.5.2–6.5.15,equipment_sizing.m,P09,DONE (draft) — independent check PASS (+0.13 %),03_calcs/CALC-09_Hydraulics_Pumping.md; Line_List.csv; figures/P09_*.png; independent_checks/CALC09_independent_results.md
+CALC-09.3,"System curve, static head, pump head, power, motor, SF","P§6.5.16–6.5.21, A§5.3, A§5.22",equipment_sizing.m,P09,DONE (draft) — independent check PASS (+0.13 %),03_calcs/CALC-09_Hydraulics_Pumping.md; Line_List.csv; figures/P09_*.png; independent_checks/CALC09_independent_results.md
+CALC-09.4,NPSH / subcooling margin (critical for base),P§6.6.2,equipment_sizing.m,P09,DONE (draft) — independent check PASS (+0.13 %),03_calcs/CALC-09_Hydraulics_Pumping.md; Line_List.csv; figures/P09_*.png; independent_checks/CALC09_independent_results.md
+CALC-10.1,"Stream table and mass balance, εₘ","A§7, P§9",material_balance.m,P10,DONE (draft),03_calcs/CALC-10_Balances.md §4–5; stream_tables/*.csv; Stream_Register.csv
+CALC-10.2,Energy balance per scenario and cycle,"A§8, P§7",energy_balance.m,P10,DONE (draft),CALC-10_Balances.md §6
+CALC-10.3,Entropy generation by source,"A§9, A§5.4",entropy_exergy.m,P10,DONE (draft),CALC-10_Balances.md §7
+CALC-10.4,"Exergy balance, destruction ranking, ≥2 measures","A§10, A§5.5",entropy_exergy.m,P10,DONE (draft),CALC-10_Balances.md §8–9; figures/P10_*.png; independent_checks/CALC10_independent_results.md
+CALC-11.1,"HX-D duty, ΔT_lm, ε-NTU/F, U (film + SRC-54 check), area, ΔP — 3 cases; vent condensers E-701","A§5.2b, A§5.6a, A§11.16",equipment_sizing.m,P11,DONE (draft),03_calcs/CALC-11_Equipment_Design.md §2–4; CALC-11_results.json
+CALC-11.2,Equipment datasheets (union fields),"A§11.28–11.48, P§10",reporting_plots.m,P11,DONE (draft),"03_calcs/Datasheets/DS_*.md (28), Datasheets_P11.xlsx"
+CALC-12.1,"Control loops, alarm limits, state machine timing","A§13, A§14",control_logic.m,P12,NOT STARTED,
+CALC-13.1,"Utilities, emissions, wastes","A§15, P§14",utilities_model.m,P13,NOT STARTED,
+CALC-14.1,CAPEX (verbatim + extended),"A§16, P§15",economics.m,P14,NOT STARTED,
+CALC-14.2,"OPEX (verbatim + extended), LCOH","A§17, P§15",economics.m,P14,NOT STARTED,
+CALC-15.1,Scenario KPI comparison; ≥6-parameter OAT + multivariable; operating window,"A§18, A§2.9–2.10, P§16",sensitivity_optimisation.m,P15,NOT STARTED,
+CALC-16.1,Benchmark cases A–D frozen with tolerances,"A§23, P§21",validation_checks.m,P16,NOT STARTED,
+CALC-11.3,Pump-head update with computed HX ΔP; control-valve Kv; utility packages,"A§11.14, A§11.20",equipment_sizing.m,P11,DONE (draft),"CALC-11 §3, §5, §6"
+CALC-11.4,"PFD (3 cases), P&ID sketch (base), §19 process flowchart, tag consistency","A§12, A§19.1, P§11",reporting_plots.m,P11,DONE (draft),04_drawings/*.dot|.mmd|.svg|.pdf; Tag_Consistency_Check.txt

@@ -1,0 +1,61 @@
+# Regulatory and Standards Checklist — India (ENERGY-025)
+
+**Project:** ENERGY-025 · **Phase:** P13 · **Status:** DRAFT. **Every item is `VERIFY`.** · **Basis:** `00_admin/Standards_Register.md` (P05: RG-01…RG-07, ST-01…ST-09) and P13 research.
+
+> **Not a compliance statement (SR-6).** This list records which Indian instruments and design standards **may** apply, why, and what the research found. It does **not** claim compliance, exemption or approval. Each item needs a determination by the competent authority or a qualified professional. Examples: Chief Inspector of Boilers, Rajasthan; PESO; Rajasthan State Pollution Control Board (RSPCB); the factory/OSH inspectorate; the electrical inspector; a chartered engineer for the design codes.
+
+**How to read the columns**
+
+- **Researched (found):** what this project actually read, and at what depth. *Opened* means the document itself was opened. *Snippet* means only search-result text or a secondary summary was read. *Not researched* means the item is listed from general knowledge of the regulatory landscape, so it is a prompt for checking and makes no claim about the content.
+- **Needs professional verification:** what remains open.
+- **B / A1 / A2:** whether the item may apply to Base, Alt-1 or Alt-2.
+  - Y = likely to apply.
+  - ? = depends on a design choice or determination.
+  - N = appears not to apply on the present reading. This still needs verifying.
+
+## 1 Statutory and regulatory instruments
+
+| ID | Instrument | Researched (found) | Why it may apply | B | A1 | A2 | Needs professional verification | Verifier | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| RC-01 | Boilers Act 2025 (Act 12 of 2025); Indian Boilers Regulations saved (RG-01) | Snippet [SRC-17]. s.2(c): a "boiler" is a pressure vessel in which **steam is generated** for use external to itself. Water heated below 100 °C is excluded. The State may exempt hot-water-supply boilers | Base stores 150–210 °C water at 23 bar(a). It is subcooled and not intended to generate steam, but the cushion gas space holds saturated vapour (CALC-10), and vapour is vented and condensed (E-701). Any user-side flash vessel would be inside the definition | ? | N | N | Written determination of whether the gas-cushioned hot-water store, with vapour in the gas space, is a "boiler" or an exempt hot-water system. The full Act text has not been opened | Chief Inspector of Boilers, Rajasthan (OI-12) | VERIFY |
+| RC-02 | Static and Mobile Pressure Vessels (Unfired) Rules 2016 (RG-03) | Snippet [SRC-19]. A "pressure vessel" is a vessel for compressed gas with water capacity > 1000 L. Exclusions include vessels in which liquid is heated, heat exchangers, and liquid under an inert-gas blanket | **Base:** each TK-101 holds 21–39 m³ of compressed N₂ and vapour at 23.2 bar(a) in total across the four vessels (CALC-10). Whether "liquid heated" or "liquid under inert blanket" excludes a **high-pressure** gas cushion is the open question. PK-601 receiver V-601 is held below 0.9 m³ to stay below 1000 L (A-123). **Alt:** N₂ blanket at +5 kPa(g) | ? | N | N | PESO interpretation for a gas-cushion-pressurised hot-water vessel (DR-57). If the vessels are inside the Rules: licensing, design approval and periodic testing | PESO | VERIFY |
+| RC-03 | Petroleum Act 1934 s.11; Petroleum Rules 2002 (RG-02) | Snippet [SRC-18]. Chapter II does not apply to petroleum with flash point ≥ 93 °C | T66 flash point 170–184 °C (PR-T06) appears exempt from Chapter II licensing. It is unconfirmed whether a synthetic hydrogenated terphenyl counts as "petroleum" | N | ? | ? | PESO confirmation of classification and storage-licence need for ≈102 t (Alt-1) and ≈6 t (Alt-2) of oil | PESO | VERIFY |
+| RC-04 | Gas Cylinders Rules 2016 | Not researched | Only if bottled N₂ is chosen for the Alt blankets (≈147 cylinders/yr for Alt-1, CALC-13). The base case uses an on-site generator | N | ? | ? | Cylinder storage quantity limits and licence | PESO | VERIFY |
+| RC-05 | Occupational Safety, Health and Working Conditions Code 2020 (replaces the Factories Act 1948) and OSH (Central) Rules 2026; Rajasthan rules under the Code (RG-04, updated) | Snippet (the notification text appeared in the search result; the PDF was not opened). S.O. 5321(E) brought the Code into force on **21 Nov 2025** [SRC-55]. Secondary sources say the Factories Act 1948 is repealed [SRC-62] and the OSH (Central) Rules 2026 were notified on 8 May 2026 by G.S.R. 345(E) [SRC-62] | The host plant is a factory. Pressure plant, hot surfaces, confined-space entry and N₂ asphyxiation are OSH matters. **P05/P11 references to "Factories Act s.31" are out of date (DR-66)** | Y | Y | Y | Which Rajasthan rules apply during the transition; requirements for examining and testing pressure plant under the Code; the competent-person scheme | OSH inspectorate, Rajasthan | VERIFY |
+| RC-06 | CEA (Measures relating to Safety and Electric Supply) Regulations 2023 (RG-05) | Not opened (title from P05) | LV motors (≤ 11 kW), VFDs, heat tracing, panels, earthing | Y | Y | Y | Inspection and approval route, earthing and earth-leakage protection for tracing, hazardous-area requirements near the oil vent | Electrical Inspector, Rajasthan | VERIFY |
+| RC-07 | Water (P&CP) Act 1974 and Air (P&CP) Act 1981: Consent to Establish/Operate; CPCB categorisation (RG-06) | Snippet [SRC-59]. CPCB harmonised the Red/Orange/Green/White/Blue categories by directions dated 12 Feb 2025. White-category sectors (e.g. solar PV, wind, mini-hydel < 25 MW) need no CTE/CTO, only intimation. **Solar-thermal storage is not seen in the white list**, and a TES inside an existing plant normally falls under the host plant's consent | Base: hot-water drains. Alt-1: T66 vapour vent (0.09 t/yr with E-701) is a VOC emission | Y | Y | Y | Whether the TES needs a consent amendment for the host plant; vent emission conditions | RSPCB | VERIFY |
+| RC-08 | Environment (Protection) Rules 1986: general effluent discharge standards (temperature, oil & grease) | Not researched | Base inspection drain (≈69 t/yr of hot water) and sample drain (3 t/yr); oily bund run-off (Alt) | Y | ? | ? | Discharge temperature and oil & grease limits at the host ETP or drain; cool-down before discharge | RSPCB / host ETP | VERIFY |
+| RC-09 | Hazardous and Other Wastes (M&TM) Rules 2016 (RG-06) | Snippet [SRC-58]. The definition of "used oil" includes **heat-transfer oil**. Schedule I: 5.1 used/spent oil; 5.2 wastes/residues containing oil; 35.1 filters and filter material containing organic liquids | Alt-1 degraded T66 1.02 t/yr (+3.69 t/yr vent condensate if not returned); Alt-2 0.058 t/yr; oil-wet absorbents, filters, insulation; filler fines | N | Y | Y | Occupier authorisation (Rule 6), storage-time limits, manifest system, sale only to registered re-refiners/recyclers, annual return | RSPCB | VERIFY |
+| RC-10 | Battery Waste Management Rules 2022 | Not researched | UPS batteries for the PLC, HMI and fail-safe actuator power | Y | Y | Y | Take-back and EPR obligations of the occupier | RSPCB | VERIFY |
+| RC-11 | E-Waste (Management) Rules 2022 | Not researched | End-of-life PLC, HMI and instruments | Y | Y | Y | Bulk-consumer obligations | RSPCB | VERIFY |
+| RC-12 | Manufacture, Storage and Import of Hazardous Chemical (MSIHC) Rules 1989 | Not researched | Whether hydrogenated terphenyl (T66) or the stored N₂ quantity reaches a Schedule threshold | N | ? | ? | Schedule listing and threshold check; on-site emergency plan if the Rules apply | Chief Inspector / State | VERIFY |
+| RC-13 | Fire safety: National Building Code 2016 Part 4; State fire-service NOC | Not researched | Alt cases hold 6–102 t of oil above its flash and fire points (HZ-11) | N | Y | Y | Fire-protection philosophy (detection, foam/water, separation distances) and NOC (OI-49) | Fire authority / fire consultant | VERIFY |
+| RC-14 | Noise Pollution (Regulation and Control) Rules 2000 | Not researched | Base cushion vent during charge (steam/N₂ blow-off) | ? | N | N | Ambient noise limits at the boundary; silencer need | RSPCB | VERIFY |
+| RC-15 | MNRE concentrated solar thermal (CST) support (RG-07) | Not researched (SP-01/02/12 not accessed) | Possible capital support for CST industrial heat including storage | ? | ? | ? | Current scheme status and eligibility of storage | MNRE / SNA (RRECL) | VERIFY |
+| RC-16 | Carbon Credit Trading Scheme / Energy Conservation Act 2001 (as amended 2022) | Snippet [SRC-63]. Secondary sources say CCTS Scope-2 reporting uses the CEA grid factor (0.710 tCO₂/MWh for FY 2024-25) | Only if the host plant is an obligated entity. The TES's auxiliary electricity (19–34 MWh/yr) and its fuel displacement would enter the plant inventory | ? | ? | ? | Obligated-entity status of the host; factor version to use | BEE / host | VERIFY |
+| RC-17 | Groundwater/water abstraction (CGWA guidelines) | Not researched | Base raw water ≈97 m³/yr, supplied by the host | N | N | N | Covered by the host plant's permission | Host | VERIFY |
+
+## 2 Design codes and standards (from P05 Standards_Register)
+
+| ID | Standard | Researched (found) | Why it may apply | B | A1 | A2 | Needs professional verification | Status |
+|---|---|---|---|---|---|---|---|---|
+| RC-18 | ASME BPVC Sec. VIII Div. 1 (ST-04) / IS 2825 (ST-06) | Not accessed (title and scope from secondary sources) | Base vessels at 25 bar(g)/230 °C. Alt-1 tank at 300 °C if API 650 does not cover it (DR-55 option b); Alt-2 tube headers | Y | ? | ? | Code selection, allowables (ASME II-D, OI-21), fatigue screening for daily cycling (HZ-15), PSV sizing (OI-41) | VERIFY |
+| RC-19 | API 650 incl. Annex M (ST-01) | Snippet [SRC-20]. Annex M covers > 93 °C up to 260 °C | Alt-1 TK-201 and TK-703 at 300 °C are **outside Annex M** (DR-55) | N | Y | Y | Choice of route for an atmospheric tank at 300 °C | VERIFY |
+| RC-20 | API 620 (ST-02) | Snippet [SRC-27]. ≤ 121 °C | Outside for all cases | N | N | N | Confirm exclusion | VERIFY |
+| RC-21 | IS 803 (ST-03) | Not accessed | Indian standard for vertical oil-storage tanks; temperature limit unknown | N | ? | ? | Scope and temperature limit | VERIFY |
+| RC-22 | ASME B31.3 / B31.1 (ST-07); B36.10M/B36.19M (ST-08) | Not accessed | Process piping in all cases; B31.1 only if RC-01 puts the base case inside a boiler boundary | Y | Y | Y | Code assignment; design pressure/temperature by line (Line_List) | VERIFY |
+| RC-23 | ASTM C680 / IS 14164 (ST-09) | Not accessed (method used in CALC-08) | Insulation heat-loss method and practice; personnel-protection surface temperature | Y | Y | Y | Edition and acceptance criteria | VERIFY |
+| RC-24 | Fire-safe valve type test (API 607 type, as noted in the P11 datasheets) | Not accessed | Isolation valves in hot-oil service | N | Y | Y | Specification of fire-tested valves | VERIFY |
+| RC-25 | Relief and depressuring (API 520/521 type, as noted in P11) | Not accessed | PSV/PVRV sizing for fire, blocked outlet, regulator failure, tube rupture and vacuum (HZ-03…HZ-05, HZ-20) | Y | Y | Y | Sizing in P14 (OI-41); acceptance by the code authority | VERIFY |
+| RC-26 | Lightning protection and earthing (IEC 62305 / IS equivalents) | Not researched | Tall vessels, elevated vents (oil vapour vent in Alt-1) | Y | Y | Y | Risk assessment and protection level | VERIFY |
+
+## 3 Summary
+
+- **26 items, all `VERIFY`.** Research depth: no primary legal text was opened in full. 9 items are at snippet level (RC-01/02/03/05/07/09/16/19/20); the rest are not researched or not accessed.
+- **Items that could change the design:**
+  - RC-01 and RC-02 for the base case. A gas-cushioned store may fall under the Boilers Act or SMPV(U), which would affect cost, approval time and the choice between cushion and other pressurisation (OI-29).
+  - RC-19 for Alt-1 (no clear tank code at 300 °C).
+  - RC-13 for both oil cases (fire protection).
+- **Correction found:** the Factories Act 1948 has been repealed by the OSH Code 2020 (in force 21 Nov 2025) (DR-66). P05 RG-04 and the P11 datasheet field "Standard to verify" (PK-601) still name the Factories Act. They are corrected by reference here, and the datasheets are to be updated in P14.
+
+**Sources:** SRC-17, SRC-18, SRC-19, SRC-20, SRC-21, SRC-27 (P05); SRC-55, SRC-58, SRC-59, SRC-62, SRC-63 (P13). See `01_registers/Source_Register.csv`.

@@ -1,0 +1,26 @@
+quantity,value,unit,T_K,P_Pa,source_id,data_type,validity_min,validity_max,note
+quartzite_cp,898.7,J/(kg*K),398.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,912.5,J/(kg*K),423.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,926.2,J/(kg*K),448.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,940.0,J/(kg*K),473.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,953.8,J/(kg*K),498.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,967.5,J/(kg*K),523.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,981.2,J/(kg*K),548.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,995.0,J/(kg*K),573.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1008.8,J/(kg*K),598.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1022.5,J/(kg*K),623.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1036.2,J/(kg*K),648.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1050.0,J/(kg*K),673.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1063.8,J/(kg*K),698.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1077.5,J/(kg*K),723.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1091.2,J/(kg*K),748.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1105.0,J/(kg*K),773.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1118.8,J/(kg*K),798.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_cp,1132.5,J/(kg*K),823.15,,SRC-28,correlation fitted to measured DSC data,398.15 K,823.15 K,cp[J/gK]=5.5e-4*T[C]+0.83
+quartzite_rho_particle,2500,kg/m3,,,SRC-28 (cites Xu et al. 2012),secondary literature value,,,ASSUMPTION A-036 rev; ±5% band
+quartzite_k,5.69,W/(m*K),,,SRC-28 (cites Xu et al. 2012),"secondary literature value, T not stated",,,screening only
+quartzite_cp_room,830,J/(kg*K),298.15,,SRC-28,secondary literature value,,,
+bed_void_fraction_drum,0.25,-,,,SRC-06,measured,,,"2:1 quartzite:sand, salt"
+bed_void_fraction_tank,0.22,-,,,SRC-06,measured,,,"as-built 2.3 MWh tank, salt"
+filler_particle_d_quartzite,0.019,m,,,SRC-06,specification,,,3/4 inch crushed
+filler_particle_sand,8x12 mesh,-,,,SRC-06,specification,,,approx 1.7-2.4 mm (mesh conversion to verify)

@@ -1,0 +1,583 @@
+{
+ "Base": {
+  "scenario": {
+   "charge": {
+    "period": "C",
+    "hours": 7.0,
+    "P_pumps_kW": 0.0,
+    "P_N2_kW": 0.0,
+    "P_IA_kW": 0.15972,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.0,
+    "P_makeup_kW": 0.03833901811873148,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 1.6980590181187316,
+    "N2_kg_h": 0.0,
+    "Q_loss_kW": 29.138604003334002
+   },
+   "hold": {
+    "period": "H2",
+    "hours": 8.0,
+    "P_pumps_kW": 0.0,
+    "P_N2_kW": 0.14177250699303165,
+    "P_IA_kW": 0.15972,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.0,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 1.8014925069930317,
+    "N2_kg_h": 0.4425038567841142,
+    "Q_loss_kW": 10.72590520432694
+   },
+   "discharge": {
+    "period": "D2",
+    "hours": 6.0,
+    "P_pumps_kW": 1.4963096057784613,
+    "P_N2_kW": 2.5747719808837237,
+    "P_IA_kW": 0.15972,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.0,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 5.730801586662185,
+    "N2_kg_h": 8.036442015776176,
+    "Q_loss_kW": 20.084638868962184
+   },
+   "discharge D1": {
+    "period": "D1",
+    "hours": 2.0,
+    "P_pumps_kW": 1.5812765657413552,
+    "P_N2_kW": 3.3342289821223408,
+    "P_IA_kW": 0.15972,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.0,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 6.575225547863696,
+    "N2_kg_h": 10.406877999717011,
+    "Q_loss_kW": 24.12479281444576
+   },
+   "hold H1": {
+    "period": "H1",
+    "hours": 1.0,
+    "P_pumps_kW": 0.0,
+    "P_N2_kW": 0.0786940228708599,
+    "P_IA_kW": 0.15972,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.0,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 1.73841402287086,
+    "N2_kg_h": 0.24562173135532106,
+    "Q_loss_kW": 13.671236429191945
+   }
+  },
+  "annual": {
+   "electricity_MWh": {
+    "pumps": 3.6421232298460438,
+    "N2_supply": 7.209220685503261,
+    "instrument_air": 1.3991472,
+    "controls_instr": 13.14,
+    "foundation_fans": 0.0,
+    "heat_tracing": 0.06,
+    "makeup_pumps": 0.08051193804933611,
+    "transfer_pump": 0.0,
+    "immersion_heaters": 0.0,
+    "total": 25.531003053398642
+   },
+   "N2_t": 22.501597985424688,
+   "N2_Nm3": 17992.641920218048,
+   "N2_cylinders_if_bottled": 2570.377417174007,
+   "IA_Nm3": 12719.52,
+   "E_N2_range_MWh": [
+    4.870177235874915,
+    10.44789623114251
+   ],
+   "E_ctrl_range_MWh": [
+    7.008,
+    26.28
+   ]
+  },
+  "peak": {
+   "coincident_kW": 9.831443164207101,
+   "connected_kW": 17.17306347318351,
+   "annual_average_kW": 2.914498065456466,
+   "peak_period_avg_kW": 6.575225547863696
+  },
+  "env": {
+   "thermal_loss_per_cycle_kWh": {
+    "vessels": 275.08519316183316,
+    "piping": 179.3605722068847,
+    "HX_casing": 16.0,
+    "vent": 48.21161080164768,
+    "total": 518.6573761703655
+   },
+   "thermal_loss_cold_day_kWh": 572.6737681700591,
+   "thermal_loss_annual_MWh": 172.32962496985968,
+   "idle_day_loss_kWh": 257.42172490384655,
+   "delivered_heat_annual_MWh": 4799.999999999909,
+   "loss_fraction_of_delivered": 0.03590200520205478,
+   "drive_losses_annual_MWh": 0.5281078683276761,
+   "CO2_t": 17.233427061044086,
+   "CO2_t_sens": 18.127012167913033,
+   "vent": {
+    "N2_t_yr": 21.845417713061536,
+    "steam_t_yr_noM4": 65.0155983620361,
+    "steam_t_yr_M4": 5.05119380493361,
+    "organic_t_yr": 0.0
+   }
+  },
+  "water": {
+   "DM_makeup_t_yr_M4": 8.051193804933611,
+   "DM_makeup_t_yr_noM4": 68.01559831775135,
+   "inspection_refill_t_yr": 69.26165577147715,
+   "DM_total_t_yr": 77.31284957641077,
+   "raw_water_m3_yr": 96.64106197051346,
+   "DM_reject_m3_yr": 19.328212394102692,
+   "CW_SC701_m3_yr": 37.5,
+   "chemicals_kg_yr": 10.0
+  },
+  "consumables": {},
+  "waste": {
+   "wastewater_t_yr": {
+    "sample_drain": 3.0000000000000657,
+    "inspection_drain": 69.26165577147715,
+    "DM_reject": 19.328212394102692
+   },
+   "insulation": {
+    "V_vessel_m3": 169.28963875011166,
+    "V_pipe_m3": 10.704662807841858,
+    "mass_total_t": 23.03927059941805,
+    "cladding_t": 1.4506174238124687,
+    "annual_repl_kg": 489.7977604646104
+   },
+   "maintenance_kg_yr": {
+    "strainer": 2,
+    "filters": 10,
+    "gaskets": 10,
+    "absorbents": 5,
+    "fines": 0,
+    "total": 27
+   }
+  },
+  "daily_cycle_kWh_el": 75.57202782134674,
+  "IA_Nm3h": 1.452,
+  "e_N2_kWh_kg": 0.32038705385159766,
+  "flash_fraction_210C": 0.21208931367034445,
+  "vessel_inventory_t": 69.26165577147715,
+  "stored_gas": {
+   "Vg_m3_range": [
+    20.735607958421,
+    39.14835366573931
+   ],
+   "p_bar_a": 23.19586170199737,
+   "E_iso_MJ_total": 284.30261292556946
+  }
+ },
+ "Alt-1": {
+  "scenario": {
+   "charge": {
+    "period": "C",
+    "hours": 7.0,
+    "P_pumps_kW": 7.291667706884786,
+    "P_N2_kW": 0.0,
+    "P_IA_kW": 0.15927999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 9.050947706884786,
+    "N2_kg_h": 0.0,
+    "Q_loss_kW": 21.761482495353206
+   },
+   "hold": {
+    "period": "H2",
+    "hours": 8.0,
+    "P_pumps_kW": 0.0,
+    "P_N2_kW": 0.05825937460054967,
+    "P_IA_kW": 0.15927999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 1.8175393746005497,
+    "N2_kg_h": 0.22768491836077315,
+    "Q_loss_kW": 7.318378877019938
+   },
+   "discharge": {
+    "period": "D2",
+    "hours": 6.0,
+    "P_pumps_kW": 0.936424369061339,
+    "P_N2_kW": 0.05825937460054967,
+    "P_IA_kW": 0.15927999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 2.7539637436618887,
+    "N2_kg_h": 0.22768491836077315,
+    "Q_loss_kW": 16.901205352679874
+   },
+   "discharge D1": {
+    "period": "D1",
+    "hours": 2.0,
+    "P_pumps_kW": 0.9592298623708879,
+    "P_N2_kW": 0.05825937460054967,
+    "P_IA_kW": 0.15927999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 2.776769236971438,
+    "N2_kg_h": 0.22768491836077315,
+    "Q_loss_kW": 20.7410447591614
+   },
+   "hold H1": {
+    "period": "H1",
+    "hours": 1.0,
+    "P_pumps_kW": 0.0,
+    "P_N2_kW": 0.05825937460054967,
+    "P_IA_kW": 0.15927999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 1.8175393746005497,
+    "N2_kg_h": 0.22768491836077315,
+    "Q_loss_kW": 9.60918256240579
+   }
+  },
+  "annual": {
+   "electricity_MWh": {
+    "pumps": 17.573603966190994,
+    "N2_supply": 0.329311114929607,
+    "instrument_air": 1.3952927999999998,
+    "controls_instr": 13.14,
+    "foundation_fans": 0.876,
+    "heat_tracing": 0.16106803609766782,
+    "makeup_pumps": 0.0,
+    "transfer_pump": 0.015,
+    "immersion_heaters": 0.0,
+    "total": 33.49027591721827
+   },
+   "N2_t": 1.2869890010342704,
+   "N2_Nm3": 1029.0972341550219,
+   "N2_cylinders_if_bottled": 147.01389059357456,
+   "IA_Nm3": 12684.479999999998,
+   "E_N2_range_MWh": [
+    0.1955284744894542,
+    0.5145486170775109
+   ],
+   "E_ctrl_range_MWh": [
+    7.008,
+    26.28
+   ]
+  },
+  "peak": {
+   "coincident_kW": 12.940345469263082,
+   "connected_kW": 32.404965352304025,
+   "annual_average_kW": 3.8230908581299397,
+   "peak_period_avg_kW": 9.050947706884786
+  },
+  "env": {
+   "thermal_loss_per_cycle_kWh": {
+    "vessels": 189.39130194078282,
+    "piping": 141.49070215599798,
+    "HX_casing": 24.0,
+    "vent": 0.0,
+    "total": 354.8820040967808
+   },
+   "thermal_loss_cold_day_kWh": 383.85601702167577,
+   "thermal_loss_annual_MWh": 117.88127227718535,
+   "idle_day_loss_kWh": 175.6410930484785,
+   "delivered_heat_annual_MWh": 4799.999999999909,
+   "loss_fraction_of_delivered": 0.024558598391080745,
+   "drive_losses_annual_MWh": 2.548172575097695,
+   "CO2_t": 22.605936244122333,
+   "CO2_t_sens": 23.77809590122497,
+   "vent": {
+    "N2_t_yr": 1.1611931085568719,
+    "T66_vapour_t_yr_no_condenser": 3.778724352545836,
+    "T66_vapour_t_yr_with_E701": 0.09028323535523965,
+    "T66_condensate_t_yr": 3.688441117190597
+   }
+  },
+  "water": {
+   "DM_total_t_yr": 0.0,
+   "CW_m3_yr": 0.0,
+   "note": "No process water; fire water and wash-down excluded (host plant)"
+  },
+  "consumables": {
+   "oil_inventory_t": 102.29321574707124,
+   "oil_degradation_t_yr": 1.0201996855583708,
+   "oil_makeup_t_yr_no_condenser": 4.79892403810435,
+   "oil_makeup_t_yr_with_E701_return": 1.1104829209136104,
+   "rho_T66_25C": 1005.0823970775875,
+   "rho_T66_300C": 808.3645251659,
+   "bund_m3_110pct_hot": 135.09470296090757
+  },
+  "waste": {
+   "wastewater_t_yr": {
+    "note": "none in normal operation; oily run-off from bund is hazardous waste (5.2)"
+   },
+   "spent_oil_t_yr": 4.708640802748968,
+   "spent_oil_t_yr_if_condensate_returned": 1.0201996855583708,
+   "insulation": {
+    "V_vessel_m3": 99.05044668521388,
+    "V_pipe_m3": 6.512003208103798,
+    "mass_total_t": 13.511993586344662,
+    "cladding_t": 0.7737166766540136,
+    "annual_repl_kg": 285.71420525997354
+   },
+   "maintenance_kg_yr": {
+    "strainer": 4,
+    "filters": 5,
+    "gaskets": 10,
+    "absorbents": 20,
+    "fines": 20,
+    "total": 59
+   }
+  },
+  "daily_cycle_kWh_el": 101.79180925551266,
+  "IA_Nm3h": 1.4479999999999997,
+  "e_N2_kWh_kg": 0.25587717895410206
+ },
+ "Alt-2": {
+  "scenario": {
+   "charge": {
+    "period": "C",
+    "hours": 7.0,
+    "P_pumps_kW": 0.0,
+    "P_N2_kW": 0.0,
+    "P_IA_kW": 0.11967999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 1.71968,
+    "N2_kg_h": 0.0,
+    "Q_loss_kW": 19.60015398619247
+   },
+   "hold": {
+    "period": "H2",
+    "hours": 8.0,
+    "P_pumps_kW": 0.0,
+    "P_N2_kW": 0.002665465969510763,
+    "P_IA_kW": 0.11967999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 1.7223454659695108,
+    "N2_kg_h": 0.01041697419209425,
+    "Q_loss_kW": 6.442062366844614
+   },
+   "discharge": {
+    "period": "D2",
+    "hours": 6.0,
+    "P_pumps_kW": 1.0681808858644022,
+    "P_N2_kW": 0.002665465969510763,
+    "P_IA_kW": 0.11967999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 2.790526351833913,
+    "N2_kg_h": 0.01041697419209425,
+    "Q_loss_kW": 17.27118695760989
+   },
+   "discharge D1": {
+    "period": "D1",
+    "hours": 2.0,
+    "P_pumps_kW": 1.0961719544608473,
+    "P_N2_kW": 0.002665465969510763,
+    "P_IA_kW": 0.11967999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 2.818517420430358,
+    "N2_kg_h": 0.01041697419209425,
+    "Q_loss_kW": 21.864761879200277
+   },
+   "hold H1": {
+    "period": "H1",
+    "hours": 1.0,
+    "P_pumps_kW": 0.0,
+    "P_N2_kW": 0.002665465969510763,
+    "P_IA_kW": 0.11967999999999998,
+    "P_controls_kW": 1.5,
+    "P_fan_kW": 0.1,
+    "P_makeup_kW": 0.0,
+    "P_tracing_kW": 0.0,
+    "P_total_kW": 1.7223454659695108,
+    "N2_kg_h": 0.01041697419209425,
+    "Q_loss_kW": 9.209947443776263
+   }
+  },
+  "annual": {
+   "electricity_MWh": {
+    "pumps": 2.5804287672324318,
+    "N2_supply": 0.015066546392659587,
+    "instrument_air": 1.0483967999999997,
+    "controls_instr": 13.14,
+    "foundation_fans": 0.876,
+    "heat_tracing": 0.1654808590044532,
+    "makeup_pumps": 0.0,
+    "transfer_pump": 0.015,
+    "immersion_heaters": 0.0,
+    "total": 17.840372972629545
+   },
+   "N2_t": 0.05888194662081274,
+   "N2_Nm3": 47.08295747706121,
+   "N2_cylinders_if_bottled": 6.726136782437315,
+   "IA_Nm3": 9530.88,
+   "E_N2_range_MWh": [
+    0.008945761920641629,
+    0.023541478738530602
+   ],
+   "E_ctrl_range_MWh": [
+    7.008,
+    26.28
+   ]
+  },
+  "peak": {
+   "coincident_kW": 4.836750954375188,
+   "connected_kW": 10.385795087983581,
+   "annual_average_kW": 2.0365722571494915,
+   "peak_period_avg_kW": 2.818517420430358
+  },
+  "env": {
+   "thermal_loss_per_cycle_kWh": {
+    "vessels": 171.21653816467463,
+    "piping": 148.84042438377003,
+    "HX_casing": 24.0,
+    "vent": 0.0,
+    "total": 344.05696254844463
+   },
+   "thermal_loss_cold_day_kWh": 372.45171762092485,
+   "thermal_loss_annual_MWh": 113.26670605681099,
+   "idle_day_loss_kWh": 154.60949680427075,
+   "delivered_heat_annual_MWh": 4799.999999999909,
+   "loss_fraction_of_delivered": 0.023597230428502737,
+   "drive_losses_annual_MWh": 0.3741621712487027,
+   "CO2_t": 12.042251756524944,
+   "CO2_t_sens": 12.666664810566976,
+   "vent": {
+    "N2_t_yr": 0.053126568445912896,
+    "T66_vapour_t_yr_no_condenser": 0.001783814647782092,
+    "T66_vapour_t_yr_with_E701": 0.001783814647782092,
+    "T66_condensate_t_yr": 0.0
+   }
+  },
+  "water": {
+   "DM_total_t_yr": 0.0,
+   "CW_m3_yr": 0.0,
+   "note": "No process water; fire water and wash-down excluded (host plant)"
+  },
+  "consumables": {
+   "oil_inventory_t": 6.342834446361026,
+   "oil_degradation_t_yr": 0.05768035238534341,
+   "oil_makeup_t_yr_no_condenser": 0.05946416703312343,
+   "oil_makeup_t_yr_with_E701_return": 0.0594641670331255,
+   "rho_T66_25C": 1005.0823970775875,
+   "rho_T66_300C": 808.3645251659,
+   "bund_m3_110pct_hot": 8.631152993218278
+  },
+  "waste": {
+   "wastewater_t_yr": {
+    "note": "none in normal operation; oily run-off from bund is hazardous waste (5.2)"
+   },
+   "spent_oil_t_yr": 0.05768035238534341,
+   "spent_oil_t_yr_if_condensate_returned": 0.05768035238534341,
+   "insulation": {
+    "V_vessel_m3": 96.30720000000001,
+    "V_pipe_m3": 6.690414254901162,
+    "mass_total_t": 13.18369462462735,
+    "cladding_t": 0.7318163930204621,
+    "annual_repl_kg": 278.31022035295626
+   },
+   "maintenance_kg_yr": {
+    "strainer": 2,
+    "filters": 5,
+    "gaskets": 10,
+    "absorbents": 20,
+    "fines": 0,
+    "total": 37
+   }
+  },
+  "daily_cycle_kWh_el": 49.91906214558979,
+  "IA_Nm3h": 1.0879999999999999,
+  "e_N2_kWh_kg": 0.25587717895410206
+ },
+ "assumptions": {
+  "N_cyc": 300,
+  "N_idle": 65,
+  "P_ctrl_kW": 1.5,
+  "P_ctrl_rng": [
+   0.8,
+   3.0
+  ],
+  "e_N2_kWh_Nm3": 0.32,
+  "e_N2_rng": [
+   0.19,
+   0.5
+  ],
+  "air_factor": 2.9,
+  "e_air_kWh_Nm3": 0.11,
+  "IA_bleed_Nm3h": 0.3,
+  "IA_leak": 0.2,
+  "stroke_L": 10.0,
+  "strokes_day": 2,
+  "rho_N2_n": 1.2506,
+  "idle_N2_frac_alt": 0.5,
+  "HT_days": 15,
+  "HT_duty": 0.6,
+  "HT_base_kW": 0.3,
+  "HT_base_h": 200,
+  "fan_avg_kW": 0.1,
+  "fan_rated_kW": 0.25,
+  "CW_m3h": 0.5,
+  "samp_h_day": 0.25,
+  "raw_per_DM": 1.25,
+  "chem_kg_yr": 10.0,
+  "ins_repl": 0.02,
+  "rho_ins": 128.0,
+  "clad_t": 0.0007,
+  "rho_al": 2700.0,
+  "maint": {
+   "Base": {
+    "strainer": 2,
+    "filters": 10,
+    "gaskets": 10,
+    "absorbents": 5,
+    "fines": 0
+   },
+   "Alt-1": {
+    "strainer": 4,
+    "filters": 5,
+    "gaskets": 10,
+    "absorbents": 20,
+    "fines": 20
+   },
+   "Alt-2": {
+    "strainer": 2,
+    "filters": 5,
+    "gaskets": 10,
+    "absorbents": 20,
+    "fines": 0
+   }
+  },
+  "insp_vessel_per_yr": 1.0,
+  "pipe_ins_t": 0.075,
+  "pipe_OD": 0.1143,
+  "EF": 0.675,
+  "EF_sens": 0.71,
+  "cyl_Nm3": 7.0,
+  "P704_kW": 0.1,
+  "P704_kgh": 10.0,
+  "P703_kW": 1.5,
+  "P703_h": 10.0
+ },
+ "units": "kW, kWh, MWh, t, Nm3 as keyed; annual = 300 cycles + 65 standby days"
+}

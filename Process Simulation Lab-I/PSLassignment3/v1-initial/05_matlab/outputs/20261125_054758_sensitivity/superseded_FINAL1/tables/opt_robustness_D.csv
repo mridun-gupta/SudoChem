@@ -1,0 +1,21 @@
+case,constraint,fraction_violated
+-,-,1
+D,CON-01,0
+D,CON-03,0
+D,CON-04,0
+D,CON-04b,0
+D,CON-05,0
+D,CON-06,0
+D,CON-07,0
+D,CON-08,0
+D,CON-09,0.655
+D,CON-10,0
+D,CON-11,0
+D,CON-12,0
+D,CON-13,0
+D,CON-14,0
+D,CON-15b,0
+D,CON-15c,0
+D,CON-16,0
+D,CON-16b,0
+D,ALL (P feasible),0.345

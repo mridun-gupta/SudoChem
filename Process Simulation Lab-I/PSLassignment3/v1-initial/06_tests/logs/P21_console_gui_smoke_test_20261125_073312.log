@@ -1,0 +1,7 @@
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/gui
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+GUI smoke test NOT RUN (Octave 8.4.0). Log: /home/claude/ENERGY025/05_matlab/outputs/gui_smoke/20261125_073518

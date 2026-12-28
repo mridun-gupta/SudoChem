@@ -1,0 +1,6 @@
+quantity,value,unit,T_K,P_Pa,source_id,data_type,validity_min,validity_max,note
+INR_per_USD,94.1997,INR/USD,,,SRC-22,official reference rate,,,FBIL 13 Nov 2026
+elec_energy_charge_large_industry,6.50,INR/kWh,,,SRC-23,secondary press,,,RERC FY2025-26; order not accessed
+elec_demand_charge_HT,300,INR/(kVA*month),,,SRC-23,third-party copy (conflict: 380),,,verify
+grid_CO2_factor,0.675,tCO2/MWh,,,SRC-21,official (CEA v22.0),,,FY2025-26
+CEPCI_2025_vs_2024,1.016,-,,,SRC-24,official ratio; absolute NOT ACCESSED,,,

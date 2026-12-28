@@ -1,0 +1,97 @@
+Eq ID,Register module,"Implementing location (file:line, src/)",P22b verdict,Note
+EQ-A5.1,material_balance.m,"material_balance.m:48-50,59-63",CONSISTENT,per-period tank and overall CV with accumulation
+EQ-A5.2a,energy_balance.m,energy_balance.m:38,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-A5.2b,equipment_sizing.m,"+hx/design.m:41,60",CONSISTENT,"A = NTU·Cmin/U (ε-NTU form, equivalent to Q = UAFΔT_lm)"
+EQ-A5.3,equipment_sizing.m,+hydraulics/pump_power.m:3; +hydraulics/pump_eval.m:23,CONSISTENT,P_hyd = Δp·Q_v ≡ ρgQ_vH; P_shaft = P_hyd/η_p
+EQ-A5.4,entropy_exergy.m,entropy_exergy.m:32,CONSISTENT,entropy_exergy.m:67 tank CV and :71 overall CV; sign Q into CV (loss enters +Q/Ta)
+EQ-A5.5a,entropy_exergy.m,entropy_exergy.m:32,CONSISTENT,"entropy_exergy.m:113; balance-form check :100,115"
+EQ-A5.5b,entropy_exergy.m,entropy_exergy.m:98-100,CONSISTENT,overall-CV exergy balance with accumulation
+EQ-A5.6a,equipment_sizing.m,+hx/design.m:60,CONSISTENT,A_req = NTU·Cmin/U_o
+EQ-A5.6b,equipment_sizing.m,+vessel/size_storage.m:29-35,CONSISTENT,V_working check only (CALC-07 CB.4); sizing uses mass route
+EQ-A7.12,validation_checks.m,material_balance.m:26; material_balance.m:75,CONSISTENT,"material_balance.m:63,72; Alt-1/2 medium term from flows not inventory state (P22b-08)"
+EQ-A8.15,energy_balance.m,energy_balance.m:12; energy_balance.m:38; energy_balance.m:106 …,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-A16.17,economics.m,+cost/compute.m:29-45,CONSISTENT,extended per EQ-C05
+EQ-A17.12,economics.m,+cost/compute.m:46-54,CONSISTENT,by-product BYP = 0
+EQ-S01,energy_balance.m,energy_balance.m:137; +vessel/size_storage.m:28-29,CONSISTENT,m[h(T_hot)−h(T_cold)] from EOS table
+EQ-S02,energy_balance.m,energy_balance.m:38,CONSISTENT,approximation not used (energy_balance.m:38 header)
+EQ-S03,energy_balance.m,—,NOT IMPLEMENTED IN CODE,error bound evaluated only in CALC-07 (0.19 %); not in code. Independent X-cpmid 0.193 %
+EQ-S04,energy_balance.m,equipment_sizing.m:368,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-S05,energy_balance.m,—,NOT APPLICABLE,no PCM case
+EQ-S06,energy_balance.m,energy_balance.m:7; energy_balance.m:38; energy_balance.m:51 …,CONSISTENT,energy_balance.m:56 E_nom = E_dis/[η(f_use − f_hold)]; E_use_cap = f_use·E_nom; but eb.E_use (l.95) = delivered — D22-03 symbol clash remains in code
+EQ-S07,energy_balance.m,energy_balance.m:100,CONSISTENT,η_st = E_dis/E_ch; η_rt = E_use(delivered)/E_ch
+EQ-V01,material_balance.m,material_balance.m:46-47; +cycle/run_cycle.m:236,CONSISTENT,zone masses updated per step
+EQ-V02,equipment_sizing.m,+vessel/size_storage.m:32,CONSISTENT,"V = M/ρ(T,p)"
+EQ-V03,equipment_sizing.m,equipment_sizing.m:353,CONSISTENT,+vessel/size_storage.m:35 V_gross = (V_hot + ΔV_ext)/(1 − f_ullage)
+EQ-V04,equipment_sizing.m,equipment_sizing.m:369,CONSISTENT,+vessel/size_storage.m:33
+EQ-V05,equipment_sizing.m,+vessel/size_storage.m:41,CONSISTENT,"P_bottom = P_design_g + ρ_c g H (design basis, full height, cold density)"
+EQ-V06,input_validation.m,+vessel/size_storage.m:26; equipment_sizing.m:136,DEVIATION,"p_op = psat(T_hot+ΔT_sub) satisfies EQ-V06 by construction; T_sat_op assigned, not computed (D22-08 confirmed)"
+EQ-V07,material_balance.m,material_balance.m:26; +cycle/build.m:14; +cycle/gas_state.m:3 …,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-V08,material_balance.m,material_balance.m:26,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-V09,equipment_sizing.m,—,NOT IMPLEMENTED IN CODE,no cool-down vacuum check found in src (grep 'vacuum': none); register maps to equipment_sizing.m
+EQ-V10,equipment_sizing.m,equipment_sizing.m:359; equipment_sizing.m:360; +vessel/size_storage.m:8 …,CONSISTENT,+vessel/size_storage.m:42 UG-27(c)(1) form; head :43 UG-32(d) 2:1 form
+EQ-H01,equipment_sizing.m,+hydraulics/seg_dp.m:9-10,CONSISTENT,v = ṁ/(ρA)
+EQ-H02,equipment_sizing.m,+hydraulics/seg_dp.m:10,CONSISTENT,
+EQ-H03,equipment_sizing.m,+hydraulics/friction.m:8,CONSISTENT,Re < 2300
+EQ-H04,equipment_sizing.m,"+hydraulics/friction.m:10,12-20",CONSISTENT,"Colebrook (Newton on 1/√f, |Δx|<1e-12) for Re ≥ 4000 — matches register; P23 overlay text 'Churchill all-regime' is WRONG (D22-05 reopened as P22b-03)"
+EQ-H05,equipment_sizing.m,"+hydraulics/friction.m:10,28",CONSISTENT,Haaland as check value f_check
+EQ-H06,equipment_sizing.m,"+hydraulics/friction.m:9,32-35",CONSISTENT,"Churchill only 2300–4000, flagged 'TRANSITIONAL'; Alt-2 register helper circuit.m:140 uses Colebrook in 2300–4000 without the flag"
+EQ-H07,equipment_sizing.m,+hydraulics/seg_dp.m:12,CONSISTENT,
+EQ-H08,equipment_sizing.m,+hydraulics/kfit.m:10,CONSISTENT,3-K (Darby) with D in inches; KFIX table for entrance/exit/tee branch
+EQ-H09,equipment_sizing.m,"+hydraulics/seg_dp.m:17; +hydraulics/circuit.m:51,70",CONSISTENT,lines ρgΔz; vessel column with mean density
+EQ-H10,equipment_sizing.m,"+hydraulics/circuit.m:48,67,93,121",CONSISTENT,Q²-scaled HX/strainer; Alt-1/2 HX ×(μ/μ_ref)^0.2 (undocumented in register)
+EQ-H11,equipment_sizing.m,+hydraulics/circuit.m:131-134,CONSISTENT,Ergun with Re_p = ρud/(μ(1−ε)); validity for bimodal bed not established (OI-28)
+EQ-H12,equipment_sizing.m,+hydraulics/system_curve.m:9,CONSISTENT,
+EQ-H13,equipment_sizing.m,+hydraulics/circuit.m:108; +hydraulics/pump_eval.m:11,CONSISTENT,H = Δp_loop/(ρ_s g) on closed loop (velocity-head terms cancel)
+EQ-H14,equipment_sizing.m,+hydraulics/pump_eval.m:22-25,CONSISTENT,"H_r = 1.10·H_max; P_shaft at (Q_max, H_r); P_in = P_shaft(normal)/η_m; IEC ≥ SF·P_shaft"
+EQ-H15,equipment_sizing.m,+hydraulics/pump_eval.m:24; +hydraulics/circuit.m:53,CONSISTENT,NPSHa = (p_suction − p_v)/(ρg) + v²/2g; strainer on suction side
+EQ-L01,equipment_sizing.m,equipment_sizing.m:49,CONSISTENT,"+thermal/surface.m:30 (cyl), :32 (plane, heads use one area for conduction and convection — small underestimate)"
+EQ-L02,equipment_sizing.m,+thermal/surface.m:38,CONSISTENT,"radiation as εσA(Ts⁴−Tsur⁴), Tsur = Ta − ΔT_sky for 'hup'"
+EQ-L03,equipment_sizing.m,"+thermal/surface.m:18,37-38",CONSISTENT,Ts by fzero (TolX 1e-10); wall steel resistance neglected (stated in CALC-08)
+EQ-L04,equipment_sizing.m,+thermal/h_conv.m:2,CONSISTENT,+thermal/h_conv.m:16
+EQ-L05,equipment_sizing.m,+thermal/h_conv.m:34,CONSISTENT,
+EQ-L06,equipment_sizing.m,+thermal/h_conv.m:36,CONSISTENT,
+EQ-L07,equipment_sizing.m,+thermal/h_conv.m:21,CONSISTENT,range flag Ra<1e4 or >1e11
+EQ-L08,equipment_sizing.m,+thermal/h_conv.m:40,CONSISTENT,"n = 3, assisting"
+EQ-L09,equipment_sizing.m,equipment_sizing.m:374; +thermal/foundation.m:2,CONSISTENT,+thermal/foundation.m:6 S = 2D disk shape factor
+EQ-L10,equipment_sizing.m,+thermal/case_loss.m:13,CONSISTENT,f_tb × body
+EQ-L11,energy_balance.m,energy_balance.m:38,CONSISTENT,+thermal/cooldown.m:16 ode45 RelTol 1e-8
+EQ-X01,equipment_sizing.m,+hx/lmtd.m:4-7,CONSISTENT,temperature-cross error; arithmetic mean if |ΔT1−ΔT2| ≤ 1e-9·max (register: 1e-6 K)
+EQ-X02,equipment_sizing.m,"+hx/design.m:22,36",CONSISTENT,"F = NTU_cf/NTU_N (ε-NTU route, EQ-X05)"
+EQ-X03,equipment_sizing.m,+hx/effectiveness.m:6,CONSISTENT,
+EQ-X04,equipment_sizing.m,+hx/design.m:47,CONSISTENT,outside-area referenced incl. wall ln term and both fouling factors
+EQ-T01,energy_balance.m,energy_balance.m:39; +cycle/build.m:14,DEVIATION,"Register: Schumann two-phase PDE. Code: two well-mixed zones with approach δ (+cycle/build.m:2-5,14). Not implemented as registered"
+EQ-T02,energy_balance.m,—,NOT IMPLEMENTED IN CODE,Wakao–Kaguei h_v not found; Alt-1 uses a fixed zone approach δ (+cycle/build.m:14)
+EQ-T03,energy_balance.m,+cycle/build.m:14,DEVIATION,Register: 1-D multi-node stratified tank. Code: two well-mixed zones (+cycle/build.m:4-5). Not implemented as registered; f_use is an input
+EQ-T04,energy_balance.m,+cycle/build.m:14,DEVIATION,Register: per-segment two-node HTF↔concrete. Code: zone model with internal approach (entropy_exergy.m:126 note); not verified as registered
+EQ-E01,entropy_exergy.m,"entropy_exergy.m:67,71",CONSISTENT,transient form with ΔS of CV
+EQ-E02,entropy_exergy.m,property_models.m:35; property_models.m:39,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-E03,entropy_exergy.m,"+cycle/run_cycle.m (sg_hxd, sg_tank_loss, sg_line_loss accumulators); entropy_exergy.m:72-74",CONSISTENT,"by source; Q_loss booked at T_a (27 °C), dead state 25 °C"
+EQ-E04,entropy_exergy.m,+cycle/run_cycle.m (sg_friction); entropy_exergy.m:73,CONSISTENT,friction dissipation at tank temperature
+EQ-E05,entropy_exergy.m,entropy_exergy.m:128-132,CONSISTENT,"two-parcel adiabatic mixing of the transition-zone mass; reported separately (ex.strat), not in XD_total"
+EQ-E06,entropy_exergy.m,property_models.m:39,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-E07,entropy_exergy.m,—,NOT APPLICABLE,"∫ form/EOS used instead (entropy_exergy.m:48 Xs from tabulated h, s) — correct per register condition"
+EQ-E08,entropy_exergy.m,"entropy_exergy.m:88,98",CONSISTENT,heat exergy Q(1−T0/Ta); W_el as pure exergy
+EQ-E09,entropy_exergy.m,entropy_exergy.m:121-122,CONSISTENT,"η_ex,KPI = X_use/(X_ch + W_el)"
+EQ-X10,entropy_exergy.m,entropy_exergy.m:97-100,CONSISTENT,
+EQ-C01,economics.m,+cost/compute.m:10,CONSISTENT,CEPCI ratio × LF × FX
+EQ-C02,economics.m,—,NOT IMPLEMENTED IN CODE,no capacity scaling in code; correlations C = a + bSⁿ (EQ-C07) used instead
+EQ-C03,economics.m,+cost/crf.m:3,CONSISTENT,with i → 0 guard
+EQ-C04,economics.m,+cost/compute.m:57-59,CONSISTENT,"denominator E_use_cycle (= delivered 16 MWh, eb.E_use energy_balance.m:95) — D22-03 naming persists in code"
+EQ-C05,economics.m,+cost/compute.m:29-45,CONSISTENT,explicit C(1)…C(18) lines
+EQ-C06,economics.m,+cost/compute.m:46-54,CONSISTENT,V(1..9) + F(1..6); downtime cost as memo MEMO_DT only (not in OPEX)
+EQ-B01,energy_balance.m,energy_balance.m:39; +cycle/build.m:14; +cycle/run_cycle.m:15,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-B02,material_balance.m,material_balance.m:26,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-B03,utilities_model.m,energy_balance.m:39; utilities_model.m:36; +cycle/run_cycle.m:15,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-X05,equipment_sizing.m,+hx/effectiveness.m:7-12; +hx/design.m:20-23,CONSISTENT,
+EQ-X06,equipment_sizing.m,+hx/tube_side.m:6-9,CONSISTENT,Petukhov f; Gnielinski; ΔP Np(fL/d+4)ρv²/2. Independently re-derived: ΔP within 0.11 % (X22-HX-dP)
+EQ-X07,equipment_sizing.m,+hx/shell_side.m:6-12,CONSISTENT,Kern; De constant 0.907 (= exact triangular-pitch derivation; some texts print 0.917); μ_w correction omitted
+EQ-X08,equipment_sizing.m,equipment_sizing.m:336,CONSISTENT,Kv = Q√(SG/ΔP)
+EQ-U01,utilities_model.m,utilities_model.m:36,TAG LOCATED — BODY NOT REVIEWED IN P22b,
+EQ-U02,utilities_model.m,utilities_model.m:80,CONSISTENT,
+EQ-U03,utilities_model.m,utilities_model.m:164,CONSISTENT,
+EQ-U04,utilities_model.m,utilities_model.m:168,CONSISTENT,E (MWh) × EF (t/MWh)
+EQ-U05,utilities_model.m,—,NOT IMPLEMENTED IN CODE,flash fraction not found in src (grep x_flash/h_fg: none)
+EQ-C07,economics.m,+cost/compute.m:23,CONSISTENT,
+EQ-C08,economics.m,"+cost/compute.m:10,23",CONSISTENT,
+EQ-C09,economics.m,+cost/compute.m:30-40,CONSISTENT,
+EQ-C10,economics.m,+cost/compute.m:58-59,CONSISTENT,(FCI·CRF + OPEX)/(E_use·N·A·1000); independently re-derived (X22-LCOH)

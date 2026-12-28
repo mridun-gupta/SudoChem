@@ -1,0 +1,15 @@
+Stream ID,Description,Phase / state,Composition / material,Mass flow kg/s,T K,T °C,P Pa(a),ρ kg/m³,"Energy flow W (rel. T0,P0)","Entropy flow W/K (rel. T0,P0)",Exergy flow W
+S-101,Hot medium from heat source (charge supply),"liquid, subcooled 10.5 K",water (IAPWS-95),8.86425,483.150,210.00,2341176,853.06,7.02825e+06,18230.5,1.59282e+06
+S-103,Hot medium entering storage (charge),"liquid, subcooled 10.3 K",water (IAPWS-95),8.86425,482.887,209.74,2319586,853.38,7.01743e+06,18208.6,1.58855e+06
+S-104,Cold medium leaving storage (charge return),"liquid, subcooled 70.6 K",water (IAPWS-95),8.86425,422.523,149.37,2319586,918.64,4.65996e+06,12996.5,785052
+S-102,Cold medium returned to heat source,"liquid, subcooled 70.8 K",water (IAPWS-95),8.86425,422.349,149.20,2319586,918.80,4.65334e+06,12980.8,783104
+R-401,Min-flow recirculation (0 at rated flow),no flow at rated duty (opens at < 30 % flow),,0,,,,,0,0,0
+V-702,Vent gas after vent valve (N₂ + vapour),"gas, y_vap = 0.822 (mole)",N₂ 72.82 kg + H₂O vapour 216.72 kg,0.0114896,440.239,167.09,101325,,23704.9,66.4001,3907.73
+M-704,Medium make-up,liquid,water (IAPWS-95),0.00262406,298.150,25.00,2319586,998.05,5.3854,-0.00150852,5.83516
+W-703,Drain: sampling / degraded medium,liquid,water (IAPWS-95),0.000115741,422.640,149.49,101325,918.53,60.8452,0.169696,10.2504
+E-501,Pump electricity (P-201; Alt-1 also P-101),electricity,—,0,,,,,0,0,0
+E-502,Heat-tracing electricity,electricity — 0 at mean ambient (thermostat off; lines stay ≥ 20 °C),—,0,,,,,0,0,0
+L-701a,Heat loss — storage vessel(s),heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,11699.7,38.9794,77.9589
+L-701b,Heat loss — piping (flowing + idle-line restart),heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,17438.9,58.1007,116.201
+L-701c,Heat loss — HX-D casing,heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,0,0,0
+L-701d,Heat loss — motors and VFDs,heat to ambient at T_b = 27 °C,—,0,300.150,27.00,,,0,0,0

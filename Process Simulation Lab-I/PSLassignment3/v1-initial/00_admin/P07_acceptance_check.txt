@@ -1,0 +1,6 @@
+PASS nominal vs usable energy distinguished (all 3 cases)
+PASS mass/energy via integral compared with constant-cₚ (base +0.19 % at T_mean; Alt-1 −0.13 % at T_mean, −12.8 % with room-temperature cₚ; Alt-2 −2.2 % with the 200 °C value)
+PASS volume components itemised (active, margin, dead zone, external loop, expansion, ullage; bed, plenums, expansion, ullage; modules, oil inventory, expansion tank)
+PASS geometry options tabulated with constraints and selection rule; pressure classification per case with standard family and scope gaps
+PASS independent check: 12/12 within stated tolerance
+NOTE RTM rows owned by P07 updated: 44

@@ -1,0 +1,145 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+IV-01,invalid input,PASS,"",0.040,Octave 8.4.0
+IV-02,invalid input,PASS,"",0.024,Octave 8.4.0
+IV-03,invalid input,PASS,"",0.037,Octave 8.4.0
+IV-04,invalid input,PASS,"",0.066,Octave 8.4.0
+IV-05,invalid input,PASS,"",0.018,Octave 8.4.0
+IV-06,invalid input,PASS,"",0.012,Octave 8.4.0
+IV-08,invalid input,PASS,"",0.041,Octave 8.4.0
+IV-11,invalid input,PASS,"",0.078,Octave 8.4.0
+IV-12,invalid input,PASS,"",0.043,Octave 8.4.0
+IV-13,invalid input,PASS,"",0.018,Octave 8.4.0
+L-01,layout,PASS,"",0.002,Octave 8.4.0
+L-02,layout,PASS,"",0.002,Octave 8.4.0
+L-03-input_validation,layout,PASS,"",0.010,Octave 8.4.0
+L-03-property_models,layout,PASS,"",0.010,Octave 8.4.0
+L-03-material_balance,layout,PASS,"",0.009,Octave 8.4.0
+L-03-energy_balance,layout,PASS,"",0.009,Octave 8.4.0
+L-03-entropy_exergy,layout,PASS,"",0.010,Octave 8.4.0
+L-03-equipment_sizing,layout,PASS,"",0.010,Octave 8.4.0
+L-03-utilities_model,layout,PASS,"",0.009,Octave 8.4.0
+L-03-control_logic,layout,PASS,"",0.009,Octave 8.4.0
+L-03-economics,layout,PASS,"",0.010,Octave 8.4.0
+L-03-sensitivity_optimisation,layout,PASS,"",0.010,Octave 8.4.0
+L-03-validation_checks,layout,PASS,"",0.010,Octave 8.4.0
+L-03-reporting_plots,layout,PASS,"",0.010,Octave 8.4.0
+L-03-main,layout,PASS,"",0.010,Octave 8.4.0
+L-06-input_validation,layout,PASS,"",0.001,Octave 8.4.0
+L-06-property_models,layout,PASS,"",0.001,Octave 8.4.0
+L-06-material_balance,layout,PASS,"",0.001,Octave 8.4.0
+L-06-energy_balance,layout,PASS,"",0.001,Octave 8.4.0
+L-06-entropy_exergy,layout,PASS,"",0.001,Octave 8.4.0
+L-06-equipment_sizing,layout,PASS,"",0.001,Octave 8.4.0
+L-06-utilities_model,layout,PASS,"",0.001,Octave 8.4.0
+L-06-control_logic,layout,PASS,"",0.001,Octave 8.4.0
+L-06-economics,layout,PASS,"",0.001,Octave 8.4.0
+L-06-sensitivity_optimisation,layout,PASS,"",0.001,Octave 8.4.0
+L-06-validation_checks,layout,PASS,"",0.001,Octave 8.4.0
+L-06-reporting_plots,layout,PASS,"",0.001,Octave 8.4.0
+L-06-main,layout,PASS,"",0.001,Octave 8.4.0
+L-05,layout,PASS,"",0.147,Octave 8.4.0
+LT-03,limiting,PASS,"",1.552,Octave 8.4.0
+LT-13,limiting,PASS,"",0.001,Octave 8.4.0
+LT-14,limiting,PASS,"",0.002,Octave 8.4.0
+LT-04,limiting,PASS,"",1008.294,Octave 8.4.0
+LT-05,limiting,PASS,"",0.000,Octave 8.4.0
+LT-15,limiting,PASS,"",0.001,Octave 8.4.0
+UT-EB-01,unit,PASS,"",0.001,Octave 8.4.0
+UT-EB-02,unit,PASS,"",0.001,Octave 8.4.0
+UT-MB-01,unit,PASS,"",0.000,Octave 8.4.0
+CT-01,control,PASS,"",3.069,Octave 8.4.0
+CT-02,control,PASS,"",2.348,Octave 8.4.0
+CT-03,control,PASS,"",111.326,Octave 8.4.0
+CT-04,control,PASS,"",24.251,Octave 8.4.0
+CT-05,control,PASS,"",5.165,Octave 8.4.0
+CT-06,control,PASS,"",6.758,Octave 8.4.0
+CT-07,control,PASS,"",16.792,Octave 8.4.0
+CT-08,control,PASS,"",6.530,Octave 8.4.0
+CT-09,control,FAIL,"ENERGY025:tf:controlFail: alarm FALL-201: expected raised <= 15 s after injection, actual not raised | interlock IL-07: expected activated, actual not activated | final state: expected S4, actual S6b | elem_pos P-201A: expected P-201A <= 0 by t_inj + 60 s, actual max 1 / min 1",7.020,Octave 8.4.0
+CT-10,control,PASS,"",6.828,Octave 8.4.0
+CT-11,control,PASS,"",1.237,Octave 8.4.0
+CT-12,control,PASS,"",4.452,Octave 8.4.0
+CT-13,control,PASS,"",8.784,Octave 8.4.0
+CT-14,control,PASS,"",5.786,Octave 8.4.0
+CT-15,control,PASS,"",22.696,Octave 8.4.0
+CT-16,control,PASS,"",107.824,Octave 8.4.0
+CT-17,control,PASS,"",17.120,Octave 8.4.0
+CT-18,control,PASS,"",51.573,Octave 8.4.0
+CT-19,control,PASS,"",105.581,Octave 8.4.0
+CT-20,control,PASS,"",10.516,Octave 8.4.0
+CT-21,control,PASS,"",2.719,Octave 8.4.0
+CT-22,control,PASS,"",2.929,Octave 8.4.0
+CT-23,control,PASS,"",8.626,Octave 8.4.0
+CT-24,control,PASS,"",75.046,Octave 8.4.0
+CT-25,control,PASS,"",1.376,Octave 8.4.0
+LT-01,limiting,PASS,"",2.567,Octave 8.4.0
+LT-02a,limiting,PASS,"",2.844,Octave 8.4.0
+LT-02b,limiting,PASS,"",3.046,Octave 8.4.0
+LT-02c,limiting,PASS,"",3.115,Octave 8.4.0
+LT-06,limiting,PASS,"",0.001,Octave 8.4.0
+LT-07,limiting,PASS,"",0.000,Octave 8.4.0
+LT-08,limiting,PASS,"",0.000,Octave 8.4.0
+LT-09,limiting,PASS,"",0.000,Octave 8.4.0
+LT-10,limiting,PASS,"",0.000,Octave 8.4.0
+LT-11,limiting,PASS,"",2.336,Octave 8.4.0
+LT-12,limiting,PASS,"",2.422,Octave 8.4.0
+LT-16,limiting,PASS,"",0.021,Octave 8.4.0
+RG-A-P19,regression,PASS,"",163.534,Octave 8.4.0
+RG-A-P19-FX,regression,PASS,"",0.006,Octave 8.4.0
+RG-B-P19,regression,PASS,"",900.819,Octave 8.4.0
+RG-B-P19-FX,regression,PASS,"",0.003,Octave 8.4.0
+RG-C-P19,regression,PASS,"",778.888,Octave 8.4.0
+RG-C-P19-FX,regression,PASS,"",0.003,Octave 8.4.0
+RG-D-P19,regression,PASS,"",358.292,Octave 8.4.0
+RG-D-P19-FX,regression,PASS,"",0.002,Octave 8.4.0
+UT-ES-01,unit,PASS,"",4.539,Octave 8.4.0
+UT-ES-02,unit,PASS,"",0.001,Octave 8.4.0
+UT-ES-03,unit,PASS,"",0.001,Octave 8.4.0
+UT-ES-04,unit,PASS,"",0.003,Octave 8.4.0
+UT-ES-05,unit,PASS,"",0.000,Octave 8.4.0
+UT-ES-06,unit,PASS,"",0.008,Octave 8.4.0
+UT-ES-07,unit,PASS,"",0.944,Octave 8.4.0
+UT-ES-08,unit,PASS,"",0.049,Octave 8.4.0
+UT-ES-09,unit,PASS,"",9.496,Octave 8.4.0
+UT-ES-10,unit,PASS,"",0.001,Octave 8.4.0
+UT-ES-11,unit,PASS,"",0.000,Octave 8.4.0
+UT-CO-01,unit,PASS,"",0.019,Octave 8.4.0
+UT-CO-02,unit,PASS,"",0.007,Octave 8.4.0
+UT-CL-01,unit,PASS,"",0.050,Octave 8.4.0
+UT-VC-01-A,validation,PASS,"",0.314,Octave 8.4.0
+UT-VC-01-B,validation,PASS,"",0.311,Octave 8.4.0
+UT-VC-01-C,validation,PASS,"",0.308,Octave 8.4.0
+UT-VC-01-D,validation,PASS,"",0.308,Octave 8.4.0
+UT-VC-02,validation,PASS,"",0.023,Octave 8.4.0
+TS-RNG-01,p20-unit,PASS,"",0.034,Octave 8.4.0
+TS-LHS-01,p20-unit,PASS,"",0.007,Octave 8.4.0
+TS-RK-01,p20-unit,PASS,"",0.000,Octave 8.4.0
+TS-PRCC-01,p20-unit,PASS,"",0.009,Octave 8.4.0
+MA-03,p20-unit,PASS,"",0.004,Octave 8.4.0
+MA-01,p20-integration,PASS,"",105.654,Octave 8.4.0
+MA-02,p20-integration,PASS,"",54.828,Octave 8.4.0
+MA-04,p20-integration,PASS,"",0.008,Octave 8.4.0
+MA-05,p20-integration,PASS,"",54.912,Octave 8.4.0
+TS-EV-01,p20-integration,FAIL,"ENERGY025:tf:notClose: TS-EV-01 LCOH_T: model NaN vs expected 12.2012797832 (rel tol 1e-12)",0.042,Octave 8.4.0
+TS-EV-02,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-EV-02 t_ins ↑ must lower heat loss",0.008,Octave 8.4.0
+TS-EV-03,p20-integration,PASS,"",0.001,Octave 8.4.0
+TS-CON-01,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-CON-01 anchor not feasible",0.008,Octave 8.4.0
+TS-CON-02,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-CON-02 24 bar: ",0.008,Octave 8.4.0
+TS-OAT-01,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-OAT-01 sweep should contain feasible and infeasible points",0.220,Octave 8.4.0
+TS-M1-01,p20-integration,FAIL,"ENERGY025:tf:assertFailed: TS-M1-01 fixed-seed M-1 not reproducible",0.985,Octave 8.4.0
+TS-OPT-01,p20-integration,FAIL,"Octave:index-out-of-bounds: y(1): out of bound 0 (dimensions are 1x0)",4.602,Octave 8.4.0
+TS-REP-01,p20-integration,PASS,"",0.011,Octave 8.4.0
+RG-A-P18,regression,PASS,"",0.274,Octave 8.4.0
+RG-B-P18,regression,PASS,"",0.269,Octave 8.4.0
+RG-C-P18,regression,PASS,"",0.268,Octave 8.4.0
+RG-D-P18,regression,PASS,"",0.269,Octave 8.4.0
+UT-UN-01,unit,PASS,"",0.001,Octave 8.4.0
+UT-UN-02,unit,PASS,"",0.001,Octave 8.4.0
+UT-IO-01,unit,PASS,"",0.080,Octave 8.4.0
+UT-IO-02,unit,PASS,"",0.005,Octave 8.4.0
+UT-IO-03,unit,PASS,"",0.002,Octave 8.4.0
+UT-PR-01,unit,PASS,"",1.537,Octave 8.4.0
+UT-PR-02,unit,PASS,"",0.067,Octave 8.4.0
+UT-PR-03,unit,PASS,"",0.001,Octave 8.4.0
+UT-PR-04,unit,PASS,"",0.196,Octave 8.4.0
+UT-PR-05,unit,PASS,"",0.001,Octave 8.4.0

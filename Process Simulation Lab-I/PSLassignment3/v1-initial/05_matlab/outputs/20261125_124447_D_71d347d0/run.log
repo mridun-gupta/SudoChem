@@ -1,0 +1,16 @@
+2026-11-25T12:44:47 | INFO  | main | ENERGY-025 main: case D, config /home/claude/ENERGY025/05_matlab/config/case_D.json (sha256 71d347d0035c), Octave 8.4.0
+2026-11-25T12:44:47 | INFO  | main | run folder /home/claude/ENERGY025/05_matlab/outputs/20261125_124447_D_71d347d0
+2026-11-25T12:44:47 | INFO  | input_validation | Alt-2: 25 assumed-data items, 0 warnings
+2026-11-25T12:44:48 | WARN  | property_models | Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r). (ENERGY025:property_models:extrapolated)
+2026-11-25T12:44:49 | INFO  | equipment_sizing | storage: E_nom 22.163 MWh, V_gross 255.3 m3
+2026-11-25T12:44:52 | INFO  | equipment_sizing | heat loss: t_ins 0.400 m (economic), Q 10.14 kW at case ambient
+2026-11-25T12:47:47 | INFO  | energy_balance | cycle pass 1: 170 s, converged yes, steps not converged 0, E_use 16.000 MWh, closure 8.94e-10
+2026-11-25T12:47:47 | INFO  | equipment_sizing | E-201 pass 1: A 120.91 m2, storage-side ΔP 25.737 kPa
+2026-11-25T12:50:45 | INFO  | energy_balance | cycle pass 2: 173 s, converged yes, steps not converged 0, E_use 16.000 MWh, closure 8.94e-10
+2026-11-25T12:50:45 | INFO  | equipment_sizing | E-201 pass 2: A 120.91 m2, storage-side ΔP 25.737 kPa
+2026-11-25T12:50:45 | INFO  | main | E-201 ΔP fixed point: |Δ| 0.00145 Pa after 2 passes (tolerance 100 Pa) — converged
+2026-11-25T12:50:45 | INFO  | economics | FCI 16.26 INR crore, OPEX 45.24 INR lakh/yr, LCOH 4.920 INR/kWh_th (Towler LF), 2.185 (LF_cal)
+2026-11-25T12:50:45 | INFO  | main | scenarios/sensitivity: no studies requested (run sensitivity_optimisation('all', ...) for the plan)
+2026-11-25T12:50:45 | INFO  | validation_checks | validation: n=56, n_pass=56, n_fail_error=0, n_fail_warning=0, n_not_run=0, verdict=PASS
+2026-11-25T12:50:47 | INFO  | reporting_plots | 24 files written; figures: NOT RUN (Render false)
+2026-11-25T12:50:47 | INFO  | main | status COMPLETE_WITH_WARNINGS; outputs in /home/claude/ENERGY025/05_matlab/outputs/20261125_124447_D_71d347d0

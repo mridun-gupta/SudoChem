@@ -1,0 +1,4 @@
+k_multiplier,Q_shell_W,Q_roof_W,Q_floor_proxy_W,Q_walls_roof_W,Q_total_with_floor_W,ratio_to_measured_20kW,ratio_to_predicted_12kW
+1.00,4560.1,598.8,501.4,5158.9,5660.3,0.2830,0.4717
+1.25,5673.6,744.5,501.4,6418.1,6919.5,0.3460,0.5766
+1.50,6777.0,888.8,501.4,7665.8,8167.2,0.4084,0.6806

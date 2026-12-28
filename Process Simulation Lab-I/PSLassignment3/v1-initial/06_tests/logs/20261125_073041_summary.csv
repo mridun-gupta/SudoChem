@@ -1,0 +1,13 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+GM-01,gui-model,PASS,"",0.009,Octave 8.4.0
+GM-02,gui-model,FAIL,"Octave:nonconformant-args: =: nonconformant arguments (op1 is 1x1, op2 is 5x1)",0.072,Octave 8.4.0
+GM-03,gui-model,FAIL,"Octave:nonconformant-args: =: nonconformant arguments (op1 is 1x1, op2 is 5x1)",0.057,Octave 8.4.0
+GM-04,gui-model,FAIL,"Octave:nonconformant-args: =: nonconformant arguments (op1 is 1x1, op2 is 5x1)",0.054,Octave 8.4.0
+GM-05,gui-model,FAIL,"Octave:nonconformant-args: =: nonconformant arguments (op1 is 1x1, op2 is 5x1)",0.044,Octave 8.4.0
+GM-06,gui-model,FAIL,"Octave:nonconformant-args: =: nonconformant arguments (op1 is 1x1, op2 is 5x1)",1.520,Octave 8.4.0
+GM-07,gui-model,FAIL,"Octave:nonconformant-args: =: nonconformant arguments (op1 is 1x1, op2 is 5x1)",0.058,Octave 8.4.0
+GM-08,gui-model,PASS,"",3.425,Octave 8.4.0
+GM-09,gui-model,PASS,"",2.467,Octave 8.4.0
+GM-10,gui-model,PASS,"",4.545,Octave 8.4.0
+GM-11,gui-model,PASS,"",0.275,Octave 8.4.0
+GM-12,gui-model,PASS,"",0.030,Octave 8.4.0

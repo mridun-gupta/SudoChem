@@ -1,0 +1,142 @@
+ENERGY-025 P26 deliverables check — 2026-11-25T14:27:13
+
+[01] Editable Word report and PDF
+     OPENS   07_report/ENERGY025_Report.docx                                        478 paragraphs, 64 tables
+     OPENS   07_report/ENERGY025_Report.pdf                                         83 pages, text layer yes
+     consistency: is the report; number_crosscheck.log 1283/0 mismatches
+[02] MATLAB source code and project folder
+     OPENS   05_matlab/START_HERE.m                                                 191 lines
+     OPENS   05_matlab/src                                                          104 files
+     OPENS   05_matlab/tests                                                        30 files
+     OPENS   05_matlab/config                                                       15 files
+     OPENS   05_matlab/energy025_project.json                                       valid JSON
+     consistency: 13 modules present (checked below); P23b suite 164/165 PASS
+[03] Input data and property data
+     OPENS   05_matlab/config                                                       15 files
+     OPENS   05_matlab/data/tables                                                  8 files
+     OPENS   05_matlab/data/manifest.csv                                            16 rows
+     OPENS   02_data/processed                                                      8 files
+     OPENS   02_data/raw                                                            3 files
+     OPENS   02_data/Provenance_Manifest.md                                         40 lines
+     consistency: tables SHA-256 in data/manifest.csv (checked below)
+[04] README and reproducible run instructions
+     OPENS   05_matlab/README.md                                                    261 lines
+     OPENS   06_tests/logs/P25_readme_check_20261125_140614.log                     137 lines
+     consistency: instructions re-executed in P25
+[05] MATLAB GUI prototype
+     OPENS   05_matlab/gui/energy025_app.m                                          264 lines
+     OPENS   05_matlab/gui/+guictl                                                  17 files
+     OPENS   05_matlab/gui/+ui                                                      1 files
+     OPENS   05_matlab/gui/GUI_Manual_Test_Checklist.md                             71 lines
+     consistency: source only; never rendered (OI-84)
+[06] Example input and output cases
+     OPENS   06_tests/Benchmark_Cases/Case_A_inputs.json                            valid JSON
+     OPENS   06_tests/Benchmark_Cases/expected_outputs.csv                          222 rows
+     OPENS   05_matlab/config/case_A.json                                           valid JSON
+     OPENS   05_matlab/outputs/20261125_122622_A_379e86d7                           30 files
+     OPENS   05_matlab/outputs/20261125_122808_B_ac4a08d5                           34 files
+     OPENS   05_matlab/outputs/20261125_123630_C_19f65f83                           34 files
+     OPENS   05_matlab/outputs/20261125_124447_D_71d347d0                           28 files
+     consistency: the report quotes these four runs
+[07] Results tables and plots
+     OPENS   05_matlab/outputs/20261125_122622_A_379e86d7/tables/kpi.csv            22 rows
+     OPENS   07_report/figures                                                      16 files
+     OPENS   07_report/figures/figure_sources.csv                                   15 rows
+     OPENS   03_calcs/figures                                                       17 files
+     consistency: every report figure has a source row in figure_sources.csv
+[08] PFD
+     OPENS   04_drawings/PFD_Base.svg                                               valid SVG/XML
+     OPENS   04_drawings/PFD_Base.pdf                                               1 pages, text layer yes
+     OPENS   04_drawings/PFD_Alt1.svg                                               valid SVG/XML
+     OPENS   04_drawings/PFD_Alt2.svg                                               valid SVG/XML
+     OPENS   04_drawings/PFD_Base.dot                                               49 lines
+     consistency: stream IDs checked below
+[09] P&ID-level sketch
+     OPENS   04_drawings/PID_Sketch_Base.svg                                        valid SVG/XML
+     OPENS   04_drawings/PID_Sketch_Base.pdf                                        1 pages, text layer yes
+     OPENS   04_drawings/PID_Sketch_Base.dot                                        56 lines
+     consistency: instrument tags checked below
+[10] Equipment datasheets
+     OPENS   03_calcs/Datasheets/Datasheets_P11_all.md                              1012 lines
+     OPENS   03_calcs/Datasheets/Datasheets_P11.xlsx                                29 sheets
+     OPENS   03_calcs/Datasheets/DS_Base_TK-101A-D.md                               34 lines
+     OPENS   05_matlab/outputs/20261125_122622_A_379e86d7/datasheets/TK-101A-D.md   29 lines
+     consistency: CA-01 fixed in P26; key Base values checked below
+[11] Control-loop register
+     OPENS   01_registers/Loop_Register.csv                                         26 rows
+     consistency: 26 loops = report Table 9.1
+[12] Alarm and interlock matrix
+     OPENS   01_registers/Alarm_Interlock_Register.csv                              50 rows
+     OPENS   01_registers/Cause_Effect_Matrix.csv                                   16 rows
+     consistency: 50 alarms, 16 interlocks = report §9.4–9.5
+[13] Automation sequence diagram
+     OPENS   04_drawings/Automation_State_Diagram.svg                               valid SVG/XML
+     OPENS   04_drawings/Automation_State_Diagram.mmd                               53 lines
+     OPENS   00_admin/State_Table.csv                                               12 rows
+     consistency: report Fig. 9.1
+[14] Material and energy balance tables
+     OPENS   05_matlab/outputs/20261125_122622_A_379e86d7/tables/stream_table.csv   13 rows
+     OPENS   05_matlab/outputs/20261125_122622_A_379e86d7/tables/energy_balance.csv 12 rows
+     OPENS   03_calcs/CALC-10_Balances.md                                           566 lines
+     consistency: report Ch. 8 from the engine tables
+[15] Entropy and exergy results
+     OPENS   05_matlab/outputs/20261125_122622_A_379e86d7/tables/exergy_by_source.csv 10 rows
+     OPENS   03_calcs/CALC-10_Balances.md                                           566 lines
+     consistency: report §8.4–8.5
+[16] Utility summary
+     OPENS   03_calcs/CALC-13_Utilities_Environment.md                              209 lines
+     OPENS   03_calcs/CALC-13_results.json                                          valid JSON
+     consistency: report §10.1
+[17] CAPEX and OPEX model
+     OPENS   03_calcs/CALC-14_CAPEX_OPEX.xlsx                                       11 sheets
+     OPENS   03_calcs/CALC-14_CAPEX_OPEX.md                                         227 lines
+     OPENS   05_matlab/config/cost_model.json                                       valid JSON
+     OPENS   05_matlab/outputs/20261125_122622_A_379e86d7/tables/capex.csv          55 rows
+     OPENS   05_matlab/outputs/20261125_122622_A_379e86d7/tables/opex.csv           37 rows
+     consistency: report Ch. 11 uses the engine values
+[18] Sensitivity and optimisation results
+     OPENS   05_matlab/outputs/20261125_054758_sensitivity                          754 files
+     OPENS   06_tests/validation/p23b_M1_summary.csv                                30 rows
+     OPENS   00_admin/Operating_Window_Final.md                                     78 lines
+     consistency: report §11.4–11.6
+[19] Verification matrix and test cases
+     OPENS   06_tests/Verification_Matrix.csv                                       53 rows
+     OPENS   06_tests/Verification_Report.md                                        151 lines
+     OPENS   06_tests/Validation_Report.md                                          145 lines
+     OPENS   06_tests/Control_Test_Cases.csv                                        25 rows
+     OPENS   06_tests/Benchmark_Cases                                               7 files
+     OPENS   06_tests/Defect_List.csv                                               19 rows
+     OPENS   06_tests/independent                                                   15 files
+     consistency: report Ch. 12
+[20] Limitations statement
+     OPENS   00_admin/Limitations.md                                                104 lines
+     consistency: report Ch. 13
+[21] Python migration note
+     OPENS   09_python_migration/Migration_Note.md                                  220 lines
+     OPENS   09_python_migration/energy025_port/hydraulics.py                       265 lines
+     OPENS   09_python_migration/energy025_port/test_hydraulics_port.py             105 lines
+     consistency: port 12/12 vs engine
+[22] Short presentation
+     OPENS   08_presentation/ENERGY025_Presentation.pptx                            12 slides
+     OPENS   08_presentation/deck/project/deck.json                                 valid JSON
+     OPENS   08_presentation/deck_crosscheck.log                                    10 lines
+     consistency: deck_crosscheck: 0 mismatches; Claude Slides artifact [chat link removed]
+
+All files under the deliverable folders (excluding 05_matlab/outputs, checked per item above): 938 opened, 0 failed
+
+module input_validation.m         header fields missing: none
+module property_models.m          header fields missing: none
+module material_balance.m         header fields missing: none
+module energy_balance.m           header fields missing: none
+module entropy_exergy.m           header fields missing: none
+module equipment_sizing.m         header fields missing: none
+module utilities_model.m          header fields missing: none
+module control_logic.m            header fields missing: none
+module economics.m                header fields missing: none
+module sensitivity_optimisation.m header fields missing: none
+module validation_checks.m        header fields missing: none
+module reporting_plots.m          header fields missing: none
+module main.m                     header fields missing: none
+data/manifest.csv: 16 tables, SHA-256 mismatches: none
+
+RESULT: 0 problems

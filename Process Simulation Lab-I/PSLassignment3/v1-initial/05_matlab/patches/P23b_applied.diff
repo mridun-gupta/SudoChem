@@ -1,0 +1,499 @@
+diff -ruN pre_P23b/src/+hydraulics/circuit.m ENERGY025/05_matlab/src/+hydraulics/circuit.m
+--- pre_P23b/src/+hydraulics/circuit.m	2026-11-25 12:04:55.147084356 +0000
++++ ENERGY025/05_matlab/src/+hydraulics/circuit.m	2026-11-25 12:06:42.420212626 +0000
+@@ -88,18 +88,18 @@
+         eqn = {'Top distributor (entry)'}; eqv = diffuser(H, rh, m, hy.diffuser_nps_alt1); c.fluid = 'oil';
+     case 'Alt-2|P-201'
+         A = H.EB.vessel_alt2;
+-        [reg, v, Re] = register(H, m, Tp(hy.bed_T));
++        [reg, v, Re, rgm] = register(H, m, Tp(hy.bed_T));
+         mu_r = mu_ratio(H, Tp(hy.T_hot_ref));
+         hx = H.dp_hx_n * r2 * mu_r ^ 0.2; stn = hy.dp_strainer * r2;
+         eqn = {'Tube register', 'Module headers', 'HX-D oil side', 'Suction strainer'};
+         eqv = [reg hy.dp_headers_alt2 * r2 hx stn];
+         rc = hydraulics.fluid(H, 'oil', A.T_cold);
+         c.p_suction = P_blk + rc * g * (hy.z_tk302 - hy.z_pump) - stn - hy.dp_tk302_conn;
+-        c.T_suct = A.T_cold; c.fluid = 'oil'; c.register = struct('dp', reg, 'v', v, 'Re', Re);
++        c.T_suct = A.T_cold; c.fluid = 'oil'; c.register = struct('dp', reg, 'v', v, 'Re', Re, 'regime', rgm);
+     case 'Alt-2|Charge'
+-        [reg, v, Re] = register(H, m, hy.bed_T);
++        [reg, v, Re, rgm] = register(H, m, hy.bed_T);
+         eqn = {'Tube register', 'Module headers'}; eqv = [reg hy.dp_headers_alt2 * r2]; c.fluid = 'oil';
+-        c.register = struct('dp', reg, 'v', v, 'Re', Re);
++        c.register = struct('dp', reg, 'v', v, 'Re', Re, 'regime', rgm);
+     otherwise
+         error('ENERGY025:equipment_sizing:badCircuit', 'No circuit %s for %s.', which, H.conf);
+ end
+@@ -110,6 +110,7 @@
+ c.vmax_d = max([0, arrayfun(@(x) x.r.v, rows(strcmp({rows.service}, 'discharge')))]);
+ c.Re_min = min(arrayfun(@(x) x.r.Re, rows));
+ c.regimes = unique(arrayfun(@(x) x.r.regime, rows, 'UniformOutput', false));
++if isfield(c, 'register'), c.regimes = unique([reshape(c.regimes, 1, []), {['tube register: ' c.register.regime]}]); end   % P23 (P22b-10)
+ end
+ 
+ function v = pick(Tover, T)
+@@ -134,10 +135,12 @@
+ dp = dPL * H.st.H_bed;
+ end
+ 
+-function [dp, v, Re] = register(H, mdot, T)
++function [dp, v, Re, rgm] = register(H, mdot, T)
+ hy = H.hy; [rho, mu] = hydraulics.fluid(H, 'oil', T);
+ m = mdot / hy.reg_Ntube; v = m / (rho * pi * hy.reg_D ^ 2 / 4); Re = rho * v * hy.reg_D / mu;
+-if Re < 2300, f = 64 / Re; else, f = colebrook_at(Re, hy.roughness / hy.reg_D); end   % as CALC-09; 2300–4000 flagged
++if Re < 2300, f = 64 / Re; rgm = 'laminar 64/Re';
++else, f = colebrook_at(Re, hy.roughness / hy.reg_D); rgm = 'turbulent Colebrook'; end   % as CALC-09 (value unchanged)
++if Re >= 2300 && Re < 4000, rgm = 'TRANSITIONAL - Colebrook as CALC-09 (flag)'; end    % P23 (P22b-10): flag now raised
+ dp = (f * hy.reg_L / hy.reg_D + hy.reg_K) * rho * v ^ 2 / 2;
+ end
+ 
+diff -ruN pre_P23b/src/energy_balance.m ENERGY025/05_matlab/src/energy_balance.m
+--- pre_P23b/src/energy_balance.m	2026-11-25 12:04:55.145792313 +0000
++++ ENERGY025/05_matlab/src/energy_balance.m	2026-11-25 12:06:48.814640798 +0000
+@@ -93,6 +93,7 @@
+ eb.E_ch = a.H_S101 + a.W_field - a.H_S102 - a.W_out_S102;
+ eb.E_dis = a.H_S201 - a.H_S202;
+ eb.E_use = a.H_S302 - a.H_S301;
++eb.E_del = eb.E_use;          % P23 (D22-03 / P22b-12): delivered heat at S-302 per cycle; eb.E_use kept as an alias (deprecated name)
+ eb.W_el = a.E_P201 + a.E_P101;
+ eb.W_field = a.W_field; eb.W_out = a.W_out_S102;
+ eb.Q_tank = a.Q_tank; eb.Q_line = a.Q_line; eb.Q_line_restart = a.Q_line_restart;
+@@ -107,7 +108,7 @@
+ if eb.closure.max_rel > 1e-3
+     warning('ENERGY025:energy_balance:closureFail', 'Energy residual %.3g of E_ch exceeds 0.1 %%.', eb.closure.max_rel);
+ end
+-eb.mch = R.mch; eb.mu = R.mu; eb.conv = R.conv; eb.n_cycles = R.n_cycles; eb.n_unconv = a.n_unconv; eb.it_max = a.it_max;
++eb.mch = R.mch; eb.mu = R.mu; eb.conv = R.conv; eb.n_cycles = R.n_cycles; eb.n_unconv = a.n_unconv; eb.unconv_dT = a.unconv_dT; eb.it_max = a.it_max;
+ eb.makeup = R.mk;
+ eb.Th_range = [min(R.log(:, 2)) max(R.log(:, 2))]; eb.Tc_range = [min(R.log(:, 3)) max(R.log(:, 3))];
+ end
+diff -ruN pre_P23b/src/equipment_sizing.m ENERGY025/05_matlab/src/equipment_sizing.m
+--- pre_P23b/src/equipment_sizing.m	2026-11-25 12:04:55.148581203 +0000
++++ ENERGY025/05_matlab/src/equipment_sizing.m	2026-11-25 12:06:16.811767003 +0000
+@@ -133,10 +133,55 @@
+     rho_c = st.rho_c; g = 9.80665;
+     sz.vessel.p_hydro_bottom = rho_c * g * st.H;
+     sz.vessel.hydro_share = sz.vessel.p_hydro_bottom / st.P_bottom_g;
+-    sz.vessel.T_sat_op = EB.vessel_base.T_hot + EB.vessel_base.dT_sub;
++    % P23 (D22-08 / P22b-06): saturation temperature at the operating ullage pressure from the saturation table
++    sz.vessel.T_sat_op = ptab.uinv(props.sat, 1, st.p_op);
++    sz.vessel.subcooling_K = sz.vessel.T_sat_op - EB.vessel_base.T_hot;
++    if sz.vessel.subcooling_K < EB.vessel_base.dT_sub - 0.05
++        sz.flags{end + 1} = sprintf('storage: subcooling %.3f K < required %.1f K (EQ-V06)', sz.vessel.subcooling_K, EB.vessel_base.dT_sub);
++    end
++end
++% P23 (P22b-09): EQ-V09 cool-down vacuum screening — closed vapour space, inert-gas supply lost, cooled to T_amb_min
++sz.vessel.vacuum = vacuum_check(cfg, props, EB, st);
++if sz.vessel.vacuum.evaluated && sz.vessel.vacuum.vacuum
++    sz.flags{end + 1} = sprintf(['storage: EQ-V09 closed cool-down to %.1f °C gives %.3f bar(a) gas pressure (%.3f bar below atmosphere): ', ...
++        'needs N2 make-up reliability, vacuum relief or an external-pressure rating (VERIFY)'], ...
++        sz.vessel.vacuum.T_end - 273.15, sz.vessel.vacuum.p_end / 1e5, (sz.vessel.vacuum.P_atm - sz.vessel.vacuum.p_end) / 1e5);
+ end
+ end
+ 
++function v = vacuum_check(cfg, props, EB, st)
++% EQ-V09: p_g,end = p_inert,0 (T_g,end / T_g,0)(V_g,0 / V_g,end) + p_v(T_g,end). Screening only (SR-6).
++% Start: hot full inventory at the maximum fill (gas at T_hot); end: whole inventory at T_amb_min, vapour condensed,
++% inert gas trapped (supply lost, vent closed). Criterion: any sub-atmospheric pressure is flagged, because no
++% external-pressure (vacuum) rating has been established for the vessels (P23 screening criterion).
++P_atm = 101325; T_end = EB.heat_loss.T_amb_min;
++v = struct('evaluated', false, 'vacuum', false, 'P_atm', P_atm, 'T_end', T_end, 'p_end', NaN, 'note', '');
++switch st.kind
++    case 'water'
++        B = EB.vessel_base; T0 = B.T_hot;
++        p_inert0 = st.p_op - props.water.psat(T0);
++        Vg0 = st.V_gross - st.phi_max * st.V_gross;
++        rho_end = 999.9;                         % water at about 2 °C, kg/m3 (below the property-table range; screening)
++        Vg_end = st.V_gross - st.M_ves / rho_end;
++        pv_end = 706;                            % Pa, saturation pressure of water at about 2 °C (screening)
++        v.note = 'Base: N2 cushion trapped; water at 2 °C taken as 999.9 kg/m3, p_v 706 Pa';
++    otherwise
++        if ~strcmp(cfg.configuration, 'Alt-1')
++            v.note = 'Alt-2: TK-302 expansion-tank gas space not evaluated in P23'; return;
++        end
++        A = EB.vessel_alt1; T0 = A.T_hot;
++        p_inert0 = P_atm + A.p_blanket_g - props.t66.pv(T0);
++        Ar = pi * st.D ^ 2 / 4; Vg0 = A.ullage * Ar;
++        rho_end = props.t66.rho(300.15);         % T66 at the lowest SRC-03 row (27 °C); colder oil is denser (non-conservative)
++        Vg_end = st.V_shell - st.V_solid - st.oil / rho_end;
++        pv_end = 0;
++        v.note = 'Alt-1: N2 blanket trapped; T66 density at 27 °C (table limit) used for the end state';
++end
++v.p_inert0 = p_inert0; v.Vg0 = Vg0; v.Vg_end = Vg_end; v.T0 = T0;
++v.p_end = p_inert0 * (T_end / T0) * (Vg0 / Vg_end) + pv_end;
++v.evaluated = true; v.vacuum = v.p_end < P_atm;
++end
++
+ function sz = st_heatloss(cfg, props, sz)
+ EB = sz.basis.EB; HL = EB.heat_loss; st = sz.vessel;
+ G = thermal.geometry(cfg.configuration, st, EB);
+@@ -233,6 +278,11 @@
+     Ps = P.(pn{i}).P_shaft;
+     if ~isempty(cold) && isfield(cold, pn{i}), Ps = max(Ps, cold.(pn{i}).P_shaft); end
+     k = find(hy.IEC >= hy.SF * Ps * (1 - 1e-12), 1);
++    if isempty(k)                                                        % P23 (D22-06 / P22b-05)
++        error('ENERGY025:equipment_sizing:motorRange', ...
++              '%s needs %.3g kW (SF x governing shaft power), above the largest IEC rating %.3g kW in the basis.', ...
++              pn{i}, hy.SF * Ps / 1e3, max(hy.IEC) / 1e3);
++    end
+     P.(pn{i}).motor_installed = hy.IEC(k);
+     P.(pn{i}).P_shaft_governing = Ps;
+     if ~isempty(cold) && isfield(cold, pn{i})
+diff -ruN pre_P23b/src/main.m ENERGY025/05_matlab/src/main.m
+--- pre_P23b/src/main.m	2026-11-25 12:04:55.149068284 +0000
++++ ENERGY025/05_matlab/src/main.m	2026-11-25 12:05:13.766059906 +0000
+@@ -28,7 +28,9 @@
+ %     'Refs'     char     benchmark case id for validation_checks (default: the case letter, if one of A–D)
+ %     'Studies'  cellstr  sensitivity studies to run on this anchor (default {} — run sensitivity_optimisation
+ %                         separately for the plan, it takes minutes per study)
+-%     'Passes'   double   cycle passes for the E-201 ΔP fixed point (default 2, as P19)
++%     'Passes'   double   MINIMUM cycle passes for the E-201 ΔP fixed point (default 2, as P19)
++%     'MaxPasses' double  maximum passes (default 6); iteration stops when |ΔP_E201(k) − ΔP_E201(k−1)| < HxTol (P23, D22-04)
++%     'HxTol'    double   fixed-point tolerance on the E-201 storage-side ΔP [Pa] (default 100)
+ %     'OutRoot'  char     parent folder for run folders (default ctx.dirs.outputs)
+ %     'Stamp'    char     run-folder time stamp (default now; tests use it to prove no-overwrite)
+ %
+@@ -53,6 +55,7 @@
+ %   ENERGY025:main:unknownCase   caseOrCfg is not a case letter or a resolvable case file
+ %   ENERGY025:main:unknownStage  'Stages' lists an unknown stage
+ %   ENERGY025:main:runDirExists  (internal) a unique run folder could not be created
++%   ENERGY025:main:notConverged  (Strict only) E-201 ΔP fixed point not within HxTol after MaxPasses (P23)
+ %   Any module error is caught, logged with its identifier, written to manifest.json (status FAILED:<id>)
+ %   and rethrown.
+ %
+@@ -67,7 +70,8 @@
+ %   P20 implemented and run under GNU Octave 8.4.0 (MATLAB NOT RUN).
+ 
+ op = struct('Ctx', [], 'Stages', {{'economics', 'validation', 'outputs'}}, 'Write', true, 'Render', false, ...
+-            'LogLevel', 'INFO', 'Strict', false, 'Refs', '', 'Studies', {{}}, 'Passes', 2, 'OutRoot', '', 'Stamp', '');
++            'LogLevel', 'INFO', 'Strict', false, 'Refs', '', 'Studies', {{}}, 'Passes', 2, 'MaxPasses', 6, ...
++            'HxTol', 100, 'OutRoot', '', 'Stamp', '');
+ for k = 1:2:numel(varargin)
+     if ~isfield(op, varargin{k}), error('ENERGY025:main:badOption', 'Unknown option %s.', varargin{k}); end
+     op.(varargin{k}) = varargin{k + 1};
+@@ -126,7 +130,9 @@
+     sz = equipment_sizing(cfg, props, 'hydraulics', sz);
+     meta.stage_s.sizing = toc(t); L = flush_warn(L, 'equipment_sizing');
+     hxh = struct('pass', {}, 'dP_storage', {}, 'dp_pump_n', {}, 'cycle_s', {}, 'converged', {}, 'n_unconv', {});
+-    for k = 1:op.Passes
++    k = 0; hx_conv = false;
++    while true                                     % P23 (D22-04): iterate the E-201 ΔP fixed point to HxTol
++        k = k + 1;
+         stage = 'cycle'; t = tic;
+         [eb, cyc] = energy_balance(cfg, props, sz, 'Log', @(s) []);
+         tc = toc(t); L = flush_warn(L, 'energy_balance');
+@@ -137,13 +143,28 @@
+         L = logm(L, 'INFO', 'energy_balance', sprintf('cycle pass %d: %.0f s, converged %s, steps not converged %g, E_use %.3f MWh, closure %.2e', ...
+                  k, tc, yn(getf(eb, 'conv', NaN)), getf(eb, 'n_unconv', NaN), eb.E_use / 3.6e9, closure_val(eb)));
+         L = logm(L, 'INFO', 'equipment_sizing', sprintf('E-201 pass %d: A %.2f m2, storage-side ΔP %.3f kPa', k, sz.hx.A_inst, sz.hx.dP_storage / 1e3));
+-        if k < op.Passes, sz = equipment_sizing(cfg, props, 'hydraulics', sz); end
++        nu = getf(eb, 'n_unconv', 0);                 % P23 (P22b-07): surface non-converged inner gas iterations
++        if ~isnan(nu) && nu > 0
++            L = logm(L, 'WARN', 'energy_balance', sprintf('cycle pass %d: %d time steps reached the gas-iteration limit (summed |dT| %.3g K)', ...
++                     k, nu, getf(eb, 'unconv_dT', NaN)));
++        end
+         meta.stage_s.(sprintf('cycle_%d', k)) = tc;
++        if k >= 2, hx_conv = abs(hxh(end).dP_storage - hxh(end - 1).dP_storage) < op.HxTol; end
++        if (k >= op.Passes && hx_conv) || k >= op.MaxPasses, break; end
++        sz = equipment_sizing(cfg, props, 'hydraulics', sz);
+     end
++    % On exit sz.hydraulics was computed with the previous pass's E-201 ΔP; |ΔΔP| < HxTol bounds that inconsistency.
++    meta.convergence.hx_passes = k; meta.convergence.hx_converged = hx_conv; meta.convergence.hx_tol_Pa = op.HxTol;
+     if numel(hxh) > 1
+         d = abs(hxh(end).dP_storage - hxh(end - 1).dP_storage);
+         meta.convergence.hx_dP_change_Pa = d;
+-        L = logm(L, ternary(d > 100, 'WARN', 'INFO'), 'main', sprintf('E-201 ΔP fixed point: |Δ| between passes %.1f Pa (tolerance 100 Pa)', d));
++        L = logm(L, ternary(hx_conv, 'INFO', 'WARN'), 'main', sprintf('E-201 ΔP fixed point: |Δ| %.3g Pa after %d passes (tolerance %g Pa) — %s', ...
++                 d, k, op.HxTol, ternary(hx_conv, 'converged', 'NOT CONVERGED')));
++    else
++        L = logm(L, 'WARN', 'main', 'E-201 ΔP fixed point: a single pass cannot show convergence (MaxPasses = 1)');
++    end
++    if op.Strict && ~hx_conv
++        error('ENERGY025:main:notConverged', 'E-201 ΔP fixed point not converged after %d passes.', k);
+     end
+     meta.convergence.cycle = hxh;
+     stage = 'aux'; t = tic;
+@@ -197,7 +218,8 @@
+     end
+     results.vr = vr;
+     meta.warnings = L.warn;
+-    if isempty(L.warn), meta.status = 'COMPLETE'; else, meta.status = 'COMPLETE_WITH_WARNINGS'; end
++    if ~meta.convergence.hx_converged, meta.status = 'COMPLETE_NOT_CONVERGED';
++    elseif isempty(L.warn), meta.status = 'COMPLETE'; else, meta.status = 'COMPLETE_WITH_WARNINGS'; end
+     meta.finished = datestr(now, 'yyyy-mm-ddTHH:MM:SS');
+     results.meta = meta;
+     results.rep = struct('files', {{}}, 'figures', struct());
+diff -ruN pre_P23b/src/property_models.m ENERGY025/05_matlab/src/property_models.m
+--- pre_P23b/src/property_models.m	2026-11-25 12:04:55.145683174 +0000
++++ ENERGY025/05_matlab/src/property_models.m	2026-11-25 12:06:34.488308676 +0000
+@@ -120,8 +120,10 @@
+ props.quartzite.k = fixed_of(Q, 'quartzite_k');
+ C = load_long('concrete_screening.csv', ctx, man);
+ [Tc_, cc] = rows_of(C, 'concrete_cp');
+-warning('ENERGY025:property_models:extrapolated', ...
+-    'Concrete cp: two SRC-13 nodes (%.2f, %.2f K) extrapolated linearly outside that span (U-10r).', Tc_(1), Tc_(end));
++if strcmp(cfg.configuration, 'Alt-2')     % P23 (P22b-11): warn only where the concrete table is used
++    warning('ENERGY025:property_models:extrapolated', ...
++        'Concrete cp: two SRC-13 nodes (%.2f, %.2f K) extrapolated linearly outside that span (U-10r).', Tc_(1), Tc_(end));
++end
+ props.concrete.cp = @(T) ptab.plin(Tc_, cc, T, 'concrete cp', Tlo_ext, 700.0, 'linear');
+ props.concrete.rho = fixed_of(C, 'concrete_rho');
+ cps = cfg.storage.cp_steel;
+diff -ruN pre_P23b/tests/test_p23.m ENERGY025/05_matlab/tests/test_p23.m
+--- pre_P23b/tests/test_p23.m	1970-01-01 00:00:00.000000000 +0000
++++ ENERGY025/05_matlab/tests/test_p23.m	2026-11-25 12:25:40.822014178 +0000
+@@ -0,0 +1,103 @@
++function tests = test_p23(ctx)
++%TEST_P23  P23 (Rev B) defect-fix tests: E-201 fixed point, motor range, T_sat, vacuum check, warnings, regime flag.
++%
++%   TS-P23-01  main('A', 'MaxPasses', 1): status COMPLETE_NOT_CONVERGED, hx_converged false; with 'Strict' the run
++%              throws ENERGY025:main:notConverged (D22-04 / P22b-04)
++%   TS-P23-01b main('A') default: hx_converged true within MaxPasses, |ΔΔP| < HxTol, passes = 2 (frozen chain unchanged)
++%   TS-P23-02  hydraulics stage with an IEC list that is too short -> ENERGY025:equipment_sizing:motorRange,
++%              not an index error (D22-06 / P22b-05)
++%   TS-P23-03  Case A: T_sat_op = T_sat(p_op) from the saturation table, subcooling 10 K ± 0.01 (D22-08 / P22b-06)
++%   TS-P23-04  EQ-V09 vacuum screening: Case A evaluated, p_end < P_atm and flag raised; hand formula reproduced;
++%              Case D reported as not evaluated (P22b-09)
++%   TS-P23-05  property_models raises the concrete-cp extrapolation warning only for Alt-2 (P22b-11)
++%   TS-P23-06  Alt-2 tube register regime string present in the P-201 circuit regimes (P22b-10)
++%   TS-P23-07  energy_balance exposes E_del equal to E_use (delivered heat) (P22b-12)
++%
++% DEPENDENCIES  main, input_validation, property_models, equipment_sizing, energy_balance, tests/+tf
++% STATUS  P23 Rev B (2026-11-25)
++tests = struct('name', {}, 'fn', {}, 'category', {}, 'platform', {});
++u = @(n, f) struct('name', n, 'fn', f, 'category', 'p23-unit', 'platform', 'any');
++g = @(n, f) struct('name', n, 'fn', f, 'category', 'p23-integration', 'platform', 'any');
++tests(end + 1) = u('TS-P23-02', @() p23_02(ctx));
++tests(end + 1) = u('TS-P23-03', @() p23_03(ctx));
++tests(end + 1) = u('TS-P23-04', @() p23_04(ctx));
++tests(end + 1) = u('TS-P23-05', @() p23_05(ctx));
++tests(end + 1) = u('TS-P23-06', @() p23_06(ctx));
++tests(end + 1) = g('TS-P23-01', @() p23_01(ctx));
++tests(end + 1) = g('TS-P23-01b', @() p23_01b(ctx));
++tests(end + 1) = g('TS-P23-07', @() p23_07(ctx));
++end
++
++function [cfg, props] = setup(c, ctx)
++ws = warning('off', 'all');
++cfg = input_validation(sprintf('case_%s.json', c), ctx);
++props = property_models(cfg, ctx);
++warning(ws);
++end
++
++function p23_01(ctx)
++r = main('A', 'Ctx', ctx, 'OutRoot', ctx.testOut, 'LogLevel', 'ERROR', 'Stamp', 'p23nc', 'MaxPasses', 1, 'Stages', {});
++tf.assert_true(strcmp(r.meta.status, 'COMPLETE_NOT_CONVERGED'), ['TS-P23-01 status ' r.meta.status]);
++tf.assert_true(~r.meta.convergence.hx_converged && r.meta.convergence.hx_passes == 1, 'TS-P23-01 convergence record');
++tf.assert_error(@() main('A', 'Ctx', ctx, 'Write', false, 'LogLevel', 'ERROR', 'MaxPasses', 1, 'Strict', true, 'Stages', {}), ...
++                'ENERGY025:main:notConverged');
++end
++
++function p23_01b(ctx)
++r = main('A', 'Ctx', ctx, 'Write', false, 'LogLevel', 'ERROR', 'Stages', {});
++c = r.meta.convergence;
++tf.assert_true(c.hx_converged && c.hx_passes == 2 && c.hx_dP_change_Pa < c.hx_tol_Pa, ...
++               sprintf('TS-P23-01b passes %d, |dP| %.3g Pa', c.hx_passes, c.hx_dP_change_Pa));
++end
++
++function p23_02(ctx)
++[cfg, props] = setup('B', ctx);
++sz = equipment_sizing(cfg, props, 'storage', ctx);
++sz = equipment_sizing(cfg, props, 'heatloss', sz);
++sz.basis.EB.hydraulics.IEC = [0.37 0.55];
++tf.assert_error(@() equipment_sizing(cfg, props, 'hydraulics', sz), 'ENERGY025:equipment_sizing:motorRange');
++end
++
++function p23_03(ctx)
++[cfg, props] = setup('A', ctx);
++sz = equipment_sizing(cfg, props, 'storage', ctx);
++tf.assert_close(sz.vessel.T_sat_op, ptab.uinv(props.sat, 1, sz.vessel.p_op), 1e-9, 'abs', 'TS-P23-03 T_sat_op');
++tf.assert_close(sz.vessel.subcooling_K, 10.0, 0.01, 'abs', 'TS-P23-03 subcooling');
++end
++
++function p23_04(ctx)
++[cfg, props] = setup('A', ctx);
++sz = equipment_sizing(cfg, props, 'storage', ctx);
++v = sz.vessel.vacuum;
++tf.assert_true(v.evaluated && v.vacuum && v.p_end < v.P_atm, 'TS-P23-04 Case A vacuum not flagged');
++hand = v.p_inert0 * (v.T_end / v.T0) * (v.Vg0 / v.Vg_end) + 706;
++tf.assert_close(v.p_end, hand, 1e-12, 'rel', 'TS-P23-04 EQ-V09 formula');
++tf.assert_true(any(~cellfun(@isempty, strfind(sz.flags, 'EQ-V09'))), 'TS-P23-04 flag missing');
++[cfgD, propsD] = setup('D', ctx);
++szD = equipment_sizing(cfgD, propsD, 'storage', ctx);
++tf.assert_true(~szD.vessel.vacuum.evaluated, 'TS-P23-04 Case D should be reported as not evaluated');
++end
++
++function p23_05(ctx)
++ws = warning('off', 'all'); cfgA = input_validation('case_A.json', ctx); cfgD = input_validation('case_D.json', ctx); warning(ws);
++w0 = warning('on', 'ENERGY025:property_models:extrapolated');   % lastwarn is not updated for disabled warnings (Octave)
++lastwarn(''); property_models(cfgA, ctx); mA = lastwarn();       % concrete is loaded after T66, so it would be the last
++lastwarn(''); property_models(cfgD, ctx); mD = lastwarn();
++warning(w0);
++tf.assert_true(isempty(strfind(mA, 'Concrete')), 'TS-P23-05 concrete warning raised for Base');
++tf.assert_true(~isempty(strfind(mD, 'Concrete')), 'TS-P23-05 concrete warning missing for Alt-2');
++end
++
++function p23_06(ctx)
++[cfg, props] = setup('D', ctx);
++sz = equipment_sizing(cfg, props, 'storage', ctx);
++sz = equipment_sizing(cfg, props, 'heatloss', sz);
++sz = equipment_sizing(cfg, props, 'hydraulics', sz);
++R = sz.pumps.P201.circuits.normal.regimes;
++tf.assert_true(any(~cellfun(@isempty, strfind(R, 'tube register:'))), 'TS-P23-06 register regime not reported');
++end
++
++function p23_07(ctx)
++c = tf.get_case('A', ctx);
++tf.assert_true(isfield(c.eb, 'E_del') && c.eb.E_del == c.eb.E_use, 'TS-P23-07 E_del missing or different');
++end
+--- /tmp/orig_mcc/ENERGY025/05_matlab/tools/make_control_config.py	2026-11-25 03:33:23.000000000 +0000
++++ ENERGY025/05_matlab/tools/make_control_config.py	2026-11-25 12:07:40.664823479 +0000
+@@ -27,7 +27,20 @@
+ hdr = ce[0]
+ interlocks = []
+ for row in ce[1:]:
+-    acts = [hdr[i] for i, x in enumerate(row) if x.strip() == 'X']
++    # P23 (P22b-01): qualified marks were silently dropped (only an exact 'X' was read). 'X(running)' in the
++    # 'Trip P-201A/B' column now trips the running pump(s); 'X(duty)' stays represented by 'Start standby pump',
++    # whose STANDBY command stops the duty pump and starts the other one (ctl.interlock).
++    acts = []
++    for i, x in enumerate(row):
++        x = x.strip()
++        if x == 'X':
++            acts.append(hdr[i])
++        elif x == 'X(running)' and hdr[i] == 'Trip P-201A/B':
++            acts.append('Trip P-201A/B')
++        elif x in ('X(duty)', 'X(I/O failsafe)') and hdr[i] == 'Trip P-201A/B':
++            pass    # covered: STANDBY swap (IL-08) / fail-safe flag sends all outputs to fail positions (IL-16)
++        elif x.startswith('X('):
++            raise ValueError(f'Unhandled qualified C&E mark {x!r} in {row[0]} / {hdr[i]}')
+     tgt = 'S11' if 'Sequence → SAFE STATE' in acts else ('S4' if 'Sequence → HOLD' in acts else '')
+     interlocks.append(dict(id=row[0], cause=row[1], actions=acts, target=tgt, classification=row[-1], source='Cause_Effect_Matrix.csv'))
+ # heat-source heartbeat loss: CT-12 expected action (XA-COM 10 s branch of the register) — not a separate C&E row
+@@ -85,7 +98,9 @@
+     A('FAL-201', 'FAL-201', 'FT201', 'L', 2.3, 0.2, 5.0, '', [], 'Base', 'pump_running'),
+     A('FAL-201', 'FAL-201', 'FT201', 'L', 1.9, 0.2, 5.0, '', [], 'Alt-1', 'pump_running'),
+     A('FAL-201', 'FAL-201', 'FT201', 'L', 1.9, 0.2, 5.0, '', [], 'Alt-2', 'pump_running'),
+-    A('FALL-201', 'FALL-201', 'FT201', 'L', 1.5, 0.1, 10.0, 'IL-07', [], 'All', 'pump_running'),
++    A('FALL-201', 'FALL-201', 'FT201', 'L', 1.9, 0.1, 10.0, 'IL-07', [], 'Base', 'pump_running'),    # P23 (P22b-01): above 0.20 x 7.717 kg/s
++    A('FALL-201', 'FALL-201', 'FT201', 'L', 1.5, 0.1, 10.0, 'IL-07', [], 'Alt-1', 'pump_running'),
++    A('FALL-201', 'FALL-201', 'FT201', 'L', 1.5, 0.1, 10.0, 'IL-07', [], 'Alt-2', 'pump_running'),
+     A('PALL-201', 'PALL-201A/B', 'PT201', 'L', 15.0 * BAR, 0.2 * BAR, 3.0, 'IL-07', [], 'Base', 'pump_running'),
+     A('PALL-201', 'PALL-201A/B', 'PT201', 'L', 0.4 * BAR, 0.05 * BAR, 3.0, 'IL-07', [], 'Alt-1', 'pump_running'),
+     A('PALL-201', 'PALL-201A/B', 'PT201', 'L', 0.4 * BAR, 0.05 * BAR, 3.0, 'IL-07', [], 'Alt-2', 'pump_running'),
+--- /home/claude/pre_P23b/01_registers/Cause_Effect_Matrix.csv	2026-11-25 12:04:55.180637328 +0000
++++ ENERGY025/01_registers/Cause_Effect_Matrix.csv	2026-11-25 12:14:05.134155592 +0000
+@@ -4,7 +4,7 @@
+ IL-03,PAHH-601 overpressure,X,X,,X,,,,X,,,,,,,,X,,SIF-3 candidate
+ IL-04,PALL-601 cushion loss,X,X,,X,,,,,X,,,,,,,,,SIF-5 candidate
+ IL-05,TAHH-101 / TAHH-101P overtemperature,X,X,X,X,,,,,,,,,,,,X,,SIF-4 candidate
+-IL-07,FALL-201 or PALL-201A/B (pump protection),,,,,X(running),,X,,,,,,,,,,,BPCS
++IL-07,FALL-201 or PALL-201A/B (pump protection),,,,,X(running),,X,,,,,,X,,,X,,BPCS
+ IL-08,YA/VAHH/TAHH-205/206/PDAHH (duty pump fault),,,,,X(duty),X,,,,,,,,,,,,BPCS
+ IL-09,TALL-302 off-spec product,,,,,X,,,,,,,,X,,,X,,BPCS
+ IL-10,FALL-301 loss of user flow,,,,,X,,,,,,,,X,,,X,,BPCS
+--- /home/claude/pre_P23b/01_registers/Alarm_Interlock_Register.csv	2026-11-25 12:04:55.173419578 +0000
++++ ENERGY025/01_registers/Alarm_Interlock_Register.csv	2026-11-25 12:07:30.386325925 +0000
+@@ -1,51 +1,51 @@
+-Tag,Priority,Set point,Deadband,Delay,Cause,Consequence,Operator action,Interlock action,BPCS/SIS candidate,State-based suppression,First-out group,Case,Label
+-TAHH-101,1-Critical,215 °C base / 315 °C Alt-1 / 320 °C Alt-2 (TT-101),2 K,5 s,Heat-source outlet over-temperature,Hot zone approaches T_sat(cushion) → flashing (base) / oil degradation (Alt),Check heat source; confirm XV-101 closed,IL-05 close XV-101/103,SIS candidate SIF-4,Suppressed in HOLD/DISCHARGING (XV-101 closed),FO-CH,All,[ASSUMED-ILLUSTRATIVE] set point
+-TAL-101,3-Medium,"205 °C base (T_hot,set − 5 K)",2 K,30 s,Off-spec charge supply,Degrades stratification,None (auto divert),XV-102 to DIVERT,BPCS,Active only in CHARGING,FO-CH,All,[ASSUMED-ILLUSTRATIVE] set point
+-TAHH-101P,1-Critical,Top TT 215 °C base / 315 °C Alt (2oo3 top nodes),2 K,5 s,Overtemperature in storage top,Flashing/overpressure (base); oil above bulk limit 345 °C margin (Alt),Stop charge; investigate,IL-05,SIS candidate SIF-4,Never suppressed,FO-CH,All,[ASSUMED-ILLUSTRATIVE] set point
+-TAH-101P,3-Medium,Profile inversion (lower node > upper + 2 K) / Alt-1 radial spread > 15 K,1 K,300 s,"Mixing, diffuser fault, channelling (OI-35)",Lower f_use,Check diffusers / reduce flow,—,BPCS,Suppressed in FIRST FILL,—,All,[ASSUMED-ILLUSTRATIVE] set point
+-TAH-103,4-Low,T_cold + 20 K (TT-103),2 K,60 s,Thermocline at bottom port (store full),Hot water returned to source,Confirm charge end,Charge sequence → HOLD,BPCS,Active only in CHARGING,—,All,[ASSUMED-ILLUSTRATIVE] set point
+-FAH-101,3-Medium,11.4 kg/s (1.25 × design),0.3 kg/s,10 s,Field pump over-delivery,Line velocity > limits,Reduce interface SP,—,BPCS,Active in CHARGING,—,All,[ASSUMED-ILLUSTRATIVE] set point
+-FAL-101,3-Medium,2.0 kg/s,0.2 kg/s,120 s,"Loss of charge flow (cloud, field trip — SC-08)",Charge incomplete,Check heat source,Sequence → HOLD after 15 min,BPCS,Active in CHARGING,—,All,[ASSUMED-ILLUSTRATIVE] set point
+-PAHH-601,1-Critical,24.5 bar(a) (PT-601 + PT-101A–D 2oo4),0.2 bar,2 s,"N₂ PCV failure, overheating, blocked vent",Approach PSV set 26.0 bar(a),"Check PK-601, E-701, PV-601B","IL-03 close PV-601A, XV-101",SIS candidate SIF-3,Never suppressed,FO-P,Base,[ASSUMED-ILLUSTRATIVE] set point
+-PAH-601,2-High,24.0 bar(a),0.2 bar,10 s,Vent not keeping up,Pressure rising toward trip,Check PV-601B / E-701,—,BPCS,—,FO-P,Base,[ASSUMED-ILLUSTRATIVE] set point
+-PAL-601,2-High,22.4 bar(a),0.2 bar,10 s,"N₂ supply failure, leak",Subcooling margin shrinking (p_sat 210 °C = 19.1 bar),"Check PK-601, FQI-601",—,BPCS,—,FO-P,Base,[ASSUMED-ILLUSTRATIVE] set point
+-PALL-601,1-Critical,21.0 bar(a),0.2 bar,5 s,Loss of cushion,Flashing risk in hot zone / hot leg,Stop charging; keep discharging to cool hot zone,IL-04 close XV-101/103,SIS candidate SIF-5,Never suppressed,FO-P,Base,[ASSUMED-ILLUSTRATIVE] set point
+-PAH/PAL-201,3-Medium,"+6.5 / +1.0 kPa(g) (PT-201 Alt-1, PT-302 Alt-2)",0.3 kPa,30 s,Blanket regulator fault,PVRV lifts / air ingress,"Check PCV-601, N₂",—,BPCS,—,FO-P,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
+-LAHH-101A…D,1-Critical,"96.5 % (LSHH-101x, independent)",0.5 %,5 s,Overfill / loss of ullage (min 5 %),Hydraulic overpressure on heating (liquid-full),"Confirm charge stopped, make-up stopped","IL-01 close XV-101/103, stop P-704",SIS candidate SIF-1,Never suppressed,FO-L,Base,[ASSUMED-ILLUSTRATIVE] set point
+-LAH-101A…D,2-High,95 % (LT-101x),0.5 %,30 s,High inventory,Approaching overfill,Stop make-up; check SOC,—,BPCS,Suppressed in FIRST FILL (fill sequence manages level),FO-L,Base,[ASSUMED-ILLUSTRATIVE] set point
+-LAL-101A…D,2-High,85 %,0.5 %,60 s,"Inventory loss (leak, PSV pass, vent)","Cushion expands, N₂ use rises","Check leaks, FQI-601",—,BPCS,Suppressed in DRAIN-DOWN,FO-L,Base,[ASSUMED-ILLUSTRATIVE] set point
+-LALL-101A…D,1-Critical,"82 % (LSLL-101x, independent)",0.5 %,5 s,Major leak,Loss of containment; pump runs vessel down,Isolate vessel; leak response,"IL-02 trip P-201A/B, close XV-1x1/x2 of affected vessel",SIS candidate SIF-2,Suppressed in DRAIN-DOWN (bypass with permit),FO-L,Base,[ASSUMED-ILLUSTRATIVE] set point
+-LALL-302,1-Critical,TK-302 low-low (pump NPSH),2 %,5 s,Oil loss,P-201 cavitation,Leak response,IL-12 trip P-201A/B,BPCS (SIS candidate if fire risk),—,FO-L,Alt-2,[ASSUMED-ILLUSTRATIVE] set point
+-LAH/LAL-201,3-Medium,Alt-1 oil level ±10 % of normal swing; Alt-2 TK-302 swing limits,1 %,60 s,Expansion/leak,Overflow / loss of NPSH,Check,—,BPCS,—,FO-L,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
+-TAL-302,2-High,180 °C (TT-302),1 K,5 s,"Low SOC, HX fouling, high user load",Off-spec delivery (SC-09),Check SOC; start user backup,—,BPCS,Active in DISCHARGING,FO-D,All,[ASSUMED-ILLUSTRATIVE] set point
+-TALL-302,2-High,175 °C,1 K,60 s,Storage depleted / control failure,Off-spec product,Confirm discharge stop,"IL-09 stop discharge, signal user backup",BPCS,Active in DISCHARGING,FO-D,All,[ASSUMED-ILLUSTRATIVE] set point
+-TAH-302,3-Medium,190 °C,1 K,30 s,TIC-302 failure / low user flow,User overheating,Check TIC-302,—,BPCS,Active in DISCHARGING,FO-D,All,[ASSUMED-ILLUSTRATIVE] set point
+-FALL-301,2-High,2.0 kg/s with pump running,0.2 kg/s,10 s,User loop stopped,No heat sink; user side blocked-in heating,Contact user,IL-10 stop discharge,BPCS,Active in DISCHARGING,FO-D,All,[ASSUMED-ILLUSTRATIVE] set point
+-FAL-201,3-Medium,"Base 2.3 kg/s; Alt-1/Alt-2 1.9 kg/s (0.30 × design flow, FT-201; P16 INC-03)",0.2 kg/s,5 s,Low pump flow (turndown),Pump below min stable flow,None (FV-401 opens),FIC-401 opens FV-401,BPCS,Active when pump running,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-FALL-201,2-High,1.5 kg/s for 10 s,0.1 kg/s,10 s,Dead-head / NRV stuck / XV closed,Pump overheating,Check line-up,IL-07 trip running pump,BPCS,Active when pump running (masked 30 s at start),FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-PALL-201A/B,2-High,Base 15 bar(a); Alt 0.4 bar(a),0.2 bar / 0.05 bar,3 s,Suction blocked / vessel port closed,Cavitation,"Check XV-1x2, strainer",IL-07 trip pump,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-PAH-202,3-Medium,1.25 × shut-off head,—,5 s,Blocked discharge,Dead-head,"Check XV, NRV",—,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-PDAH-201A/B,3-Medium,0.25 bar,0.02 bar,60 s,Strainer fouling,NPSH loss (critical Alt-1),Plan basket cleaning,—,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-PDAHH-201A/B,2-High,0.50 bar,0.02 bar,10 s,Strainer blocked,Cavitation,Clean strainer,IL-08 change over to standby,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-PDAH-201,4-Low,1.5 × design HX ΔP (flow-corrected),—,600 s,HX-D fouling,"Duty loss, higher head",Plan cleaning,—,BPCS,Active in DISCHARGING,—,All,[ASSUMED-ILLUSTRATIVE] set point
+-VAH-201A/B,3-Medium,4.5 mm/s RMS,0.3,30 s,"Bearing wear, cavitation",Pump damage,Inspect,—,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-VAHH-201A/B,2-High,7.1 mm/s RMS,0.3,5 s,Severe vibration,"Seal/bearing failure, leak",Inspect,IL-08 trip + standby start,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-TAHH-205/206,2-High,Bearing 105 °C; motor per insulation class,2 K,5 s,Bearing/motor overheating,Pump/motor damage,Inspect,IL-08 trip + standby start,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-YA-201A/B,2-High,Pump trip / VFD fault,—,0 s,Electrical trip,Discharge interruption,Reset after check,IL-08 standby start within 10 s,BPCS,—,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
+-ZSO-HV-201,3-Medium,"HV-201 (E-201 bypass, locked closed) not closed",—,5 s,Bypass left open after maintenance,Storage water bypasses HX-D → hot water into cold zone (stratification loss),Close and lock HV-201,—,BPCS,Masked with maintenance permit,—,Base,[ASSUMED-ILLUSTRATIVE] set point
+-ZDA-XV,2-High,Position discordance > 30 s,—,30 s,Valve stuck / actuator failure,Sequence cannot complete; failed isolation,Local check,IL-15 sequence abort → HOLD,BPCS,Masked during maintenance bypass (permit),—,All,[ASSUMED-ILLUSTRATIVE] set point
+-TAH-701,3-Medium,175 °C base / 190 °C Alt-1 (TT-701),2 K,60 s,Vent condenser ineffective,"Steam/oil vapour vented (water/oil loss, flammable vapour Alt-1)","Check coolant, condensate",—,BPCS,Active in CHARGING,—,Base/Alt-1,[ASSUMED-ILLUSTRATIVE] set point
+-LSH-701,2-High,KO pot V-701 high,—,10 s,Condensate not draining,Liquid carry-over to flame arrester,Drain V-701,—,BPCS,—,—,Alt-1,[ASSUMED-ILLUSTRATIVE] set point
+-AAH-701,3-Medium,"O₂ 0.1 mg/kg; conductivity 30 µS/cm (illustrative, VERIFY P13)",5 %,300 s,Air ingress / poor make-up,Corrosion,"Check AT-601, AT-704",—,BPCS,—,—,Base,[ASSUMED-ILLUSTRATIVE] set point
+-AAH-601,3-Medium,O₂ in N₂ > 0.5 %,0.1 %,60 s,PSA fault,O₂ ingress to cushion,Switch N₂ source,—,BPCS,—,—,Base,[ASSUMED-ILLUSTRATIVE] set point
+-FQAH-601,4-Low,Daily N₂ > 150 % of expected (≈ 110 kg),—,end of day,Gas leak,"N₂ cost, cushion loss",Leak survey,—,BPCS,Evaluated at cycle end,—,Base,[ASSUMED-ILLUSTRATIVE] set point
+-LAL-704 / AAH-704,3-Medium,T-704 20 %; conductivity limit,2 %,60 s,Make-up supply / quality,Cannot replace losses,Refill / check treatment,IL-11 block P-704 on AAH,BPCS,—,—,Base,[ASSUMED-ILLUSTRATIVE] set point
+-TAL-HT,3-Medium,Base dead legs 3 °C; Alt 15 °C,1 K,300 s,Tracing failure + cold ambient,Freeze (base dead legs) / unpumpable oil (Alt),Check circuit,—,BPCS,Active when ambient < 10 °C,FO-HT,All,[ASSUMED-ILLUSTRATIVE] set point
+-TALL-HT,2-High,Alt 12 °C (pumpability 11 °C),1 K,60 s,Tracing failure,Pump damage on start,Drain-back if outage > 48 h,IL-13 inhibit pump start,BPCS,—,FO-HT,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
+-XA-HT,3-Medium,Tracing circuit fault (ground fault/open),—,10 s,Electrical fault,Loss of tracing,Repair,—,BPCS,—,FO-HT,All,[ASSUMED-ILLUSTRATIVE] set point
+-TAH-FND,2-High,85 °C,2 K,600 s,Foundation cooling insufficient,"Soil drying, settlement (R-19)",Check fans,—,BPCS,—,—,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
+-TAHH-FND,2-High,95 °C,2 K,600 s,Foundation cooling failure,Structural damage,Investigate,IL-14 inhibit charging,BPCS,—,—,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
+-XA-COM,1-Critical,Communications loss controller ↔ remote I/O or HMI > 2 s; heat-source interface link > 10 s,—,2 s / 10 s,Network/IO failure,Loss of view/control,Go to local panel,IL-16: I/O failsafe → final elements to fail position; interface SP → 0,BPCS,Never suppressed,—,All,[ASSUMED-ILLUSTRATIVE] set point
+-XA-PWR,1-Critical,UPS on battery / mains loss,—,0 s,Power failure,Pumps stop; actuators to fail position,Follow power-loss procedure,IL-17 (ESD-1 equivalent on loss of motive power),BPCS + hard-wired,Never suppressed,—,All,[ASSUMED-ILLUSTRATIVE] set point
+-XA-SEN,2-High,"Bad PV: out of range (< 3.8 or > 20.5 mA), frozen (no change > 2 % in 30 min while process moving), drift (|PV − redundant/estimate| > 3 σ)",—,per check,Sensor failure,Wrong control action,Replace/repair; loop to MANUAL,Loop to MANUAL with last good output; inhibit auto-start depending on it,BPCS,—,—,All,[ASSUMED-ILLUSTRATIVE] set point
+-PSV-LIFT,2-High,PSV-101A–D / PSV-301 / PSV-601 lift (no sensor — inferred from PAHH + LAL trend),—,—,Overpressure,Loss of inventory to atmosphere,Investigate,Mechanical safeguard (independent of BPCS),Mechanical,—,—,Base,[ASSUMED-ILLUSTRATIVE] set point
++Tag,Priority,Set point,Deadband,Delay,Cause,Consequence,Operator action,Interlock action,BPCS/SIS candidate,State-based suppression,First-out group,Case,Label
++TAHH-101,1-Critical,215 °C base / 315 °C Alt-1 / 320 °C Alt-2 (TT-101),2 K,5 s,Heat-source outlet over-temperature,Hot zone approaches T_sat(cushion) → flashing (base) / oil degradation (Alt),Check heat source; confirm XV-101 closed,IL-05 close XV-101/103,SIS candidate SIF-4,Suppressed in HOLD/DISCHARGING (XV-101 closed),FO-CH,All,[ASSUMED-ILLUSTRATIVE] set point
++TAL-101,3-Medium,"205 °C base (T_hot,set − 5 K)",2 K,30 s,Off-spec charge supply,Degrades stratification,None (auto divert),XV-102 to DIVERT,BPCS,Active only in CHARGING,FO-CH,All,[ASSUMED-ILLUSTRATIVE] set point
++TAHH-101P,1-Critical,Top TT 215 °C base / 315 °C Alt (2oo3 top nodes),2 K,5 s,Overtemperature in storage top,Flashing/overpressure (base); oil above bulk limit 345 °C margin (Alt),Stop charge; investigate,IL-05,SIS candidate SIF-4,Never suppressed,FO-CH,All,[ASSUMED-ILLUSTRATIVE] set point
++TAH-101P,3-Medium,Profile inversion (lower node > upper + 2 K) / Alt-1 radial spread > 15 K,1 K,300 s,"Mixing, diffuser fault, channelling (OI-35)",Lower f_use,Check diffusers / reduce flow,—,BPCS,Suppressed in FIRST FILL,—,All,[ASSUMED-ILLUSTRATIVE] set point
++TAH-103,4-Low,T_cold + 20 K (TT-103),2 K,60 s,Thermocline at bottom port (store full),Hot water returned to source,Confirm charge end,Charge sequence → HOLD,BPCS,Active only in CHARGING,—,All,[ASSUMED-ILLUSTRATIVE] set point
++FAH-101,3-Medium,11.4 kg/s (1.25 × design),0.3 kg/s,10 s,Field pump over-delivery,Line velocity > limits,Reduce interface SP,—,BPCS,Active in CHARGING,—,All,[ASSUMED-ILLUSTRATIVE] set point
++FAL-101,3-Medium,2.0 kg/s,0.2 kg/s,120 s,"Loss of charge flow (cloud, field trip — SC-08)",Charge incomplete,Check heat source,Sequence → HOLD after 15 min,BPCS,Active in CHARGING,—,All,[ASSUMED-ILLUSTRATIVE] set point
++PAHH-601,1-Critical,24.5 bar(a) (PT-601 + PT-101A–D 2oo4),0.2 bar,2 s,"N₂ PCV failure, overheating, blocked vent",Approach PSV set 26.0 bar(a),"Check PK-601, E-701, PV-601B","IL-03 close PV-601A, XV-101",SIS candidate SIF-3,Never suppressed,FO-P,Base,[ASSUMED-ILLUSTRATIVE] set point
++PAH-601,2-High,24.0 bar(a),0.2 bar,10 s,Vent not keeping up,Pressure rising toward trip,Check PV-601B / E-701,—,BPCS,—,FO-P,Base,[ASSUMED-ILLUSTRATIVE] set point
++PAL-601,2-High,22.4 bar(a),0.2 bar,10 s,"N₂ supply failure, leak",Subcooling margin shrinking (p_sat 210 °C = 19.1 bar),"Check PK-601, FQI-601",—,BPCS,—,FO-P,Base,[ASSUMED-ILLUSTRATIVE] set point
++PALL-601,1-Critical,21.0 bar(a),0.2 bar,5 s,Loss of cushion,Flashing risk in hot zone / hot leg,Stop charging; keep discharging to cool hot zone,IL-04 close XV-101/103,SIS candidate SIF-5,Never suppressed,FO-P,Base,[ASSUMED-ILLUSTRATIVE] set point
++PAH/PAL-201,3-Medium,"+6.5 / +1.0 kPa(g) (PT-201 Alt-1, PT-302 Alt-2)",0.3 kPa,30 s,Blanket regulator fault,PVRV lifts / air ingress,"Check PCV-601, N₂",—,BPCS,—,FO-P,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
++LAHH-101A…D,1-Critical,"96.5 % (LSHH-101x, independent)",0.5 %,5 s,Overfill / loss of ullage (min 5 %),Hydraulic overpressure on heating (liquid-full),"Confirm charge stopped, make-up stopped","IL-01 close XV-101/103, stop P-704",SIS candidate SIF-1,Never suppressed,FO-L,Base,[ASSUMED-ILLUSTRATIVE] set point
++LAH-101A…D,2-High,95 % (LT-101x),0.5 %,30 s,High inventory,Approaching overfill,Stop make-up; check SOC,—,BPCS,Suppressed in FIRST FILL (fill sequence manages level),FO-L,Base,[ASSUMED-ILLUSTRATIVE] set point
++LAL-101A…D,2-High,85 %,0.5 %,60 s,"Inventory loss (leak, PSV pass, vent)","Cushion expands, N₂ use rises","Check leaks, FQI-601",—,BPCS,Suppressed in DRAIN-DOWN,FO-L,Base,[ASSUMED-ILLUSTRATIVE] set point
++LALL-101A…D,1-Critical,"82 % (LSLL-101x, independent)",0.5 %,5 s,Major leak,Loss of containment; pump runs vessel down,Isolate vessel; leak response,"IL-02 trip P-201A/B, close XV-1x1/x2 of affected vessel",SIS candidate SIF-2,Suppressed in DRAIN-DOWN (bypass with permit),FO-L,Base,[ASSUMED-ILLUSTRATIVE] set point
++LALL-302,1-Critical,TK-302 low-low (pump NPSH),2 %,5 s,Oil loss,P-201 cavitation,Leak response,IL-12 trip P-201A/B,BPCS (SIS candidate if fire risk),—,FO-L,Alt-2,[ASSUMED-ILLUSTRATIVE] set point
++LAH/LAL-201,3-Medium,Alt-1 oil level ±10 % of normal swing; Alt-2 TK-302 swing limits,1 %,60 s,Expansion/leak,Overflow / loss of NPSH,Check,—,BPCS,—,FO-L,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
++TAL-302,2-High,180 °C (TT-302),1 K,5 s,"Low SOC, HX fouling, high user load",Off-spec delivery (SC-09),Check SOC; start user backup,—,BPCS,Active in DISCHARGING,FO-D,All,[ASSUMED-ILLUSTRATIVE] set point
++TALL-302,2-High,175 °C,1 K,60 s,Storage depleted / control failure,Off-spec product,Confirm discharge stop,"IL-09 stop discharge, signal user backup",BPCS,Active in DISCHARGING,FO-D,All,[ASSUMED-ILLUSTRATIVE] set point
++TAH-302,3-Medium,190 °C,1 K,30 s,TIC-302 failure / low user flow,User overheating,Check TIC-302,—,BPCS,Active in DISCHARGING,FO-D,All,[ASSUMED-ILLUSTRATIVE] set point
++FALL-301,2-High,2.0 kg/s with pump running,0.2 kg/s,10 s,User loop stopped,No heat sink; user side blocked-in heating,Contact user,IL-10 stop discharge,BPCS,Active in DISCHARGING,FO-D,All,[ASSUMED-ILLUSTRATIVE] set point
++FAL-201,3-Medium,"Base 2.3 kg/s; Alt-1/Alt-2 1.9 kg/s (0.30 × design flow, FT-201; P16 INC-03)",0.2 kg/s,5 s,Low pump flow (turndown),Pump below min stable flow,None (FV-401 opens),FIC-401 opens FV-401,BPCS,Active when pump running,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++FALL-201,2-High,"Base 1.9 kg/s; Alt-1/Alt-2 1.5 kg/s, for 10 s (P23: Base raised from 1.5 so 20 % demand with FV-401 failed closed is detected)",0.1 kg/s,10 s,Dead-head / NRV stuck / XV closed / FV-401 failed closed at low demand,Pump overheating,Check line-up,IL-07 trip running pump,BPCS,Active when pump running (masked 30 s at start),FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++PALL-201A/B,2-High,Base 15 bar(a); Alt 0.4 bar(a),0.2 bar / 0.05 bar,3 s,Suction blocked / vessel port closed,Cavitation,"Check XV-1x2, strainer",IL-07 trip pump,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++PAH-202,3-Medium,1.25 × shut-off head,—,5 s,Blocked discharge,Dead-head,"Check XV, NRV",—,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++PDAH-201A/B,3-Medium,0.25 bar,0.02 bar,60 s,Strainer fouling,NPSH loss (critical Alt-1),Plan basket cleaning,—,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++PDAHH-201A/B,2-High,0.50 bar,0.02 bar,10 s,Strainer blocked,Cavitation,Clean strainer,IL-08 change over to standby,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++PDAH-201,4-Low,1.5 × design HX ΔP (flow-corrected),—,600 s,HX-D fouling,"Duty loss, higher head",Plan cleaning,—,BPCS,Active in DISCHARGING,—,All,[ASSUMED-ILLUSTRATIVE] set point
++VAH-201A/B,3-Medium,4.5 mm/s RMS,0.3,30 s,"Bearing wear, cavitation",Pump damage,Inspect,—,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++VAHH-201A/B,2-High,7.1 mm/s RMS,0.3,5 s,Severe vibration,"Seal/bearing failure, leak",Inspect,IL-08 trip + standby start,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++TAHH-205/206,2-High,Bearing 105 °C; motor per insulation class,2 K,5 s,Bearing/motor overheating,Pump/motor damage,Inspect,IL-08 trip + standby start,BPCS,Masked when pump stopped,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++YA-201A/B,2-High,Pump trip / VFD fault,—,0 s,Electrical trip,Discharge interruption,Reset after check,IL-08 standby start within 10 s,BPCS,—,FO-PU,All,[ASSUMED-ILLUSTRATIVE] set point
++ZSO-HV-201,3-Medium,"HV-201 (E-201 bypass, locked closed) not closed",—,5 s,Bypass left open after maintenance,Storage water bypasses HX-D → hot water into cold zone (stratification loss),Close and lock HV-201,—,BPCS,Masked with maintenance permit,—,Base,[ASSUMED-ILLUSTRATIVE] set point
++ZDA-XV,2-High,Position discordance > 30 s,—,30 s,Valve stuck / actuator failure,Sequence cannot complete; failed isolation,Local check,IL-15 sequence abort → HOLD,BPCS,Masked during maintenance bypass (permit),—,All,[ASSUMED-ILLUSTRATIVE] set point
++TAH-701,3-Medium,175 °C base / 190 °C Alt-1 (TT-701),2 K,60 s,Vent condenser ineffective,"Steam/oil vapour vented (water/oil loss, flammable vapour Alt-1)","Check coolant, condensate",—,BPCS,Active in CHARGING,—,Base/Alt-1,[ASSUMED-ILLUSTRATIVE] set point
++LSH-701,2-High,KO pot V-701 high,—,10 s,Condensate not draining,Liquid carry-over to flame arrester,Drain V-701,—,BPCS,—,—,Alt-1,[ASSUMED-ILLUSTRATIVE] set point
++AAH-701,3-Medium,"O₂ 0.1 mg/kg; conductivity 30 µS/cm (illustrative, VERIFY P13)",5 %,300 s,Air ingress / poor make-up,Corrosion,"Check AT-601, AT-704",—,BPCS,—,—,Base,[ASSUMED-ILLUSTRATIVE] set point
++AAH-601,3-Medium,O₂ in N₂ > 0.5 %,0.1 %,60 s,PSA fault,O₂ ingress to cushion,Switch N₂ source,—,BPCS,—,—,Base,[ASSUMED-ILLUSTRATIVE] set point
++FQAH-601,4-Low,Daily N₂ > 150 % of expected (≈ 110 kg),—,end of day,Gas leak,"N₂ cost, cushion loss",Leak survey,—,BPCS,Evaluated at cycle end,—,Base,[ASSUMED-ILLUSTRATIVE] set point
++LAL-704 / AAH-704,3-Medium,T-704 20 %; conductivity limit,2 %,60 s,Make-up supply / quality,Cannot replace losses,Refill / check treatment,IL-11 block P-704 on AAH,BPCS,—,—,Base,[ASSUMED-ILLUSTRATIVE] set point
++TAL-HT,3-Medium,Base dead legs 3 °C; Alt 15 °C,1 K,300 s,Tracing failure + cold ambient,Freeze (base dead legs) / unpumpable oil (Alt),Check circuit,—,BPCS,Active when ambient < 10 °C,FO-HT,All,[ASSUMED-ILLUSTRATIVE] set point
++TALL-HT,2-High,Alt 12 °C (pumpability 11 °C),1 K,60 s,Tracing failure,Pump damage on start,Drain-back if outage > 48 h,IL-13 inhibit pump start,BPCS,—,FO-HT,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
++XA-HT,3-Medium,Tracing circuit fault (ground fault/open),—,10 s,Electrical fault,Loss of tracing,Repair,—,BPCS,—,FO-HT,All,[ASSUMED-ILLUSTRATIVE] set point
++TAH-FND,2-High,85 °C,2 K,600 s,Foundation cooling insufficient,"Soil drying, settlement (R-19)",Check fans,—,BPCS,—,—,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
++TAHH-FND,2-High,95 °C,2 K,600 s,Foundation cooling failure,Structural damage,Investigate,IL-14 inhibit charging,BPCS,—,—,Alt-1/Alt-2,[ASSUMED-ILLUSTRATIVE] set point
++XA-COM,1-Critical,Communications loss controller ↔ remote I/O or HMI > 2 s; heat-source interface link > 10 s,—,2 s / 10 s,Network/IO failure,Loss of view/control,Go to local panel,IL-16: I/O failsafe → final elements to fail position; interface SP → 0,BPCS,Never suppressed,—,All,[ASSUMED-ILLUSTRATIVE] set point
++XA-PWR,1-Critical,UPS on battery / mains loss,—,0 s,Power failure,Pumps stop; actuators to fail position,Follow power-loss procedure,IL-17 (ESD-1 equivalent on loss of motive power),BPCS + hard-wired,Never suppressed,—,All,[ASSUMED-ILLUSTRATIVE] set point
++XA-SEN,2-High,"Bad PV: out of range (< 3.8 or > 20.5 mA), frozen (no change > 2 % in 30 min while process moving), drift (|PV − redundant/estimate| > 3 σ)",—,per check,Sensor failure,Wrong control action,Replace/repair; loop to MANUAL,Loop to MANUAL with last good output; inhibit auto-start depending on it,BPCS,—,—,All,[ASSUMED-ILLUSTRATIVE] set point
++PSV-LIFT,2-High,PSV-101A–D / PSV-301 / PSV-601 lift (no sensor — inferred from PAHH + LAL trend),—,—,Overpressure,Loss of inventory to atmosphere,Investigate,Mechanical safeguard (independent of BPCS),Mechanical,—,—,Base,[ASSUMED-ILLUSTRATIVE] set point

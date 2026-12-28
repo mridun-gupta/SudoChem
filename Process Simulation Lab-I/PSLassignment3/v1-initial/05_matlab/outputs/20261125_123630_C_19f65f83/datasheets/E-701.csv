@@ -1,0 +1,6 @@
+item,value,unit,note
+-,-,-,-
+Design duty,1000,W,
+U (SRC-54 lower bound),20,W/(m2*K),
+LMTD,47.4163,K,
+Installed area,1.58174,m2,

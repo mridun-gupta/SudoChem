@@ -1,0 +1,27 @@
+case,variable,start,optimum,unit
+-,-,SI,SI,-
+A,t_ins,0.325,0.325,m
+A,nps_dis,3,5,NPS
+A,nps_suc,5,5,NPS
+A,N_ves,4,3,1
+A,D_ves,3.2,3.225,m
+A,T_hot,483.15,483.15,K
+A,T_cold,423.15,423.15,K
+A,p_cushion,2.31959e+06,2.31959e+06,Pa
+A,LCOH_T,12.2013,11.6169,INR/kWh_th
+A,evaluations (infeasible),,400 (352),-
+B,t_ins,0.375,0.3,m
+B,nps_dis,3,3,NPS
+B,nps_suc,5,5,NPS
+B,HD_bed,1.04138,1.5,1
+B,T_hot,573.15,580.65,K
+B,T_cold,433.15,423.15,K
+B,LCOH_T,8.00645,7.3168,INR/kWh_th
+B,evaluations (infeasible),,286 (203),-
+D,t_ins,0.4,0.3,m
+D,nps_dis,3,3,NPS
+D,nps_suc,5,5,NPS
+D,T_hot,573.15,575.65,K
+D,T_cold,433.15,431.9,K
+D,LCOH_T,4.91977,4.88166,INR/kWh_th
+D,evaluations (infeasible),,128 (76),-

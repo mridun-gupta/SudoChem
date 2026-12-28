@@ -1,0 +1,9 @@
+<section id="vv" class="content">
+<p class="eyebrow">10 · V&amp;V</p>
+<h2>Verification, validation and limitations</h2>
+<p class="lead">The model is verified and independently reproduced, but not validated as a whole. Heat loss is the weakest result.</p>
+<div class="cards"><div class="card"><p class="num">164 / 165</p><p class="lbl">engine tests pass (1 NOT RUN: GUI, MATLAB only)</p></div><div class="card"><p class="num">222</p><p class="lbl">benchmark rows pass, cases A–D</p></div><div class="card"><p class="num">0.081 %</p><p class="lbl">water properties vs IAPWS-IF97 (partial validation)</p></div><div class="card warn"><p class="num">28 %–41 %</p><p class="lbl">of measured Sandia tank loss: underpredicts</p></div></div>
+<div class="body"><div class="col"><ul class="pts"><li>f_use is an input (two-zone model); thermocline not simulated</li><li>Mechanical design screening only; relief and vacuum devices not sized</li><li>MATLAB and the GUI never run; all runs in GNU Octave 8.4.0</li></ul></div><img class="fig" src="/_blob/f5112a632e46568179234804b26c894f" alt="Sandia tank heat loss: measured, predicted and engine" style="width:740px; height:352px"></div>
+<p class="foot">ENERGY-025 · preliminary academic design, not certified · 11</p>
+<aside>06_tests/Validation_Report.md; Verification_Matrix.csv 45 PASS / 1 FAIL / 5 NOT RUN / 2 N/A.</aside>
+</section>

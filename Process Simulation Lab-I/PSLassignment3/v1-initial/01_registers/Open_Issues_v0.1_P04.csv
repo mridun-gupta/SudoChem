@@ -1,0 +1,21 @@
+ID,Issue,Reference,Owner,Due,Priority,Status
+OI-01,"Approve application (a) process heat, DB-2 scale, Jodhpur site","DR-30, MD-01/02/03, DBP-01/02/44",User,Phase 1 gate,High,OPEN
+OI-02,Approve base C8 / Alt-1 C5 / Alt-2 C7 (or swap base↔Alt-1; C3 for C7),"DR-48, Selection_Rationale §7",User,Phase 1 gate,High,OPEN
+OI-03,Confirm user return temperature T_ret (drives salt exclusion),"DR-47, R-10",User,Phase 1 gate,High,OPEN
+OI-04,Approve NOT APPLICABLE template items and core template readings,"TI table, DR-45",User,Phase 1 gate,Medium,OPEN
+OI-05,Approve 13-tab GUI union,DR-01,User,Phase 1 gate,Low,OPEN
+OI-06,Decide algorithm-order reconciliation,DR-06,User,Before P06,Medium,OPEN
+OI-07,Decide accumulation-term treatment for exergy/entropy,"DR-07, DR-22",User,Before P06,Medium,OPEN
+OI-08,Decide εₘ closure-metric treatment and ε value,"DR-10, MD-49",User → P06,P06,Medium,OPEN
+OI-09,Approve extended CAPEX/OPEX equations,"DR-12, DR-13",User → P14,Before P14,Medium,OPEN
+OI-10,Confirm boundary (HX-D inside) and solar multiple outside boundary,"DR-18, DR-46",User,Phase 1 gate,Medium,OPEN
+OI-11,Choose value of charged heat (TI-28 a/b/c),"MD-46, DBP-34",User → P14,Before P14,Low,OPEN
+OI-12,Verify Indian statutory applicability for pressurised hot-water vessels (Factories Act/state rules; IBR scope),"DR-49, R-01",P05,P05,High,OPEN
+OI-13,Verify atmospheric-tank standard scope at 300 °C for Alt-1 (API 650 high-temperature annex limit; API 620/other),R-15,P05,P05,High,OPEN
+OI-14,"Source unsourced properties: quartzite/sand, porosity, concrete, PCM latent heat, oil price","R-08, U-09/U-10",P05,P05,High,OPEN
+OI-15,Verify all preliminary sources SP-01…SP-29 (open primary documents),Source_Register.csv,P05,P05,High,OPEN
+OI-16,Confirm site DNI and design climate from authoritative database,"MD-34, DBP-27…30",P05,P05,Medium,OPEN
+OI-17,Check MATLAB/Octave availability and decide GUI approach,"DR-02, DR-40",P17 (user decision),P17,Medium,OPEN
+OI-18,Upload RTM.csv to the Project (too large to write from session),R-13,User,Before P05,Medium,OPEN
+OI-19,Remaining OPEN missing-data items (23) — each with owning phase,Missing_Data_List P02 disposition,P05–P14,Per item,Medium,OPEN
+OI-20,Base-case cold-end margin T_cold = T_ret + ΔT_app exactly,Design_Basis_v1 checks,P15,P15,Low,OPEN

@@ -1,0 +1,14 @@
+item,value,unit,note
+-,-,-,-
+Normal flow,6.30005,kg/s,design flow
+Min / max flow,[1.89002 7.87507],kg/s,turndown 0.30 / 1.25
+Δp normal / min / max,[60888.7 9344.75 92387.6],Pa,circuit (line + equipment + static)
+Head normal,6.79313,m,
+Rated head (1.10 × H_max),11.3381,m,A-090
+Rated flow,0.00861605,m3/s,
+Shaft power at rated point,1459.36,W,eta_p 0.60 (A-094)
+Installed motor (IEC),3000,W,"SF 1.15 x max(design, cold)"
+Electrical input at normal flow,777.214,W,eta_m 0.90
+NPSHa minimum,11.3147,m,NPSH3 3 m assumed (A-097)
+Suction temperature,433.15,K,
+Max suction / discharge velocity,[0.667486 2.04319],m/s,limits 1.0 / 2.5

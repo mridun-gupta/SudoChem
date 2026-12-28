@@ -1,0 +1,18 @@
+Item,Max_rel_dev
+storage.V_total,5.86361e-08
+storage.M_water,1.33332e-07
+storage.M_act,1.33332e-07
+storage.V_gross,5.86361e-08
+storage.p_op,1.05969e-06
+loss.shell,6.51605e-08
+loss.top head,1.02431e-07
+loss.bottom head,2.86555e-08
+loss.pipe,2.63041e-08
+loss.t_ins,1.70804e-16
+lines.L_m,0
+lines.ID_m,0.000391007
+hydraulics.dp_field_a,0.000243405
+hydraulics.dp_field_b,4.98192e-05
+hydraulics.mdot_field_n,1.33332e-07
+hydraulics.pump_dis.dp_n,4.63145e-07
+hydraulics.pump_dis.mdot_n,1.33332e-07

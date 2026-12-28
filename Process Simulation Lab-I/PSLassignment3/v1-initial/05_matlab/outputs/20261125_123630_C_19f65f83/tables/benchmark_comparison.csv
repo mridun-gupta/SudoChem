@@ -1,0 +1,66 @@
+check,group,description,value,limit,status,severity,note
+-,-,-,SI,SI,-,-,-
+VC-M-eps_t,closure,"mass closure eps_t (A§7.12, %)",4.710964844e-15,|eps| <= 0.01 %,PASS,error,
+VC-M-eps_o,closure,"mass closure eps_o (A§7.12, %)",2.578653508e-14,|eps| <= 0.01 %,PASS,error,
+VC-M-eps_N2,closure,"mass closure eps_N2 (A§7.12, %)",0,|eps| <= 0.01 %,PASS,error,
+VC-E-01,closure,"energy residual, max over periods / E_ch",4.136738345e-10,<= 1e-3,PASS,error,
+VC-E-02,closure,"storage efficiency eta_st in (0, 1]",0.9817633726,"(0, 1]",PASS,error,
+VC-N-01,convergence,cycle cyclic-steady-state convergence,1,true,PASS,error,"21 cycles; gas-space iterations not converged in 0 steps (reported, as Python)"
+VC-S-01,thermodynamics,entropy generation >= 0 for every source (J/K per cycle),75.5891997,>= -1e-9,PASS,error,minimum: vent_throttle
+VC-S-02,thermodynamics,Gouy–Stodola residual |XD_bal − T0 S_gen| / XD,0.0001202593817,<= 1e-3,PASS,error,
+VC-S-03,thermodynamics,"exergy efficiency in (0, 1)",0.7388909958,"(0, 1)",PASS,error,
+VC-B-01,bounds,sz.vessel.E_nom [J],8.686035991e+10,"[3.6e+10, 3.6e+11]",PASS,error,plausibility: 10–100 MWh_th nominal for a 16 MWh_th usable store
+VC-B-02,bounds,sz.vessel.V_gross [m3],352.8661237,"[50, 2000]",PASS,error,plausibility of the store volume
+VC-B-03,bounds,sz.thermal.t_ins [m],0.375,"[0.05, 0.5]",PASS,error,CALC-08 thickness grid
+VC-B-04,bounds,sz.thermal.ambient.mean.Qtot [W],11529.32492,"[100, 1e+06]",PASS,error,positive standing loss below 1 MW
+VC-B-05,bounds,sz.thermal.ambient.max.Ts_max [K],322.6380878,"[300, 333.15]",PASS,error,touch-temperature limit 60 °C (personnel protection) and above ambient
+VC-B-06,bounds,sz.net.flow.dis [kg/s],6.300053207,"[0.1, 100]",PASS,error,plausibility
+VC-B-07,bounds,sz.net.flow.ch [kg/s],7.427384728,"[0.1, 100]",PASS,error,plausibility
+VC-B-08,bounds,sz.pumps.P201.dp.normal [Pa],60921.41214,"[1000, 1e+07]",PASS,error,positive circuit Δp below 100 bar
+VC-B-09,bounds,sz.pumps.P201.H_r [m],11.34435951,"[0.5, 500]",PASS,error,plausibility of rated head
+VC-B-10,bounds,sz.pumps.P201.P_shaft [W],1460.170724,"[10, 1e+06]",PASS,error,plausibility
+VC-B-11,bounds,sz.pumps.P201.NPSHa_min [m],11.30899564,"[0, 10000]",PASS,error,NPSHa non-negative
+VC-B-12,bounds,sz.hx.A_inst [m2],73.74389241,"[1, 5000]",PASS,error,plausibility
+VC-B-13,bounds,sz.hx.U [W/(m2*K)],583.8197153,"[20, 5000]",PASS,error,typical S&T range (SRC-54 envelope)
+VC-B-14,bounds,sz.hx.dP_storage [Pa],27917.13403,"[0, 1e+06]",PASS,error,positive
+VC-B-15,bounds,eb.E_use [J],5.76e+10,"[1e+09, 1e+12]",PASS,error,positive energy
+VC-B-16,bounds,eb.W_el [J],211107118.3,"[0, 1e+10]",PASS,error,non-negative electricity
+VC-B-17,bounds,eb.eta_st [1],0.9817633726,"[0.5, 1]",PASS,error,storage efficiency ≤ 1
+VC-B-18,bounds,eb.eta_rt [1],0.9795564016,"[0.5, 1]",PASS,error,round-trip efficiency ≤ 1
+VC-B-19,bounds,ut.annual.electricity_MWh.total [MWh],33.50999805,"[0, 10000]",PASS,error,non-negative
+VC-B-20,bounds,ut.env.thermal_loss_annual_MWh [MWh],127.6336738,"[0, 10000]",PASS,error,non-negative
+VC-B-21,bounds,ec.towler.FCI [INR],259765418.4,"[1e+06, 1e+11]",PASS,error,plausibility (₹0.1 Cr – ₹10 000 Cr)
+VC-B-22,bounds,ec.towler.LCOH [INR/kWh],8.006485274,"[0, 1000]",PASS,error,plausibility
+VC-H-vs-P201,limits,P201 max suction velocity at 1.25 × flow (m/s),0.6674859104,<= 1,PASS,error,DBP-25
+VC-H-vd-P201,limits,P201 max discharge velocity at 1.25 × flow (m/s),2.043188973,<= 2.5,PASS,error,DBP-25
+VC-H-npsh-P201,limits,P201 NPSHa − NPSH3 (m),8.308995641,>= 1 m,PASS,error,A-097 NPSH3 3 m assumed (no vendor curve)
+VC-H-dp-P201,limits,P201 Δp(min) ≤ Δp(normal) ≤ Δp(max),60921.41214,monotone,PASS,error,system curve monotone in flow
+VC-H-mot-P201,limits,P201 installed motor ≥ SF × governing shaft power (W),3000,>= 2327,PASS,error,A-094
+VC-H-vs-P101,limits,P101 max suction velocity at 1.25 × flow (m/s),0.7869258392,<= 1,PASS,error,DBP-25
+VC-H-vd-P101,limits,P101 max discharge velocity at 1.25 × flow (m/s),2.13015874,<= 2.5,PASS,error,DBP-25
+VC-H-npsh-P101,limits,P101 NPSHa − NPSH3 (m),14.7639275,>= 1 m,PASS,error,A-097 NPSH3 3 m assumed (no vendor curve)
+VC-H-dp-P101,limits,P101 Δp(min) ≤ Δp(normal) ≤ Δp(max),455163.8575,monotone,PASS,error,system curve monotone in flow
+VC-H-mot-P101,limits,P101 installed motor ≥ SF × governing shaft power (W),11000,>= 1.011e+04,PASS,error,A-094
+VC-H-size-L-101,limits,L-101 velocity at the sizing flow ≤ service limit (m/s),2.408797208,discharge,PASS,error,NPS 3
+VC-H-size-L-102,limits,L-102 velocity at the sizing flow ≤ service limit (m/s),0.7869258392,suction,PASS,error,NPS 5
+VC-H-size-L-103,limits,L-103 velocity at the sizing flow ≤ service limit (m/s),2.13015874,discharge,PASS,error,NPS 3
+VC-H-size-L-201,limits,L-201 velocity at the sizing flow ≤ service limit (m/s),2.043188973,discharge,PASS,error,NPS 3
+VC-H-size-L-202,limits,L-202 velocity at the sizing flow ≤ service limit (m/s),0.6674859104,suction,PASS,error,NPS 5
+VC-H-size-L-203,limits,L-203 velocity at the sizing flow ≤ service limit (m/s),1.806842367,discharge,PASS,error,NPS 3
+VC-H-size-R-401,limits,R-401 velocity at the sizing flow ≤ service limit (m/s),0.9559644499,discharge,PASS,error,NPS 2
+VC-V-bear,limits,floor bearing pressure (Pa),164336.4073,<= 200 kPa,PASS,error,A-064 (no geotechnical data)
+VC-V-T66,limits,T66 bulk temperature ≤ maximum bulk (K),573.15,<= 618.15,PASS,error,SRC-03 345 °C
+VC-T-pp,limits,max surface temperature at 49 °C calm (K),330.9973433,<= 333.15,PASS,error,personnel protection
+VC-T-loss,limits,standing loss fraction per day at mean ambient,0.0114682195,<= 0.02,PASS,error,DBP-24
+VC-T-resid,convergence,surface-temperature solution residual (max),4.745063552e-11,<= 1e-6,PASS,error,"fzero, TolX 1e-10"
+VC-R-conv,correlation range,external convection correlations within Ra/Re range,1,all in range,PASS,warning,Churchill–Chu / flat plate / Churchill–Bernstein
+VC-X-ok,limits,"E-201 meets ΔP, velocity and Re criteria",1,true,PASS,error,A-119
+VC-R-gn,correlation range,"Gnielinski range (3e3 ≤ Re ≤ 5e6, 0.5 ≤ Pr ≤ 2000)",54095.65768,in range,PASS,error,
+VC-R-kern,correlation range,Kern shell-side range (2e3 ≤ Re ≤ 1e6),8465.476287,in range,PASS,error,Kern ±25 % (U-37)
+VC-X-margin,limits,E-201 area margin,0.1514658265,>= 0.15 − 1e-6,PASS,error,A-115
+VC-N-hx,convergence,E-201 U iteration converged,32,< 79,PASS,error,
+VC-N-fp,convergence,HX-D ΔP fixed point (pass-to-pass relative change),1.012245349e-07,<= 5e-3,PASS,error,CALC-10 ↔ CALC-11 coupling
+VC-R-fric,correlation range,pipe friction: no segment in the transitional regime at design flows,1,none,PASS,warning,Churchill used and flagged in 2300 ≤ Re < 4000; Colebrook only for Re ≥ 4000 (SR-5)
+VC-R-ergun,correlation range,Ergun particle Reynolds number,1.061873209,< 1e3,PASS,warning,Ergun data range
+VC-R-fric-cold,correlation range,cold restart (60 °C): transitional segments present,1,reported,PASS,warning,expected at maximum viscosity; Churchill all-regime used (flag only)
+VC-R-cost,correlation range,Towler Table 7.2 sizes within range,0,0 items outside,PASS,warning,

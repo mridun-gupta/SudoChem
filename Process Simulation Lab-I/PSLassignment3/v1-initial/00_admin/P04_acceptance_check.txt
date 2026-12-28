@@ -1,0 +1,31 @@
+PASS 13 items present in order: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13']
+PASS every RTM row (686) has an owning prompt
+PASS RTM covers A§1–A§27
+FAIL all 31 deliverables have target path + producing prompt
+PASS checklist covers A§26.1–26.26
+PASS checklist covers P§25.1–25.22
+PASS all 20 open issues have owners
+PASS register exists: Project charter -> 00_admin/Project_Charter.md
+PASS register exists: RTM -> 01_registers/RTM.csv
+PASS register exists: Design basis -> 00_admin/Design_Basis_v1.csv
+PASS register exists: Technology selection matrix -> 01_registers/Technology_Selection_Matrix.csv
+PASS register exists: Source register -> 01_registers/Source_Register.csv
+PASS register exists: Property-data register -> 01_registers/Property_Register.csv
+PASS register exists: Assumptions -> 01_registers/Assumptions.csv
+PASS register exists: Uncertainty -> 01_registers/Uncertainty.csv
+PASS register exists: Equation register -> 01_registers/Equation_Register.csv
+PASS register exists: Calculation register -> 01_registers/Calc_Register.csv
+PASS register exists: Equipment register -> 01_registers/Equipment_Register.csv
+PASS register exists: Stream register -> 01_registers/Stream_Register.csv
+PASS register exists: Control-loop register -> 01_registers/Loop_Register.csv
+PASS register exists: Alarm & interlock register -> 01_registers/Alarm_Interlock_Register.csv
+PASS register exists: Software architecture -> 05_matlab/docs/Software_Architecture.md
+PASS register exists: Verification plan -> 01_registers/Verification_Matrix.csv
+PASS register exists: Validation plan -> 01_registers/Validation_Plan.md
+PASS register exists: Risk register -> 01_registers/Risk.csv
+PASS register exists: Open-issues register -> 01_registers/Open_Issues.csv
+PASS register exists: Deliverables checklist -> 00_admin/Deliverables_Checklist.md
+PASS register exists: Phase handoff records -> 00_admin/Phase_Handoff_Index.md
+PASS 25 calcs mapped to RTM IDs, modules, prompts
+SOME FAIL
+PASS (re-run after fixes) 30/30 deliverables have target path + producing prompt

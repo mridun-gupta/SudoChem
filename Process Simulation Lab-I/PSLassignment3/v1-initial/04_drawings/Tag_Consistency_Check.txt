@@ -1,0 +1,37 @@
+P11 tag-consistency check (automatic): every equipment/instrument tag on each drawing must exist in Equipment_Register.csv or Instrument_Index.csv; every stream ID must exist in Stream_Register.csv.
+
+PASS  PFD_Base.dot: 38 tags checked; not in registers: none; stream IDs not in Stream_Register: none
+PASS  PFD_Alt1.dot: 27 tags checked; not in registers: none; stream IDs not in Stream_Register: none
+PASS  PFD_Alt2.dot: 24 tags checked; not in registers: none; stream IDs not in Stream_Register: none
+PASS  PID_Sketch_Base.dot: 47 tags checked; not in registers: none; stream IDs not in Stream_Register: none
+PASS  Process_Flowchart.mmd: 15 tags checked; not in registers: none; stream IDs not in Stream_Register: none
+PASS  DS_Alt-1_E-201.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-1_E-701-V-701-FA-701.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-1_INS-HT-Alt-1.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-1_P-101A-B.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-1_P-201A-B.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-1_S-101A-B_S-201A-B.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-1_TK-201.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-1_TK-703-P-703.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-1_VLV-PSV-Alt-1.md: instrument tags not in Instrument_Index (Alt-1): none
+PASS  DS_Alt-2_E-201.md: instrument tags not in Instrument_Index (Alt-2): none
+PASS  DS_Alt-2_INS-HT-Alt-2.md: instrument tags not in Instrument_Index (Alt-2): none
+PASS  DS_Alt-2_P-201A-B.md: instrument tags not in Instrument_Index (Alt-2): none
+PASS  DS_Alt-2_S-201A-B.md: instrument tags not in Instrument_Index (Alt-2): none
+PASS  DS_Alt-2_TES-301A-D.md: instrument tags not in Instrument_Index (Alt-2): none
+PASS  DS_Alt-2_TK-302.md: instrument tags not in Instrument_Index (Alt-2): none
+PASS  DS_Alt-2_TK-703-P-703.md: instrument tags not in Instrument_Index (Alt-2): none
+PASS  DS_Alt-2_VLV-PSV-Alt-2.md: instrument tags not in Instrument_Index (Alt-2): none
+PASS  DS_Base_E-201.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_E-701.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_INS-HT-Base.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_P-201A-B.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_PK-601.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_PK-704.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_PSV-Base.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_S-201A-B.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_SC-701-X-703.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_TK-101A-D.md: instrument tags not in Instrument_Index (Base): none
+PASS  DS_Base_VLV-Base.md: instrument tags not in Instrument_Index (Base): none
+
+OVERALL: PASS

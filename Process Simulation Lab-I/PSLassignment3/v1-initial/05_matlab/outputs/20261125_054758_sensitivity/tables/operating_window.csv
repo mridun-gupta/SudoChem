@@ -1,0 +1,44 @@
+case,parameter,key,unit,base,lower,upper,recommended,lower_bound_set_by,upper_bound_set_by,study,note
+-,-,-,-,SI,SI,SI,SI,-,-,-,-
+A,Rated discharge power,Q_dis,W,2e+06,1.25e+06,2e+06,2e+06,"Base: no (N, D) candidate meets the geometry limits (A-057).",CON-02,S-01,
+A,Storage duration,tau_dis,s,28800,18000,28800,28800,"Base: no (N, D) candidate meets the geometry limits (A-057).",CON-02,S-03,
+A,Hot storage temperature,T_hot,K,483.15,473.15,483.15,483.15,CON-06,CON-02b+CON-04+CON-16+CON-16b,S-02,slice at T_cold = 423.15
+A,Cold storage temperature,T_cold,K,423.15,423.15,433.15,423.15,CON-02b+CON-12,end of swept range,S-02,slice at T_hot = 483.15
+A,User return temperature,T_ret,K,413.15,403.15,413.15,413.15,end of swept range,CON-12,S-16,
+A,Discharge cut-off (Alt),T_cut,K,453.15,448.15,458.15,453.15,end of swept range,end of swept range,S-16,
+A,Storage-side flow / design flow,r_flow,1,1,0.3,1.25,1,end of swept range,end of swept range,S-13,
+A,Vessel insulation thickness,t_ins,m,0.325,0.325,0.6,0.325,CON-09+CON-10,end of swept range,S-04,
+A,P-201 discharge-line NPS,nps_dis,NPS,3,3,6,5,CON-07,end of swept range,S-05,
+A,Ambient temperature (design wind),T_amb,K,300.15,275.15,319.15,300.15,end of swept range,end of swept range,S-07,slice at wind = 4
+A,Wind speed (design ambient),wind,m/s,5,0,10,5,end of swept range,end of swept range,S-07,slice at T_amb = 299.15
+A,N2 cushion set point (Base),p_cushion,Pa,2.31959e+06,2.31959e+06,2.31959e+06,2.31959e+06,CON-04,CON-16,S-15,
+A,Vessel diameter at anchor N (Base),D_ves,m,3.2,3,3.6,3.225,CON-15a,CON-15a,S-11,slice at N_ves = 4
+A,Pump efficiency,eta_pump,1,0.6,0.45,0.75,0.6,end of swept range,end of swept range,S-08,
+A,Usable fraction (assumption range),f_use,1,0.9,0.8,0.95,0.9,end of swept range,end of swept range,S-16,
+B,Rated discharge power,Q_dis,W,2e+06,1e+06,4e+06,2e+06,end of swept range,end of swept range,S-01,
+B,Storage duration,tau_dis,s,28800,14400,43200,28800,end of swept range,end of swept range,S-03,
+B,Hot storage temperature,T_hot,K,573.15,533.15,593.15,580.65,end of swept range,end of swept range,S-02,slice at T_cold = 433.15
+B,Cold storage temperature,T_cold,K,433.15,423.15,453.15,423.15,end of swept range,end of swept range,S-02,slice at T_hot = 573.15
+B,User return temperature,T_ret,K,413.15,403.15,423.15,413.15,end of swept range,end of swept range,S-16,
+B,Discharge cut-off (Alt),T_cut,K,453.15,453.15,458.15,453.15,CON-11,end of swept range,S-16,
+B,Storage-side flow / design flow,r_flow,1,1,0.3,1.25,1,end of swept range,end of swept range,S-13,
+B,Vessel insulation thickness,t_ins,m,0.375,0.3,0.6,0.3,CON-09,end of swept range,S-04,
+B,P-201 discharge-line NPS,nps_dis,NPS,3,3,6,3,CON-07,end of swept range,S-05,
+B,Ambient temperature (design wind),T_amb,K,300.15,275.15,319.15,300.15,end of swept range,end of swept range,S-07,slice at wind = 4
+B,Wind speed (design ambient),wind,m/s,5,0,10,5,end of swept range,end of swept range,S-07,slice at T_amb = 299.15
+B,Bed aspect ratio (Alt-1),HD_bed,1,1.04138,0.8,1.4,1.5,end of swept range,CON-15a,S-11,
+B,Pump efficiency,eta_pump,1,0.6,0.45,0.75,0.6,end of swept range,end of swept range,S-08,
+B,Usable fraction (assumption range),f_use,1,0.69,0.6,0.8,0.69,end of swept range,end of swept range,S-16,
+D,Rated discharge power,Q_dis,W,2e+06,1e+06,4e+06,2e+06,end of swept range,end of swept range,S-01,
+D,Storage duration,tau_dis,s,28800,14400,43200,28800,end of swept range,end of swept range,S-03,
+D,Hot storage temperature,T_hot,K,573.15,533.15,593.15,575.65,end of swept range,end of swept range,S-02,slice at T_cold = 433.15
+D,Cold storage temperature,T_cold,K,433.15,428.15,453.15,431.9,CON-11,end of swept range,S-02,slice at T_hot = 573.15
+D,User return temperature,T_ret,K,413.15,403.15,418.15,413.15,end of swept range,CON-11,S-16,
+D,Discharge cut-off (Alt),T_cut,K,453.15,453.15,458.15,453.15,CON-11,end of swept range,S-16,
+D,Storage-side flow / design flow,r_flow,1,1,0.3,1.25,1,end of swept range,end of swept range,S-13,
+D,Vessel insulation thickness,t_ins,m,0.4,0.3,0.6,0.3,CON-09,end of swept range,S-04,
+D,P-201 discharge-line NPS,nps_dis,NPS,3,3,6,3,CON-07,end of swept range,S-05,
+D,Ambient temperature (design wind),T_amb,K,300.15,275.15,319.15,300.15,end of swept range,end of swept range,S-07,slice at wind = 4
+D,Wind speed (design ambient),wind,m/s,5,0,10,5,end of swept range,end of swept range,S-07,slice at T_amb = 299.15
+D,Pump efficiency,eta_pump,1,0.6,0.45,0.75,0.6,end of swept range,end of swept range,S-08,
+D,Usable fraction (assumption range),f_use,1,0.75,0.6,0.85,0.75,end of swept range,end of swept range,S-16,

@@ -1,0 +1,76 @@
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+ENERGY-025 run_tests('P21'): 42 tests on Octave 8.4.0, output /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_073312
+PASS     L-01                     
+PASS     L-02                     
+PASS     L-03-input_validation    
+PASS     L-03-property_models     
+PASS     L-03-material_balance    
+PASS     L-03-energy_balance      
+PASS     L-03-entropy_exergy      
+PASS     L-03-equipment_sizing    
+PASS     L-03-utilities_model     
+PASS     L-03-control_logic       
+PASS     L-03-economics           
+PASS     L-03-sensitivity_optimisation 
+PASS     L-03-validation_checks   
+PASS     L-03-reporting_plots     
+PASS     L-03-main                
+PASS     L-06-input_validation    
+PASS     L-06-property_models     
+PASS     L-06-material_balance    
+PASS     L-06-energy_balance      
+PASS     L-06-entropy_exergy      
+PASS     L-06-equipment_sizing    
+PASS     L-06-utilities_model     
+PASS     L-06-control_logic       
+PASS     L-06-economics           
+PASS     L-06-sensitivity_optimisation 
+PASS     L-06-validation_checks   
+PASS     L-06-reporting_plots     
+PASS     L-06-main                
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+PASS     L-05                     
+PASS     GM-01                    
+PASS     GM-02                    
+PASS     GM-03                    
+PASS     GM-04                    
+PASS     GM-05                    
+PASS     GM-06                    
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    main at line 118 column 11
+    run_case at line 14 column 7
+    test_p21_guictl>gm07 at line 129 column 10
+    test_p21_guictl>@<anonymous> at line 30 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r).
+warning: called from
+    property_models at line 123 column 1
+    main at line 118 column 11
+    run_case at line 14 column 7
+    test_p21_guictl>gm07 at line 129 column 10
+    test_p21_guictl>@<anonymous> at line 30 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+PASS     GM-07                    
+PASS     GM-08                    
+PASS     GM-09                    
+PASS     GM-10                    
+PASS     GM-11                    
+PASS     GM-12                    
+NOT RUN  GT-01                    MATLAB only
+42 tests: 41 PASS, 0 FAIL, 1 NOT RUN  ->  /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_073312

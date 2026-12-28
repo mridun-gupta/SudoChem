@@ -1,0 +1,6 @@
+PASS surface-temperature iteration converged; max relative residual 9.9e-12 (tolerance 1e-6)
+PASS daily loss and cool-down quantified for min/mean/max ambient, all three cases (CALC-08 §3, §4)
+PASS freeze/minimum-temperature margin quantified (stores: thresholds never/>3 yr; oil lines: 67.7 h to 11 °C at 2 °C ambient; water lines: 1.8 °C record min > 0 °C)
+PASS plausibility comparison documented (Sandia 2.3 MWh: model 26–43 % of reported → U-30, OI-33)
+PASS independent check of one tank: +0.95 % (tolerance 3 %)
+NOTE RTM rows owned by P08 updated: 13

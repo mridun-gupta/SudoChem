@@ -1,0 +1,20 @@
+Stream ID,Description,Mass kg/cycle,"Energy kWh/cycle (rel. T0,P0)",Entropy kJ/K per cycle (rel.),Exergy kWh/cycle
+S-101,Hot medium from heat source (charge supply),188332,29678.2,247282,9198.38
+S-103,Hot medium entering storage (charge),188332,29619.6,246958,9166.66
+S-104,Cold medium leaving storage (charge return),188332,13359.3,131046,2506.13
+S-102,Cold medium returned to heat source,188332,13373.2,130927,2529.91
+S-201,Hot medium to HX-D (discharge),190188,28936.5,243224,8792.76
+S-202,Cooled medium from HX-D returned to storage (after P-201),190188,12903.2,127481,2345.22
+S-301,User return to HX-D (pressurised hot water),332171,44749,455351,7037.07
+S-302,PRODUCT — user heat at ≥ T_min,332171,60745.9,588396,12015.3
+R-401,Min-flow recirculation (0 at rated flow),0,0,0,0
+U-601,N₂ make-up to gas space,3.87064,-1.20272e-05,-0.0554696,0.00458193
+V-702,Vent gas after vent valve (N₂ + vapour),16.4664,3.02494,24.1864,1.02183
+M-704,Medium make-up,15.9964,-3.12569e-18,-3.06353e-17,-5.8849e-19
+W-703,Drain: sampling / degraded medium,3.40067,0.235537,2.3194,0.0434451
+E-501,Pump electricity (P-201; Alt-1 also P-101),0,58.5787,0,58.5787
+E-502,Heat-tracing electricity,0,0,0,0
+L-701a,Heat loss — storage vessel(s),0,189.391,2271.56,1.26198
+L-701b,Heat loss — piping (flowing + idle-line restart),0,141.491,1697.04,0.9428
+L-701c,Heat loss — HX-D casing,0,24,287.856,0.15992
+L-701d,Heat loss — motors and VFDs,0,8.49391,101.876,0.0565978

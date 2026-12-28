@@ -1,0 +1,279 @@
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+ENERGY-025 run_tests('all'): 157 tests on Octave 8.4.0, output /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_110937
+PASS     IV-01                    
+PASS     IV-02                    
+PASS     IV-03                    
+PASS     IV-04                    
+PASS     IV-05                    
+PASS     IV-06                    
+PASS     IV-08                    
+PASS     IV-11                    
+PASS     IV-12                    
+PASS     IV-13                    
+PASS     L-01                     
+PASS     L-02                     
+PASS     L-03-input_validation    
+PASS     L-03-property_models     
+PASS     L-03-material_balance    
+PASS     L-03-energy_balance      
+PASS     L-03-entropy_exergy      
+PASS     L-03-equipment_sizing    
+PASS     L-03-utilities_model     
+PASS     L-03-control_logic       
+PASS     L-03-economics           
+PASS     L-03-sensitivity_optimisation 
+PASS     L-03-validation_checks   
+PASS     L-03-reporting_plots     
+PASS     L-03-main                
+PASS     L-06-input_validation    
+PASS     L-06-property_models     
+PASS     L-06-material_balance    
+PASS     L-06-energy_balance      
+PASS     L-06-entropy_exergy      
+PASS     L-06-equipment_sizing    
+PASS     L-06-utilities_model     
+PASS     L-06-control_logic       
+PASS     L-06-economics           
+PASS     L-06-sensitivity_optimisation 
+PASS     L-06-validation_checks   
+PASS     L-06-reporting_plots     
+PASS     L-06-main                
+ENERGY-025 root : /home/claude/ENERGY025/05_matlab
+Platform        : Octave 8.4.0
+Added to path   : /home/claude/ENERGY025/05_matlab/src, /home/claude/ENERGY025/05_matlab/tests
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+PASS     L-05                     
+PASS     LT-03                    
+PASS     LT-13                    
+PASS     LT-14                    
+  [run_case A] ................ 45 s, 17 cycles
+  [run_case B] .................... 248 s, 21 cycles
+  [run_case C] .................... 242 s, 21 cycles
+  [run_case D] .............. 169 s, 15 cycles
+PASS     LT-04                    
+PASS     LT-05                    
+PASS     LT-15                    
+PASS     UT-EB-01                 
+PASS     UT-EB-02                 
+PASS     UT-MB-01                 
+PASS     CT-01                    
+PASS     CT-02                    
+PASS     CT-03                    
+PASS     CT-04                    
+PASS     CT-05                    
+PASS     CT-06                    
+PASS     CT-07                    
+PASS     CT-08                    
+FAIL     CT-09                    ENERGY025:tf:controlFail: alarm FALL-201: expected raised <= 15 s after injection, actual not raised | interlock IL-07: expected activated, actual not activated | final state: expected S4, actual S6b | elem_pos P-201A: expected P-201A <= 0 by t_inj + 60 s, actual max 1 / min 1
+PASS     CT-10                    
+PASS     CT-11                    
+PASS     CT-12                    
+PASS     CT-13                    
+PASS     CT-14                    
+PASS     CT-15                    
+PASS     CT-16                    
+PASS     CT-17                    
+PASS     CT-18                    
+PASS     CT-19                    
+PASS     CT-20                    
+PASS     CT-21                    
+PASS     CT-22                    
+PASS     CT-23                    
+PASS     CT-24                    
+PASS     CT-25                    
+PASS     LT-01                    
+PASS     LT-02a                   
+PASS     LT-02b                   
+PASS     LT-02c                   
+PASS     LT-06                    
+PASS     LT-07                    
+PASS     LT-08                    
+PASS     LT-09                    
+PASS     LT-10                    
+PASS     LT-11                    
+PASS     LT-12                    
+PASS     LT-16                    
+  [run_chain A] .................................. 102 s (cycle passes [44 43] s)
+    case A: 63/63 rows PASS; max |rel dev| 5.94e-02; HX-D ΔP passes [41.412 41.413] kPa
+PASS     RG-A-P19                 
+    case A: computed interface vs P18 fixture, max rel dev 3.91e-04 (17 items)
+PASS     RG-A-P19-FX              
+  [run_chain B] .......................................... 485 s (cycle passes [236 236] s)
+    case B: 67/67 rows PASS; max |rel dev| 9.78e-01; HX-D ΔP passes [27.884 27.884] kPa
+PASS     RG-B-P19                 
+    case B: computed interface vs P18 fixture, max rel dev 2.57e-04 (18 items)
+PASS     RG-B-P19-FX              
+  [run_chain C] .......................................... 493 s (cycle passes [236 243] s)
+    case C: 33/33 rows PASS; max |rel dev| 3.74e+00; HX-D ΔP passes [27.917 27.917] kPa
+PASS     RG-C-P19                 
+    case C: computed interface vs P18 fixture, max rel dev 4.62e-04 (18 items)
+PASS     RG-C-P19-FX              
+  [run_chain D] .............................. 346 s (cycle passes [165 166] s)
+    case D: 59/59 rows PASS; max |rel dev| 6.99e-01; HX-D ΔP passes [25.737 25.737] kPa
+PASS     RG-D-P19                 
+    case D: computed interface vs P18 fixture, max rel dev 2.57e-04 (18 items)
+PASS     RG-D-P19-FX              
+PASS     UT-ES-01                 
+PASS     UT-ES-02                 
+PASS     UT-ES-03                 
+PASS     UT-ES-04                 
+PASS     UT-ES-05                 
+PASS     UT-ES-06                 
+PASS     UT-ES-07                 
+PASS     UT-ES-08                 
+PASS     UT-ES-09                 
+PASS     UT-ES-10                 
+PASS     UT-ES-11                 
+PASS     UT-CO-01                 
+PASS     UT-CO-02                 
+PASS     UT-CL-01                 
+    case A: 60 checks, 60 PASS, 0 FAIL (error), 0 FAIL (warning), 0 NOT RUN; benchmarks 63 rows, 0 not PASS; verdict PASS
+PASS     UT-VC-01-A               
+    case B: 64 checks, 64 PASS, 0 FAIL (error), 0 FAIL (warning), 0 NOT RUN; benchmarks 67 rows, 0 not PASS; verdict PASS
+PASS     UT-VC-01-B               
+    case C: 64 checks, 64 PASS, 0 FAIL (error), 0 FAIL (warning), 0 NOT RUN; benchmarks 33 rows, 0 not PASS; verdict PASS
+PASS     UT-VC-01-C               
+    case D: 56 checks, 56 PASS, 0 FAIL (error), 0 FAIL (warning), 0 NOT RUN; benchmarks 59 rows, 0 not PASS; verdict PASS
+PASS     UT-VC-01-D               
+PASS     UT-VC-02                 
+PASS     TS-RNG-01                
+PASS     TS-LHS-01                
+PASS     TS-RK-01                 
+PASS     TS-PRCC-01               
+PASS     MA-03                    
+  [main A → /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_110937] warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    main at line 118 column 11
+    test_p20>runA at line 80 column 11
+    test_p20>ma01 at line 93 column 3
+    test_p20>@<anonymous> at line 28 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r).
+warning: called from
+    property_models at line 123 column 1
+    main at line 118 column 11
+    test_p20>runA at line 80 column 11
+    test_p20>ma01 at line 93 column 3
+    test_p20>@<anonymous> at line 28 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+COMPLETE_WITH_WARNINGS
+PASS     MA-01                    
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    main at line 118 column 11
+    test_p20>ma02 at line 108 column 4
+    test_p20>@<anonymous> at line 29 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r).
+warning: called from
+    property_models at line 123 column 1
+    main at line 118 column 11
+    test_p20>ma02 at line 108 column 4
+    test_p20>@<anonymous> at line 29 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+PASS     MA-02                    
+PASS     MA-04                    
+PASS     TS-EV-01                 
+PASS     TS-EV-02                 
+PASS     TS-EV-03                 
+PASS     TS-CON-01                
+PASS     TS-CON-02                
+PASS     TS-OAT-01                
+PASS     TS-M1-01                 
+PASS     TS-OPT-01                
+PASS     TS-REP-01                
+ENERGY-025 root : /tmp/energy025_copy_20261125115557408
+Platform        : Octave 8.4.0
+Added to path   : /tmp/energy025_copy_20261125115557408/src
+Model version   : 0.20-P20
+Quick start     : START_HERE                       % runs main('A') and prints the output folder
+                  results = main('B');  run_tests('P20') after addpath(fullfile(root,'tests'))
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    main at line 118 column 11
+    test_p20>ma05 at line 134 column 3
+    test_p20>@<anonymous> at line 43 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r).
+warning: called from
+    property_models at line 123 column 1
+    main at line 118 column 11
+    test_p20>ma05 at line 134 column 3
+    test_p20>@<anonymous> at line 43 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+PASS     MA-05                    
+PASS     GM-01                    
+PASS     GM-02                    
+PASS     GM-03                    
+PASS     GM-04                    
+PASS     GM-05                    
+PASS     GM-06                    
+warning: T66 cp and rho extrapolated from 300.15 K down to 290.00 K with the first SRC-03 segment (T0 reference).
+warning: called from
+    property_models at line 97 column 5
+    main at line 118 column 11
+    run_case at line 14 column 7
+    test_p21_guictl>gm07 at line 129 column 10
+    test_p21_guictl>@<anonymous> at line 30 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+warning: Concrete cp: two SRC-13 nodes (473.15, 673.15 K) extrapolated linearly outside that span (U-10r).
+warning: called from
+    property_models at line 123 column 1
+    main at line 118 column 11
+    run_case at line 14 column 7
+    test_p21_guictl>gm07 at line 129 column 10
+    test_p21_guictl>@<anonymous> at line 30 column 33
+    run at line 16 column 13
+    run_tests at line 81 column 9
+
+PASS     GM-07                    
+PASS     GM-08                    
+PASS     GM-09                    
+PASS     GM-10                    
+PASS     GM-11                    
+PASS     GM-12                    
+NOT RUN  GT-01                    MATLAB only
+    case A: 18/18 rows PASS (cycles 17, gas-iteration non-convergences 17)
+PASS     RG-A-P18                 
+    case B: 18/18 rows PASS (cycles 21, gas-iteration non-convergences 0)
+PASS     RG-B-P18                 
+    case C: 16/16 rows PASS (cycles 21, gas-iteration non-convergences 0)
+PASS     RG-C-P18                 
+    case D: 18/18 rows PASS (cycles 15, gas-iteration non-convergences 0)
+PASS     RG-D-P18                 
+PASS     UT-UN-01                 
+PASS     UT-UN-02                 
+PASS     UT-IO-01                 
+PASS     UT-IO-02                 
+PASS     UT-IO-03                 
+PASS     UT-PR-01                 
+PASS     UT-PR-02                 
+PASS     UT-PR-03                 
+PASS     UT-PR-04                 
+PASS     UT-PR-05                 
+157 tests: 155 PASS, 1 FAIL, 1 NOT RUN  ->  /home/claude/ENERGY025/05_matlab/outputs/test_runs/20261125_110937
+TOTALS PASS=155 FAIL=1 NOTRUN=1 N=157

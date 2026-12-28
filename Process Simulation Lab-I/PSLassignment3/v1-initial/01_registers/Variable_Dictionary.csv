@@ -1,0 +1,78 @@
+Symbol/tag,Meaning,SI unit,MATLAB variable,MATLAB module,Notes,A§22 row
+ṁ,Mass flow rate (general),kg/s,mdot,material_balance,A§22.1 (kg·s⁻¹),A§22.1
+"ṁ_in, ṁ_out",Mass flow into/out of control volume,kg/s,"mdot_in, mdot_out",material_balance,,A§22.1
+ṁ_product,Product stream mass flow (S-302 side; TI-02),kg/s,mdot_product,material_balance,Template term: delivered-heat stream,A§22.1
+ṁ_recycle,Recirculation R-401,kg/s,mdot_recycle,material_balance,,A§22.1
+ṁ_waste,"Drain/vent/degraded medium W-703, V-702",kg/s,mdot_waste,material_balance,,A§22.1
+ṁᵢ,"Component i mass flow (medium, N₂, make-up)",kg/s,mdot_i,material_balance,,A§22.1
+"M, M_k",Inventory in control volume / tank k,kg,M_inv,material_balance,,—
+t,Time,s,t_s,energy_balance,,—
+τ,Residence/discharge duration (TI-18),s,tau_s,equipment_sizing,,—
+εₘ,Mass-balance closure error,%,eps_mass_pct,validation_checks,A§7.12,—
+ε_floor,Small positive floor in εₘ denominator,kg/s,eps_floor,validation_checks,DR-10; value OI-08,—
+Q̇,Heat rate,W,Qdot_W,energy_balance,A§22.2 (W or kW),A§22.2
+Q,Stored/transferred heat (energy),J,Q_J,energy_balance,,—
+"T, T_in, T_out",Temperature,K,T_K,property_models,°C only for display (A§22.3),A§22.3
+"P, p",Pressure (absolute unless noted),Pa,P_Pa,property_models,bar(a) display; vessel P ≠ line ΔP (SR-4),A§22.3
+ΔP,Pressure difference/loss in a flow path,Pa,dP_Pa,equipment_sizing,"Hydraulic loss, not vessel pressure",—
+ρ,Density,kg/m**3,rho,property_models,,A§22.4
+μ,Dynamic viscosity,Pa*s,mu,property_models,,A§22.4
+ν,Kinematic viscosity,m**2/s,nu,property_models,,—
+cₚ,Specific heat capacity,J/(kg*K),cp,property_models,,A§22.4
+k,Thermal conductivity,W/(m*K),k_th,property_models,,—
+h (specific),Specific enthalpy,J/kg,h_spec,property_models,,—
+s,Specific entropy,J/(kg*K),s_spec,property_models,,—
+β,Volumetric thermal expansion coefficient,1/K,beta_vol,property_models,A§22.6 model factor,A§22.6
+Pr,Prandtl number,dimensionless,Pr,property_models,,—
+A,Area,m**2,A_m2,equipment_sizing,,A§22.5
+V,Volume,m**3,V_m3,equipment_sizing,,A§22.5
+D,Diameter,m,D_m,equipment_sizing,,A§22.5
+H,Pump head / height,m,H_m,equipment_sizing,Head (pump) or vessel height — distinguished by subscript,A§22.5
+Q_v,Volumetric flow,m**3/s,Qv,equipment_sizing,,—
+U,Overall heat-transfer coefficient,W/(m**2*K),U_W_m2K,equipment_sizing,,—
+ΔT_lm,Log-mean temperature difference,K,dTlm,equipment_sizing,,—
+F,LMTD correction factor,dimensionless,F_lmtd,equipment_sizing,,—
+"η_p, η_m","Pump, motor efficiency",dimensionless,"eta_pump, eta_motor",equipment_sizing,A§22.6,A§22.6
+SF,Motor service factor,dimensionless,SF_motor,equipment_sizing,A§5.22,A§22.6
+g,Gravitational acceleration,m/s**2,g,input_validation,9.80665,—
+v,Mean flow velocity,m/s,v_ms,equipment_sizing,,—
+Re,Reynolds number,dimensionless,Re,equipment_sizing,,—
+f,Darcy friction factor,dimensionless,f_D,equipment_sizing,Darcy (not Fanning),—
+ε_r,Absolute pipe roughness,m,eps_rough,property_models,A-045,—
+L,"Length (pipe, bed)",m,L_m,equipment_sizing,,—
+K,Minor-loss coefficient,dimensionless,K_minor,equipment_sizing,,—
+φ (bed),Bed void fraction ε_b,dimensionless,eps_bed,equipment_sizing,Symbol φ used to avoid clash with εₘ,A§22.6
+d_p,Particle (Sauter-mean) diameter,m,d_p,equipment_sizing,W-05,—
+u_s,Superficial velocity in bed,m/s,u_sup,equipment_sizing,,—
+"NPSH_a, NPSH_r",Net positive suction head available/required,m,"NPSHa, NPSHr",equipment_sizing,,—
+"Ṡ, Ṡ_gen",Entropy flow / generation rate,W/K,"Sdot, Sgen",entropy_exergy,A§22.7,A§22.7
+"Ėx, Ė_D",Exergy rate / exergy destruction,W,"Exdot, ExD",entropy_exergy,A§22.7,A§22.7
+ex,Specific flow exergy,J/kg,ex_spec,entropy_exergy,,—
+"T₀, P₀",Dead-state temperature/pressure,K; Pa,"T0, P0",entropy_exergy,"298.15 K, 101325 Pa (DBP-31)",A§22.7
+Ẇ,"Work/power rate (shaft, electrical)",W,Wdot,energy_balance,Sign: + done BY system,—
+E_cv,Energy content of control volume,J,E_cv,energy_balance,,—
+Ḣ,Enthalpy flow ṁh,W,Hdot,energy_balance,,—
+σ,Stefan–Boltzmann constant,W/(m**2*K**4),sigma_SB,property_models,5.670374419e-8,—
+ε_rad,Surface emissivity,dimensionless,emis,property_models,A-043,—
+h_c,Convective heat-transfer coefficient,W/(m**2*K),h_conv,equipment_sizing,,—
+"Nu, Ra, Gr","Nusselt, Rayleigh, Grashof numbers",dimensionless,"Nu, Ra",equipment_sizing,,—
+α_th,Thermal diffusivity,m**2/s,alpha_th,property_models,,—
+R_th,Thermal resistance,K/W,R_th,equipment_sizing,,—
+t_w,Wall/insulation thickness,m,"t_wall, t_ins",equipment_sizing,,—
+S_a,Allowable stress,Pa,S_allow,equipment_sizing,OI-21 — parametric,—
+E_j,Weld joint efficiency,dimensionless,E_joint,equipment_sizing,,—
+f_use,Usable fraction of nominal capacity,dimensionless,f_use,energy_balance,U-11,A§22.6
+"ϕ_max, ϕ_min",Maximum/minimum fill fraction,dimensionless,"fill_max, fill_min",equipment_sizing,,A§22.6
+C_x,Cost item,INR,C_*,economics,INR 2026,—
+F_install,Installation factor,dimensionless,F_install,economics,,—
+CEPCI,Chemical Engineering Plant Cost Index,dimensionless,CEPCI,economics,,—
+"i, n","Discount rate, life",1/yr; yr,"i_disc, n_life",economics,,—
+CRF,Capital recovery factor,1/yr,CRF,economics,,—
+LCOH,Levelised cost of delivered heat,INR/J,LCOH,economics,Displayed INR/kWh_th,—
+"PV, MV, SP","Process variable, manipulated variable, set point",tag-dependent,"PV, MV, SP",control_logic,A§22.8,A§22.8
+h_v,Volumetric fluid–solid heat-transfer coefficient,W/(m**3*K),h_vol,energy_balance,Alt-1 thermocline,—
+a_s,Specific surface area of bed,1/m,a_s,energy_balance,6(1−φ)/d_p,—
+ΔT_sub,Subcooling margin below T_sat,K,dT_sub,input_validation,Base case,—
+z,Elevation,m,z_m,equipment_sizing,,—
+n_g,Moles of gas in ullage,mol,n_gas,material_balance,,—
+R_u,Universal gas constant,J/(mol*K),R_u,property_models,8.314462618,—

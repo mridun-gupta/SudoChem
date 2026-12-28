@@ -1,0 +1,13 @@
+Category,Tests,PASS,FAIL,NOT_RUN,Elapsed_s
+control,25,24,1,0,364.2
+gui,1,0,0,1,0.0
+gui-model,12,12,0,0,119.5
+invalid input,10,10,0,0,0.4
+layout,29,29,0,0,0.3
+limiting,18,18,0,0,715.4
+p20-integration,13,13,0,0,311.9
+p20-unit,5,5,0,0,0.1
+regression,12,12,0,0,1427.0
+unit,27,27,0,0,16.3
+validation,5,5,0,0,1.2
+TOTAL,157,155,1,1,2956.1

@@ -1,0 +1,2 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+L-02,layout,FAIL,"ENERGY025:tf:assertFailed: uncontrolled folder on path: /home/claude/ENERGY025/05_matlab",0.002,Octave 8.4.0

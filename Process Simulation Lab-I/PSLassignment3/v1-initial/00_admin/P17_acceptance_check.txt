@@ -1,0 +1,8 @@
+P17 acceptance check (tools/p17_accept.py, 2026-11-23)
+PASS  AC-1 All 13 modules specified with APIs: API sections 13/13; stubs 13/13; headers complete 13/13
+PASS  AC-2 Launch and data-discovery rules specified: missing phrases: none; Data_Schema discovery/validation sections present: True
+PASS  AC-3 Test plan mapped to benchmarks and control test cases: regression cases 4 covering 222/222 outputs; limiting 18/18; control 25/25
+PASS  AC-4 GUI approach decision recorded: Software_Architecture §9 comparison + recommendation; OI-64 gate item
+PASS  AC-5 Deliverables present: Environment_Check True; Module_Requirement_Map rows 14 (13 modules + GUI); HANDOFF_P17.md present
+PASS  AC-6 No tested MATLAB release claimed: Software_Architecture header statement
+RESULT: 6/6 PASS

@@ -1,0 +1,17 @@
+# source_id: SRC-45 (JM MinWool-1200 pipe, ASTM C335) as transcribed in calc08_engine.KT (A-042r)
+# generated_by: tools/make_tables.py (copied from calc08_engine.KT)
+# generated_on: 2026-11-23
+# grid: manufacturer rows (mean temperature)
+# interpolation: linear in T; held constant outside rows as CALC-08 (flagged)
+# validity: mineral wool, layer mean temperature 297–644 K
+# valid_range: T_K 297.15 644.15
+Tm_K,k
+K,W/(m*K)
+297.15,0.032
+311.15,0.033
+366.15,0.04
+422.15,0.049
+477.15,0.058
+533.15,0.069
+589.15,0.081
+644.15,0.094

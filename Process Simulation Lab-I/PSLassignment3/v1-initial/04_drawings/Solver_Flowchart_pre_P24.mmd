@@ -1,0 +1,32 @@
+%% ENERGY-025 — Numerical solver / calculation flowchart, v1.0 (P17)
+%% Revised to the as-built Phase 2 chain (DR-81). Previous version kept as Solver_Flowchart_pre_P17.mmd.
+%% Changes vs P06 v0.1: HX sized before hydraulics (HX ΔP feeds line ΔP, P16 INC-01); cycle by fixed 60 s step to
+%% cyclic steady state (not ode15s); aux sizing after balances; error IDs use ENERGY025:<module>:<reason>.
+flowchart TD
+  IN[/"config/case_X.json (from frozen benchmark JSON)<br/>data/tables + manifest"/] --> SH["START_HERE: root by marker file;<br/>path = src only"]
+  SH --> V1{"input_validation.m<br/>schema, units→SI, bounds, provenance, hashes"}
+  V1 -- fail --> X1[["ENERGY025:input_validation:* / io:* / units:* — stop"]]
+  V1 -- ok --> PH{"Base: EQ-V06<br/>p_g ≥ p_sat(T_hot) + margin"}
+  PH -- violated --> X2[["ENERGY025:input_validation:phaseViolation — stop"]]
+  PH -- ok / n.a. --> PR["property_models.m<br/>IAPWS-95 tables, T66 SRC-03, N₂, air, solids"]
+  PR -- out of range --> X3[["ENERGY025:property_models:outOfRange"]]
+  PR --> ST["equipment_sizing 'storage'<br/>inventory, vessel geometry, t_shell, E_nom<br/>EQ-V02…V05, V09, V10, S01, S06"]
+  ST --> HL["equipment_sizing 'heatloss'<br/>EQ-L01…L10; T_surf by fzero (1e-10 K)"]
+  HL --> HX["equipment_sizing 'hx'<br/>ε-NTU design EQ-X01…X08; U fixed point 1e-6"]
+  HX --> HYD["equipment_sizing 'hydraulics'<br/>EQ-H01…H15 (Churchill f), uses HX ΔP"]
+  HYD --> NP{"NPSH_a ≥ NPSH_r·margin<br/>v ≤ v_max?"}
+  NP -- no --> W1[["warning equipment_sizing:infeasible<br/>(recorded, not clipped)"]]
+  NP -- yes --> SIM
+  W1 --> SIM["energy_balance → +cycle/simulate<br/>fixed Δt = 60 s, schedule D1-C-H1-D2-H2"]
+  SIM --> PER{"Cyclic steady state?<br/>|ΔT_end| < 1e-4 K, |ΔM|/M < 1e-7, ≤ 60 cycles"}
+  PER -- no --> SIM
+  PER -- limit --> X4[["ENERGY025:cycle:notConverged"]]
+  PER -- yes --> MB["material_balance.m<br/>EQ-A5.1, V01, V07, V08, B02, A7.12"]
+  MB --> EX["entropy_exergy.m<br/>EQ-A5.4, A5.5a/b, E01…E09, X10"]
+  EX --> AUX["equipment_sizing 'aux'<br/>E-701, PK-601, PK-704, tracing, fans"]
+  AUX --> UT["utilities_model.m EQ-B03, U01…U05"]
+  UT --> EC["economics.m EQ-C01…C10, A16.17, A17.12"]
+  EC --> VC["validation_checks.m<br/>closures, plausibility, CON-01…16,<br/>benchmarks A–D (rel/abs/exact)"]
+  VC --> OUT[/"reporting_plots.m → outputs/&lt;stamp&gt;_&lt;case&gt;_&lt;hash&gt;/<br/>tables, datasheets, plotdata, results.json, run.log"/]
+  SO["sensitivity_optimisation.m<br/>S-01…S-16, M-1, M-2, OPT"] -. "calls main repeatedly (Write=false)" .-> IN
+  CT["control_logic.m<br/>CT-01…CT-25 with plant proxy"] -. "uses sz + registers" .-> ST

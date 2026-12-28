@@ -1,0 +1,19 @@
+# source_id: SRC-03 (Therminol 66 technical bulletin TB-7239146D rows; 02_data/raw)
+# generated_by: tools/make_tables.py (unit conversion of 02_data/raw/SRC-03_Therminol66_TB7239146D_rows.csv)
+# generated_on: 2026-11-23
+# grid: manufacturer rows
+# interpolation: linear in T (rho, cp, k, h); ln mu, ln pv vs 1/T
+# validity: liquid 300–633 K; pv = -1 where the bulletin gives no value; h referenced to 0 °F as in the bulletin
+# valid_range: T_K 300.15 633.15
+T_K,rho,cp,k,mu,pv,h
+K,kg/m3,J/(kg*K),W/(m*K),Pa*s,Pa,J/kg
+300.15,1003,1580,0.1173,0.071,-1,67100
+422.15,921,2010,0.11,0.001545,380,286600
+433.15,914,2050,0.1091,0.001335,580,309200
+477.15,882,2210,0.1051,0.000825,2550,403800
+500.15,866,2290,0.1029,0.000679,4910,453800
+511.15,857,2330,0.1018,0.000622,6680,479600
+566.15,814,2540,0.0954,0.000429,26500,615000
+577.15,805,2590,0.094,0.000403,33900,643500
+618.15,772,2740,0.0888,0.000331,75400,747000
+633.15,757,2810,0.0865,0.000308,103000,793200

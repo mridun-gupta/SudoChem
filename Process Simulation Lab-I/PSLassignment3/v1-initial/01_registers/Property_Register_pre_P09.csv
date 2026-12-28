@@ -1,0 +1,25 @@
+Property ID,Medium,Property,Correlation/value,Units,T range,P range,Source ID,Data type (measured/evaluated/correlation/assumed),Uncertainty,Status
+PR-W01,Water,"ρ, cₚ, μ, k, h, s (liquid)","IAPWS-95 EOS; IAPWS-2008 μ; IAPWS-2011 k — evaluate at (T,p); table 02_data/processed/water_IAPWS95_25bar.csv",SI,20–223 °C at 25 bar (liquid); EOS valid 273.16–1273 K,≤100 MPa,"SRC-01, SRC-02, SRC-05",evaluated,"ρ 0.001 %; cₚ 0.1 %; μ, k ≈1–2 % (IAPWS releases; confirm)",REFERENCE
+PR-W02,Water,p_sat(T),Wagner–Pruss form P=Pc·exp[ΣNᵢΘ^tᵢ·Tc/T] (IAPWS-95),Pa,0.01–373.9 °C,sat.,SRC-01,evaluated,0.025 %,REFERENCE
+PR-W03,Water,Phase check,At 25 bar T_sat = 223.95 °C; liquid at 250 °C needs ≥39.76 bar,—,—,—,SRC-01,evaluated,—,CONSTRAINT (DR-54)
+PR-T01,Therminol 66,ρ(T),"Table rows, linear interpolation (CoolProp INCOMP::T66 within 0.05 %)",kg/m³,−7 to 371 °C,≈atm,"SRC-03 (ref), SRC-05 (check)",manufacturer,±3 % assumed (none stated),REFERENCE
+PR-T02,Therminol 66,cₚ(T),"Table rows, linear interpolation (CoolProp within 0.16 %)",J/(kg·K),−7 to 371 °C,≈atm,"SRC-03, SRC-05",manufacturer,±3–5 % assumed,REFERENCE
+PR-T03,Therminol 66,μ(T),Table rows; ln μ linear in 1/T between rows (CoolProp −5.7 % at 160 °C),Pa·s,−7 to 371 °C,≈atm,"SRC-03, SRC-05",manufacturer,±10 % assumed (U-21),REFERENCE
+PR-T04,Therminol 66,k(T),Table rows; SRC-04: k=−3.3e-5T−1.5e-7T²+0.118294 (T °C) within 0.4 %,W/(m·K),−7 to 371 °C,≈atm,"SRC-03, SRC-04",manufacturer,±5 % assumed,REFERENCE
+PR-T05,Therminol 66,p_v(T),Table rows; ln p_v linear in 1/T between rows; 31 kPa at 300 °C (interp.),Pa,149–360 °C,—,SRC-03,manufacturer,±10 % assumed,REFERENCE
+PR-T06,Therminol 66,Limits,Max bulk 345 °C; max film 375 °C; flash 184 °C (OC)/170 °C (CC); fire 212 °C; AIT 374 °C; pour −32 °C; pumpability (300 mm²/s) 11 °C; NBP 359 °C,°C,—,—,"SRC-03, SRC-04",manufacturer,—,REFERENCE
+PR-F01,Quartzite,cₚ(T),cₚ[J/g·K]=5.5e-4·T[°C]+0.83,J/(kg·K),125–550 °C,—,SRC-28,correlation (measured DSC),not stated; ±5 % assumed,REFERENCE (below 125 °C: room value 830 J/kg·K; linear blend registered A-041)
+PR-F02,Quartzite,ρ (particle),2500,kg/m³,room T,—,SRC-28 (cites Xu 2012),secondary literature,±5 % assumed,SCREENING
+PR-F03,Quartzite,k,5.69 (T not stated),W/(m·K),—,—,SRC-28 (cites Xu 2012),secondary literature,±30 % assumed,"SCREENING (weak, W-01)"
+PR-F04,Quartzite/sand bed,Void fraction ε,"0.25 (drum), 0.22 (as-built); base 0.25, range 0.22–0.30",—,—,—,SRC-06,measured (salt-filled),range,REFERENCE
+PR-F05,Quartzite/sand bed,Particle size,quartzite 19 mm; sand 8×12 mesh (≈1.7–2.4 mm),m,—,—,SRC-06,specification,Sauter mean diameter of mix undefined (W-05),SCREENING
+PR-C01,Concrete,ρ,2250,kg/m³,—,—,SRC-12,secondary,±5 %,SCREENING
+PR-C02,Concrete,cₚ(T),"1026 J/kg·K at 200 °C, 1181 at 400 °C (linear between)",J/(kg·K),200–400 °C,—,SRC-13,measured (snippet),±10 %,SCREENING
+PR-C03,Concrete,k,base 1.5; band 1.2–2.0,W/(m·K),300–400 °C,—,SRC-09/SRC-13/secondary,secondary,±30 %,"SCREENING (weak, W-03)"
+PR-C04,Concrete,Max operating T; first-heating,HEATCRETE stable to 450 °C; stepwise first heat-up mandatory,°C,—,—,"SRC-09, SRC-10",measured/manufacturer,—,CONSTRAINT
+PR-A01,Air,"ρ, cₚ, μ, k, Pr",CoolProp pseudo-pure air; table air_1atm.csv,SI,0–350 °C,101.325 kPa (scale ρ by P/P_ref at site),SRC-29,evaluated,<1 % (typical for air EOS; confirm),REFERENCE
+PR-S01,SA-516 Gr 70 plate,Allowable stress S(T),"138 MPa (20.0 ksi) ≤260 °C; 129.6 MPa (18.8 ksi) at 343 °C (ASME II-D Table 1A, secondary quotation)",MPa,≤343 °C,—,"SRC-43, SRC-44",secondary (code value quoted),±10 % (U-29),SCREENING — VERIFY (OI-21)
+PR-S02,"Steels, quartzite, concrete",Thermal expansion α,NOT OBTAINED from primary source,1/K,—,—,—,assumed (A-044),±20 %,ASSUMPTION
+PR-I01,Insulation (mineral wool / calcium silicate),k(T),JM MinWool-1200: 0.032/0.033/0.040/0.049/0.058/0.069/0.081/0.094 at 24/38/93/149/204/260/316/371 °C mean,W/(m·K),24–371 °C,—,SRC-45 (SRC-46 cross-check),manufacturer,+0/+15 % (U-31),REFERENCE
+PR-I02,Cladding,Emissivity,NOT OBTAINED — placeholder A-043,—,—,—,—,assumed,range 0.05–0.9,ASSUMPTION
+PR-H01,Commercial steel pipe,Absolute roughness,NOT OBTAINED from opened source — placeholder A-045 (0.045 mm),m,—,—,—,assumed,±50 %,ASSUMPTION

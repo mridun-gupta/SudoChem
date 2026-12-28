@@ -1,0 +1,107 @@
+ENERGY-025 P26 claims scan — 2026-11-25T14:27:14
+Pattern: complian|certif|endors|\bSIL\b|HAZOP|\bQRA\b|approved|approval|\bvalidated\b|guarantee|code-compliant|designed to|meets? (?:the )?(?:code|standard)
+Each hit is printed with its sentence; 'qualified' = the sentence carries a negation/VERIFY/screening qualifier.
+
+qualified   07_report/ENERGY025_Report.md                           It is **not** a certified plant design, not a code-compliant vessel or piping design and not a certified safety design (SR-6).
+qualified   07_report/ENERGY025_Report.md                           The model is **verified** against its stated equations; it is **not validated** as a whole against physical data (Chapter 12).
+REVIEW      07_report/ENERGY025_Report.md                           SIL |
+qualified   07_report/ENERGY025_Report.md                           Implemented in the control configuration and tested (CT-09 PASS); **awaiting approval** |
+qualified   07_report/ENERGY025_Report.md                           No code or regulation was applied as a compliance basis.
+qualified   07_report/ENERGY025_Report.md                           This change is implemented and tested but **awaits user approval (OI-87)**.
+qualified   07_report/ENERGY025_Report.md                           Table: Table 9.4 — Cause-and-effect matrix written as action lists (01_registers/Cause_Effect_Matrix.csv; IL-07 includes the P23b change pending approval, OI-87).
+qualified   07_report/ENERGY025_Report.md                           Table: Table 10.2 — Preliminary hazard screening, principal items (00_admin/Hazard_Screening.md, 21 items; not a HAZOP).
+qualified   07_report/ENERGY025_Report.md                           **Not validated.** The model is verified against its equations and reproduced independently, but only the water properties are partially validated.
+qualified   07_report/ENERGY025_Report.md                           **Vacuum on cool-down is unresolved (OI-86).** No code compliance is claimed, and the Alt-1 tank at 300 °C has no clear code route.
+qualified   07_report/ENERGY025_Report.md                           **Safety and regulation.** The hazard review is a screening, not a HAZOP.
+qualified   07_report/ENERGY025_Report.md                           No SIL is assigned.
+qualified   07_report/ENERGY025_Report.md                           The IL-07 change awaits approval.
+qualified   07_report/ENERGY025_Report.md                           Size relief and vacuum devices (OI-41) and carry out a HAZOP and LOPA before assigning any SIL.
+qualified   07_report/ENERGY025_Report.md                           Window is not certified |
+qualified   07_report/ENERGY025_Report.md                           IL-07 change awaits approval (OI-87); no SIL |
+qualified   07_report/ENERGY025_Report.md                           Model classified NOT VALIDATED as a whole; heat-loss validation FAIL |
+qualified   07_report/ENERGY025_Report.md                           Values are PRELIMINARY ACADEMIC SIZING, not code-compliant (SR-6).
+qualified   07_report/ENERGY025_Report.md                           Hard-wired / independent logic solver (candidate — no SIL assigned) |
+qualified   08_presentation/deck/project/slides/balances.html       ENERGY-025 · preliminary academic design, not certified · 7
+qualified   08_presentation/deck/project/slides/basis.html          ENERGY-025 · preliminary academic design, not certified · 4
+qualified   08_presentation/deck/project/slides/boundary.html       ENERGY-025 · preliminary academic design, not certified · 2
+qualified   08_presentation/deck/project/slides/control.html        No HAZOP or LOPA, so no SIL is assigned.
+qualified   08_presentation/deck/project/slides/control.html        State machine: manual, maintenance, start-up, hold, charge, discharge, turndown, shutdown, emergency Fail-safe: charge XV fail closed, N₂ valves fail closed, minimum-flow FV-401 fails open IL-07 now trips the pump, signals backup 
+qualified   08_presentation/deck/project/slides/control.html        ENERGY-025 · preliminary academic design, not certified · 8
+qualified   08_presentation/deck/project/slides/cover.html          Verified, not validated
+qualified   08_presentation/deck/project/slides/cover.html          ENERGY-025 · preliminary academic design, not certified · 1
+qualified   08_presentation/deck/project/slides/economics.html      ENERGY-025 · preliminary academic design, not certified · 9
+qualified   08_presentation/deck/project/slides/hydraulics.html     ENERGY-025 · preliminary academic design, not certified · 6
+qualified   08_presentation/deck/project/slides/recommend.html      Decide the open gate items: IL-07 (OI-87), vacuum protection (OI-86), heat-loss basis and 2 %/day target (OI-88) Model stratification and the thermocline so f_use becomes a result Get budgetary quotes for TK-101 and E-201 and a cu
+qualified   08_presentation/deck/project/slides/recommend.html      ENERGY-025 · preliminary academic design, not certified · 12
+qualified   08_presentation/deck/project/slides/sensitivity.html    ENERGY-025 · preliminary academic design, not certified · 10
+qualified   08_presentation/deck/project/slides/sensitivity.html    The window is not certified and does not yet include the heat-loss correction (OI-88).
+qualified   08_presentation/deck/project/slides/technology.html     ENERGY-025 · preliminary academic design, not certified · 3
+qualified   08_presentation/deck/project/slides/vessel.html         ENERGY-025 · preliminary academic design, not certified · 5
+qualified   08_presentation/deck/project/slides/vv.html             The model is verified and independently reproduced, but not validated as a whole.
+qualified   08_presentation/deck/project/slides/vv.html             ENERGY-025 · preliminary academic design, not certified · 11
+qualified   05_matlab/README.md                                     They are **not validated** against plant data (`../06_tests/Validation_Report.md`).
+qualified   05_matlab/README.md                                     Every tab shows a red "PRELIMINARY … NOT validated" banner, and ASSUMED inputs are highlighted in amber.
+qualified   05_matlab/README.md                                     - **Not validated.** Agreement with published data is limited to property tables and the Sandia thermocline benchmark comparison (`../06_tests/Validation_Report.md`).
+qualified   05_matlab/README.md                                     CT-09 passes with the P23b fix; the action change awaits approval.
+qualified   05_matlab/README.md                                     - **Mechanical results are screening only.** No code-compliant vessel design, and no pressure-vessel classification claimed.
+qualified   00_admin/Limitations.md                                 It is **not validated** as a whole against plant data, **not code-compliant** and **not certified** (SR-6).
+qualified   00_admin/Limitations.md                                 It contains no validated process dynamics.
+qualified   00_admin/Limitations.md                                 ΔP not validated |
+qualified   00_admin/Limitations.md                                 - The hazard screening is not a HAZOP.
+qualified   00_admin/Limitations.md                                 - No SIL has been assigned.
+qualified   00_admin/Limitations.md                                 The IL-07 action change (HOLD plus user-backup signal) awaits user approval (OI-87).
+REVIEW      00_admin/Limitations.md                                 A validated transient stratification and thermocline model, and **heat loss calibrated by measurement** (commissioning cool-down test).
+REVIEW      00_admin/Limitations.md                                 HAZOP, LOPA/SIL assessment, an independent SIS design, and FAT/SAT of the PLC logic, including the revised IL-07.
+REVIEW      09_python_migration/Migration_Note.md                   Matplotlib licence (PSF-based, OSI-approved) |
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No compliance claimed (SR-6) |
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   03_calcs/Datasheets/Datasheets_P11_all.md               No code compliance claimed (SR-6).
+qualified   00_admin/Control_Philosophy.md                          **No safety integrity level (SIL) is assigned and no certified safety system is claimed** (SR-6).
+qualified   00_admin/Control_Philosophy.md                          **Candidates only:** need a formal risk assessment (HAZOP/LOPA, P14 and later).
+qualified   00_admin/Control_Philosophy.md                          No SIL assumed |
+qualified   00_admin/Control_Philosophy.md                          ## 8 BPCS vs candidate independent safety functions (no SIL assigned)
+qualified   00_admin/Control_Philosophy.md                          These are **candidates** for a future formal risk assessment (HAZOP → LOPA → SIL determination per IEC 61508/61511, VERIFY).
+qualified   00_admin/Control_Philosophy.md                          IL-07 now also signals the user backup and moves the sequence to HOLD (pending approval, OI-87).
+qualified   00_admin/Hazard_Screening.md                            > **This is not a HAZOP, LOPA or QRA.** It is a screening, hazard by hazard, of the hazard list in Project §14 and the P13 prompt.
+qualified   00_admin/Hazard_Screening.md                            **No SIL is assigned.** SIF-1…SIF-5 and ESD-1 remain **candidates** (OI-44).
+REVIEW      00_admin/Hazard_Screening.md                            The recommendations are inputs to a later formal HAZOP (OI-53) and to P14 relief sizing (OI-41).
+qualified   00_admin/Regulatory_Checklist.md                        > **Not a compliance statement (SR-6).** This list records which Indian instruments and design standards **may** apply, why, and what the research found.
+qualified   00_admin/Regulatory_Checklist.md                        It does **not** claim compliance, exemption or approval.
+REVIEW      00_admin/Regulatory_Checklist.md                        If the vessels are inside the Rules: licensing, design approval and periodic testing |
+qualified   00_admin/Regulatory_Checklist.md                        Inspection and approval route, earthing and earth-leakage protection for tracing, hazardous-area requirements near the oil vent |
+qualified   00_admin/Regulatory_Checklist.md                        A gas-cushioned store may fall under the Boilers Act or SMPV(U), which would affect cost, approval time and the choice between cushion and other pressurisation (OI-29).
+qualified   06_tests/Validation_Report.md                           **NOT VALIDATED as a whole.** The water property layer is partially validated.
+qualified   06_tests/Validation_Report.md                           **Heat loss is not validated: the engine underpredicts the only usable published tank by a factor of 2.4–3.5.** Pump ΔP, E-201, the stratification/thermocline behaviour, cost and control have no validation data.
+qualified   06_tests/Validation_Report.md                           Not validated |
+qualified   06_tests/Validation_Report.md                           **Not validated.
+qualified   06_tests/Validation_Report.md                           **Not validated** (plausibility only) |
+qualified   06_tests/Validation_Report.md                           Not validated |
+qualified   06_tests/Validation_Report.md                           Not validated (assumption U-27) |
+qualified   06_tests/Validation_Report.md                           Not validated (AACE Class 4) |
+qualified   06_tests/Validation_Report.md                           Not validated |
+qualified   06_tests/Validation_Report.md                           The status remains **not validated**.
+qualified   00_admin/HMI_Spec.md                                    - Supervisor: shelving, maintenance permits, set points outside operator limits within engineering limits, ESD reset approval.
+qualified   08_presentation/ENERGY025_Presentation.pptx (text + not Verified, not validated
+qualified   08_presentation/ENERGY025_Presentation.pptx (text + not No HAZOP or LOPA, so no SIL is assigned.
+qualified   08_presentation/ENERGY025_Presentation.pptx (text + not IL-07 now trips the pump, signals backup and holds — implemented and tested, awaiting approval (OI-87)
+qualified   08_presentation/ENERGY025_Presentation.pptx (text + not The window is not certified and does not yet include the heat-loss correction (OI-88).
+qualified   08_presentation/ENERGY025_Presentation.pptx (text + not The model is verified and independently reproduced, but not validated as a whole.
+qualified   08_presentation/ENERGY025_Presentation.pptx (text + not Size relief and vacuum devices; HAZOP and LOPA before any SIL
+
+Hits: 101; without a qualifier (reviewed manually below): 6

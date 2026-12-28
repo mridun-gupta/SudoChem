@@ -1,0 +1,29 @@
+CoolProp 8.0.0 | Python 3.13.18 | 2026-11-25T14:13:50
+INCOMP pure fluids: 74 | T66 listed: True
+  Quartzite  listed in incompressible_list_pure: False
+  Concrete   listed in incompressible_list_pure: False
+  Sand       listed in incompressible_list_pure: False
+  Basalt     listed in incompressible_list_pure: False
+  Granite    listed in incompressible_list_pure: False
+  SolarSalt  listed in incompressible_list_pure: False
+  HITEC      listed in incompressible_list_pure: False
+T66 Tmin = 273.15 K
+T66 Tmax = 653.15 K
+T66 D(160 °C, 1 atm) = 913.727
+T66 C(300 °C, 1 atm) = 2569.57
+T66 V(60 °C, 1 atm) = 0.0121473
+T66 V(160 °C, 1 atm) = 0.00125929
+T66 L(300 °C, 1 atm) = 0.0946003
+T66 p_sat(300 °C) = 30718.5 Pa
+INCOMP::Quartzite -> ERROR (not available): Initialize failed for backend: "INCOMP", fluid: "Quartzite" fractions "[ 1.0000000000 ]"; error: key [Quartzit
+INCOMP::Concrete -> ERROR (not available): Initialize failed for backend: "INCOMP", fluid: "Concrete" fractions "[ 1.0000000000 ]"; error: key [Concrete]
+HEOS::Water     rho(T=423.15 K, p=23.2 bar) = 918.053 kg/m3
+IF97::Water     rho(T=423.15 K, p=23.2 bar) = 918.051 kg/m3
+HEOS::Nitrogen  rho(T=423.15 K, p=23.2 bar) = 18.3282 kg/m3
+Air             rho(T=423.15 K, p=23.2 bar) = 18.9862 kg/m3
+Licences (installed package metadata):
+  numpy      2.5.3    BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 
+  scipy      1.18.1   Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Develope License :: OSI Approved :: BSD License
+  pandas     3.0.5    BSD 3-Clause License License :: OSI Approved :: BSD License
+  matplotlib 3.11.2   License agreement for matplotlib versions 1.3.0 and later License :: OSI Approved :: Python Software Foundation License
+  CoolProp   8.0.0    MIT License :: OSI Approved :: MIT License

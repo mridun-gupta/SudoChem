@@ -1,0 +1,26 @@
+Test_ID,Category,Status,Message,Elapsed_s,Platform
+CT-01,control,PASS,"",1.568,Octave 8.4.0
+CT-02,control,PASS,"",1.507,Octave 8.4.0
+CT-03,control,PASS,"",65.980,Octave 8.4.0
+CT-04,control,PASS,"",12.719,Octave 8.4.0
+CT-05,control,PASS,"",2.805,Octave 8.4.0
+CT-06,control,PASS,"",3.778,Octave 8.4.0
+CT-07,control,PASS,"",8.784,Octave 8.4.0
+CT-08,control,PASS,"",3.543,Octave 8.4.0
+CT-09,control,FAIL,"ENERGY025:tf:controlFail: time to final state: expected <= 20 s from the condition onset, actual 83.6 s",3.659,Octave 8.4.0
+CT-10,control,PASS,"",3.506,Octave 8.4.0
+CT-11,control,PASS,"",0.762,Octave 8.4.0
+CT-12,control,PASS,"",2.540,Octave 8.4.0
+CT-13,control,PASS,"",5.186,Octave 8.4.0
+CT-14,control,PASS,"",3.459,Octave 8.4.0
+CT-15,control,PASS,"",14.227,Octave 8.4.0
+CT-16,control,PASS,"",64.070,Octave 8.4.0
+CT-17,control,PASS,"",10.478,Octave 8.4.0
+CT-18,control,PASS,"",31.101,Octave 8.4.0
+CT-19,control,PASS,"",62.756,Octave 8.4.0
+CT-20,control,PASS,"",6.317,Octave 8.4.0
+CT-21,control,PASS,"",1.737,Octave 8.4.0
+CT-22,control,PASS,"",1.869,Octave 8.4.0
+CT-23,control,PASS,"",5.334,Octave 8.4.0
+CT-24,control,PASS,"",44.869,Octave 8.4.0
+CT-25,control,PASS,"",0.802,Octave 8.4.0

@@ -1,0 +1,11 @@
+P16 acceptance check (03_calcs/p16_docs.py, run 2026-11-22)
+
+[PASS] B1 Zero unresolved inconsistencies or each listed as an open issue (0 OPEN of 21 checks; 7 INC resolved/retracted)
+[PASS] B2 Three or more benchmark cases frozen with tolerances (4 cases, 222 outputs, every row has tolerance and calc reference)
+[PASS] B3 Inputs JSON complete for each case (design basis, properties, geometry, insulation, lines, hydraulics, heat loss, cost inputs)
+[PASS] B4 Required output types present per design case (stored energy, mass, volumes/dimensions, heat loss, ΔP per circuit, pump head/power, residuals, S_gen, Ex_D, CAPEX, OPEX, KPIs)
+[PASS] B5 Limiting cases: zero flow, infinite insulation, T_hot → T_cold, S_gen ≥ 0 included and executed PASS (15/15)
+[PASS] B6 Calc_Register complete (no NOT STARTED rows for Phase 2 calculations)
+[PASS] B7 Phase 2 acceptance summary against the Project Instructions Phase 2 list (13 activities)
+
+Result: 7/7 PASS

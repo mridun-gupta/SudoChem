@@ -1,0 +1,82 @@
+key,value,unit,source_file,source_row
+A_Enom,18.41338039,MWh,06_tests/Benchmark_Cases/expected_outputs.csv,A-E01
+A_Ech,16.62438123,MWh,06_tests/Benchmark_Cases/expected_outputs.csv,A-E03
+A_Edis,16.027271,MWh,06_tests/Benchmark_Cases/expected_outputs.csv,A-E04
+A_eta_st,0.9640822586,-,06_tests/Benchmark_Cases/expected_outputs.csv,A-E05
+A_eta_rt,0.9624418367,-,06_tests/Benchmark_Cases/expected_outputs.csv,A-E06
+A_eta_ex,0.8764255985,-,06_tests/Benchmark_Cases/expected_outputs.csv,A-E07
+A_XD,676.8944011,kWh,06_tests/Benchmark_Cases/expected_outputs.csv,A-E08
+A_Sgen,8173.133805,kJ/K,06_tests/Benchmark_Cases/expected_outputs.csv,A-E09
+A_Wel,12.14041077,kWh,06_tests/Benchmark_Cases/expected_outputs.csv,A-E11
+A_fuse,0.8689333333,-,06_tests/Benchmark_Cases/expected_outputs.csv,A-E12
+A_Lshell,9.567603658,m,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-L_shell
+A_H,11.16760366,m,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-H
+A_Veach,85.52587655,m3,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-V_each
+A_Vgross,342.1035062,m3,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-V_gross
+A_tshell,37.45022586,mm,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-t_shell_mm
+A_Mtot,279.8007806,t,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-M_tot_t
+A_Mact,250.6612304,t,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-M_act_t
+A_pop,23.1958617,bar(a),06_tests/Benchmark_Cases/expected_outputs.csv,A-V-p_op_bar
+A_dV,23.22188205,m3,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-dV
+A_phimin,0.8821203038,-,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-phi_min
+A_steel,138.9341498,t,06_tests/Benchmark_Cases/expected_outputs.csv,A-V-steel_t
+A_Qloss,14.87241909,kW,06_tests/Benchmark_Cases/expected_outputs.csv,A-L01
+A_lossfrac,1.938471104,%/day,06_tests/Benchmark_Cases/expected_outputs.csv,A-L02
+A_Tsmax,48.10951343,C,06_tests/Benchmark_Cases/expected_outputs.csv,A-L03
+A_tins,0.325,m,06_tests/Benchmark_Cases/expected_outputs.csv,A-L05
+A_dpN,91.46543159,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-dp-N
+A_dpTn,11.58864702,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-dp-Tn
+A_dpMx,140.7143895,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-dp-Mx
+A_fric,36.12359253,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-fric
+A_eq,51.78271385,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-eq
+A_st,3.559125214,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-st
+A_H201,10.15941461,m,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-H
+A_Hr,17.19265279,m,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-Hr
+A_Ps,2.710674636,kW,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-Ps
+A_mot,4,kW,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-mot
+A_Pin,1.423805485,kW,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-Pin
+A_NPSH,203.2701084,m,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-NPSH
+A_vs,0.8140133262,m/s,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-vs
+A_vd,2.371372857,m/s,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-P201-vd
+A_chdp,21.58980602,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,A-H-CH-dp
+A_Eel,25.53100305,MWh/yr,06_tests/Benchmark_Cases/expected_outputs.csv,A-U01
+A_N2,22.50159799,t/yr,06_tests/Benchmark_Cases/expected_outputs.csv,A-U02
+A_Qlossyr,172.329625,MWh/yr,06_tests/Benchmark_Cases/expected_outputs.csv,A-U03
+A_CO2,17.23342706,t/yr,06_tests/Benchmark_Cases/expected_outputs.csv,A-U04
+A_FCI_T,40.9178948,INR Cr,06_tests/Benchmark_Cases/expected_outputs.csv,A-C-FCI-T
+A_OPEX_T,105.5938419,INR lakh/yr,06_tests/Benchmark_Cases/expected_outputs.csv,A-C-OPEX-T
+A_LCOH_T,12.20128072,INR/kWh,06_tests/Benchmark_Cases/expected_outputs.csv,A-C-LCOH-T
+A_FCI_L,14.65734515,INR Cr,06_tests/Benchmark_Cases/expected_outputs.csv,A-C-FCI-L
+A_LCOH_L,4.474685714,INR/kWh,06_tests/Benchmark_Cases/expected_outputs.csv,A-C-LCOH-L
+CRF,0.1101680722,-,06_tests/Benchmark_Cases/expected_outputs.csv,A-C-CRF
+B_Enom,24.12787775,MWh,06_tests/Benchmark_Cases/expected_outputs.csv,B-E01
+B_eta_rt,0.9812935024,-,06_tests/Benchmark_Cases/expected_outputs.csv,B-E06
+B_eta_ex,0.7400335733,-,06_tests/Benchmark_Cases/expected_outputs.csv,B-E07
+B_XD,1745.109747,kWh,06_tests/Benchmark_Cases/expected_outputs.csv,B-E08
+B_Wel,58.57867989,kWh,06_tests/Benchmark_Cases/expected_outputs.csv,B-E11
+B_Qloss,11.52932488,kW,06_tests/Benchmark_Cases/expected_outputs.csv,B-L01
+B_dpN,60.89328968,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,B-H-P201-dp-N
+B_Vbed,280.5388464,m3,06_tests/Benchmark_Cases/expected_outputs.csv,B-V-V_bed
+B_FCI_T,25.9765425,INR Cr,06_tests/Benchmark_Cases/expected_outputs.csv,B-C-FCI-T
+B_LCOH_T,8.006449717,INR/kWh,06_tests/Benchmark_Cases/expected_outputs.csv,B-C-LCOH-T
+B_LCOH_L,5.398414797,INR/kWh,06_tests/Benchmark_Cases/expected_outputs.csv,B-C-LCOH-L
+D_Enom,22.16271124,MWh,06_tests/Benchmark_Cases/expected_outputs.csv,D-E01
+D_eta_rt,0.9795713869,-,06_tests/Benchmark_Cases/expected_outputs.csv,D-E06
+D_eta_ex,0.728406861,-,06_tests/Benchmark_Cases/expected_outputs.csv,D-E07
+D_XD,1853.87897,kWh,06_tests/Benchmark_Cases/expected_outputs.csv,D-E08
+D_Wel,8.601429224,kWh,06_tests/Benchmark_Cases/expected_outputs.csv,D-E11
+D_Qloss,10.14418736,kW,06_tests/Benchmark_Cases/expected_outputs.csv,D-L01
+D_dpN,77.08352552,kPa,06_tests/Benchmark_Cases/expected_outputs.csv,D-H-P201-dp-N
+D_Vstor,252.7100808,m3,06_tests/Benchmark_Cases/expected_outputs.csv,D-V-V_storage
+D_FCI_T,16.25710165,INR Cr,06_tests/Benchmark_Cases/expected_outputs.csv,D-C-FCI-T
+D_LCOH_T,4.919766484,INR/kWh,06_tests/Benchmark_Cases/expected_outputs.csv,D-C-LCOH-T
+D_LCOH_L,2.185386246,INR/kWh,06_tests/Benchmark_Cases/expected_outputs.csv,D-C-LCOH-L
+M1_A_P5,5.32,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Base P5
+M1_A_P50,9.41,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Base P50
+M1_A_P95,14.50,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Base P95
+M1_B_P5,5.55,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Alt-1 P5
+M1_B_P50,7.72,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Alt-1 P50
+M1_B_P95,10.37,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Alt-1 P95
+M1_D_P5,2.53,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Alt-2 P5
+M1_D_P50,4.06,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Alt-2 P50
+M1_D_P95,5.93,INR/kWh,00_admin/HANDOFF_P20.md,§2.2 Alt-2 P95

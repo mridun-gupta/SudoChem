@@ -1,0 +1,2265 @@
+{
+ "meta": {
+  "title": "Sensitivity and optimisation configuration (P20)",
+  "generated_by": "tools/make_sens_config.py",
+  "sources": [
+   "03_calcs/Sensitivity_Plan.csv",
+   "03_calcs/CALC-15_Scenarios_Sensitivity_Plan.md §4, §6",
+   "01_registers/Uncertainty.csv",
+   "config/cost_model.json"
+  ],
+  "anchors": {
+   "A": "Base",
+   "B": "Alt-1",
+   "D": "Alt-2"
+  },
+  "seed": 20261122,
+  "evaluator": "Steady-state surrogate around the full-chain anchor (main): vessel sizing, heat loss, hydraulics, pumps, utilities and economics are recomputed; cycle-dependent quantities (charge energy, pump energy, N2, vent) are scaled from the anchor cycle; validated against full-chain reruns at selected points (tier-2 check)."
+ },
+ "studies": [
+  {
+   "id": "S-01",
+   "title": "Rated thermal power (throughput)",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "Q_dis",
+     "unit": "W",
+     "values": {
+      "A": [
+       1000000.0,
+       1250000.0,
+       1500000.0,
+       1750000.0,
+       2000000.0,
+       2250000.0,
+       2500000.0,
+       2750000.0,
+       3000000.0,
+       3250000.0,
+       3500000.0,
+       3750000.0,
+       4000000.0
+      ],
+      "B": [
+       1000000.0,
+       1250000.0,
+       1500000.0,
+       1750000.0,
+       2000000.0,
+       2250000.0,
+       2500000.0,
+       2750000.0,
+       3000000.0,
+       3250000.0,
+       3500000.0,
+       3750000.0,
+       4000000.0
+      ],
+      "D": [
+       1000000.0,
+       1250000.0,
+       1500000.0,
+       1750000.0,
+       2000000.0,
+       2250000.0,
+       2500000.0,
+       2750000.0,
+       3000000.0,
+       3250000.0,
+       3500000.0,
+       3750000.0,
+       4000000.0
+      ]
+     },
+     "label": "Rated thermal power"
+    }
+   ],
+   "flags": {
+    "reselect_ins": true,
+    "resize_lines": true,
+    "hx_redesign": true
+   },
+   "metrics": [
+    "E_nom",
+    "V_gross",
+    "N_ves",
+    "FCI_T",
+    "FCI_L",
+    "LCOH_T",
+    "LCOH_L",
+    "SPEC_T",
+    "f_loss",
+    "P_el"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Rated thermal power (throughput)",
+    "Cases": "All",
+    "1 Base-case condition": "2.0 MW_th",
+    "2 Parameter range": "1.0–4.0 MW_th",
+    "3 Step size / sampling": "0.25 MW step (13 points); storage duration fixed 8 h",
+    "4 Fixed variables": "T window, duration, insulation thickness rule (re-selected per point), velocity limits (NPS re-selected), unit costs",
+    "5 Constraints": "CON-01…CON-16 (all); vessel D ≤ 4.0 m (A-057) → N_vessels steps",
+    "6 Performance metrics": "E_nom, V_gross, N_vessels, FCI, LCOH, specific CAPEX, f_loss, P_pump",
+    "7 Plots / results": "LCOH and specific CAPEX vs power with N_vessels step markers",
+    "8 Physical interpretation": "Expected economies of scale (0.6-type exponents in CALC-14 correlations); loss fraction falls with size (surface/volume). Base cost steps when an extra vessel is needed",
+    "9 Engineering implications": "Shows whether the 2 MW pilot scale penalises the base more than the alternatives",
+    "10 Uncertainty and limitations": "Correlation validity ranges (CALC-14 CORR sheet) must be checked at 4 MW; equipment counts change discretely",
+    "Run status": "PLAN (P20)",
+    "Register refs": "DBP-03, U-01"
+   }
+  },
+  {
+   "id": "S-02",
+   "title": "Storage temperature window ΔT = T_hot − T_cold",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "T_hot",
+     "unit": "K",
+     "values": {
+      "A": [
+       463.15,
+       468.15,
+       473.15,
+       478.15,
+       483.15,
+       488.15
+      ],
+      "B": [
+       533.15,
+       538.15,
+       543.15,
+       548.15,
+       553.15,
+       558.15,
+       563.15,
+       568.15,
+       573.15,
+       578.15,
+       583.15,
+       588.15,
+       593.15
+      ],
+      "D": [
+       533.15,
+       538.15,
+       543.15,
+       548.15,
+       553.15,
+       558.15,
+       563.15,
+       568.15,
+       573.15,
+       578.15,
+       583.15,
+       588.15,
+       593.15
+      ]
+     },
+     "label": "T_hot"
+    },
+    {
+     "key": "T_cold",
+     "unit": "K",
+     "values": {
+      "A": [
+       418.15,
+       423.15,
+       428.15,
+       433.15
+      ],
+      "B": [
+       423.15,
+       428.15,
+       433.15,
+       438.15,
+       443.15,
+       448.15,
+       453.15
+      ],
+      "D": [
+       423.15,
+       428.15,
+       433.15,
+       438.15,
+       443.15,
+       448.15,
+       453.15
+      ]
+     },
+     "label": "T_cold"
+    }
+   ],
+   "flags": {
+    "grid2d": true,
+    "reselect_ins": true,
+    "hx_redesign": true
+   },
+   "metrics": [
+    "E_nom",
+    "M_store",
+    "V_gross",
+    "eta_ex",
+    "ExD",
+    "p_op",
+    "t_shell",
+    "FCI_T",
+    "LCOH_T",
+    "LCOH_L"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Storage temperature window ΔT = T_hot − T_cold",
+    "Cases": "All",
+    "1 Base-case condition": "Base 150→210 °C; Alt 160→300 °C",
+    "2 Parameter range": "Base T_hot 190–215 °C, T_cold 145–160 °C; Alt T_hot 260–320 °C, T_cold 150–180 °C",
+    "3 Step size / sampling": "5 K grid (2-D)",
+    "4 Fixed variables": "Duty, duration, p_cushion (base, re-solved for 10 K subcooling), unit costs",
+    "5 Constraints": "CON-04 subcooling ≥ 10 K; CON-05 T66 bulk ≤ 330 °C design and film ≤ 375 °C; CON-11 T_deliv ≥ 180 °C; CON-12 T_cold ≥ T_ret + 10 K",
+    "6 Performance metrics": "E_nom, M, V_gross, η_ex, Ex_D, p_cushion, t_shell, FCI, LCOH",
+    "7 Plots / results": "2-D contour of LCOH with infeasible region hatched",
+    "8 Physical interpretation": "Larger ΔT cuts mass and volume ∝ 1/ΔT but raises the base cushion pressure and shell thickness; for the Alt cases it raises Ex_D (more degradation to 180 °C)",
+    "9 Engineering implications": "Identifies whether the base T_hot of 210 °C is the cost optimum or only the pressure-limited maximum",
+    "10 Uncertainty and limitations": "Base properties from IAPWS; T66 correlation validity 0–345 °C (SRC-03); heat-source capability above 210/300 °C unknown (OI-03)",
+    "Run status": "PLAN (P20)",
+    "Register refs": "DBP-13/14, U-05, U-06"
+   }
+  },
+  {
+   "id": "S-03",
+   "title": "Storage duration (residence time)",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "tau_dis",
+     "unit": "s",
+     "values": {
+      "A": [
+       14400.0,
+       18000.0,
+       21600.0,
+       25200.0,
+       28800.0,
+       32400.0,
+       36000.0,
+       39600.0,
+       43200.0
+      ],
+      "B": [
+       14400.0,
+       18000.0,
+       21600.0,
+       25200.0,
+       28800.0,
+       32400.0,
+       36000.0,
+       39600.0,
+       43200.0
+      ],
+      "D": [
+       14400.0,
+       18000.0,
+       21600.0,
+       25200.0,
+       28800.0,
+       32400.0,
+       36000.0,
+       39600.0,
+       43200.0
+      ]
+     },
+     "label": "Storage duration"
+    }
+   ],
+   "flags": {
+    "reselect_ins": true,
+    "hx_redesign": false
+   },
+   "metrics": [
+    "E_use",
+    "V_gross",
+    "f_loss",
+    "eta_st",
+    "FCI_T",
+    "LCOH_T",
+    "LCOH_L"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Storage duration (residence time)",
+    "Cases": "All",
+    "1 Base-case condition": "8 h",
+    "2 Parameter range": "4–12 h",
+    "3 Step size / sampling": "1 h step (9 points)",
+    "4 Fixed variables": "Power 2 MW, ΔT window, unit costs",
+    "5 Constraints": "All; vessel count steps",
+    "6 Performance metrics": "E_use, V_gross, f_loss, η_st, FCI, LCOH; holding-time heat loss over 0–48 h",
+    "7 Plots / results": "LCOH vs duration; η_st vs holding time",
+    "8 Physical interpretation": "Storage cost scales ~linearly with hours while fixed costs (pumps, HX, I&C) are spread: LCOH per kWh falls with duration until losses dominate",
+    "9 Engineering implications": "Supports the choice of 8 h against the user demand profile",
+    "10 Uncertainty and limitations": "Demand profile beyond one daily cycle not defined (OI-02)",
+    "Run status": "PLAN (P20)",
+    "Register refs": "DBP-04"
+   }
+  },
+  {
+   "id": "S-04",
+   "title": "Insulation thickness",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "t_ins",
+     "unit": "m",
+     "values": {
+      "A": [
+       0.1,
+       0.125,
+       0.15,
+       0.175,
+       0.2,
+       0.225,
+       0.25,
+       0.275,
+       0.3,
+       0.325,
+       0.35,
+       0.375,
+       0.4,
+       0.425,
+       0.45,
+       0.475,
+       0.5,
+       0.525,
+       0.55,
+       0.575,
+       0.6
+      ],
+      "B": [
+       0.1,
+       0.125,
+       0.15,
+       0.175,
+       0.2,
+       0.225,
+       0.25,
+       0.275,
+       0.3,
+       0.325,
+       0.35,
+       0.375,
+       0.4,
+       0.425,
+       0.45,
+       0.475,
+       0.5,
+       0.525,
+       0.55,
+       0.575,
+       0.6
+      ],
+      "D": [
+       0.1,
+       0.125,
+       0.15,
+       0.175,
+       0.2,
+       0.225,
+       0.25,
+       0.275,
+       0.3,
+       0.325,
+       0.35,
+       0.375,
+       0.4,
+       0.425,
+       0.45,
+       0.475,
+       0.5,
+       0.525,
+       0.55,
+       0.575,
+       0.6
+      ]
+     },
+     "label": "Insulation thickness"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "Q_loss",
+    "f_loss",
+    "Ts_pp",
+    "Ts_max",
+    "C_ins_ann",
+    "E_loss_yr",
+    "TAC_T",
+    "LCOH_T"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Insulation thickness",
+    "Cases": "All",
+    "1 Base-case condition": "Base 0.325 m; Alt-1 0.375 m; Alt-2 0.400 m",
+    "2 Parameter range": "0.10–0.60 m",
+    "3 Step size / sampling": "0.025 m step (21 points)",
+    "4 Fixed variables": "Ambient 27 °C (loss) / 49 °C calm (surface); k(T) mineral wool; CALC-14 unit rates; CRF 0.1102; 7 200 h/yr hot",
+    "5 Constraints": "CON-09 surface ≤ 60 °C at 49 °C calm; CON-10 loss ≤ 2 %/day",
+    "6 Performance metrics": "Q_loss, %/day, Ts_max, insulation annualised cost, value of lost heat, TAC",
+    "7 Plots / results": "P15_OAT_insulation.png",
+    "8 Physical interpretation": "PRELIMINARY run — see §5.1",
+    "9 Engineering implications": "Insulation for Alt-1/Alt-2 is set by the value placed on lost heat; see D-15.1",
+    "10 Uncertainty and limitations": "Lost-heat value (C_feed) is itself uncertain (0 to ₹4/kWh_th); thermal bridges fixed fraction",
+    "Run status": "PRELIMINARY RUN (Python); final P20",
+    "Register refs": "A-079…A-083, U-23, U-31, DR-70"
+   }
+  },
+  {
+   "id": "S-05",
+   "title": "Pipe diameter (discharge circuit)",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "nps_dis",
+     "unit": "NPS",
+     "values": {
+      "A": [
+       "2",
+       "2.5",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "B": [
+       "2",
+       "2.5",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "D": [
+       "2",
+       "2.5",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     },
+     "label": "Discharge-line NPS (P-201 discharge service)"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "dp_dis",
+    "P_el",
+    "v_dis_max",
+    "NPSH_margin_cold",
+    "C_pipe_ann",
+    "E_el_yr",
+    "TAC_T",
+    "LCOH_T"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Pipe diameter (discharge circuit)",
+    "Cases": "Base, Alt-2 (Alt-1 in P20)",
+    "1 Base-case condition": "Suction NPS 5 (L-202), discharge NPS 3 (L-201/L-203)",
+    "2 Parameter range": "NPS 2–6",
+    "3 Step size / sampling": "Discrete: 2, 2.5, 3, 4, 5, 6",
+    "4 Fixed variables": "Flow 1.0 × (energy), 1.25 × (velocity check); η_pump 0.60, η_motor 0.90, VFD 0.95; pipe ₹110/kg × 2.5",
+    "5 Constraints": "CON-06 v_suction ≤ 1.0 m/s; CON-07 v_discharge ≤ 2.5 m/s at 1.25 × flow; CON-08 NPSH margin ≥ 1 m",
+    "6 Performance metrics": "v, ΔP, P_el, pump energy, pipe cost, TAC",
+    "7 Plots / results": "P15_OAT_pipe.png",
+    "8 Physical interpretation": "PRELIMINARY run — see §5.2",
+    "9 Engineering implications": "Confirms CALC-09 sizing; the 2-D NPS × flow surface in P20 extends this to turndown",
+    "10 Uncertainty and limitations": "Sch 40 kg/m standard values (not accessed, ASME B36.10M); fittings count fixed per line",
+    "Run status": "PRELIMINARY RUN (Python); final P20",
+    "Register refs": "A-086…A-097, U-25, DR-71"
+   }
+  },
+  {
+   "id": "S-06",
+   "title": "Medium property uncertainty (feed composition / degradation)",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "mu_scale",
+     "unit": "1",
+     "values": {
+      "A": [
+       0.8,
+       1.0,
+       1.5
+      ],
+      "B": [
+       0.8,
+       1.0,
+       1.5
+      ],
+      "D": [
+       0.8,
+       1.0,
+       1.5
+      ]
+     },
+     "label": "mu_scale"
+    },
+    {
+     "key": "cp_scale",
+     "unit": "1",
+     "values": {
+      "A": [
+       0.97,
+       1.0,
+       1.03
+      ],
+      "B": [
+       0.97,
+       1.0,
+       1.03
+      ],
+      "D": [
+       0.97,
+       1.0,
+       1.03
+      ]
+     },
+     "label": "cp_scale"
+    },
+    {
+     "key": "rho_scale",
+     "unit": "1",
+     "values": {
+      "A": [
+       0.98,
+       1.0,
+       1.02
+      ],
+      "B": [
+       0.98,
+       1.0,
+       1.02
+      ],
+      "D": [
+       0.98,
+       1.0,
+       1.02
+      ]
+     },
+     "label": "rho_scale"
+    },
+    {
+     "key": "eps",
+     "unit": "1",
+     "values": {
+      "B": [
+       0.2,
+       0.25,
+       0.3
+      ]
+     },
+     "label": "eps"
+    },
+    {
+     "key": "k_conc",
+     "unit": "W/(m*K)",
+     "values": {
+      "D": [
+       1.0,
+       1.6
+      ]
+     },
+     "label": "k_conc"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "dp_dis",
+    "P_el",
+    "NPSH_margin",
+    "NPSH_margin_cold",
+    "E_nom",
+    "V_gross",
+    "eta_rt"
+   ],
+   "note": "T66 properties only (Base water: IAPWS uncertainty negligible, NOT APPLICABLE). Concrete k: not represented in the steady surrogate (f_use fixed, A-068) — reported NOT APPLICABLE.",
+   "plan": {
+    "Parameter": "Medium property uncertainty (feed composition / degradation)",
+    "Cases": "All",
+    "1 Base-case condition": "Correlations SRC-03 (T66), IAPWS (water), concrete/quartzite SRC list",
+    "2 Parameter range": "T66 μ × 0.8–1.5 (degradation raises viscosity); cp ± 3 %; ρ ± 2 %; filler porosity 0.20–0.30; concrete k 1.0–1.6 W/m·K",
+    "3 Step size / sampling": "OAT at the range ends + LHS (§4)",
+    "4 Fixed variables": "Geometry, flows, NPS",
+    "5 Constraints": "CON-06…CON-08; CON-11",
+    "6 Performance metrics": "ΔP, P_pump, NPSHa, E_nom, f_use, η_rt",
+    "7 Plots / results": "Bar chart of % change per property",
+    "8 Physical interpretation": "Viscosity mainly affects Alt cases at cold restart (laminar tube registers in Alt-2); cp/ρ shift E_nom by the same %",
+    "9 Engineering implications": "Shows margin needed for aged oil before replacement (link to A§17 media replacement)",
+    "10 Uncertainty and limitations": "Degradation-viscosity relation is illustrative (no aged-oil data); IAPWS uncertainty negligible",
+    "Run status": "PLAN (P20)",
+    "Register refs": "U-08, U-09, U-10, U-21, U-27"
+   }
+  },
+  {
+   "id": "S-07",
+   "title": "Ambient temperature and wind",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "T_amb",
+     "unit": "K",
+     "values": {
+      "A": [
+       275.15,
+       279.15,
+       283.15,
+       287.15,
+       291.15,
+       295.15,
+       299.15,
+       303.15,
+       307.15,
+       311.15,
+       315.15,
+       319.15
+      ],
+      "B": [
+       275.15,
+       279.15,
+       283.15,
+       287.15,
+       291.15,
+       295.15,
+       299.15,
+       303.15,
+       307.15,
+       311.15,
+       315.15,
+       319.15
+      ],
+      "D": [
+       275.15,
+       279.15,
+       283.15,
+       287.15,
+       291.15,
+       295.15,
+       299.15,
+       303.15,
+       307.15,
+       311.15,
+       315.15,
+       319.15
+      ]
+     },
+     "label": "Ambient"
+    },
+    {
+     "key": "wind",
+     "unit": "m/s",
+     "values": {
+      "A": [
+       0.0,
+       2.0,
+       4.0,
+       6.0,
+       8.0,
+       10.0
+      ],
+      "B": [
+       0.0,
+       2.0,
+       4.0,
+       6.0,
+       8.0,
+       10.0
+      ],
+      "D": [
+       0.0,
+       2.0,
+       4.0,
+       6.0,
+       8.0,
+       10.0
+      ]
+     },
+     "label": "Wind"
+    }
+   ],
+   "flags": {
+    "grid2d": true
+   },
+   "metrics": [
+    "Q_loss",
+    "Ts_max",
+    "f_loss",
+    "P_tracing"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Ambient temperature and wind",
+    "Cases": "All",
+    "1 Base-case condition": "27 °C, 5 m/s",
+    "2 Parameter range": "Ambient 2–46 °C (site record DBP-27…29); wind 0–10 m/s",
+    "3 Step size / sampling": "4 K × 6 wind values (OAT); 2-D surface in P20",
+    "4 Fixed variables": "Selected insulation thickness, internal temperature",
+    "5 Constraints": "CON-09 surface; CON-10 loss; tracing capacity (A-084)",
+    "6 Performance metrics": "Q_loss, Ts_max, tracing load",
+    "7 Plots / results": "P15_OAT_ambient.png",
+    "8 Physical interpretation": "PRELIMINARY run — see §5.3",
+    "9 Engineering implications": "Ambient sets the surface-temperature limit, not the heat loss",
+    "10 Uncertainty and limitations": "Sky radiation and solar gain on cladding not modelled (A-082)",
+    "Run status": "PRELIMINARY RUN (Python); final P20",
+    "Register refs": "DBP-27…30, U-12, U-26"
+   }
+  },
+  {
+   "id": "S-08",
+   "title": "Pump efficiency",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "eta_pump",
+     "unit": "1",
+     "values": {
+      "A": [
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75
+      ],
+      "B": [
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75
+      ],
+      "D": [
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75
+      ]
+     },
+     "label": "Pump efficiency"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "P_shaft",
+    "P_el",
+    "motor_kW",
+    "E_el_yr",
+    "OPEX_T",
+    "LCOH_T"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Pump efficiency",
+    "Cases": "All",
+    "1 Base-case condition": "η_pump 0.60 (A-094)",
+    "2 Parameter range": "0.45–0.75",
+    "3 Step size / sampling": "0.05 step (7 points)",
+    "4 Fixed variables": "Head, flow, motor η 0.90",
+    "5 Constraints": "Motor rating (installed kW) not exceeded",
+    "6 Performance metrics": "P_shaft, P_el, motor size, annual electricity, OPEX, LCOH",
+    "7 Plots / results": "P_el and LCOH vs η",
+    "8 Physical interpretation": "P_el ∝ 1/η; motor frame may step up at η 0.45 for Alt-1 P-101",
+    "9 Engineering implications": "Pumping is < 3 % of OPEX, so LCOH is insensitive; motor sizing is not",
+    "10 Uncertainty and limitations": "No vendor curves (SR-8); one η for all flows",
+    "Run status": "PLAN (P20)",
+    "Register refs": "A-094, U-33"
+   }
+  },
+  {
+   "id": "S-09",
+   "title": "Electricity tariff (utility price)",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "ELEC",
+     "unit": "INR/kWh",
+     "values": {
+      "A": [
+       5.2,
+       5.85,
+       6.5,
+       7.15,
+       7.8,
+       10.0
+      ],
+      "B": [
+       5.2,
+       5.85,
+       6.5,
+       7.15,
+       7.8,
+       10.0
+      ],
+      "D": [
+       5.2,
+       5.85,
+       6.5,
+       7.15,
+       7.8,
+       10.0
+      ]
+     },
+     "label": "Electricity tariff"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "OPEX_T",
+    "LCOH_T",
+    "LCOH_L"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Electricity tariff (utility price)",
+    "Cases": "All",
+    "1 Base-case condition": "₹6.50/kWh (SRC-23)",
+    "2 Parameter range": "₹5.20–7.80/kWh (±20 %, U-17) and a stress case ₹10/kWh",
+    "3 Step size / sampling": "₹0.65 step",
+    "4 Fixed variables": "All quantities",
+    "5 Constraints": "—",
+    "6 Performance metrics": "OPEX, LCOH",
+    "7 Plots / results": "Line plot",
+    "8 Physical interpretation": "Low leverage (PRCC ≈ 0 in the preliminary LHS)",
+    "9 Engineering implications": "Tariff does not affect the case ranking",
+    "10 Uncertainty and limitations": "Demand charge excluded (TES load < 15 kW, inside host contract)",
+    "Run status": "PLAN (P20)",
+    "Register refs": "SRC-23, U-17"
+   }
+  },
+  {
+   "id": "S-10",
+   "title": "Storage-medium price",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "T66L",
+     "unit": "INR/L",
+     "values": {
+      "B": [
+       650,
+       716.67,
+       783.33,
+       850,
+       916.67,
+       983.33,
+       1050
+      ],
+      "D": [
+       650,
+       716.67,
+       783.33,
+       850,
+       916.67,
+       983.33,
+       1050
+      ]
+     },
+     "label": "T66 price"
+    },
+    {
+     "key": "CONCHT",
+     "unit": "1",
+     "values": {
+      "D": [
+       1.2,
+       1.4,
+       1.5,
+       1.6,
+       1.8,
+       2.0
+      ]
+     },
+     "label": "Concrete premium"
+    },
+    {
+     "key": "DMW",
+     "unit": "INR/t",
+     "values": {
+      "A": [
+       150,
+       180,
+       210,
+       240,
+       270,
+       300
+      ]
+     },
+     "label": "DM water price"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "FCI_T",
+    "FCI_L",
+    "LCOH_T",
+    "LCOH_L"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Storage-medium price",
+    "Cases": "Alt-1, Alt-2 (T66); Base (DM water); Alt-2 (concrete premium)",
+    "1 Base-case condition": "T66 ₹850/L; concrete premium × 1.5",
+    "2 Parameter range": "T66 ₹650–1,050/L (SRC-67); premium 1.2–2.0",
+    "3 Step size / sampling": "Range ends + 5 interior points",
+    "4 Fixed variables": "Quantities",
+    "5 Constraints": "—",
+    "6 Performance metrics": "FCI, LCOH",
+    "7 Plots / results": "Line plot; included in LHS",
+    "8 Physical interpretation": "Strongest single driver for Alt-1 after LF (PRCC 0.91)",
+    "9 Engineering implications": "Base/Alt-1 crossover price can be read off",
+    "10 Uncertainty and limitations": "Listings exclude GST and bulk discounts",
+    "Run status": "PLAN (P20); in preliminary LHS",
+    "Register refs": "SRC-67, U-44"
+   }
+  },
+  {
+   "id": "S-11",
+   "title": "Vessel aspect ratio H/D (and vessel count)",
+   "cases": [
+    "A",
+    "B"
+   ],
+   "params": [
+    {
+     "key": "N_ves",
+     "unit": "1",
+     "values": {
+      "A": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "label": "N_ves"
+    },
+    {
+     "key": "D_ves",
+     "unit": "m",
+     "values": {
+      "A": [
+       2.5,
+       2.6,
+       2.7,
+       2.8,
+       2.9,
+       3.0,
+       3.1,
+       3.2,
+       3.3,
+       3.4,
+       3.5,
+       3.6,
+       3.7,
+       3.8,
+       3.9,
+       4.0
+      ]
+     },
+     "label": "D_ves"
+    },
+    {
+     "key": "HD_bed",
+     "unit": "1",
+     "values": {
+      "B": [
+       0.8,
+       0.9,
+       1.0,
+       1.1,
+       1.2,
+       1.3,
+       1.4,
+       1.5,
+       1.6
+      ]
+     },
+     "label": "HD_bed"
+    }
+   ],
+   "flags": {
+    "grid2d_A": true,
+    "reselect_ins": true
+   },
+   "metrics": [
+    "H",
+    "HD",
+    "steel_t",
+    "A_surf",
+    "Q_loss",
+    "bearing",
+    "FCI_T",
+    "LCOH_T",
+    "LCOH_L"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Vessel aspect ratio H/D (and vessel count)",
+    "Cases": "Base (H/D, N); Alt-1 (H/D)",
+    "1 Base-case condition": "Base D 3.2 m, H/D 3.49, N = 4; Alt-1 H/D 1.04",
+    "2 Parameter range": "Base H/D 2.5–4.5 (A-057), N 2–6; Alt-1 H/D 0.8–1.6",
+    "3 Step size / sampling": "Base: D in 0.1 m steps, N integer; Alt-1: 0.1 steps",
+    "4 Fixed variables": "Inventory, p_design, insulation rule",
+    "5 Constraints": "D ≤ 4.0 m transport; H ≤ 18 m; Alt-1 bearing ≤ allowable (A-070); Alt-1 Richardson/thermocline thickness (OI-35)",
+    "6 Performance metrics": "Shell mass, surface area, Q_loss, FCI, f_use (Alt-1)",
+    "7 Plots / results": "Mass and LCOH vs H/D; feasible set",
+    "8 Physical interpretation": "Base: fewer, larger vessels cut surface and steel per m³ until D hits 4 m; Alt-1: taller beds give a thinner relative thermocline but higher bearing pressure",
+    "9 Engineering implications": "Checks whether N = 4 is optimal or transport-driven",
+    "10 Uncertainty and limitations": "Thermocline degradation model is algebraic (CALC-07); 1-D model in P18",
+    "Run status": "PLAN (P20)",
+    "Register refs": "A-057, A-066, A-070"
+   }
+  },
+  {
+   "id": "S-12",
+   "title": "Downtime / availability",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "AVAIL",
+     "unit": "1",
+     "values": {
+      "A": [
+       0.85,
+       0.86,
+       0.87,
+       0.88,
+       0.89,
+       0.9,
+       0.91,
+       0.92,
+       0.93,
+       0.94,
+       0.95,
+       0.96,
+       0.97,
+       0.98
+      ],
+      "B": [
+       0.85,
+       0.86,
+       0.87,
+       0.88,
+       0.89,
+       0.9,
+       0.91,
+       0.92,
+       0.93,
+       0.94,
+       0.95,
+       0.96,
+       0.97,
+       0.98
+      ],
+      "D": [
+       0.85,
+       0.86,
+       0.87,
+       0.88,
+       0.89,
+       0.9,
+       0.91,
+       0.92,
+       0.93,
+       0.94,
+       0.95,
+       0.96,
+       0.97,
+       0.98
+      ]
+     },
+     "label": "Availability"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "DELIV",
+    "LCOH_T",
+    "LCOH_L"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Downtime / availability",
+    "Cases": "All",
+    "1 Base-case condition": "0.95 (A-015)",
+    "2 Parameter range": "0.85–0.98",
+    "3 Step size / sampling": "0.01 step",
+    "4 Fixed variables": "All costs",
+    "5 Constraints": "—",
+    "6 Performance metrics": "Delivered MWh/yr, LCOH",
+    "7 Plots / results": "LCOH vs availability",
+    "8 Physical interpretation": "LCOH ∝ 1/availability (PRCC −0.5)",
+    "9 Engineering implications": "Maintenance strategy (spare pump, inspection outages) has a direct cost value",
+    "10 Uncertainty and limitations": "Inspection outage length for the base pressure vessels not known (RC list)",
+    "Run status": "PLAN (P20); in preliminary LHS",
+    "Register refs": "A-015 (new U-49)"
+   }
+  },
+  {
+   "id": "S-13",
+   "title": "Storage-side flow / turndown",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "r_flow",
+     "unit": "1",
+     "values": {
+      "A": [
+       0.3,
+       0.35,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.85,
+       0.9,
+       0.95,
+       1.0,
+       1.05,
+       1.1,
+       1.15,
+       1.2,
+       1.25
+      ],
+      "B": [
+       0.3,
+       0.35,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.85,
+       0.9,
+       0.95,
+       1.0,
+       1.05,
+       1.1,
+       1.15,
+       1.2,
+       1.25
+      ],
+      "D": [
+       0.3,
+       0.35,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.85,
+       0.9,
+       0.95,
+       1.0,
+       1.05,
+       1.1,
+       1.15,
+       1.2,
+       1.25
+      ]
+     },
+     "label": "Storage-side flow ratio"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "dp_dis",
+    "P_el",
+    "v_dis_max",
+    "v_suc_max",
+    "NPSH_margin",
+    "Q_hx",
+    "T_deliv"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Storage-side flow / turndown",
+    "Cases": "All",
+    "1 Base-case condition": "r = 1.0 (base 7.72 kg/s discharge)",
+    "2 Parameter range": "r = 0.30–1.25",
+    "3 Step size / sampling": "0.05 step",
+    "4 Fixed variables": "Inlet temperatures, NPS",
+    "5 Constraints": "CON-06…CON-08; FAL-201 min stable flow; CON-11 delivered T",
+    "6 Performance metrics": "ΔP, P_el, v, NPSHa, HX-D duty, delivered T",
+    "7 Plots / results": "ΔP and v vs r with limits",
+    "8 Physical interpretation": "ΔP ∝ r^1.8–2; minimum set by pump stable flow, maximum by discharge velocity",
+    "9 Engineering implications": "Defines the turndown band in the operating window (§6)",
+    "10 Uncertainty and limitations": "No vendor min-flow data (A-102)",
+    "Run status": "PLAN (P20)",
+    "Register refs": "A-087, A-102, U-32"
+   }
+  },
+  {
+   "id": "S-14",
+   "title": "Location factor (cost basis)",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "LF",
+     "unit": "1",
+     "values": {
+      "A": [
+       0.3,
+       0.35,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.85,
+       0.9,
+       0.95,
+       1.0,
+       1.02
+      ],
+      "B": [
+       0.3,
+       0.35,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.85,
+       0.9,
+       0.95,
+       1.0,
+       1.02
+      ],
+      "D": [
+       0.3,
+       0.35,
+       0.4,
+       0.45,
+       0.5,
+       0.55,
+       0.6,
+       0.65,
+       0.7,
+       0.75,
+       0.8,
+       0.85,
+       0.9,
+       0.95,
+       1.0,
+       1.02
+      ]
+     },
+     "label": "Location factor"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "FCI_T",
+    "LCOH_T"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Location factor (cost basis)",
+    "Cases": "All",
+    "1 Base-case condition": "1.02 and 0.299 (D-14.1)",
+    "2 Parameter range": "0.30–1.02",
+    "3 Step size / sampling": "0.05 step",
+    "4 Fixed variables": "Everything else",
+    "5 Constraints": "—",
+    "6 Performance metrics": "FCI, LCOH, ranking",
+    "7 Plots / results": "LCOH vs LF with crossover marked",
+    "8 Physical interpretation": "Largest single cost driver (PRCC 0.96–0.99)",
+    "9 Engineering implications": "Decides Base vs Alt-1 ranking; cannot be settled without Indian budget prices (OI-54)",
+    "10 Uncertainty and limitations": "LF_cal is derived from one vessel price check",
+    "Run status": "PLAN (P20); in preliminary LHS",
+    "Register refs": "DR-69, U-43"
+   }
+  },
+  {
+   "id": "S-15",
+   "title": "Base N₂ cushion pressure set point (pressure / control set point)",
+   "cases": [
+    "A"
+   ],
+   "params": [
+    {
+     "key": "p_cushion",
+     "unit": "Pa",
+     "values": {
+      "A": [
+       2150000.0,
+       2175000.0,
+       2200000.0,
+       2225000.0,
+       2250000.0,
+       2275000.0,
+       2300000.0,
+       2325000.0,
+       2350000.0,
+       2375000.0,
+       2400000.0
+      ]
+     },
+     "label": "N2 cushion set point"
+    }
+   ],
+   "flags": {},
+   "metrics": [
+    "subcool",
+    "subcool_PALL",
+    "margin_PAHH",
+    "N2_t",
+    "LCOH_T"
+   ],
+   "note": "",
+   "plan": {
+    "Parameter": "Base N₂ cushion pressure set point (pressure / control set point)",
+    "Cases": "Base",
+    "1 Base-case condition": "23.2 bar(a)",
+    "2 Parameter range": "21.5–24.0 bar(a)",
+    "3 Step size / sampling": "0.25 bar step",
+    "4 Fixed variables": "T_hot 210 °C; PSV set 26.0 bar(a)",
+    "5 Constraints": "CON-04 subcooling ≥ 10 K at T_hot; PAH/PAHH separation ≥ 0.5 bar; design 25 bar(g)",
+    "6 Performance metrics": "Subcooling margin, N₂ consumption, shell thickness (if design changed), alarm margins",
+    "7 Plots / results": "Subcooling and margin to PAHH vs p",
+    "8 Physical interpretation": "Lower p saves N₂ but loses subcooling; higher p erodes the margin to PAHH/PSV",
+    "9 Engineering implications": "Sets the base pressure-control band in §6",
+    "10 Uncertainty and limitations": "Cushion-gas dissolution/stratification not modelled (OI-43)",
+    "Run status": "PLAN (P20)",
+    "Register refs": "A-053, CALC-10 M3"
+   }
+  },
+  {
+   "id": "S-16",
+   "title": "Return temperature and discharge cut-off set point (recovery/yield)",
+   "cases": [
+    "A",
+    "B",
+    "D"
+   ],
+   "params": [
+    {
+     "key": "T_ret",
+     "unit": "K",
+     "values": {
+      "A": [
+       403.15,
+       408.15,
+       413.15,
+       418.15,
+       423.15
+      ],
+      "B": [
+       403.15,
+       408.15,
+       413.15,
+       418.15,
+       423.15
+      ],
+      "D": [
+       403.15,
+       408.15,
+       413.15,
+       418.15,
+       423.15
+      ]
+     },
+     "label": "User return temperature"
+    },
+    {
+     "key": "T_cut",
+     "unit": "K",
+     "values": {
+      "A": [
+       448.15,
+       453.15,
+       458.15
+      ],
+      "B": [
+       448.15,
+       453.15,
+       458.15
+      ],
+      "D": [
+       448.15,
+       453.15,
+       458.15
+      ]
+     },
+     "label": "Discharge cut-off"
+    },
+    {
+     "key": "f_use",
+     "unit": "1",
+     "values": {
+      "A": [
+       0.8,
+       0.85,
+       0.9,
+       0.95
+      ],
+      "B": [
+       0.6,
+       0.65,
+       0.69,
+       0.75,
+       0.8
+      ],
+      "D": [
+       0.6,
+       0.7,
+       0.75,
+       0.8,
+       0.85
+      ]
+     },
+     "label": "Usable fraction (A-051/A-061/A-068 ranges)"
+    }
+   ],
+   "flags": {
+    "reselect_ins": true,
+    "hx_redesign": true
+   },
+   "metrics": [
+    "T_cold",
+    "T_cut",
+    "E_nom",
+    "f_use",
+    "V_gross",
+    "FCI_T",
+    "LCOH_T"
+   ],
+   "note": "The thermocline/concrete usable fraction is an assumption (A-051/A-061/A-068), not a function of the cut-off in CALC-07; the cut-off is checked through CON-11 and the usable fraction is varied over its register range as the recovery/yield proxy.",
+   "plan": {
+    "Parameter": "Return temperature and discharge cut-off set point (recovery/yield)",
+    "Cases": "All",
+    "1 Base-case condition": "Return 140 °C; TAL-302 180 °C; T_cold 150/160 °C",
+    "2 Parameter range": "User return 130–150 °C; cut-off 175–185 °C",
+    "3 Step size / sampling": "5 K step",
+    "4 Fixed variables": "Power, storage inventory",
+    "5 Constraints": "CON-11, CON-12",
+    "6 Performance metrics": "f_use, E_use per cycle, η_rt, HX-D duty",
+    "7 Plots / results": "f_use vs return and cut-off",
+    "8 Physical interpretation": "A hotter user return raises T_cold and cuts usable capacity (CALC-11 §5: 1.75–1.94 MW at 150 °C return)",
+    "9 Engineering implications": "Tells the user how much storage is lost if the return temperature drifts",
+    "10 Uncertainty and limitations": "User loop behaviour outside boundary (OI-02)",
+    "Run status": "PLAN (P20)",
+    "Register refs": "DBP-12, CALC-11"
+   }
+  }
+ ],
+ "M1": {
+  "id": "M-1",
+  "N": 1000,
+  "N_check": 500,
+  "seed": 20261122,
+  "inputs": [
+   {
+    "key": "LF",
+    "kind": "cost",
+    "lo": 0.299,
+    "hi": 1.02,
+    "dist": "uniform",
+    "source": "LF_cal ≈ 0.299 to Towler 1.02 (D-14.1)"
+   },
+   {
+    "key": "T66L",
+    "kind": "cost",
+    "lo": 650,
+    "hi": 1050,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "CEPCI26",
+    "kind": "cost",
+    "lo": 800.0,
+    "hi": 830.0,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "OS",
+    "kind": "cost",
+    "lo": 0.0,
+    "hi": 0.3,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "DE",
+    "kind": "cost",
+    "lo": 0.2,
+    "hi": 0.4,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "X",
+    "kind": "cost",
+    "lo": 0.1,
+    "hi": 0.25,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "MAINT",
+    "kind": "cost",
+    "lo": 0.01,
+    "hi": 0.04,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "DISC",
+    "kind": "cost",
+    "lo": 0.08,
+    "hi": 0.12,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "AVAIL",
+    "kind": "cost",
+    "lo": 0.9,
+    "hi": 0.98,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "ELEC",
+    "kind": "cost",
+    "lo": 5.2,
+    "hi": 7.8,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "PK601",
+    "kind": "cost",
+    "lo": 2500000,
+    "hi": 6000000,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "CONCHT",
+    "kind": "cost",
+    "lo": 1.2,
+    "hi": 2.0,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "INSMAT",
+    "kind": "cost",
+    "lo": 6420,
+    "hi": 8573,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "PIPEM",
+    "kind": "cost",
+    "lo": 2.0,
+    "hi": 3.5,
+    "dist": "uniform",
+    "source": "CALC-14 low/high"
+   },
+   {
+    "key": "mu_scale",
+    "kind": "tech",
+    "lo": 0.8,
+    "hi": 1.5,
+    "dist": "uniform",
+    "source": "U-47"
+   },
+   {
+    "key": "cp_scale",
+    "kind": "tech",
+    "lo": 0.97,
+    "hi": 1.03,
+    "dist": "uniform",
+    "source": "S-06"
+   },
+   {
+    "key": "k_ins_scale",
+    "kind": "tech",
+    "lo": 0.9,
+    "hi": 1.2,
+    "dist": "uniform",
+    "source": "U-48"
+   },
+   {
+    "key": "K_scale",
+    "kind": "tech",
+    "lo": 0.75,
+    "hi": 1.5,
+    "dist": "uniform",
+    "source": "U-48 / U-14"
+   },
+   {
+    "key": "T_amb",
+    "kind": "tech",
+    "lo": 275.15,
+    "hi": 319.15,
+    "dist": "uniform",
+    "source": "DBP-27…29"
+   },
+   {
+    "key": "wind",
+    "kind": "tech",
+    "lo": 0.0,
+    "hi": 10.0,
+    "dist": "uniform",
+    "source": "U-26"
+   },
+   {
+    "key": "eta_pump",
+    "kind": "tech",
+    "lo": 0.45,
+    "hi": 0.75,
+    "dist": "uniform",
+    "source": "U-33"
+   },
+   {
+    "key": "dp_hx",
+    "kind": "tech",
+    "lo": 30000.0,
+    "hi": 80000.0,
+    "dist": "uniform",
+    "source": "CALC-15 §4 (U-32)"
+   },
+   {
+    "key": "eps",
+    "kind": "tech",
+    "lo": 0.2,
+    "hi": 0.3,
+    "dist": "uniform",
+    "source": "S-06 (Alt-1 only)"
+   }
+  ],
+  "cases": [
+   "A",
+   "B",
+   "D"
+  ],
+  "outputs": [
+   "LCOH_T",
+   "FCI_T",
+   "OPEX_T",
+   "eta_rt",
+   "eta_ex",
+   "Q_loss",
+   "dp_dis",
+   "dp_ch",
+   "P_el",
+   "NPSH_margin"
+  ],
+  "generator": "Park–Miller minimal standard (multiplier 48271, modulus 2^31 − 1), seeded from 20261122 — identical streams in MATLAB and Octave",
+  "plan": {
+   "Parameter": "Latin-hypercube Monte Carlo + PRCC (multivariable)",
+   "Cases": "All",
+   "1 Base-case condition": "All inputs at base values",
+   "2 Parameter range": "Ranges from Uncertainty.csv / CALC-14 low-high (see CALC-15 §4)",
+   "3 Step size / sampling": "N = 1 000 (P20); preliminary N = 500; seed 20261122; one sample per stratum",
+   "4 Fixed variables": "None (all listed inputs vary together)",
+   "5 Constraints": "All CON-01…CON-16 evaluated per sample; violation fraction reported",
+   "6 Performance metrics": "LCOH, FCI, OPEX, η_rt, η_ex, Q_loss, ΔP, P_el, NPSH margin",
+   "7 Plots / results": "P15_LHS_PRCC.png (preliminary); P20 PRCC bars, CDFs, ranking probability",
+   "8 Physical interpretation": "Cost drivers LF, OS, DISC, MAINT dominate; T66 price for Alt-1",
+   "9 Engineering implications": "Ranking robust for Alt-2; Base vs Alt-1 depends on LF",
+   "10 Uncertainty and limitations": "PRCC is an ordering, not a variance share; uniform distributions assumed; no input correlation",
+   "Run status": "PRELIMINARY RUN (cost only); final P20",
+   "Register refs": "U-38…U-46, U-47…U-50"
+  }
+ },
+ "M2": {
+  "id": "M-2",
+  "surfaces": [
+   {
+    "id": "RS-1",
+    "x": {
+     "key": "t_ins",
+     "values": [
+      0.1,
+      0.125,
+      0.15,
+      0.175,
+      0.2,
+      0.225,
+      0.25,
+      0.275,
+      0.3,
+      0.325,
+      0.35,
+      0.375,
+      0.4,
+      0.425,
+      0.45,
+      0.475,
+      0.5,
+      0.525,
+      0.55,
+      0.575,
+      0.6
+     ]
+    },
+    "y": {
+     "key": "T_amb",
+     "values": [
+      275.15,
+      279.15,
+      283.15,
+      287.15,
+      291.15,
+      295.15,
+      299.15,
+      303.15,
+      307.15,
+      311.15,
+      315.15,
+      319.15
+     ]
+    },
+    "outputs": [
+     "Q_loss",
+     "f_loss",
+     "Ts_max"
+    ],
+    "cons": [
+     "CON-09",
+     "CON-10"
+    ],
+    "cases": [
+     "A",
+     "B",
+     "D"
+    ],
+    "note": "Q_loss at the given ambient and 5 m/s; Ts_max at the given ambient, calm (CON-09 is defined at 49 °C calm)"
+   },
+   {
+    "id": "RS-2",
+    "x": {
+     "key": "nps_dis",
+     "values": [
+      "2",
+      "2.5",
+      "3",
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    "y": {
+     "key": "r_flow",
+     "values": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25
+     ]
+    },
+    "outputs": [
+     "dp_dis",
+     "v_dis_max",
+     "NPSH_margin",
+     "P_el"
+    ],
+    "cons": [
+     "CON-06",
+     "CON-07",
+     "CON-08"
+    ],
+    "cases": [
+     "A",
+     "B",
+     "D"
+    ]
+   },
+   {
+    "id": "RS-3",
+    "x": {
+     "key": "T_hot",
+     "values": {
+      "A": [
+       463.15,
+       468.15,
+       473.15,
+       478.15,
+       483.15,
+       488.15
+      ],
+      "B": [
+       533.15,
+       538.15,
+       543.15,
+       548.15,
+       553.15,
+       558.15,
+       563.15,
+       568.15,
+       573.15,
+       578.15,
+       583.15,
+       588.15,
+       593.15
+      ],
+      "D": [
+       533.15,
+       538.15,
+       543.15,
+       548.15,
+       553.15,
+       558.15,
+       563.15,
+       568.15,
+       573.15,
+       578.15,
+       583.15,
+       588.15,
+       593.15
+      ]
+     }
+    },
+    "y": {
+     "key": "T_cold",
+     "values": {
+      "A": [
+       418.15,
+       423.15,
+       428.15,
+       433.15
+      ],
+      "B": [
+       423.15,
+       428.15,
+       433.15,
+       438.15,
+       443.15,
+       448.15,
+       453.15
+      ],
+      "D": [
+       423.15,
+       428.15,
+       433.15,
+       438.15,
+       443.15,
+       448.15,
+       453.15
+      ]
+     }
+    },
+    "outputs": [
+     "LCOH_T",
+     "V_gross",
+     "eta_ex"
+    ],
+    "cons": [
+     "CON-04",
+     "CON-05",
+     "CON-11",
+     "CON-12",
+     "CON-16"
+    ],
+    "cases": [
+     "A",
+     "B",
+     "D"
+    ]
+   }
+  ],
+  "plan": {
+   "Parameter": "2-D response surfaces RS-1…RS-3 (multivariable)",
+   "Cases": "All",
+   "1 Base-case condition": "Selected design",
+   "2 Parameter range": "RS-1 t_ins × ambient; RS-2 NPS × flow ratio; RS-3 T_hot × T_cold",
+   "3 Step size / sampling": "Full factorial at the S-04/S-05/S-07/S-13/S-02 steps",
+   "4 Fixed variables": "Other inputs at base",
+   "5 Constraints": "Contours of the relevant CON limits",
+   "6 Performance metrics": "Q_loss, Ts, ΔP, v, NPSHa, LCOH, η_ex",
+   "7 Plots / results": "Contour plots with infeasible regions hatched",
+   "8 Physical interpretation": "Shows interaction (e.g., minimum thickness rises with ambient)",
+   "9 Engineering implications": "Defines the operating window edges directly",
+   "10 Uncertainty and limitations": "Grid resolution; one-way coupling only",
+   "Run status": "PLAN (P20)",
+   "Register refs": "—"
+  }
+ },
+ "OPT": {
+  "id": "OPT",
+  "objective": "LCOH_T (Towler LF; ranking also reported at LF_cal)",
+  "method": "block-coordinate grid search over the plan grids, then a compass (pattern) search on the continuous variables with a feasibility filter; infeasible candidates are rejected, never penalised or clipped",
+  "tol": {
+   "step_min": {
+    "t_ins": 0.025,
+    "T": 1.0,
+    "p": 5000.0,
+    "D": 0.05,
+    "HD": 0.05
+   },
+   "max_sweeps": 6
+  },
+  "variables": {
+   "A": [
+    {
+     "key": "t_ins",
+     "lo": 0.1,
+     "hi": 0.6,
+     "step": 0.025
+    },
+    {
+     "key": "nps_dis",
+     "values": [
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "key": "nps_suc",
+     "values": [
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "key": "N_ves",
+     "values": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "key": "D_ves",
+     "lo": 2.5,
+     "hi": 4.0,
+     "step": 0.1
+    },
+    {
+     "key": "T_hot",
+     "lo": 463.15,
+     "hi": 488.15,
+     "step": 5.0
+    },
+    {
+     "key": "T_cold",
+     "lo": 418.15,
+     "hi": 433.15,
+     "step": 5.0
+    },
+    {
+     "key": "p_cushion",
+     "lo": 2150000.0,
+     "hi": 2400000.0,
+     "step": 25000.0
+    }
+   ],
+   "B": [
+    {
+     "key": "t_ins",
+     "lo": 0.1,
+     "hi": 0.6,
+     "step": 0.025
+    },
+    {
+     "key": "nps_dis",
+     "values": [
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "key": "nps_suc",
+     "values": [
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "key": "HD_bed",
+     "lo": 0.8,
+     "hi": 1.6,
+     "step": 0.1
+    },
+    {
+     "key": "T_hot",
+     "lo": 533.15,
+     "hi": 593.15,
+     "step": 5.0
+    },
+    {
+     "key": "T_cold",
+     "lo": 423.15,
+     "hi": 453.15,
+     "step": 5.0
+    }
+   ],
+   "D": [
+    {
+     "key": "t_ins",
+     "lo": 0.1,
+     "hi": 0.6,
+     "step": 0.025
+    },
+    {
+     "key": "nps_dis",
+     "values": [
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "key": "nps_suc",
+     "values": [
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "key": "T_hot",
+     "lo": 533.15,
+     "hi": 593.15,
+     "step": 5.0
+    },
+    {
+     "key": "T_cold",
+     "lo": 423.15,
+     "hi": 453.15,
+     "step": 5.0
+    }
+   ]
+  },
+  "robustness": {
+   "N": 200,
+   "note": "re-evaluate x* over M-1-type samples of the technical inputs; report P(constraint violation)"
+  }
+ },
+ "constraints": [
+  {
+   "id": "CON-01",
+   "text": "Usable energy E_use ≥ 16.0 MWh_th per cycle (scaled with power × duration in S-01/S-03)"
+  },
+  {
+   "id": "CON-02",
+   "text": "Base fill: φ_max ≤ 0.95 and φ_min ≥ 0.85 + 0.03 (LAL margin)"
+  },
+  {
+   "id": "CON-03",
+   "text": "Alt fill: Alt-1 ullage ≥ 0.5 m; Alt-2 TK-302 swing within 10–90 % (by sizing rule)"
+  },
+  {
+   "id": "CON-04",
+   "text": "Base subcooling T_sat(p) − T_hot ≥ 10 K at normal pressure and ≥ 0 K at PALL 21.0 bar(a)"
+  },
+  {
+   "id": "CON-05",
+   "text": "Alt T_hot ≤ 330 °C design (bulk limit 345 °C)"
+  },
+  {
+   "id": "CON-06",
+   "text": "Suction velocity ≤ 1.0 m/s at 1.25 × flow"
+  },
+  {
+   "id": "CON-07",
+   "text": "Discharge velocity ≤ 2.5 m/s at 1.25 × flow"
+  },
+  {
+   "id": "CON-08",
+   "text": "NPSHa − NPSH3 ≥ 1.0 m incl. cold restart (60 °C oil)"
+  },
+  {
+   "id": "CON-09",
+   "text": "Surface ≤ 60 °C at 49 °C calm"
+  },
+  {
+   "id": "CON-10",
+   "text": "Standing loss ≤ 2 % E_nom per day at 27 °C"
+  },
+  {
+   "id": "CON-11",
+   "text": "Delivered temperature ≥ 180 °C: E-201 hot-end approach > 0 with T_hot − cut-off ≥ HX approach"
+  },
+  {
+   "id": "CON-12",
+   "text": "T_cold ≥ T_return + 10 K"
+  },
+  {
+   "id": "CON-13",
+   "text": "Oil ≥ 20 °C everywhere: tracing installed (Alt) — design check, always met by the tracing rule"
+  },
+  {
+   "id": "CON-14",
+   "text": "Foundation ≤ 75 °C with cooling: active cooling required whenever the no-cooling interface exceeds 90 °C (reported)"
+  },
+  {
+   "id": "CON-15",
+   "text": "Equipment limits: Base D ≤ 4.0 m, H ≤ 18 m, 2.5 ≤ H/D ≤ 4.5; Alt-1 bearing ≤ 200 kPa; motor ≥ SF × shaft; HX-D ΔP ≤ 0.5 bar storage side"
+  },
+  {
+   "id": "CON-16",
+   "text": "Base: PAHH = p_cushion + 1.3 bar ≤ PSV set (26.0 bar(a)) − 1.5 bar; design pressure 25 bar(g) ≥ p_bottom operating"
+  }
+ ],
+ "tier2": {
+  "points": [
+   {
+    "case": "A",
+    "ovr": {
+     "t_ins": 0.2
+    }
+   },
+   {
+    "case": "A",
+    "ovr": {
+     "t_ins": 0.45
+    }
+   },
+   {
+    "case": "A",
+    "ovr": {
+     "T_hot": 473.15
+    }
+   },
+   {
+    "case": "A",
+    "ovr": {
+     "eta_pump": 0.45
+    }
+   },
+   {
+    "case": "B",
+    "ovr": {
+     "t_ins": 0.2
+    }
+   },
+   {
+    "case": "D",
+    "ovr": {
+     "T_hot": 563.15
+    }
+   }
+  ],
+  "note": "Full-chain reruns are limited to overrides that keep the daily schedule and the heat-source charge rate consistent with the cycle model (insulation, storage window, pump efficiency). Q_dis and tau_dis are not checkable this way: the cycle keeps the 8 h discharge schedule and design charge rate, the store is over-discharged and the water enthalpy inversion leaves its table (observed P20, OI-77).",
+  "tol_rel": {
+   "LCOH_T": 0.02,
+   "FCI_T": 0.01,
+   "Q_loss": 0.01,
+   "P_el": 0.05,
+   "eta_rt": 0.01
+  }
+ }
+}

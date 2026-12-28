@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" font-family="Arial, Helvetica, sans-serif" font-size="12">
+  <title>ENERGY-025 storage system boundary (P02 draft)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+  </defs>
+  <rect width="1180" height="620" fill="#fff"/>
+  <text x="590" y="24" text-anchor="middle" font-size="16" font-weight="bold">ENERGY-025 — System boundary (DRAFT v0.1, P02) — configuration-neutral</text>
+  <!-- boundary -->
+  <rect x="250" y="60" width="680" height="440" fill="#f3f8ff" stroke="#1f5fa8" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="262" y="80" font-weight="bold" fill="#1f5fa8">STORAGE SYSTEM BOUNDARY (modelled)</text>
+  <!-- outside blocks -->
+  <rect x="30" y="200" width="170" height="90" rx="6" fill="#fff4e0" stroke="#b36b00"/>
+  <text x="115" y="232" text-anchor="middle" font-weight="bold">Solar field / receiver</text>
+  <text x="115" y="250" text-anchor="middle">(outside boundary)</text>
+  <text x="115" y="268" text-anchor="middle">Q̇_avail(t), T_S101</text>
+  <rect x="980" y="200" width="175" height="90" rx="6" fill="#eaf7ea" stroke="#2e7d32"/>
+  <text x="1067" y="232" text-anchor="middle" font-weight="bold">Process user</text>
+  <text x="1067" y="250" text-anchor="middle">steam / hot-fluid system</text>
+  <text x="1067" y="268" text-anchor="middle">(outside) Q̇_dem(t), T_min</text>
+  <rect x="980" y="62" width="175" height="56" rx="6" fill="#f2f2f2" stroke="#555"/>
+  <text x="1067" y="86" text-anchor="middle" font-weight="bold">Grid electricity</text>
+  <text x="1067" y="104" text-anchor="middle">(pump drives)</text>
+  <rect x="960" y="540" width="190" height="50" rx="6" fill="#f2f2f2" stroke="#555"/>
+  <text x="1055" y="562" text-anchor="middle" font-weight="bold">Grid (tracing) / inert gas,</text>
+  <text x="1055" y="578" text-anchor="middle">instrument air</text>
+  <rect x="460" y="540" width="150" height="50" rx="6" fill="#f2f2f2" stroke="#555"/>
+  <text x="535" y="562" text-anchor="middle" font-weight="bold">Ambient</text>
+  <text x="535" y="578" text-anchor="middle">T_amb, wind, T₀, P₀</text>
+  <rect x="760" y="540" width="140" height="50" rx="6" fill="#f2f2f2" stroke="#555"/>
+  <text x="830" y="562" text-anchor="middle" font-weight="bold">Waste handling</text>
+  <text x="830" y="578" text-anchor="middle">(outside)</text>
+  <!-- inside blocks -->
+  <rect x="290" y="200" width="140" height="90" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="360" y="232" text-anchor="middle" font-weight="bold">Charge interface</text>
+  <text x="360" y="250" text-anchor="middle">HX-C</text>
+  <text x="360" y="268" text-anchor="middle">(indirect only)</text>
+  <rect x="490" y="150" width="190" height="190" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="585" y="210" text-anchor="middle" font-weight="bold" font-size="14">Thermal storage</text>
+  <text x="585" y="230" text-anchor="middle">hot / cold inventory</text>
+  <text x="585" y="250" text-anchor="middle">two-tank / thermocline /</text>
+  <text x="585" y="266" text-anchor="middle">packed bed (P03)</text>
+  <rect x="740" y="140" width="150" height="70" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="815" y="168" text-anchor="middle" font-weight="bold">Pumps, piping,</text>
+  <text x="815" y="186" text-anchor="middle">valves, strainers</text>
+  <rect x="740" y="260" width="150" height="70" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="815" y="290" text-anchor="middle" font-weight="bold">Discharge HX</text>
+  <text x="815" y="308" text-anchor="middle">HX-D</text>
+  <rect x="620" y="390" width="270" height="70" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="755" y="418" text-anchor="middle" font-weight="bold">Auxiliaries</text>
+  <text x="755" y="436" text-anchor="middle">heat tracing, vent/blanket, drains, I&amp;C</text>
+  <!-- streams -->
+  <g stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M200,225 L290,225"/>
+    <path d="M290,265 L200,265"/>
+    <path d="M430,225 L490,225"/>
+    <path d="M490,265 L430,265"/>
+    <path d="M680,180 L740,175"/>
+    <path d="M815,210 L815,260"/>
+    <path d="M740,305 L680,305"/>
+    <path d="M980,230 L890,280"/>
+    <path d="M890,310 L980,265"/>
+    <path d="M990,540 L885,460"/>
+    <path d="M980,95 L888,142"/>
+    <path d="M650,460 L600,540"/>
+    <path d="M830,460 L830,540"/>
+    <path d="M540,340 L540,540"/>
+    <path d="M470,110 L540,150"/>
+  </g>
+  <path d="M740,195 C700,120 620,110 600,150" stroke="#333" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <!-- labels -->
+  <text x="205" y="218">S-101 hot HTF in</text>
+  <text x="205" y="282">S-102 return</text>
+  <text x="433" y="218">S-103</text>
+  <text x="433" y="282">S-104</text>
+  <text x="690" y="168">S-201</text>
+  <text x="820" y="240">pump</text>
+  <text x="690" y="322">S-202</text>
+  <text x="900" y="222">S-301 user return</text>
+  <text x="880" y="330" font-weight="bold" fill="#2e7d32">S-302 PRODUCT ≥ T_min</text>
+  <text x="640" y="110">R-401 recirc / min-flow / off-spec</text>
+  <text x="935" y="490">E-502, U-601</text>
+  <text x="900" y="140">E-501</text>
+  <text x="548" y="480" fill="#b00">L-701 heat loss</text>
+  <text x="630" y="510">V-702 vent</text>
+  <text x="838" y="505">W-703 waste</text>
+  <text x="400" y="105">M-704 make-up</text>
+  <text x="30" y="610" font-size="10" fill="#555">Draft for user review. Configuration, medium and equipment are NOT selected (P03). Discharge HX placed inside the boundary (DR-18 proposal).</text>
+</svg>

@@ -1,0 +1,41 @@
+%% ENERGY-025 — Block-level system boundary (P02 DRAFT v0.1)
+%% Configuration-neutral: storage block = two-tank / thermocline / packed bed (selected in P03).
+%% Charge HX exists only for an indirect system; for a direct system S-101 enters storage directly.
+flowchart LR
+  subgraph OUT_L["OUTSIDE BOUNDARY — heat source"]
+    SF["Solar field / receiver<br/>(CST collectors, field pumps)"]
+  end
+  subgraph BND["STORAGE SYSTEM BOUNDARY (modelled)"]
+    direction LR
+    CHX["Charge interface<br/>HX-C (indirect only)"]
+    TES["Thermal storage<br/>hot / cold inventory<br/>(configuration: P03)"]
+    PMP["Charge & discharge pumps,<br/>piping, valves, strainers"]
+    DHX["Discharge HX<br/>HX-D"]
+    AUX["Heat tracing, vent / blanket,<br/>drains, containment, I&C"]
+    CHX -- "S-103 hot medium (charge)" --> TES
+    TES -- "S-104 cold medium (charge return)" --> CHX
+    TES -- "S-201 hot medium (discharge)" --> PMP
+    PMP --> DHX
+    DHX -- "S-202 cooled medium" --> TES
+    PMP -. "R-401 recirculation / min-flow / off-spec diversion" .-> TES
+    AUX -.- TES
+  end
+  subgraph OUT_R["OUTSIDE BOUNDARY — process user"]
+    USR["Plant steam / hot-fluid system<br/>(demand profile, T_min)"]
+  end
+  subgraph OUT_U["OUTSIDE BOUNDARY — utilities & environment"]
+    GRID["Grid electricity"]
+    GAS["Inert gas / instrument air<br/>(conditional)"]
+    AMB["Ambient (T_amb, wind, T₀, P₀)"]
+  end
+  SF -- "S-101 hot HTF supply (T_S101, Q̇_avail(t))" --> CHX
+  CHX -- "S-102 cold HTF return" --> SF
+  USR -- "S-301 user return (T_ret)" --> DHX
+  DHX -- "S-302 PRODUCT: delivered heat ≥ T_min" --> USR
+  GRID -- "E-501 pump power" --> PMP
+  GRID -- "E-502 tracing / heater power" --> AUX
+  GAS -- "U-601 inert gas / air" --> AUX
+  M704["M-704 medium make-up"] --> TES
+  TES -- "L-701 heat losses" --> AMB
+  AUX -- "V-702 vent / ullage gas" --> AMB
+  AUX -- "W-703 drains, degraded medium, maintenance waste" --> WST["Waste handling (outside)"]

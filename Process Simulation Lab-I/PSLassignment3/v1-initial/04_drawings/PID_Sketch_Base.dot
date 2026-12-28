@@ -1,0 +1,56 @@
+digraph PID_Sketch_Base {
+  graph [fontname="Helvetica", fontsize=10, rankdir=LR, splines=true, nodesep=0.35, ranksep=0.7, pad=0.3, newrank=true];
+  node  [fontname="Helvetica", fontsize=9, shape=box, style="rounded"];
+  edge  [fontname="Helvetica", fontsize=8, color="#333333"];
+
+  label="ENERGY-025 — P&ID-level SKETCH, Base critical loop: TK-101A (typ. of A–D) + P-201A/B + E-201 + cushion. PRELIMINARY / ILLUSTRATIVE (P11, Rev A). Not for construction. ISA-5.1-style tags"; labelloc=t;
+  node [shape=box];
+  subgraph cluster_V { label="TK-101A (typ. B, C, D) — 25 bar(g) / 230 °C"; color="#555555";
+    TK [label="TK-101A\nN1 hot diffuser (top)\nN2 cold diffuser (bottom)\nN9 manway DN500", shape=cylinder, height=2.2];
+    TT101A [label="TT\n101A1…6", shape=circle, fixedsize=true, width=0.75, fontsize=7]; LT101A [label="LT\n101A", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+    LSHH [label="LSHH\n101A", shape=circle, fixedsize=true, width=0.7, fontsize=7]; LSLL [label="LSLL\n101A", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+    PT101A [label="PT\n101A", shape=circle, fixedsize=true, width=0.7, fontsize=7]; PSV101A [label="PSV-101A\nset ≤25 bar(g)", shape=invtriangle];
+    VNT1 [label="vent DN25\n(HV, capped)", shape=box, fontsize=7]; DRN1 [label="drain N6 DN50\ndouble block + bleed\n→ SC-701 / X-703", shape=box, fontsize=7];
+    SP1 [label="sample N10\n→ SC-701 / AT-701", shape=box, fontsize=7]; HT1 [label="HT-701\n(dead legs)", shape=note, fontsize=7]; }
+  subgraph cluster_G { label="Gas cushion (N₂ + steam) — PIC-601 split range"; color="#888888";
+    GH [label="gas-balance header N11", shape=box, style=dashed]; PT601 [label="PT\n601", shape=circle, fixedsize=true, width=0.7, fontsize=7]; PIC601 [label="PIC\n601", shape=circle, fixedsize=true, width=0.7, fontsize=7, style=filled, fillcolor="#eeeeee"];
+    PV601A [label="PV-601A\nN₂ admit FC", shape=diamond]; PV601B [label="PV-601B\nvent FC", shape=diamond]; E701 [label="E-701\nvent condenser"]; TT701 [label="TT\n701", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+    N2 [label="from PK-601\n(U-601), PSV-601", shape=plaintext]; ATMV [label="V-702 to atmosphere\n(safe location)", shape=plaintext]; }
+  XV1A1 [label="XV-1A1\nFC, ZSO/ZSC", shape=box]; XV1A2 [label="XV-1A2\nFC, ZSO/ZSC", shape=box];
+  HH [label="hot header L-201 NPS 3", shape=box, style=dashed]; TT201 [label="TT\n201", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+  subgraph cluster_MIB2 { label="MIB-2: E-201 maintenance isolation boundary (double block + bleed both sides)"; style=dashed; color="#d62728"; fontcolor="#d62728";
+    BV1 [label="BV + bleed", shape=box, fontsize=7]; E201 [label="E-201  HX-D\n3 × (1-4) shells in series\n121 m², tube = storage\nshell = user", style=filled, fillcolor="#e8f0fb"];
+    BV2 [label="BV + bleed", shape=box, fontsize=7]; PDT201 [label="PDT\n201", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+    PSV301 [label="PSV-301\n16 bar(g)", shape=invtriangle]; VD2 [label="vents/drains\neach shell", shape=box, fontsize=7]; }
+  HV201 [label="HV-201\nbypass LC", shape=box]; TT202 [label="TT\n202", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+  US [label="user return S-301\n140 °C, 15 bar(a)", shape=plaintext]; UP [label="PRODUCT S-302\n180 °C", shape=plaintext];
+  TT301 [label="TT\n301", shape=circle, fixedsize=true, width=0.7, fontsize=7]; FT301 [label="FT\n301", shape=circle, fixedsize=true, width=0.7, fontsize=7]; TT302 [label="TT\n302", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+  TIC302 [label="TIC\n302", shape=circle, fixedsize=true, width=0.7, fontsize=7, style=filled, fillcolor="#eeeeee"]; QI301 [label="QI\n301", shape=circle, fixedsize=true, width=0.7, fontsize=7, style=filled, fillcolor="#eeeeee"];
+  subgraph cluster_MIB1 { label="MIB-1: P-201A isolation boundary (typ. P-201B)"; style=dashed; color="#d62728"; fontcolor="#d62728";
+    SV1 [label="suction BV", shape=box, fontsize=7]; S201A [label="S-201A\nbasket strainer", shape=box]; PDT201A [label="PDT\n201A", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+    PT201A [label="PT\n201A", shape=circle, fixedsize=true, width=0.7, fontsize=7]; P201A [label="P-201A", shape=circle, width=0.8]; VT201A [label="VT\n201A", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+    NRV201A [label="NRV-201A", shape=triangle, fontsize=7]; DV1 [label="discharge BV", shape=box, fontsize=7]; CD1 [label="casing vent/drain\n+ warm-up bypass", shape=box, fontsize=7]; }
+  P201B [label="P-201B (standby)\nS-201B, NRV-201B\n(identical)", shape=circle, width=1.0];
+  SC201 [label="SC-201A/B\nVFD", shape=box, style=filled, fillcolor="#fff3d6"];
+  PT202 [label="PT\n202", shape=circle, fixedsize=true, width=0.7, fontsize=7]; FT201 [label="FT\n201", shape=circle, fixedsize=true, width=0.7, fontsize=7];
+  FIC401 [label="FIC\n401", shape=circle, fixedsize=true, width=0.7, fontsize=7, style=filled, fillcolor="#eeeeee"]; FV401 [label="FV-401\nmin-flow FO", shape=diamond];
+  CH [label="cold header L-203 NPS 3\n(+ M-704 make-up tie-in)", shape=box, style=dashed];
+  edge [penwidth=2];
+  TK -> XV1A1 [label="N1", color="#d62728"]; XV1A1 -> HH [color="#d62728"]; HH -> TT201 [color="#d62728", arrowhead=none]; HH -> BV1 [color="#d62728"]; BV1 -> E201 [color="#d62728"];
+  E201 -> BV2 [color="#1f77b4"]; BV2 -> TT202 [color="#1f77b4", arrowhead=none]; BV2 -> SV1 [label="L-202 NPS 5", color="#1f77b4"]; SV1 -> S201A [color="#1f77b4"]; S201A -> P201A [color="#1f77b4"];
+  P201A -> NRV201A [color="#1f77b4"]; NRV201A -> DV1 [color="#1f77b4"]; DV1 -> FT201 [color="#1f77b4", arrowhead=none]; DV1 -> CH [label="L-203", color="#1f77b4"]; CH -> XV1A2 [color="#1f77b4"]; XV1A2 -> TK [label="N2", color="#1f77b4"];
+  BV2 -> P201B [color="#1f77b4", style=dashed]; P201B -> CH [color="#1f77b4", style=dashed];
+  HH -> HV201 [style=dashed, color="#d62728"]; HV201 -> BV2 [style=dashed, color="#1f77b4"];
+  US -> E201 [color="#2ca02c"]; E201 -> UP [color="#2ca02c"];
+  edge [penwidth=1];
+  DV1 -> FV401 [label="R-401", style=dashed]; FV401 -> CH [style=dashed];
+  TK -> GH [label="N11", style=dotted, dir=both]; GH -> E701 [style=dashed]; E701 -> PV601B [style=dashed]; PV601B -> ATMV [style=dashed]; E701 -> GH [label="condensate", style=dotted];
+  N2 -> PV601A [style=dashed]; PV601A -> GH [style=dashed]; TK -> PSV101A [style=dotted]; TK -> VNT1 [style=dotted]; TK -> DRN1 [style=dotted]; TK -> SP1 [style=dotted];
+  E201 -> PSV301 [style=dotted]; E201 -> VD2 [style=dotted]; P201A -> CD1 [style=dotted];
+  edge [style=dashed, color="#6250d6", arrowhead=open, penwidth=0.8, fontcolor="#6250d6"];
+  TK -> TT101A; TK -> LT101A; TK -> LSHH; TK -> LSLL; TK -> PT101A; GH -> PT601; PT601 -> PIC601; PIC601 -> PV601A; PIC601 -> PV601B; E701 -> TT701;
+  E201 -> PDT201; US -> TT301; UP -> TT302; UP -> FT301; TT302 -> TIC302; TIC302 -> SC201 [label="speed SP"]; SC201 -> P201A; SC201 -> P201B; FT301 -> QI301; TT301 -> QI301;
+  S201A -> PDT201A; SV1 -> PT201A; P201A -> VT201A; DV1 -> PT202; FT201 -> FIC401; FIC401 -> FV401;
+  LSHH -> XV1A1 [label="IL: close XV-101 / XV-1A1"]; HT1 -> DRN1 [arrowhead=none, style=dotted];
+  NOTE [shape=note, fontsize=7, label="Legend: ━ red hot water (≈209 °C)  ━ blue cold water (≈150 °C)  ━ green user HTHW;  - - - process aux;  violet dashed = instrument signal;\n○ field instrument, shaded ○ DCS/PLC function; ◇ control valve (FC fail-close, FO fail-open); ▽ relief; ▷ check valve.\nMIB = maintenance isolation boundary: double block + bleed on 23 bar hot water (positive isolation, P14).\nInterlocks and alarm set points: P12. PSV sizing: P14. Line sizes: Line_List.csv. All tags per Equipment_Register / Instrument_Index."];
+}

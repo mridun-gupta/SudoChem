@@ -1,0 +1,12 @@
+quantity,value,unit,T_K,P_Pa,source_id,data_type,validity_min,validity_max,note
+concrete_rho,2250,kg/m3,,,SRC-12,secondary (snippet),,,screening
+concrete_rhocp,2.3e6,J/(m3*K),573-673,,SRC-09/secondary,secondary,,,DLR dried concrete; range 2.3-2.6e6
+concrete_rhocp,2.6e6,J/(m3*K),573-673,,secondary,secondary,,,other mix
+concrete_k,1.2,W/(m*K),573-673,,secondary,secondary,,,DLR dried
+concrete_k,1.85,W/(m*K),573-673,,secondary,secondary,,,other mix
+concrete_cp,1026,J/(kg*K),473.15,,SRC-13,measured (snippet),,,low-strength concrete
+concrete_cp,1181,J/(kg*K),673.15,,SRC-13,measured (snippet),,,
+concrete_k,1.53,W/(m*K),473.15,,SRC-13,measured (snippet),,,
+concrete_k,1.50,W/(m*K),673.15,,SRC-13,measured (snippet),,,
+concrete_specific_capacity_DLR,25.6,kWh/m3,,,SRC-09,measured,,,"at dT=40 K, 300-400 C; NOT rho*cp"
+concrete_max_T_HEATCRETE,723.15,K,,,SRC-10/11,manufacturer,,,chemically stable to 450 C
