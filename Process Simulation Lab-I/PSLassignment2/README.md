@@ -12,6 +12,8 @@ This is a preliminary academic design exercise. Inputs that are assumed are mark
 
 ## First submission (`v1-initial`, MATLAB)
 
+See the [first submission README](v1-initial/README.md).
+
 - [1. MATLAB Code](v1-initial/1.%20MATLAB%20Code/)
 - [2. Report](v1-initial/2.%20Report/)
 - [3A. Index](v1-initial/3A.%20Index/)
