@@ -11,7 +11,7 @@ You are free to:
 Please give proper attribution to the original author when using or referencing this code:
 
 ```
-(C) 2025 Mridun Gupta
+(C) 2025–2027 Mridun Gupta
  * Email: gmridun@gmail.com
  * LinkedIn: https://www.linkedin.com/in/mridungupta
  * GitHub: http://github.com/mridun-gupta
