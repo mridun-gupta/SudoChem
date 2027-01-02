@@ -78,7 +78,7 @@ As long as you:
 - 📄 Include the original **LICENSE** file in any distribution
 
 ```
-(C) 2026 Mridun Gupta
+(C) 2026–2027 Mridun Gupta
  * Email: gmridun@gmail.com
  * LinkedIn: https://www.linkedin.com/in/mridungupta
  * GitHub: https://github.com/mridun-gupta
